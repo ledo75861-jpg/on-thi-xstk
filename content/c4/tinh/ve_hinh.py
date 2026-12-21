@@ -62,7 +62,7 @@ def h41():
         b.append(line(X(a), y, X(c), y, mau, w))
         if not ok:
             b.append(f'<circle cx="{X(c) + 7 if a > 50 else X(a) - 7:.1f}" cy="{y:.1f}" r="3.2" fill="#1e293b"/>')
-    b.append(text(x0, 350, f'xanh: khoảng chứa μ ({trung}/50)   đậm, có chấm: khoảng trật ({50 - trung}/50)', 'start', size=16))
+    b.append(text(x0, 350, f'xanh: khoảng chứa μ ({trung}/50)   khoảng có chấm: khoảng trật ({50 - trung}/50)', 'start', size=16))
     svg(480, 362, ''.join(b), 'ktc-50-lan.svg')
     return seed, trung, e
 

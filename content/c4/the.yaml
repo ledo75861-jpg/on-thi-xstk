@@ -18,7 +18,7 @@
 
         $$\bar x = \frac{1}{n}\sum_{i=1}^{n} x_i \qquad s^2 = \frac{S_{xx}}{n-1} = \frac{10}{4} = 2.5 \qquad s = \sqrt{2.5} = 1.5811$$
 
-        Vì sao chia $n - 1$ chứ không chia $n$? Các độ lệch $x_i - \bar x$ luôn cộng lại bằng 0 (cột tổng của hàng giữa), nên biết 4 độ lệch đầu $-2, -1, 1, 2$ là suy ra độ lệch thứ năm bằng 0: chỉ còn $n - 1 = 4$ độ lệch tự do. Hơn nữa độ lệch tính từ $\bar x$ luôn bé hơn độ lệch tính từ $\mu$ thật, nên chia cho $n$ cho phương sai bé hơn thực tế; chia cho $n - 1$ bù lại.
+        Vì sao chia $n - 1$ chứ không chia $n$? Các độ lệch $x_i - \bar x$ luôn cộng lại bằng 0 (cột tổng của hàng giữa), nên biết 4 độ lệch đầu $-2, -1, 1, 2$ là suy ra độ lệch thứ năm bằng 0: chỉ còn $n - 1 = 4$ độ lệch tự do. Hơn nữa tổng bình phương độ lệch tính từ $\bar x$ không bao giờ lớn hơn tổng tính từ $\mu$ thật (từng quan sát riêng thì chưa chắc), nên chia cho $n$ có xu hướng cho phương sai bé hơn thực tế; chia cho $n - 1$ bù lại.
 
         Chia cho $n$ thì được $\hat s^2 = 10/5 = 2$, $\hat s = 1.4142$ (chưa hiệu chỉnh); máy tính có cả nút chia $n$ lẫn nút chia $n - 1$, ta dùng nút chia $n - 1$. Đề cho $\hat s$ thì đổi sang $s$ trước khi tính (thẻ bẫy ở chương 5).
 

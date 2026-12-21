@@ -312,7 +312,7 @@
   - chon: '{{sai_ta_duoi}}'
     loi: alpha-mot-phia-hai-phia
     vi_sao: Dùng $t_{\alpha;{{bac}}} = {{ta}}$ (một phía) thay cho $t_{\alpha/2;{{bac}}} = {{tq}}$.
-  giai_thich: '$s/\sqrt n = {{se}}$, $\varepsilon = t_{\alpha/2;{{bac}}} \times s/\sqrt n = {{tq}} \times {{se}} = {{eps}}$; cận dưới $= \bar x - \varepsilon = {{can_duoi}}$.
+  giai_thich: '$s/\sqrt n = {{se}}$, $\varepsilon = t_{\alpha/2;{{bac}}} \times s/\sqrt n = {{tq}} \times {{s}}/\sqrt{ {{n}} } = {{eps}}$; cận dưới $= \bar x - \varepsilon = {{can_duoi}}$.
 
     '
 - id: c4-dien-ktc-t-eps
@@ -328,7 +328,7 @@
   - {n: 8, xb: 14.2, s: 4.6, mu0: 12, conf: 0.9, bac: 7, tq: 1.9, ta: 1.42, za2: 1.64, za: 1.28, se: 1.6263, eps: 3.0901, can_duoi: 11.1099, can_tren: 17.2901, sai_z_duoi: 11.5328, sai_z_tren: 16.8672, sai_tam_duoi: 8.9099, sai_tam_tren: 15.0901, sai_s_duoi: 5.46, sai_s_tren: 22.94, sai_ta_duoi: 11.8906, sai_ta_tren: 16.5094, mot_tren: 16.5094, mot_duoi: 11.8906, sai_mot_a2: 17.2901, sai_mot_z: 16.2817, sai_mot_s: 20.732}
   de: Tổng thể chuẩn, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, độ lệch chuẩn mẫu hiệu chỉnh $s = {{s}}$; giá trị công bố là {{mu0}}. Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía với độ tin cậy {{conf}} bằng bao nhiêu (làm tròn 4 chữ số thập phân)?
   dap_an: '{{eps}}'
-  giai_thich: '$\varepsilon = t_{\alpha/2;{{bac}}} \times s/\sqrt n = {{tq}} \times {{se}} = {{eps}}$ (tính với $s/\sqrt n$ chưa làm tròn).
+  giai_thich: '$\varepsilon = t_{\alpha/2;{{bac}}} \times s/\sqrt n = {{tq}} \times {{s}}/\sqrt{ {{n}} } = {{eps}}$.
 
     '
 - id: c4-tinh-ktc-t-mot-phia
@@ -356,7 +356,7 @@
   - chon: Các câu kia sai
     loi: khac
     vi_sao: Có phương án đúng.
-  giai_thich: '$\varepsilon_1 = t_{\alpha;{{bac}}} \times s/\sqrt n = {{ta}} \times {{se}}$; cận trên $= \bar x + \varepsilon_1 = {{mot_tren}}$.
+  giai_thich: '$\varepsilon_1 = t_{\alpha;{{bac}}} \times s/\sqrt n = {{ta}} \times {{s}}/\sqrt{ {{n}} }$; cận trên $= \bar x + \varepsilon_1 = {{mot_tren}}$.
 
     '
 - id: c4-tinh-ktc-tho-t
@@ -366,9 +366,9 @@
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299, 312'}
   tinh: tinh/ktc_tho_t.py
   bien_the:
-  - {xs: [2.1, 5.8, 3.4, 8.2, 4.7, 6.1], du_lieu: 2.1; 5.8; 3.4; 8.2; 4.7; 6.1, conf: 0.95, n: 6, bac: 5, xb: 5.05, s: 2.151, sh: 1.9636, tq: 2.57, za2: 1.96, eps: 2.2569, can_tren: 7.3069, sai_sh: 7.1102, sai_z: 6.7712, sai_s: 10.5782}
-  - {xs: [3, 9, 5, 12, 7, 4], du_lieu: 3; 9; 5; 12; 7; 4, conf: 0.9, n: 6, bac: 5, xb: 6.6667, s: 3.3862, sh: 3.0912, tq: 2.02, za2: 1.64, eps: 2.7925, can_tren: 9.4592, sai_sh: 9.2159, sai_z: 8.9339, sai_s: 13.5069}
-  - {xs: [14, 22, 9, 18, 26, 11, 20], du_lieu: 14; 22; 9; 18; 26; 11; 20, conf: 0.99, n: 7, bac: 6, xb: 17.1429, s: 6.1218, sh: 5.6677, tq: 3.71, za2: 2.58, eps: 8.5843, can_tren: 25.7271, sai_sh: 25.0903, sai_z: 23.1125, sai_s: 39.8547}
+  - {xs: [2.1, 5.8, 3.4, 8.2, 4.7, 6.1], du_lieu: 2.1; 5.8; 3.4; 8.2; 4.7; 6.1, conf: 0.95, n: 6, bac: 5, xb: 5.05, s: 2.151, s6: 2.151046, sh: 1.9636, tq: 2.57, za2: 1.96, eps: 2.2569, can_tren: 7.3069, sai_sh: 7.1102, sai_z: 6.7712, sai_s: 10.5782}
+  - {xs: [3, 9, 5, 12, 7, 4], du_lieu: 3; 9; 5; 12; 7; 4, conf: 0.9, n: 6, bac: 5, xb: 6.6667, s: 3.3862, s6: 3.386247, sh: 3.0912, tq: 2.02, za2: 1.64, eps: 2.7925, can_tren: 9.4592, sai_sh: 9.2159, sai_z: 8.9339, sai_s: 13.5069}
+  - {xs: [14, 22, 9, 18, 26, 11, 20], du_lieu: 14; 22; 9; 18; 26; 11; 20, conf: 0.99, n: 7, bac: 6, xb: 17.1429, s: 6.1218, s6: 6.12178, sh: 5.6677, tq: 3.71, za2: 2.58, eps: 8.5843, can_tren: 25.7271, sai_sh: 25.0903, sai_z: 23.1125, sai_s: 39.8547}
   de: 'Tổng thể chuẩn, chưa biết $\sigma$. Mẫu {{n}} quan sát: {{du_lieu}}. Cận trên của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho $\mu$ là'
   dap_an: '{{can_tren}}'
   sai:
@@ -384,7 +384,7 @@
   - chon: Các câu kia sai
     loi: khac
     vi_sao: Có phương án đúng.
-  giai_thich: '$\bar x = {{xb}}$, $s = {{s}}$, $\varepsilon = t_{\alpha/2;{{bac}}}\,s/\sqrt n = {{tq}} \times {{s}}/\sqrt{ {{n}} } = {{eps}}$; cận trên $= {{can_tren}}$.
+  giai_thich: '$\bar x = {{xb}}$, $s = {{s6}}$ (giữ đủ chữ số khi bấm máy, làm tròn $s$ sớm thì kết quả lệch ở chữ số cuối), $\varepsilon = t_{\alpha/2;{{bac}}}\,s/\sqrt n = {{tq}} \times {{s6}}/\sqrt{ {{n}} } = {{eps}}$; cận trên $= {{can_tren}}$.
 
     '
 - id: c4-tinh-ktc-ty-le-hai-phia
@@ -412,7 +412,7 @@
   - chon: Các câu kia sai
     loi: khac
     vi_sao: Có phương án đúng.
-  giai_thich: '$f = {{f}}$, sai số chuẩn $\sqrt{f(1-f)/n} = {{se}}$, $\varepsilon = z_{\alpha/2} \times {{se}} = {{eps}}$; cận trên $= f + \varepsilon = {{can_tren}}$.
+  giai_thich: '$f = {{f}}$, sai số chuẩn $\sqrt{f(1-f)/n} = {{se}}$, $\varepsilon = z_{\alpha/2}\sqrt{f(1-f)/n} = {{za2}}\sqrt{ {{f}}(1-{{f}})/{{n}} } = {{eps}}$; cận trên $= f + \varepsilon = {{can_tren}}$.
 
     '
 - id: c4-dien-ktc-ty-le-eps
@@ -428,7 +428,7 @@
   - {n: 400, x: 96, conf: 0.99, f: 0.24, za2: 2.58, za: 2.33, se: 0.0214, eps: 0.0551, eps1: 0.0498, can_duoi: 0.1849, can_tren: 0.2951, mot_trai: 0.1902, mot_phai: 0.2898, sai_za: 0.2898, sai_a2: 0.1849, sai_se: 1.3419, sai_var: 0.2412, sai_tu: 0.1818, sai_tu_phai: 0.2983}
   de: Khảo sát {{n}} khách ngẫu nhiên, {{x}} người chọn một dịch vụ (tỷ lệ mẫu $f = {{f}}$). Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho tỷ lệ $p$ bằng bao nhiêu (làm tròn 4 chữ số thập phân)?
   dap_an: '{{eps}}'
-  giai_thich: '$\varepsilon = z_{\alpha/2}\sqrt{f(1-f)/n} = {{za2}} \times {{se}} = {{eps}}$.
+  giai_thich: '$\varepsilon = z_{\alpha/2}\sqrt{f(1-f)/n} = {{za2}}\sqrt{ {{f}}(1-{{f}})/{{n}} } = {{eps}}$.
 
     '
 - id: c4-tinh-ktc-ty-le-mot-phia
@@ -456,7 +456,7 @@
   - chon: Các câu kia sai
     loi: khac
     vi_sao: Có phương án đúng.
-  giai_thich: '$f = {{f}}$, $\varepsilon_1 = z_\alpha \times \sqrt{f(1-f)/n} = {{za}} \times {{se}} = {{eps1}}$; cận dưới $= f - \varepsilon_1 = {{mot_trai}}$.
+  giai_thich: '$f = {{f}}$, $\varepsilon_1 = z_\alpha \times \sqrt{f(1-f)/n} = {{za}}\sqrt{ {{f}}(1-{{f}})/{{n}} } = {{eps1}}$; cận dưới $= f - \varepsilon_1 = {{mot_trai}}$.
 
     '
 - id: c4-tinh-co-mau-tb
@@ -786,7 +786,7 @@
   - chon: '{{sai_ta_tren}}'
     loi: alpha-mot-phia-hai-phia
     vi_sao: Dùng $t_{\alpha;{{bac}}} = {{ta}}$ (một phía) thay cho $t_{\alpha/2;{{bac}}} = {{tq}}$.
-  giai_thich: '$s/\sqrt n = {{se}}$, $\varepsilon = {{tq}} \times {{se}} = {{eps}}$; cận trên $= \bar x + \varepsilon = {{can_tren}}$.
+  giai_thich: '$s/\sqrt n = {{se}}$, $\varepsilon = {{tq}} \times {{s}}/\sqrt{ {{n}} } = {{eps}}$; cận trên $= \bar x + \varepsilon = {{can_tren}}$.
 
     '
 - id: c4-tt-ktc-ty-le-mot-phia
@@ -815,7 +815,7 @@
   - chon: Các câu kia sai
     loi: khac
     vi_sao: Có phương án đúng.
-  giai_thich: '$f = {{f}}$, $\varepsilon_1 = {{za}} \times {{se}} = {{eps1}}$; cận trên $= f + \varepsilon_1 = {{mot_phai}}$.
+  giai_thich: '$f = {{f}}$, $\varepsilon_1 = {{za}}\sqrt{ {{f}}(1-{{f}})/{{n}} } = {{eps1}}$; cận trên $= f + \varepsilon_1 = {{mot_phai}}$.
 
     '
 - id: c4-tt-co-mau-tb

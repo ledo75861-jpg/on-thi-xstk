@@ -451,7 +451,7 @@
   - {pb: 0.005, se: 1, fp: 0.04, pd: 0.0448, dung: 0.1116, sai_se: 1.0, sai_tu: 0.005, sai_1_fp: 0.96, sai_pd: 0.0448}
   - {pb: 0.02, se: 0.95, fp: 0.06, pd: 0.0778, dung: 0.2442, sai_se: 0.95, sai_tu: 0.019, sai_1_fp: 0.94, sai_pd: 0.0778}
   - {pb: 0.01, se: 0.9, fp: 0.05, pd: 0.0585, dung: 0.1538, sai_se: 0.9, sai_tu: 0.009, sai_1_fp: 0.95, sai_pd: 0.0585}
-  de: Một bệnh có tỷ lệ mắc {{pb}}. Xét nghiệm cho kết quả dương tính với {{se}} người bệnh và {{fp}} người không bệnh. Một người xét nghiệm dương tính, xác suất người đó thật sự mắc bệnh là
+  de: Một bệnh có tỷ lệ mắc {{pb}}. Xét nghiệm cho kết quả dương tính với xác suất {{se}} ở người mắc bệnh và {{fp}} ở người không mắc bệnh. Một người xét nghiệm dương tính, xác suất người đó thật sự mắc bệnh là
   dap_an: Các câu kia sai
   sai:
   - {chon: '{{sai_se}}', loi: nham-p-a-b, vi_sao: 'Lấy $P(\text{dương}|\text{bệnh})$ thay vì $P(\text{bệnh}|\text{dương})$.'}
@@ -471,9 +471,9 @@
   - {pb: 0.03, se: 0.9, fp: 0.1, pd: 0.124, dung: 0.2177, sai_se: 0.9, sai_tu: 0.027, sai_1_fp: 0.9, sai_pd: 0.124}
   - {pb: 0.1, se: 0.8, fp: 0.05, pd: 0.125, dung: 0.64, sai_se: 0.8, sai_tu: 0.08, sai_1_fp: 0.95, sai_pd: 0.125}
   - {pb: 0.008, se: 0.99, fp: 0.03, pd: 0.0377, dung: 0.2102, sai_se: 0.99, sai_tu: 0.0079, sai_1_fp: 0.97, sai_pd: 0.0377}
-  de: Một bệnh có tỷ lệ mắc {{pb}}. Xét nghiệm dương tính với {{se}} người bệnh và {{fp}} người không bệnh. Người xét nghiệm dương tính thì xác suất mắc bệnh bằng bao nhiêu (làm tròn 4 chữ số thập phân)?
+  de: Một bệnh có tỷ lệ mắc {{pb}}. Xét nghiệm cho kết quả dương tính với xác suất {{se}} ở người mắc bệnh và {{fp}} ở người không mắc bệnh. Người xét nghiệm dương tính thì xác suất mắc bệnh bằng bao nhiêu (làm tròn 4 chữ số thập phân)?
   dap_an: '{{dung}}'
-  giai_thich: $P(\text{bệnh}|\text{dương}) = {{pb}} \cdot {{se}}/P(\text{dương})$ với $P(\text{dương}) = {{pd}}$, được {{dung}}.
+  giai_thich: $P(\text{bệnh}|\text{dương}) = {{pb}} \cdot {{se}}/({{pb}} \cdot {{se}} + (1 - {{pb}}) \cdot {{fp}}) = {{dung}}$, mẫu số là $P(\text{dương})$.
 - id: c1-bayes-hai-lan
   dang: tinh
   the: c1-bayes
@@ -484,7 +484,7 @@
   - {pb: 0.005, se: 1, fp: 0.04, m: 2, dung: 0.7585, mot: 0.1116, sai_binh: 0.0125, sai_tu: 0.005, sai_cong: 0.2232}
   - {pb: 0.01, se: 0.9, fp: 0.05, m: 2, dung: 0.766, mot: 0.1538, sai_binh: 0.0237, sai_tu: 0.0081, sai_cong: 0.3077}
   - {pb: 0.02, se: 0.95, fp: 0.1, m: 3, dung: 0.9459, mot: 0.1624, sai_binh: 0.0043, sai_tu: 0.0171, sai_cong: 0.4872}
-  de: Một bệnh có tỷ lệ mắc {{pb}}. Mỗi lần xét nghiệm dương tính với {{se}} người bệnh và {{fp}} người không bệnh, các lần xét nghiệm độc lập. Một người dương tính cả {{m}} lần, xác suất mắc bệnh là
+  de: Một bệnh có tỷ lệ mắc {{pb}}. Mỗi lần xét nghiệm cho kết quả dương tính với xác suất {{se}} ở người mắc bệnh và {{fp}} ở người không mắc bệnh, các lần xét nghiệm độc lập. Một người dương tính cả {{m}} lần, xác suất mắc bệnh là
   dap_an: '{{dung}}'
   sai:
   - {chon: '{{mot}}', loi: khac, vi_sao: 'Chỉ dùng một lần dương tính, bỏ thông tin dương tính thêm.'}

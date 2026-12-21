@@ -50,7 +50,6 @@ def tao(cfg):
     phan_vi = {str(a): str(Decimal(repr(float(stats.norm.isf(a)))).quantize(Decimal('0.01'), ROUND_HALF_UP)) for a in z.get('phan_vi_alpha', [])}
     t, F = cfg['t'], cfg['F']
     return {
-        'da_doi_chieu': bool(cfg.get('da_doi_chieu')),
         'nguon': cfg.get('nguon') or '',
         'lam_tron_phan_vi': cfg.get('lam_tron_phan_vi'),
         'z': {'ten': z['ten'], 'ham': z['ham'], 'chu_so': z['chu_so'], 'buoc': z['buoc'],

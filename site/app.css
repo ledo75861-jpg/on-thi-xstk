@@ -173,7 +173,7 @@ kbd { font: 500 12px var(--font-mono); border: 1px solid var(--line); border-bot
 @media (min-width: 1100px) {
   .dau { display: flex; align-items: center; justify-content: center; }
   .dau-trong { margin: 0; flex-wrap: nowrap; }
-  .chon-chuong { flex: 0 1 300px; }
+  .chon-chuong { flex: 0 1 390px; }
   .tab-chuong { margin: 0; padding: 0 16px 0 0; }
   main { padding-top: 12px; }
 }

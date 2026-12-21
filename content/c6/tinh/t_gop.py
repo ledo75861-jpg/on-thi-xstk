@@ -11,6 +11,7 @@ def tinh(bt):
     he = sqrt(1 / n1 + 1 / n2)
     return {
         'sp2': lam_tron(sp2),
+        'sp26': lam_tron(sp2, 6),
         'tqs': lam_tron(d / (sqrt(sp2) * he)),
         'sai_kg': lam_tron(d / sqrt(s1 ** 2 / n1 + s2 ** 2 / n2)),  # không gộp
         'sai_var': lam_tron(d / (sp2 * he)),                        # dùng s_p² thay s_p

@@ -11,7 +11,7 @@ def tinh(bt):
     se = sqrt(s1 ** 2 / n1 + s2 ** 2 / n2)
     tho = sqrt(s1 ** 2 + s2 ** 2)
     return {
-        'za2': za2, 'za': za, 'd': lam_tron(d), 'se': lam_tron(se),
+        'za2': za2, 'za': za, 'd': lam_tron(d), 'se': lam_tron(se), 'se6': lam_tron(se, 6),
         # hai phía, cận trên
         'ht': lam_tron(d + za2 * se),
         'ht_sai_tam': lam_tron(za2 * se),

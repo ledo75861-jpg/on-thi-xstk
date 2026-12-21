@@ -127,7 +127,7 @@
         Tổng thể chuẩn, $H_1: \mu_1 \ne \mu_2$, mức ý nghĩa $\alpha = 0.05$, $\bar x_1 - \bar x_2 = 4$, $n_1 = 10$, $s_1 = 2$, $n_2 = 15$, $s_2 = 6$. Không gộp cho $t = 2.3905$, vượt ngưỡng $t_{0.025}(18) = 2.10$ (hai phía nên mỗi đuôi $0.025$): bác bỏ $H_0$.
     - bay: Cứ thấy hai mẫu nhỏ là gộp phương sai
       md: |
-        Gộp ở đây cho $t = 2.0221$, nhỏ hơn $t_{0.025}(23) = 2.07$, tức kết luận ngược. Lý do: con số gộp nhỏ hơn mức dao động thật của mẫu 2 và đem chia cho cỡ mẫu 1 nhỏ hơn, làm sai số chuẩn lệch đi.
+        Gộp ở đây cho $t = 2.0221$, nhỏ hơn $t_{0.025}(23) = 2.07$, tức kết luận ngược. Lý do: phương sai gộp $23.4783$ bị mẫu 2 kéo lên rồi áp cả cho mẫu 1 (thật ra chỉ có $s_1^2 = 4$, lại ít quan sát hơn), nên sai số chuẩn phình ra.
 
         Vì vậy tính $s_1/s_2$ trước. Quy ước xét trên **độ lệch chuẩn**, không trên phương sai: $s_1/s_2 = 1/1.5$ vẫn gộp dù $s_1^2/s_2^2 = 1/2.25$ đã ra ngoài $[1/2; 2]$.
 
@@ -188,7 +188,7 @@
     - hinh: hinh/hieu-cap.svg
       chu_thich: 'Hình 6.5. Năm hiệu $d$ đều nằm bên phải $0$, trung bình $3$'
     - md: |
-        Với $\bar x_D = 3$, $s_D = 1.5811$ (chia $n - 1$), $n = 5$ **cặp**: $t = \bar x_D/(s_D/\sqrt n) = 4.2426$, vượt ngưỡng Student $t_{0.05}(4) = 2.13$ ($4 = 5 - 1$ bậc tự do), nên bác bỏ $H_0$.
+        Với $\bar x_D = 3$, $s_D = \sqrt{2.5}$ (chia $n - 1$), $n = 5$ **cặp**: $t = \bar x_D/(s_D/\sqrt n) = 3/\sqrt{2.5/5} = 4.2426$, vượt ngưỡng Student $t_{0.05}(4) = 2.13$ ($4 = 5 - 1$ bậc tự do), nên bác bỏ $H_0$.
 
 - id: c6-theo-cap-chon
   muc: "6.3"
@@ -218,7 +218,7 @@
   khoi:
 
     - md: |
-        Năm công nhân trước: 52, 61, 45, 70, 58; sau: 49, 57, 44, 65, 56. Làm theo cặp, sai số chuẩn của hiệu trung bình là $0.7071$ và $t = 4.2426$: thấy rõ là nhanh hơn.
+        Năm công nhân trước: 52, 61, 45, 70, 58; sau: 49, 57, 44, 65, 56. Làm theo cặp, sai số chuẩn của hiệu trung bình là $\sqrt{0.5}$ và $t = 3/\sqrt{0.5} = 4.2426$: thấy rõ là nhanh hơn.
     - bay: Đề cho hai hàng số nên tính hai trung bình, hai phương sai
       md: |
         Làm như hai mẫu độc lập thì sai số chuẩn thành $5.5390$ và $t$ chỉ còn $0.5416$, không bác bỏ được gì. Lý do: người nhanh người chậm chênh nhau hàng chục giây, độ chênh giữa người với người lọt hết vào mẫu số và che mất mức giảm vài giây của từng người. Trừ theo cặp loại được phần đó, vì mỗi người được so với chính mình.
@@ -239,7 +239,7 @@
     - hinh: hinh/ty-le-gop.svg
       chu_thich: 'Hình 6.6. $\bar f = 0.14$ nằm giữa $f_2 = 0.12$ và $f_1 = 0.2$, gần máy 300 sản phẩm hơn'
     - md: |
-        $$z = \frac{f_1 - f_2}{\sqrt{\bar f(1-\bar f)\left(\frac1{n_1} + \frac1{n_2}\right)}} = \frac{0.08}{0.0401} = 1.9967$$
+        $$z = \frac{f_1 - f_2}{\sqrt{\bar f(1-\bar f)\left(\frac1{n_1} + \frac1{n_2}\right)}} = \frac{0.08}{\sqrt{0.14 \times 0.86 \times (1/100 + 1/300)}} = 1.9967$$
         Hai phía chia $\alpha = 0.05$ cho hai đuôi nên so với $z_{0.025} = 1.96$: bác bỏ $H_0$.
 
 - id: c6-bay-khong-gop-ty-le
@@ -250,10 +250,10 @@
   khoi:
 
     - md: |
-        Số liệu $f_1 = 0.2$ ($n_1 = 100$), $f_2 = 0.12$ ($n_2 = 300$), hai phía, $\alpha = 0.05$. Dùng tỷ lệ gộp, mẫu số là $0.0401$, $z = 1.9967 > 1.96$: bác bỏ $H_0$.
+        Số liệu $f_1 = 0.2$ ($n_1 = 100$), $f_2 = 0.12$ ($n_2 = 300$), hai phía, $\alpha = 0.05$. Dùng tỷ lệ gộp, mẫu số là $\sqrt{0.14 \times 0.86 \times (1/100 + 1/300)}$, $z = 1.9967 > 1.96$: bác bỏ $H_0$.
     - bay: Mang công thức của khoảng tin cậy sang kiểm định
       md: |
-        $\sqrt{f_1(1-f_1)/n_1 + f_2(1-f_2)/n_2}$ cho mẫu số $0.0442$ và $z = 1.8107 < 1.96$, tức kết luận ngược. Công thức này cho phép hai tỷ lệ thật khác nhau, nên chỉ dùng khi ước lượng $p_1 - p_2$. Kiểm định thì giả sử $p_1 = p_2$, phải dùng một tỷ lệ chung $\bar f$. Nhớ gọn: kiểm định thì gộp, khoảng tin cậy thì không gộp.
+        $\sqrt{f_1(1-f_1)/n_1 + f_2(1-f_2)/n_2}$ cho mẫu số $\sqrt{0.2 \times 0.8/100 + 0.12 \times 0.88/300}$ và $z = 1.8107 < 1.96$, tức kết luận ngược. Công thức này cho phép hai tỷ lệ thật khác nhau, nên chỉ dùng khi ước lượng $p_1 - p_2$. Kiểm định thì giả sử $p_1 = p_2$, phải dùng một tỷ lệ chung $\bar f$. Nhớ gọn: kiểm định thì gộp, khoảng tin cậy thì không gộp.
 
 - id: c6-dieu-kien-ty-le
   muc: "6.4"

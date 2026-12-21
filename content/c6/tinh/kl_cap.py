@@ -12,4 +12,4 @@ def tinh(bt):
     tqs = mean(d) / (stdev(d) / sqrt(n))
     tc = t(0.05, n - 1)
     assert 0.2 < tqs < 0.8
-    return {'n': n, 'bac': n - 1, 'xd': lam_tron(mean(d)), 'sd': lam_tron(stdev(d)), 'tqs': lam_tron(tqs), 'tc': tc}
+    return {'n': n, 'bac': n - 1, 'xd': lam_tron(mean(d)), 'sd': lam_tron(stdev(d)), 'xd6': lam_tron(mean(d), 6), 'sd6': lam_tron(stdev(d), 6), 'tqs': lam_tron(tqs), 'tc': tc}

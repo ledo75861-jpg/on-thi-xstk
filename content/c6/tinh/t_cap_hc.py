@@ -6,4 +6,4 @@ from bang import lam_tron
 def tinh(bt):
     n, xd, sh = bt['n'], bt['xd'], bt['sh']
     sd = sh * sqrt(n / (n - 1))
-    return {'bac': n - 1, 'sd': lam_tron(sd), 'tqs': lam_tron(xd / (sd / sqrt(n)))}
+    return {'bac': n - 1, 'sd': lam_tron(sd), 'sd6': lam_tron(sd, 6), 'tqs': lam_tron(xd / (sd / sqrt(n)))}

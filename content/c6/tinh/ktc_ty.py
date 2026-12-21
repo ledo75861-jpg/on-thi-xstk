@@ -16,6 +16,8 @@ def tinh(bt):
         'za2': za2, 'za': za,
         'f1': lam_tron(f1), 'f2': lam_tron(f2), 'd': lam_tron(d), 'se': lam_tron(se),
         'eps': lam_tron(za2 * se),
+        'f16': lam_tron(f1, 6), 'f26': lam_tron(f2, 6), 'se6': lam_tron(se, 6), 'eps6': lam_tron(za2 * se, 6),
+        'd6': lam_tron(d, 6),
         'cd': lam_tron(d - za2 * se),
         'sai_gop': lam_tron(d - za2 * seg),
         'sai_za': lam_tron(d - za * se),

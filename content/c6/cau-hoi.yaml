@@ -526,6 +526,7 @@
     xb2: 20.5
     s2: 4.0
     sp2: 12.0625
+    sp26: 12.0625
     tqs: 2.1245
     sai_kg: 2.0553
     sai_var: 0.6117
@@ -540,6 +541,7 @@
     xb2: 45.8
     s2: 6.4
     sp2: 31.7052
+    sp26: 31.705238
     tqs: -1.8705
     sai_kg: -1.7775
     sai_var: -0.3322
@@ -554,6 +556,7 @@
     xb2: 65.0
     s2: 3.5
     sp2: 9.8923
+    sp26: 9.892273
     tqs: -2.1294
     sai_kg: -2.4771
     sai_var: -0.677
@@ -583,7 +586,7 @@
     loi: sai-chieu-h1
     vi_sao: Lấy $\bar x_2 - \bar x_1$, ngược thứ tự đã đặt.
   giai_thich: |
-    Tỷ số $s_1/s_2$ nằm trong $[1/2; 2]$ nên gộp: $s_p^2 = {{sp2}}$, $t = \dfrac{\bar x_1 - \bar x_2}{s_p\sqrt{1/n_1 + 1/n_2}} = {{tqs}}$.
+    Tỷ số $s_1/s_2$ nằm trong $[1/2; 2]$ nên gộp: $s_p^2 \approx {{sp26}}$, $t = \dfrac{\bar x_1 - \bar x_2}{\sqrt{s_p^2 (1/n_1 + 1/n_2)}} \approx {{tqs}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c6-t-cap-tho
   dang: tinh
   the: c6-theo-cap
@@ -600,6 +603,8 @@
     bac: 5
     xd: 2.6667
     sd: 1.633
+    xd6: 2.666667
+    sd6: 1.632993
     tqs: 4.0
     sai_dl: 0.613
     sai_s: 1.633
@@ -612,6 +617,8 @@
     bac: 4
     xd: 2.8
     sd: 1.4832
+    xd6: 2.8
+    sd6: 1.48324
     tqs: 4.2212
     sai_dl: 0.6844
     sai_s: 1.8878
@@ -624,6 +631,8 @@
     bac: 6
     xd: 3.4286
     sd: 2.0702
+    xd6: 3.428571
+    sd6: 2.070197
     tqs: 4.3818
     sai_dl: 0.8341
     sai_s: 1.6562
@@ -652,7 +661,7 @@
     loi: sai-chieu-h1
     vi_sao: Lấy sau − trước, ngược với định nghĩa $D$ trong đề.
   giai_thich: |
-    Lấy hiệu từng cặp: $\bar x_D = {{xd}}$, $s_D = {{sd}}$, $n = {{n}}$; $t = \bar x_D / (s_D/\sqrt n) = {{tqs}}$.
+    Lấy hiệu từng cặp: $\bar x_D \approx {{xd6}}$, $s_D \approx {{sd6}}$, $n = {{n}}$; $t = \bar x_D / (s_D/\sqrt n) \approx {{tqs}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c6-z-ty-le
   dang: tinh
   the: c6-ty-le-gop
@@ -671,6 +680,9 @@
     f1: 0.2
     f2: 0.12
     fg: 0.14
+    f16: 0.2
+    f26: 0.12
+    fg6: 0.14
     zqs: 1.9967
     sai_kg: 1.8107
     sai_tb: 1.8898
@@ -685,6 +697,9 @@
     f1: 0.42
     f2: 0.3
     fg: 0.3909
+    f16: 0.42
+    f26: 0.3
+    fg6: 0.390909
     zqs: 1.9145
     sai_kg: 2.0002
     sai_tb: 1.9462
@@ -699,6 +714,9 @@
     f1: 0.085
     f2: 0.16
     fg: 0.1055
+    f16: 0.085
+    f26: 0.16
+    fg6: 0.105455
     zqs: -2.5505
     sai_kg: -2.2712
     sai_tb: -2.3893
@@ -720,7 +738,7 @@
     loi: sai-chieu-h1
     vi_sao: Lấy $f_2 - f_1$, ngược thứ tự đã đặt.
   giai_thich: |
-    $f_1 = {{f1}}$, $f_2 = {{f2}}$, $\bar f = {{fg}}$; $z = \dfrac{f_1 - f_2}{\sqrt{\bar f(1-\bar f)(1/n_1 + 1/n_2)}} = {{zqs}}$.
+    $f_1 \approx {{f16}}$, $f_2 \approx {{f26}}$, $\bar f \approx {{fg6}}$; $z = \dfrac{f_1 - f_2}{\sqrt{\bar f(1-\bar f)(1/n_1 + 1/n_2)}} \approx {{zqs}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c6-ktc-tb-hai-phia
   dang: tinh
   the: c6-ktc-hai-tb
@@ -742,6 +760,7 @@
     za: 1.64
     d: 2.3
     se: 1.1314
+    se6: 1.131371
     ht: 4.5175
     ht_sai_tam: 2.2175
     ht_sai_za: 4.1554
@@ -763,6 +782,7 @@
     za: 2.33
     d: 2.7
     se: 1.2806
+    se6: 1.280625
     ht: 6.004
     ht_sai_tam: 3.304
     ht_sai_za: 5.6839
@@ -784,6 +804,7 @@
     za: 1.28
     d: 7.0
     se: 3.5355
+    se6: 3.535534
     ht: 12.7983
     ht_sai_tam: 5.7983
     ht_sai_za: 11.5255
@@ -809,7 +830,7 @@
     loi: khac
     vi_sao: Có phương án đúng.
   giai_thich: |
-    Dạng (4d): sai số chuẩn $\sqrt{s_1^2/n_1 + s_2^2/n_2} = {{se}}$; cận trên $= {{d}} + {{za2}} \times {{se}} = {{ht}}$.
+    Dạng (4d): sai số chuẩn $\sqrt{s_1^2/n_1 + s_2^2/n_2} \approx {{se6}}$; cận trên $= {{d}} + {{za2}} \times {{se6}} \approx {{ht}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c6-ktc-tb-mot-phia
   dang: tinh
   the: c6-ktc-hai-tb
@@ -831,6 +852,7 @@
     za: 1.64
     d: 1.3
     se: 0.3742
+    se6: 0.374166
     ht: 2.0334
     ht_sai_tam: 0.7334
     ht_sai_za: 1.9136
@@ -852,6 +874,7 @@
     za: 2.33
     d: 4.5
     se: 1.8619
+    se6: 1.861899
     ht: 9.3037
     ht_sai_tam: 4.8037
     ht_sai_za: 8.8382
@@ -873,6 +896,7 @@
     za: 1.28
     d: 0.5
     se: 0.1
+    se6: 0.1
     ht: 0.664
     ht_sai_tam: 0.164
     ht_sai_za: 0.628
@@ -898,7 +922,7 @@
     loi: s-thay-se
     vi_sao: Dùng $\sqrt{s_1^2 + s_2^2}$, quên chia cỡ mẫu.
   giai_thich: |
-    Một phía dùng $z_\alpha = {{za}}$: cận trên $= {{d}} + {{za}} \times {{se}} = {{mt}}$.
+    Một phía dùng $z_\alpha = {{za}}$, sai số chuẩn $\approx {{se6}}$: cận trên $= {{d}} + {{za}} \times {{se6}} \approx {{mt}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c6-ktc-ty-le
   dang: tinh
   the: c6-ktc-hai-ty-le
@@ -921,6 +945,11 @@
     d: 0.15
     se: 0.033
     eps: 0.0646
+    f16: 0.25
+    f26: 0.1
+    se6: 0.032977
+    eps6: 0.064635
+    d6: 0.15
     cd: 0.0854
     sai_gop: 0.0949
     sai_za: 0.0959
@@ -939,6 +968,11 @@
     d: 0.3
     se: 0.0496
     eps: 0.1281
+    f16: 0.65
+    f26: 0.35
+    se6: 0.049645
+    eps6: 0.128083
+    d6: 0.3
     cd: 0.1719
     sai_gop: 0.1675
     sai_za: 0.1843
@@ -957,6 +991,11 @@
     d: 0.22
     se: 0.0533
     eps: 0.0873
+    f16: 0.6
+    f26: 0.38
+    se6: 0.053254
+    eps6: 0.087337
+    d6: 0.22
     cd: 0.1327
     sai_gop: 0.1309
     sai_za: 0.1518
@@ -978,7 +1017,7 @@
     loi: khac
     vi_sao: Đây là cận trên của khoảng.
   giai_thich: |
-    $f_1 = {{f1}}$, $f_2 = {{f2}}$; $SE = \sqrt{f_1(1-f_1)/n_1 + f_2(1-f_2)/n_2} = {{se}}$; $\varepsilon = {{za2}} \times SE = {{eps}}$; cận dưới $= {{d}} - {{eps}} = {{cd}}$.
+    $f_1 \approx {{f16}}$, $f_2 \approx {{f26}}$; $SE = \sqrt{f_1(1-f_1)/n_1 + f_2(1-f_2)/n_2} \approx {{se6}}$; $\varepsilon = {{za2}} \times SE \approx {{eps6}}$; cận dưới $\approx {{d6}} - {{eps6}} \approx {{cd}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c6-kl-gop-ro
   dang: ket-luan
   the: c6-phuong-sai-gop
@@ -1237,6 +1276,8 @@
     bac: 8
     xd: 0.4444
     sd: 2.2973
+    xd6: 0.444444
+    sd6: 2.297341
     tqs: 0.5804
     tc: 1.86
   - boi_canh: 'Số lỗi gõ của 5 người trước và sau khi đổi bàn phím:'
@@ -1246,6 +1287,8 @@
     bac: 4
     xd: 0.6
     sd: 2.0736
+    xd6: 0.6
+    sd6: 2.073644
     tqs: 0.647
     tc: 2.13
   - boi_canh: 'Thời gian ngủ (giờ) của 7 người trước và sau khi đổi giờ học:'
@@ -1255,6 +1298,8 @@
     bac: 6
     xd: 0.0714
     sd: 0.2752
+    xd6: 0.071429
+    sd6: 0.275162
     tqs: 0.6868
     tc: 1.94
   de: |-
@@ -1280,7 +1325,7 @@
     loi: quen-dieu-kien
     vi_sao: Hiệu chuẩn thì $T$ với {{bac}} bậc tự do dùng được.
   giai_thich: |
-    $\bar x_D = {{xd}}$, $s_D = {{sd}}$, $t = {{tqs}}$, nhỏ hơn nhiều so với $t_{0.05}({{bac}}) = {{tc}}$: chênh lệch này giải thích được bằng may rủi.
+    $\bar x_D \approx {{xd6}}$, $s_D \approx {{sd6}}$, $t = \bar x_D/(s_D/\sqrt n) \approx {{tqs}}$, nhỏ hơn nhiều so với $t_{0.05}({{bac}}) = {{tc}}$: chênh lệch này giải thích được bằng may rủi.
 - id: c6-kl-nguoc-dau
   dang: ket-luan
   the: c6-gia-thuyet-hai-mau
@@ -1592,23 +1637,26 @@
     sh: 2.4
     bac: 9
     sd: 2.5298
+    sd6: 2.529822
     tqs: 2.25
   - n: 8
     xd: -2.5
     sh: 3.0
     bac: 7
     sd: 3.2071
+    sd6: 3.207135
     tqs: -2.2048
   - n: 17
     xd: 0.9
     sh: 1.6
     bac: 16
     sd: 1.6492
+    sd6: 1.649242
     tqs: 2.25
   de: 'Kiểm định $H_0: \mu_D = 0$ với $H_1: \mu_D \ne 0$. Có $n = {{n}}$ cặp, hiệu xem là chuẩn, trung bình hiệu $\bar x_D = {{xd}}$, độ lệch chuẩn **chưa hiệu chỉnh** của hiệu (chia $n$) là {{sh}}. Thống kê $t$ bằng bao nhiêu? Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.'
   dap_an: '{{tqs}}'
   giai_thich: |
-    Đổi sang độ lệch chuẩn chia $n - 1$: $s_D = {{sh}}\sqrt{n/(n-1)} = {{sd}}$; $t = \bar x_D/(s_D/\sqrt n) = {{tqs}}$.
+    Đổi sang độ lệch chuẩn chia $n - 1$: $s_D = {{sh}}\sqrt{n/(n-1)} \approx {{sd6}}$; $t = \bar x_D/(s_D/\sqrt n) \approx {{tqs}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c6-dien-eps-ty
   loai: dien
   dang: tinh
@@ -1631,6 +1679,11 @@
     d: 0.11
     se: 0.0431
     eps: 0.0845
+    f16: 0.36
+    f26: 0.25
+    se6: 0.043117
+    eps6: 0.08451
+    d6: 0.11
     cd: 0.0255
     sai_gop: 0.0239
     sai_za: 0.0393
@@ -1648,6 +1701,11 @@
     d: -0.1
     se: 0.0462
     eps: 0.1192
+    f16: 0.15
+    f26: 0.25
+    se6: 0.046219
+    eps6: 0.119244
+    d6: -0.1
     cd: -0.2192
     sai_gop: -0.2187
     sai_za: -0.2077
@@ -1665,6 +1723,11 @@
     d: 0.11
     se: 0.0364
     eps: 0.0596
+    f16: 0.55
+    f26: 0.44
+    se6: 0.03637
+    eps6: 0.059646
+    d6: 0.11
     cd: 0.0504
     sai_gop: 0.05
     sai_za: 0.0634
@@ -1673,7 +1736,7 @@
   de: Mẫu 1 có {{m1}} trong $n_1 = {{n1}}$; mẫu 2 có {{m2}} trong $n_2 = {{n2}}$. Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía độ tin cậy {{conf}} cho $p_1 - p_2$ bằng bao nhiêu? Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
   dap_an: '{{eps}}'
   giai_thich: |
-    $\varepsilon = z_{\alpha/2}\sqrt{f_1(1-f_1)/n_1 + f_2(1-f_2)/n_2} = {{za2}} \times {{se}} = {{eps}}$.
+    $\varepsilon = z_{\alpha/2}\sqrt{f_1(1-f_1)/n_1 + f_2(1-f_2)/n_2} \approx {{za2}} \times {{se6}} \approx {{eps}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c6-tt-kl-ty-trai
   nhom: thi-thu
   dang: ket-luan

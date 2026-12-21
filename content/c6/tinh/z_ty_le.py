@@ -15,6 +15,7 @@ def tinh(bt):
         'f1': lam_tron(f1),
         'f2': lam_tron(f2),
         'fg': lam_tron(fg),
+        'f16': lam_tron(f1, 6), 'f26': lam_tron(f2, 6), 'fg6': lam_tron(fg, 6),
         'zqs': lam_tron(d / se),
         'sai_kg': lam_tron(d / sqrt(f1 * (1 - f1) / n1 + f2 * (1 - f2) / n2)),  # không gộp
         'sai_tb': lam_tron(d / sqrt(tb * (1 - tb) * he)),                       # gộp bằng trung bình cộng

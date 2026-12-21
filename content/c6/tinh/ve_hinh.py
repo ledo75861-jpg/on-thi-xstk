@@ -12,6 +12,14 @@ def svg(w, h, body, name):
     (OUT / name).write_text(s, encoding='utf-8')
 
 
+# Hình có ô vàng tự khai màu nền tối: màu vàng chung của trang ở nền tối quá sẫm, khó nhận ra là "vàng".
+# Có khối @media dark thì trang không tự đổi màu cứng nữa, nên mọi màu cứng của hình phải khai ở đây.
+STYLE_VANG = ('<style>@media (prefers-color-scheme: dark) {'
+              f'[fill="{YEL}"] {{ fill: #d9a900; }} [fill="{GREY}"] {{ fill: #2a2f36; }} [fill="{SKY}"] {{ fill: #1c2f4d; }} '
+              f'[fill="{BLUE}"] {{ fill: #7db4ff; }} [stroke="{BLUE}"] {{ stroke: #7db4ff; }} .tren-vang {{ fill: #1c1c1a; }}'
+              '}</style>')
+
+
 def text(x, y, s, anchor='middle', fill=INK, size=None, weight=None):
     extra = (f' font-size="{size}"' if size else '') + (f' font-weight="{weight}"' if weight else '')
     return f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" fill="{fill}"{extra}>{s}</text>'
@@ -42,7 +50,7 @@ def gia_thuyet():
         b += [rect(a, y - 10, c - a, 20, YEL) for a, c in vung]
         b.append(line(mid, y - 16, mid, y + 16, INK, 2))
     b.append(text(mid, 188, '0'))
-    svg(440, 200, ''.join(b), 'gia-thuyet.svg')
+    svg(440, 200, STYLE_VANG + ''.join(b), 'gia-thuyet.svg')
 
 
 def doc_lap_cap():
@@ -63,10 +71,10 @@ def sai_so_hieu():
     x0, w = 60, 360
     b = [text(8, 24, 'Phương sai cộng lại', 'start', size=16),
          rect(x0, 36, w * 0.64, 36, YEL, INK), rect(x0 + w * 0.64, 36, w * 0.36, 36, SKY, INK),
-         text(x0 + w * 0.32, 60, '0.64'), text(x0 + w * 0.82, 60, '0.36'),
+         text(x0 + w * 0.32, 60, '0.64').replace('<text ', '<text class="tren-vang" '), text(x0 + w * 0.82, 60, '0.36'),
          text(x0 + w * 0.32, 94, 'của x̄₁', size=16), text(x0 + w * 0.82, 94, 'của x̄₂', size=16),
          text(x0 + w / 2, 128, 'tổng 1, lấy căn: sai số chuẩn = 1', fill=BLUE, weight='bold')]
-    svg(480, 140, ''.join(b), 'sai-so-hieu.svg')
+    svg(480, 140, STYLE_VANG + ''.join(b), 'sai-so-hieu.svg')
 
 
 def phuong_sai_gop():

@@ -15,6 +15,8 @@ def tinh(bt):
         'bac': n - 1,
         'xd': lam_tron(m),
         'sd': lam_tron(sd),
+        'xd6': lam_tron(m, 6),
+        'sd6': lam_tron(sd, 6),
         'tqs': lam_tron(m / (sd / sqrt(n))),
         'sai_dl': lam_tron(m / sqrt(variance(a) / n + variance(b) / n)),  # coi là độc lập
         'sai_s': lam_tron(m / sd),

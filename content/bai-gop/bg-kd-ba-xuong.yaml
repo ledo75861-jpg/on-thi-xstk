@@ -46,22 +46,22 @@ cau:
   chuong: c5
   the: c5-dieu-kien-ty-le
   de: 'Xưởng B muốn thêm kiểm định tỷ lệ gói lỗi $H_0: p = {{p0}}$. Phát biểu đúng về điều kiện dùng thống kê $Z$ là'
-  dap_an: Không đủ điều kiện, vì $np_0 = {{np0B}} < 5$
+  dap_an: Chưa đủ điều kiện, vì $n_B = {{nB}} < 30$ (và $np_0 = {{np0B}} < 5$)
   sai:
   - chon: Đủ điều kiện, vì $nf = {{nfB}} \ge 5$ ở mẫu xưởng B
     loi: f-thay-p0
-    vi_sao: Điều kiện xét theo $p_0$ vì tính khi $H_0$ đúng, không theo $f$.
+    vi_sao: Điều kiện xét theo $p_0$ vì tính khi $H_0$ đúng, không theo $f$; hơn nữa $n_B = {{nB}}$ chưa đạt $n \ge 30$.
   - chon: Đủ điều kiện, vì tổng thể khối lượng là chuẩn
     loi: quen-dieu-kien
-    vi_sao: Điều kiện của tỷ lệ là $np_0 \ge 5$ và $n(1-p_0) \ge 5$, không liên quan phân phối khối lượng.
+    vi_sao: Khối lượng chuẩn là điều kiện của kiểm định trung bình; kiểm định tỷ lệ cần cỡ mẫu $n \ge 30$ (slide chương 5, tr. 343).
   - chon: Đủ điều kiện, vì ba xưởng cộng lại có {{ntong}} gói
     loi: khac
     vi_sao: Mỗi xưởng là một mẫu riêng; chỉ dùng cỡ mẫu $n_B = {{nB}}$ của xưởng B.
-  - chon: Không đủ điều kiện, vì $n(1-p_0) = {{n1p0B}} < 5$
+  - chon: Chưa đủ điều kiện, vì $n(1-p_0) = {{n1p0B}} < 5$
     loi: khac
-    vi_sao: $n(1-p_0) = {{n1p0B}}$ đủ lớn; chính $np_0 = {{np0B}}$ mới nhỏ hơn 5.
+    vi_sao: $n(1-p_0) = {{n1p0B}}$ đủ lớn; lý do đúng là $n_B = {{nB}}$ chưa đạt $n \ge 30$ (và $np_0 = {{np0B}} < 5$).
   giai_thich: |
-    Điều kiện xét theo $p_0$: $np_0 = {{nB}} \times {{p0}} = {{np0B}} < 5$ nên không dùng bảng chuẩn được, dù $nf = {{nfB}}$.
+    Tỷ lệ cần cỡ mẫu lớn $n \ge 30$ (Bảng 6, slide chương 5, tr. 343); $n_B = {{nB}}$ chưa đạt, và $np_0 = {{nB}} \times {{p0}} = {{np0B}} < 5$ cho cùng kết luận, dù $nf = {{nfB}}$.
 - buoc: tinh
   chuong: c5
   the: c5-thong-ke-kiem-dinh-tb

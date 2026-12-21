@@ -2,6 +2,7 @@
   muc: "5.1"
   tieu_de: 'Cặp giả thuyết $H_0$ và $H_1$'
   loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 336, 344): $H_0$ giả thiết không, $H_1$ giả thiết đối; viết tương đương $H_1: \mu < \mu_0$ đi với $H_0: \mu \ge \mu_0$, $H_1: \mu > \mu_0$ đi với $H_0: \mu \le \mu_0$.'
   khoi:
     - md: |
         **Cặp giả thuyết** gồm $H_0$ (giả thuyết gốc: "chưa có gì khác thường", luôn chứa dấu bằng) và $H_1$ (đối thuyết: điều ta nghi ngờ và đi tìm bằng chứng).
@@ -20,6 +21,7 @@
   muc: "5.1"
   tieu_de: 'Mức ý nghĩa $\alpha$ và miền bác bỏ'
   loai: khai-niem
+  ky_hieu_khac: 'Slide: miền bác bỏ $RR$ (hay $W$), giá trị kiểm định $g_{qs}$ ($Z_{qs}$, $T_{qs}$); $\Phi(z_\alpha) = 1 - \alpha$ (tr. 337, 342).'
   khoi:
     - md: |
         **Mức ý nghĩa** $\alpha$ là xác suất ta chấp nhận bác bỏ nhầm $H_0$ khi $H_0$ thật ra đúng (thường 0.05); **miền bác bỏ** là các giá trị của thống kê kiểm định mà ta coi là "lệch quá mức" để bác bỏ $H_0$.
@@ -33,6 +35,28 @@
       chu_thich: 'Hình 5.2. Miền bác bỏ (vùng vàng) của ba cách đặt $H_1$, $\alpha = 0.05$'
     - md: |
         Hai phía có ngưỡng xa hơn (1.96 so với 1.64) vì mỗi đuôi chỉ được nhận một nửa $\alpha$.
+
+- id: c5-sai-lam-loai-1-2
+  muc: "5.1"
+  tieu_de: 'Sai lầm loại I và loại II'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide dùng $\alpha$ cho xác suất sai lầm loại I và $\beta$ cho xác suất sai lầm loại II (tr. 339, 340).'
+  khoi:
+    - md: |
+        **Sai lầm loại I** là bác bỏ $H_0$ trong khi $H_0$ đúng, xác suất bằng mức ý nghĩa $\alpha$; **sai lầm loại II** là chưa bác bỏ $H_0$ trong khi $H_0$ sai, xác suất ký hiệu $\beta$.
+
+        Kết luận rút ra từ một mẫu có thể sai theo mấy cách?
+
+        Hai cách, ứng với hai ô sai của bảng quyết định:
+
+        | Quyết định | $H_0$ đúng | $H_0$ sai |
+        |---|---|---|
+        | Bác bỏ $H_0$ | sai lầm loại I, xác suất $\alpha$ | quyết định đúng |
+        | Chưa bác bỏ $H_0$ | quyết định đúng | sai lầm loại II, xác suất $\beta$ |
+
+        Ví dụ: hãng pin công bố tuổi thọ trung bình 500 giờ, đặt $H_0: \mu = 500$. Kết luận "tuổi thọ khác 500 giờ" khi thực tế đúng 500 giờ là sai lầm loại I. Kết luận "chưa đủ bằng chứng" khi thực tế tuổi thọ chỉ 480 giờ là sai lầm loại II.
+    - md: |
+        Với một mẫu cố định, hạ $\alpha$ thì miền bác bỏ hẹp lại, $H_0$ khó bị bác bỏ hơn nên khi $H_0$ sai càng dễ lọt qua, tức $\beta$ tăng; ngược lại tăng $\alpha$ thì $\beta$ giảm. Chỉ tăng cỡ mẫu $n$ mới giảm được cả hai, vì thế đề cho sẵn $\alpha$ rồi ta tìm miền bác bỏ.
 
 - id: c5-bay-alpha-mot-phia
   muc: "5.1"
@@ -51,6 +75,7 @@
   muc: "5.2"
   tieu_de: 'Thống kê kiểm định cho trung bình'
   loai: khai-niem
+  ky_hieu_khac: 'Slide gọi là tiêu chuẩn kiểm định, ký hiệu $Z_{qs}$ (đã biết $\sigma$, hoặc $n \ge 30$ thay $\sigma$ bằng $s$) và $T_{qs}$ (tổng thể chuẩn, chưa biết $\sigma$) (Bảng 6, tr. 343).'
   khoi:
     - md: |
         **Thống kê kiểm định** là con số tính từ mẫu cho biết $\bar x$ (trung bình mẫu) lệch khỏi $\mu_0$ bao nhiêu lần **sai số chuẩn**, tức mức dao động thường gặp của $\bar x$ giữa các mẫu.
@@ -69,19 +94,20 @@
   muc: "5.2"
   tieu_de: 'Chọn thống kê $Z$ hay $T$'
   loai: khai-niem
+  ky_hieu_khac: 'Slide ký hiệu các dạng bài (2a), (2b), (2c) và dùng $t_{\alpha;(n-1)}$ cho phân vị Student một phía (tr. 343, 353).'
   khoi:
     - md: |
-        Chọn thống kê theo hai câu hỏi: đã biết $\sigma$ chưa, và $n$ lớn hay nhỏ.
+        Chọn thống kê theo hai câu hỏi: đề có nói tổng thể phân phối chuẩn không, và đã biết $\sigma$ chưa. Slide gọi ba trường hợp là dạng (2a), (2b), (2c) (Bảng 6, tr. 343).
 
         Khi nào tra bảng chuẩn, khi nào tra bảng Student?
 
-        | Tình huống | Thống kê | Tra bảng |
-        |---|---|---|
-        | Đã biết $\sigma$ | $Z = \dfrac{\bar x - \mu_0}{\sigma/\sqrt n}$ | chuẩn: $z_\alpha$ |
-        | Chưa biết $\sigma$, $n$ lớn ($n \ge 30$) | $Z$ với $s$ thay $\sigma$ | chuẩn: $z_\alpha$ |
-        | Chưa biết $\sigma$, $n$ nhỏ, tổng thể chuẩn | $T = \dfrac{\bar x - \mu_0}{s/\sqrt n}$ | Student: $t_\alpha(n-1)$ |
+        | Dạng | Tình huống | Thống kê | Tra bảng |
+        |---|---|---|---|
+        | (2a) | Tổng thể chuẩn, đã biết $\sigma$ | $Z = \dfrac{\bar x - \mu_0}{\sigma/\sqrt n}$ | chuẩn: $z_\alpha$ |
+        | (2b) | Tổng thể chuẩn, chưa biết $\sigma$ | $T = \dfrac{\bar x - \mu_0}{s/\sqrt n}$ | Student: $t_\alpha(n-1)$ |
+        | (2c) | Không nói phân phối, $n \ge 30$ | $Z$ với $s$ thay $\sigma$ | chuẩn: $z_\alpha$ |
 
-        Dùng $s$ thay $\sigma$ thêm một nguồn dao động (mỗi mẫu cho một $s$ khác). $n$ lớn thì $s$ gần $\sigma$ nên ảnh hưởng nhỏ; $n$ nhỏ thì phải dùng phân phối Student, có đuôi dày hơn chuẩn, để bù.
+        Dùng $s$ thay $\sigma$ thêm một nguồn dao động (mỗi mẫu cho một $s$ khác). Đề nói tổng thể chuẩn mà chưa biết $\sigma$ thì dùng phân phối Student (đuôi dày hơn chuẩn) để bù, với mọi $n$. Đề không nói chuẩn thì cần $n \ge 30$: khi đó $s$ gần $\sigma$ và định lý giới hạn trung tâm làm $\bar x$ gần chuẩn. Nếu $n$ lớn đến mức bảng Student không có dòng $n - 1$, slide chương 4 (tr. 313) cho tra gần đúng bằng bảng chuẩn.
 
         Bậc tự do là $n - 1$ vì $s$ dùng $n$ độ lệch $x_i - \bar x$ nhưng chúng cộng lại luôn bằng 0, nên chỉ $n - 1$ số tự do. Với $n = 16$ ta có 15 bậc tự do, $t_{0.05}(15) = 1.753$, làm tròn theo chữ số thứ ba thành 1.75.
 
@@ -91,12 +117,12 @@
   loai: bay
   khoi:
     - md: |
-        Kiểm định $H_1: \mu > 50$, $\alpha = 0.05$, $n = 16$, $s = 4$, $\bar x = 51.7$. Sai số chuẩn $s/\sqrt n = 1$ nên thống kê là $1.70$. Hình 5.5 đặt thống kê này giữa $z_{0.05} = 1.64$ và $t_{0.05}(15) = 1.75$.
+        Tổng thể chuẩn, kiểm định $H_1: \mu > 50$, $\alpha = 0.05$, $n = 16$, $s = 4$, $\bar x = 51.7$. Sai số chuẩn $s/\sqrt n = 1$ nên thống kê là $1.70$. Hình 5.5 đặt thống kê này giữa $z_{0.05} = 1.64$ và $t_{0.05}(15) = 1.75$.
     - hinh: hinh/bay-z-n-nho.svg
       chu_thich: 'Hình 5.5. Cùng thống kê $1.70$: dùng ngưỡng $z$ thì bác bỏ, dùng ngưỡng $t$ thì chưa bác bỏ'
     - bay: Dùng $z_\alpha$ thay cho $t_\alpha(n-1)$
       md: |
-        Dùng $z_{0.05} = 1.64$ sẽ bác bỏ $H_0$ (sai). Đúng là $t_{0.05}(15) = 1.75$ nên chưa bác bỏ. Lý do: $n = 16$ nhỏ và chưa biết $\sigma$, đuôi của Student dày hơn chuẩn nên ngưỡng phải xa hơn.
+        Dùng $z_{0.05} = 1.64$ sẽ bác bỏ $H_0$ (sai). Đúng là $t_{0.05}(15) = 1.75$ nên chưa bác bỏ. Lý do: tổng thể chuẩn, $n = 16$ nhỏ và chưa biết $\sigma$, đuôi của Student dày hơn chuẩn nên ngưỡng phải xa hơn.
 
 - id: c5-bay-s-thay-se
   muc: "5.2"
@@ -121,7 +147,7 @@
   phuong_phap: kiem-dinh-trung-binh
   khoi:
     - md: |
-        **Điều kiện là gì.** (1) Mẫu ngẫu nhiên, các quan sát độc lập. (2) Tổng thể phân phối chuẩn, hoặc $n$ lớn ($n \ge 30$). (3) Biết $\sigma$ hay chưa, để chọn $Z$ hay $T$.
+        **Điều kiện là gì.** (1) Mẫu ngẫu nhiên, các quan sát độc lập. (2) Tổng thể phân phối chuẩn (dạng 2a, 2b), hoặc không nói phân phối nhưng $n \ge 30$ (dạng 2c) (Bảng 6, tr. 343). (3) Biết $\sigma$ hay chưa, để chọn $Z$ hay $T$.
 
         **Vì sao cần.** Giá trị tới hạn ở bảng chuẩn hay Student chỉ đúng khi thống kê có đúng phân phối đó. Tổng thể chuẩn thì $\bar x$ chuẩn với mọi $n$; $n$ lớn thì định lý giới hạn trung tâm làm $\bar x$ xấp xỉ chuẩn dù tổng thể không chuẩn.
 
@@ -131,6 +157,7 @@
         |---|---|
         | $n = 64$, dữ liệu lệch, chưa biết $\sigma$ | $n \ge 30$: dùng $Z$ với $s$ |
         | $n = 12$, tổng thể chuẩn, chưa biết $\sigma$ | dùng $T$ với 11 bậc tự do |
+        | $n = 50$, đề nói tổng thể chuẩn, chưa biết $\sigma$ | dạng (2b): $T$ với 49 bậc tự do |
         | $n = 12$, dữ liệu lệch rõ | không đủ điều kiện |
 
         **Không thỏa thì sai ở đâu.** Thống kê không còn theo phân phối đã tra, nên mức bác bỏ nhầm thật sự khác $\alpha$ và kết luận không còn đáng tin.
@@ -139,6 +166,7 @@
   muc: "5.1"
   tieu_de: 'p-value'
   loai: khai-niem
+  ky_hieu_khac: 'Slide chương 5 không dùng p-value; kết luận bằng miền bác bỏ $RR$ (tr. 338, 341). Thẻ này để hiểu bản chất, đề thi theo cách làm của slide.'
   khoi:
     - md: |
         **p-value** là xác suất, tính khi $H_0$ đúng, để thống kê kiểm định lệch về phía $H_1$ ít nhất bằng giá trị mẫu cho.
@@ -158,6 +186,7 @@
   muc: "5.3"
   tieu_de: 'Thống kê kiểm định cho tỷ lệ'
   loai: khai-niem
+  ky_hieu_khac: 'Giáo trình và slide tr. 344 viết $\hat p$ cho tỷ lệ mẫu; slide tr. 343 viết $F$ (biến ngẫu nhiên) và $f$ (giá trị cụ thể); cùng một đại lượng. Slide ký hiệu mẫu số là $SE(F)$ (tr. 346).'
   khoi:
     - md: |
         **Tỷ lệ mẫu** $f = x/n$ là tỷ lệ phần tử có tính chất đang xét trong mẫu ($x$ phần tử trong $n$); kiểm định tỷ lệ xét xem $f$ lệch khỏi $p_0$ (tỷ lệ tổng thể theo $H_0$) bao nhiêu lần sai số chuẩn.
@@ -166,7 +195,7 @@
 
         Kiểm $n = 250$ sản phẩm thấy $x = 22$ hỏng, nên $f = 22/250 = 0.088$. Đặt $H_0: p = 0.06$, $H_1: p > 0.06$. Trong điều kiện $H_0$ đúng, tỷ lệ thật là $p_0$, nên độ dao động của $f$ cũng tính từ $p_0$:
         $$z = \frac{f - p_0}{\sqrt{p_0(1-p_0)/n}} = \frac{0.088 - 0.06}{0.0150} = 1.8642$$
-        Với $\alpha = 0.05$: $1.8642 > z_{0.05} = 1.64$ nên bác bỏ $H_0$ (Hình 5.7).
+        Mẫu số $\sqrt{p_0(1-p_0)/n} = 0.0150$ là **sai số chuẩn** của $f$ trong bài kiểm định, slide ký hiệu $SE(F)$. Với $\alpha = 0.05$: $1.8642 > z_{0.05} = 1.64$ nên bác bỏ $H_0$ (Hình 5.7).
     - hinh: hinh/ty-le-mau.svg
       chu_thich: 'Hình 5.7. $f = 0.088$ cách $p_0 = 0.06$ khoảng $1.86$ sai số chuẩn $0.0150$'
 
@@ -191,27 +220,29 @@
   tieu_de: 'Điều kiện áp dụng kiểm định tỷ lệ'
   loai: dieu-kien
   phuong_phap: kiem-dinh-ty-le
+  ky_hieu_khac: 'Slide chương 5 đặt điều kiện $n \ge 30$ (Bảng 6, tr. 343). Điều kiện $np_0 \ge 5$, $n(1-p_0) \ge 5$ có ở nhiều tài liệu và ở slide chương 4 (tr. 306, dạng $nF \ge 5$).'
   khoi:
     - md: |
-        **Điều kiện là gì.** Mẫu ngẫu nhiên, và $np_0 \ge 5$, $n(1-p_0) \ge 5$ (kỳ vọng số phần tử có và không có tính chất đều đủ lớn).
+        **Điều kiện là gì.** Mẫu ngẫu nhiên từ tổng thể Không-một (mỗi phần tử có hoặc không có tính chất đang xét), và cỡ mẫu lớn: $n \ge 30$ (slide chương 5, Bảng 6, dạng 1, tr. 343). Ở ví dụ tung đồng xu, slide chương 4 (tr. 306) còn ghi giả thiết $nF \ge 5$ và $n(1-F) \ge 5$.
 
-        **Vì sao cần.** $x$ là số lần "có" trong $n$ lần, theo phân phối nhị thức. Chỉ khi cả hai kỳ vọng đủ lớn thì nhị thức mới gần hình chuông để dùng bảng chuẩn. Dùng $p_0$ vì ta đang tính trong điều kiện $H_0$ đúng.
+        **Vì sao cần.** $x$ là số lần "có" trong $n$ lần, theo phân phối nhị thức. Chỉ khi $n$ đủ lớn thì nhị thức mới gần hình chuông để dùng bảng chuẩn. Khi kiểm tra ngưỡng 5 ở kiểm định thì dùng $p_0$, vì ta đang tính trong điều kiện $H_0$ đúng.
 
         **Kiểm bằng số liệu của đề.**
 
         | $n$ | $p_0$ | $np_0$ | $n(1-p_0)$ | Kết luận |
         |---|---|---|---|---|
-        | 250 | 0.06 | 15 | 235 | dùng $Z$ |
-        | 60 | 0.06 | 3.6 | 56.4 | không dùng $Z$ |
+        | 250 | 0.06 | 15 | 235 | $n \ge 30$ và cả hai tích $\ge 5$: dùng $Z$ |
+        | 20 | 0.06 | 1.2 | 18.8 | $n < 30$ và $np_0 < 5$: không dùng $Z$ |
 
-        Dòng 2 có $nf = 60 \times 0.1 = 6 \ge 5$ nếu mẫu cho $f = 0.1$, nhưng điều kiện xét theo $p_0$ nên vẫn không thỏa.
+        Hai cách ghi ngưỡng cho cùng kết luận ở cả hai dòng. Trường hợp $n \ge 30$ nhưng $np_0 < 5$ (ví dụ $n = 60$, $p_0 = 0.05$ cho $np_0 = 3$) slide không có ví dụ; Bảng 6 chỉ ghi $n \ge 30$ nên làm theo bảng đó, và các câu luyện tránh trường hợp này.
 
-        **Không thỏa thì sai ở đâu.** Phân phối của $f$ lệch rõ, bảng chuẩn cho giá trị tới hạn và p-value sai; phải tính trực tiếp bằng nhị thức.
+        **Không thỏa thì sai ở đâu.** Phân phối của $f$ lệch rõ, bảng chuẩn cho giá trị tới hạn sai; phải tính trực tiếp bằng nhị thức.
 
 - id: c5-khoang-tin-cay-hai-phia
   muc: "5.4"
   tieu_de: 'Khoảng tin cậy hai phía cho trung bình'
   loai: khai-niem
+  ky_hieu_khac: 'Slide gọi $\varepsilon$ là ngưỡng sai số hay độ chính xác (ch4 tr. 295).'
   khoi:
     - md: |
         **Khoảng tin cậy hai phía** với độ tin cậy $1 - \alpha$ cho $\mu$ là khoảng $(\bar x - \varepsilon,\ \bar x + \varepsilon)$, với $\varepsilon$ là độ chính xác (nửa bề rộng khoảng).
@@ -220,9 +251,9 @@
 
         Biết $\sigma = 4.8$, $n = 16$, $\bar x = 52.4$, độ tin cậy 95% ($\alpha = 0.05$):
         $$\varepsilon = z_{\alpha/2}\,\frac{\sigma}{\sqrt n} = 1.96 \times 1.2 = 2.352 \qquad (50.048;\ 54.752)$$
-        Dùng $z_{\alpha/2}$ vì sai số $\alpha$ chia đều cho hai đầu khoảng.
+        Dùng $z_{\alpha/2}$ vì sai số $\alpha$ chia đều cho hai đầu khoảng. Chưa biết $\sigma$ thì thay bằng $s$ và, nếu tổng thể chuẩn, tra $t_{\alpha/2;(n-1)}$ (ch4 tr. 299).
 
-        **Hiểu "95%"**: làm cùng một cách lấy mẫu và ước lượng 50 lần thì khoảng 47 đến 48 khoảng đoán trúng $\mu$. Hình 5.8 mô phỏng 50 lần với $\mu = 50$: 47 khoảng chứa $\mu$, 3 khoảng trật. Mỗi lần được một khoảng khác nhau, còn $\mu$ thì cố định.
+        **Hiểu "95%"**: làm cùng một cách lấy mẫu và ước lượng 50 lần thì khoảng 47 đến 48 khoảng đoán trúng $\mu$. Hình 5.8 mô phỏng 50 lần với $\mu = 50$: 47 khoảng chứa $\mu$, 3 khoảng trật. Mỗi lần được một khoảng khác nhau, còn $\mu$ thì cố định, nên slide (ch4 tr. 305) không viết $P(a < \mu < b) = 95\%$ cho khoảng đã tính.
     - hinh: hinh/ktc-50-lan.svg
       chu_thich: 'Hình 5.8. 50 khoảng tin cậy 95% từ 50 mẫu ($n = 16$, $\sigma = 4.8$), vạch nét đứt là $\mu = 50$; 47 khoảng chứa $\mu$'
 
@@ -239,12 +270,29 @@
         Cùng số liệu $\sigma = 4.8$, $n = 16$, $\bar x = 52.4$, độ tin cậy 95%: $\varepsilon_1 = z_{0.05} \times 1.2 = 1.64 \times 1.2 = 1.968$. Hình 5.9 đặt ba khoảng cạnh nhau:
 
         - Hai phía: $(50.048;\ 54.752)$, dùng $z_{0.025} = 1.96$.
-        - Cận trên: $\mu < 54.368$, dùng $z_{0.05} = 1.64$.
-        - Cận dưới: $\mu > 50.432$, dùng $z_{0.05} = 1.64$.
+        - Cận trên (slide gọi là khoảng bên phải): $\mu < 54.368$, dùng $z_{0.05} = 1.64$.
+        - Cận dưới (slide gọi là khoảng bên trái): $\mu > 50.432$, dùng $z_{0.05} = 1.64$.
 
         Một phía dồn cả $\alpha$ vào một đầu nên dùng $z_\alpha$ nhỏ hơn $z_{\alpha/2}$: cận gần $\bar x$ hơn, đổi lại đầu kia bỏ ngỏ.
     - hinh: hinh/ktc-mot-hai-phia.svg
       chu_thich: 'Hình 5.9. Ba khoảng tin cậy 95% quanh $\bar x = 52.4$: hai phía, cận trên, cận dưới'
+
+- id: c5-bay-ktc-ben-trai-phai
+  muc: "5.4"
+  tieu_de: 'Khoảng tin cậy "bên trái" và "bên phải"'
+  loai: bay
+  ky_hieu_khac: 'Slide chương 4 (Bảng 3, tr. 299) gọi $(\bar x - \varepsilon_1;\ +\infty)$ là khoảng bên trái và $(-\infty;\ \bar x + \varepsilon_1)$ là khoảng bên phải.'
+  khoi:
+    - md: |
+        Cùng số liệu $\sigma = 4.8$, $n = 16$, $\bar x = 52.4$, độ tin cậy 95%, $\varepsilon_1 = 1.64 \times 1.2 = 1.968$:
+
+        | Tên theo slide | Dạng | Với số liệu | Nghĩa |
+        |---|---|---|---|
+        | Khoảng bên trái | $(\bar x - \varepsilon_1;\ +\infty)$ | $(50.432;\ +\infty)$ | chỉ chặn dưới: $\mu$ ít nhất $50.432$ |
+        | Khoảng bên phải | $(-\infty;\ \bar x + \varepsilon_1)$ | $(-\infty;\ 54.368)$ | chỉ chặn trên: $\mu$ nhiều nhất $54.368$ |
+    - bay: Hiểu "bên trái" là khoảng kéo dài về bên trái
+      md: |
+        Slide đặt tên theo vị trí của cận hữu hạn so với $\bar x$: cận nằm bên trái $\bar x$ thì gọi là khoảng bên trái, và khoảng đó kéo dài sang phải đến $+\infty$. Đề nói "khoảng tin cậy bên phải" thì lập $(-\infty;\ \bar x + \varepsilon_1)$ với $z_\alpha$, không phải $(\bar x - \varepsilon_1;\ +\infty)$. Với tỷ lệ, bên trái là $(f - \varepsilon_1;\ 1)$ và bên phải là $(0;\ f + \varepsilon_1)$.
 
 - id: c5-bay-tam-ktc
   muc: "5.4"

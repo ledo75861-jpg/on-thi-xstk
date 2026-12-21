@@ -29,7 +29,7 @@
     - md: |
         16 gói nặng trung bình 497 g, thiếu 3 g so với 500 g. Nhiều hay ít?
 
-        Ta so 3 g với mức mà trung bình 16 gói thường tự xê dịch.
+        So 3 g với mức trung bình 16 gói thường tự xê dịch.
 
         Giữa các gói, độ chênh thường gặp là $s = 6$ g. Trung bình của $n = 16$ gói ổn định hơn, chỉ xê dịch cỡ
         $$\frac{s}{\sqrt n} = \frac{6}{\sqrt{16}} = 1.5 \text{ g}$$

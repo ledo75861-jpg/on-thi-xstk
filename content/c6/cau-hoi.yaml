@@ -1,0 +1,1804 @@
+# Câu hỏi chương 6. Số của các biến thể do content/c6/tinh/*.py tính ra; sửa đề thì sửa file này.
+- id: c6-nd-theo-cap
+  dang: nhan-dien
+  the: c6-doc-lap-hay-cap
+  muc: '6.1'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 357, 373
+  tinh: tinh/nhan_dien.py
+  bien_the:
+  - boi_canh: Đo huyết áp của 12 bệnh nhân trước và sau khi uống một loại thuốc.
+    n: 12
+    bac: 11
+    bac2: 22
+  - boi_canh: Cho 10 đoạn chương trình chạy lần lượt trên máy A và máy B, ghi thời gian chạy.
+    n: 10
+    bac: 9
+    bac2: 18
+  - boi_canh: Mỗi chiếc trong 15 xe được chạy thử cả xăng loại 1 và xăng loại 2, ghi mức tiêu thụ.
+    n: 15
+    bac: 14
+    bac2: 28
+  de: '{{boi_canh}} Hiệu từng cặp xem là chuẩn, chưa biết phương sai. Để so sánh hai trung bình, cách làm phù hợp là'
+  dap_an: 'Theo cặp: thống kê $T$ trên hiệu $D$, {{bac}} bậc tự do'
+  sai:
+  - chon: 'Độc lập: thống kê $T$ gộp phương sai, {{bac2}} bậc tự do'
+    loi: khac
+    vi_sao: Hai số của cùng một đối tượng đi theo cặp, không độc lập.
+  - chon: 'Độc lập: thống kê $Z$ dùng $s_1$, $s_2$ của hai mẫu'
+    loi: z-khi-n-nho
+    vi_sao: Mẫu theo cặp và chỉ có {{n}} cặp nên không dùng $Z$ cho hai mẫu độc lập.
+  - chon: 'Theo cặp: thống kê $Z$ trên hiệu $D$, dùng $s_D$'
+    loi: z-khi-n-nho
+    vi_sao: '{{n}} cặp là mẫu nhỏ và chưa biết $\sigma_D$ nên phải tra Student.'
+  - chon: 'Theo cặp: thống kê $T$ trên hiệu $D$, {{n}} bậc tự do'
+    loi: sai-bac-tu-do
+    vi_sao: 'Bậc tự do là số cặp trừ 1: ${{n}} - 1 = {{bac}}$.'
+  giai_thich: |
+    Mỗi số bên này đi kèm một số bên kia của cùng một đối tượng, nên lấy hiệu từng cặp rồi làm bài một mẫu: $T$ với $n - 1 = {{bac}}$ bậc tự do.
+- id: c6-nd-gop
+  dang: nhan-dien
+  the: c6-chon-dang
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 356-357 (Bảng 7b)
+  tinh: tinh/nhan_dien.py
+  bien_the:
+  - boi_canh: So sánh độ bền của hai loại dây cáp.
+    n1: 12
+    s1: 3.2
+    n2: 10
+    s2: 2.9
+    ty: 1.1034
+    ty2: 1.2176
+    bac: 20
+    bac_sai: 22
+    bac_min: 9
+  - boi_canh: So sánh điểm kiểm tra của hai lớp.
+    n1: 14
+    s1: 1.8
+    n2: 18
+    s2: 1.2
+    ty: 1.5
+    ty2: 2.25
+    bac: 30
+    bac_sai: 32
+    bac_min: 13
+  - boi_canh: So sánh hàm lượng đường của hai nhãn sữa.
+    n1: 9
+    s1: 0.6
+    n2: 11
+    s2: 0.9
+    ty: 0.6667
+    ty2: 0.4444
+    bac: 18
+    bac_sai: 20
+    bac_min: 8
+  de: '{{boi_canh}} Hai mẫu độc lập, tổng thể chuẩn, chưa biết $\sigma_1$, $\sigma_2$: $n_1 = {{n1}}$, $s_1 = {{s1}}$; $n_2 = {{n2}}$, $s_2 = {{s2}}$ ($n$ là cỡ mẫu, $s$ là độ lệch chuẩn mẫu đã hiệu chỉnh). Theo quy ước của môn, kiểm định $H_0: \mu_1 = \mu_2$ nên dùng'
+  dap_an: $T$ gộp phương sai, {{bac}} bậc tự do, vì $s_1/s_2 = {{ty}}$ thuộc $[1/2; 2]$
+  sai:
+  - chon: $T$ không gộp, bậc $\nu$ theo công thức, vì hai cỡ mẫu $n_1 \ne n_2$
+    loi: khac
+    vi_sao: Cỡ mẫu khác nhau vẫn gộp được; điều kiện gộp xét trên $s_1/s_2$.
+  - chon: $Z$ với $s_1$, $s_2$, vì đã có độ lệch chuẩn của cả hai mẫu
+    loi: z-khi-n-nho
+    vi_sao: Mẫu nhỏ và chưa biết $\sigma$ thì phải tra Student.
+  - chon: $T$ gộp phương sai, {{bac_sai}} bậc tự do, vì có {{bac_sai}} quan sát
+    loi: sai-bac-tu-do
+    vi_sao: 'Mỗi mẫu mất 1 bậc: $n_1 + n_2 - 2 = {{bac}}$.'
+  - chon: $T$ theo cặp, {{bac_min}} bậc tự do, lấy theo mẫu nhỏ hơn
+    loi: khac
+    vi_sao: Hai mẫu độc lập, không có cặp nào để trừ.
+  giai_thich: |
+    $s_1/s_2 = {{ty}}$ nằm trong $[1/2; 2]$ nên coi $\sigma_1^2 = \sigma_2^2$: dạng (4b), gộp phương sai, $n_1 + n_2 - 2 = {{bac}}$ bậc tự do.
+- id: c6-nd-welch
+  dang: nhan-dien
+  the: c6-khong-gop
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 356-357 (Bảng 7b)
+  tinh: tinh/nhan_dien.py
+  bien_the:
+  - boi_canh: So sánh thời gian phản hồi của hai máy chủ.
+    n1: 10
+    s1: 2.0
+    n2: 15
+    s2: 6.0
+    ty: 0.3333
+    ty2: 0.1111
+    bac: 23
+    bac_sai: 25
+    bac_min: 9
+  - boi_canh: So sánh khối lượng gói hàng của hai máy đóng gói.
+    n1: 16
+    s1: 7.5
+    n2: 12
+    s2: 2.5
+    ty: 3.0
+    ty2: 9.0
+    bac: 26
+    bac_sai: 28
+    bac_min: 11
+  - boi_canh: So sánh chiều dài chốt của hai dây chuyền.
+    n1: 8
+    s1: 0.4
+    n2: 13
+    s2: 1.3
+    ty: 0.3077
+    ty2: 0.0947
+    bac: 19
+    bac_sai: 21
+    bac_min: 7
+  de: '{{boi_canh}} Hai mẫu độc lập, tổng thể chuẩn, chưa biết $\sigma_1$, $\sigma_2$: $n_1 = {{n1}}$, $s_1 = {{s1}}$; $n_2 = {{n2}}$, $s_2 = {{s2}}$ ($n$ là cỡ mẫu, $s$ là độ lệch chuẩn mẫu đã hiệu chỉnh). Theo quy ước của môn, kiểm định $H_0: \mu_1 = \mu_2$ nên dùng'
+  dap_an: $T$ không gộp, bậc $\nu$ theo công thức, vì $s_1/s_2 = {{ty}}$ ngoài $[1/2; 2]$
+  sai:
+  - chon: $T$ gộp phương sai, {{bac}} bậc tự do, vì hai tổng thể đều chuẩn
+    loi: quen-dieu-kien
+    vi_sao: Gộp còn cần $s_1/s_2 \in [1/2; 2]$.
+  - chon: $Z$ với $s_1$, $s_2$, vì hai phương sai khác nhau thì bỏ Student
+    loi: z-khi-n-nho
+    vi_sao: Phương sai khác nhau không làm mẫu nhỏ hết cần Student.
+  - chon: $T$ không gộp, {{bac}} bậc tự do, vì cộng bậc tự do của hai mẫu
+    loi: sai-bac-tu-do
+    vi_sao: Không gộp thì bậc tự do $\nu$ tính theo công thức riêng, nhỏ hơn hoặc bằng {{bac}}.
+  - chon: $T$ theo cặp, {{bac_min}} bậc tự do, vì hai mẫu dao động khác nhau
+    loi: khac
+    vi_sao: Theo cặp là do cách lấy mẫu, không do độ dao động.
+  giai_thich: |
+    $s_1/s_2 = {{ty}}$ nằm ngoài $[1/2; 2]$: dạng (4c), không gộp, bậc tự do $\nu$ tính từ $s_1^2/n_1$ và $s_2^2/n_2$.
+- id: c6-nd-lon
+  dang: nhan-dien
+  the: c6-chon-dang
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 356-357 (Bảng 7b)
+  bien_the:
+  - boi_canh: So sánh chi phí đi lại của sinh viên hai cơ sở.
+    n1: 80
+    n2: 95
+  - boi_canh: So sánh tuổi thọ của pin hai hãng.
+    n1: 45
+    n2: 60
+  - boi_canh: So sánh thời gian làm bài của hai khối.
+    n1: 120
+    n2: 100
+  de: '{{boi_canh}} Hai mẫu độc lập cỡ $n_1 = {{n1}}$, $n_2 = {{n2}}$; đề không nói phân phối, chưa biết $\sigma_1$, $\sigma_2$. Theo quy ước của môn, kiểm định $H_0: \mu_1 = \mu_2$ nên dùng'
+  dap_an: $Z$ với $s_1$, $s_2$ thay $\sigma_1$, $\sigma_2$, vì cả hai cỡ mẫu từ 30
+  sai:
+  - chon: $Z$ với mẫu số $\sqrt{s_1^2 + s_2^2}$, vì cả hai cỡ mẫu đủ lớn
+    loi: s-thay-se
+    vi_sao: Mẫu số là $\sqrt{s_1^2/n_1 + s_2^2/n_2}$, phải chia cỡ mẫu.
+  - chon: Không kiểm định được, vì không biết hai tổng thể có chuẩn không
+    loi: quen-dieu-kien
+    vi_sao: Cả hai cỡ mẫu từ 30 thì không cần giả thiết chuẩn.
+  - chon: $T$ gộp phương sai với $n_1 + n_2$ bậc tự do, vì chưa biết $\sigma$
+    loi: sai-bac-tu-do
+    vi_sao: Không có giả thiết chuẩn thì không dùng $T$ gộp, và bậc tự do gộp là $n_1 + n_2 - 2$.
+  - chon: Kiểm định theo cặp trên hiệu $D$, vì hai mẫu đo cùng đại lượng
+    loi: khac
+    vi_sao: Hai nhóm độc lập, không có cặp.
+  giai_thich: |
+    Dạng (4d): phân phối tùy ý, $n_1, n_2 \ge 30$, dùng $Z$ với $s_1, s_2$ thay cho $\sigma_1, \sigma_2$.
+- id: c6-nd-ty-le
+  dang: nhan-dien
+  the: c6-ty-le-gop
+  muc: '6.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 355 (Bảng 7a)
+  bien_the:
+  - boi_canh: Kiểm 200 sản phẩm của ca ngày và 150 sản phẩm của ca đêm, đếm số lỗi mỗi ca.
+  - boi_canh: Hỏi 300 khách ở quận 1 và 420 khách ở quận 7 xem có dùng ứng dụng giao hàng không.
+  - boi_canh: Gieo 500 hạt bảo quản theo cách I và 700 hạt theo cách II, đếm số hạt nảy mầm.
+  de: '{{boi_canh}} Để kiểm định hai tỷ lệ này có bằng nhau không, cách làm phù hợp là'
+  dap_an: $Z$ cho hai tỷ lệ, mẫu số dùng tỷ lệ gộp $\bar f$ của cả hai mẫu
+  sai:
+  - chon: $Z$ cho hai tỷ lệ, mẫu số dùng riêng $f_1$, $f_2$ của từng mẫu
+    loi: f-thay-p0
+    vi_sao: Kiểm định giả sử $p_1 = p_2$ nên dùng một tỷ lệ chung.
+  - chon: $Z$ cho một tỷ lệ, lấy $f_2$ của mẫu thứ hai làm giá trị $p_0$
+    loi: khac
+    vi_sao: $f_2$ cũng là số đo từ mẫu, có may rủi riêng.
+  - chon: $T$ gộp phương sai cho hai trung bình, $n_1 + n_2 - 2$ bậc
+    loi: khac
+    vi_sao: Đây là bài tỷ lệ, không phải trung bình.
+  - chon: $Z$ cho hai tỷ lệ, mẫu số dùng trung bình cộng $(f_1 + f_2)/2$
+    loi: khac
+    vi_sao: 'Tỷ lệ gộp tính trọng số theo cỡ mẫu: $(m_1 + m_2)/(n_1 + n_2)$.'
+  giai_thich: |
+    Dạng (3): hai mẫu độc lập, biến Không-một, $H_0: p_1 = p_2$, mẫu số dùng $\bar f = (m_1 + m_2)/(n_1 + n_2)$.
+- id: c6-nd-h1
+  dang: nhan-dien
+  the: c6-gia-thuyet-hai-mau
+  muc: '6.1'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 355-357
+  bien_the:
+  - boi_canh: Nhà máy muốn biết máy mới có tốn ít thời gian hơn máy cũ để làm một chi tiết không.
+    m1: thời gian trung bình trên máy cũ
+    m2: thời gian trung bình trên máy mới
+    dau: '>'
+    nguoc: <
+    khac: \ne
+    y_nghi: máy mới tốn ít thời gian hơn
+  - boi_canh: Một trung tâm muốn biết lớp học thêm có làm điểm trung bình cao hơn không.
+    m1: điểm trung bình của nhóm không học thêm
+    m2: điểm trung bình của nhóm học thêm
+    dau: <
+    nguoc: '>'
+    khac: \ne
+    y_nghi: nhóm học thêm có điểm cao hơn
+  - boi_canh: Kỹ sư nghi dây cáp hãng A chịu lực yếu hơn dây cáp hãng B.
+    m1: lực đứt trung bình của hãng A
+    m2: lực đứt trung bình của hãng B
+    dau: <
+    nguoc: '>'
+    khac: \ne
+    y_nghi: dây hãng A yếu hơn
+  de: '{{boi_canh}} Gọi $\mu_1$ là {{m1}}, $\mu_2$ là {{m2}}. Đối thuyết $H_1$ phù hợp là'
+  dap_an: '$H_1: \mu_1 {{dau}} \mu_2$'
+  sai:
+  - chon: '$H_1: \mu_1 {{nguoc}} \mu_2$'
+    loi: sai-chieu-h1
+    vi_sao: 'Ngược chiều với điều đề muốn kiểm tra: {{y_nghi}}.'
+  - chon: '$H_1: \mu_1 {{khac}} \mu_2$'
+    loi: khac
+    vi_sao: Đề hỏi một chiều cụ thể ({{y_nghi}}) nên $H_1$ là một phía.
+  - chon: '$H_1: \mu_1 = \mu_2$'
+    loi: khac
+    vi_sao: Dấu bằng luôn thuộc $H_0$.
+  - chon: '$H_1: \bar x_1 {{dau}} \bar x_2$'
+    loi: nham-tham-so
+    vi_sao: Giả thuyết nói về trung bình tổng thể, không phải trung bình mẫu.
+  giai_thich: |
+    Điều cần chứng minh là {{y_nghi}}, nên $H_1: \mu_1 {{dau}} \mu_2$.
+- id: c6-dk-ty-le
+  dang: dieu-kien
+  the: c6-dieu-kien-ty-le
+  muc: '6.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 355 (Bảng 7a)
+  tinh: tinh/nhan_dien.py
+  bien_the:
+  - n1: 200
+    m1: 30
+    n2: 24
+    m2: 3
+    tong: 224
+    fg: 0.1473
+  - n1: 150
+    m1: 45
+    n2: 20
+    m2: 4
+    tong: 170
+    fg: 0.2882
+  - n1: 320
+    m1: 48
+    n2: 18
+    m2: 2
+    tong: 338
+    fg: 0.1479
+  de: 'Kiểm định $H_0: p_1 = p_2$ với $H_1: p_1 \ne p_2$. Mẫu 1: $n_1 = {{n1}}$, có {{m1}} phần tử có tính chất đang xét. Mẫu 2: $n_2 = {{n2}}$, có {{m2}} phần tử. Theo điều kiện cỡ mẫu của môn, phát biểu đúng về việc dùng thống kê $Z$ là'
+  dap_an: Chưa đủ, vì $n_2 = {{n2}} < 30$, dù $n_1$ đã lớn hơn 30 nhiều
+  sai:
+  - chon: Đủ, vì tổng $n_1 + n_2 = {{tong}}$ đã lớn hơn 30 rất nhiều
+    loi: quen-dieu-kien
+    vi_sao: Điều kiện xét trên từng mẫu, không xét trên tổng.
+  - chon: Đủ, vì tỷ lệ gộp $\bar f = {{fg}}$ nằm giữa 0 và 1 nên dùng được
+    loi: quen-dieu-kien
+    vi_sao: Tỷ lệ nào cũng nằm giữa 0 và 1; điều kiện là $n_1, n_2 \ge 30$.
+  - chon: Chưa đủ, vì tổng thể Không-một không có phân phối chuẩn
+    loi: khac
+    vi_sao: Không cần tổng thể chuẩn; cỡ mẫu lớn làm tỷ lệ mẫu xấp xỉ chuẩn.
+  - chon: Chưa đủ, vì hai cỡ mẫu $n_1$ và $n_2$ phải bằng nhau mới so
+    loi: khac
+    vi_sao: Hai cỡ mẫu được phép khác nhau.
+  giai_thich: |
+    Dạng (3) cần $n_1 \ge 30$ và $n_2 \ge 30$; ở đây $n_2 = {{n2}}$ chưa đạt.
+- id: c6-dk-ti-so-s
+  dang: dieu-kien
+  the: c6-bay-gop-khi-lech
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 356-357 (Bảng 7b)
+  tinh: tinh/nhan_dien.py
+  bien_the:
+  - n1: 11
+    s1: 4.0
+    n2: 14
+    s2: 6.0
+    ty: 0.6667
+    ty2: 0.4444
+    bac: 23
+    bac_sai: 25
+    bac_min: 10
+  - n1: 16
+    s1: 7.5
+    n2: 12
+    s2: 5.0
+    ty: 1.5
+    ty2: 2.25
+    bac: 26
+    bac_sai: 28
+    bac_min: 11
+  - n1: 9
+    s1: 3.2
+    n2: 15
+    s2: 2.0
+    ty: 1.6
+    ty2: 2.56
+    bac: 22
+    bac_sai: 24
+    bac_min: 8
+  de: Hai mẫu độc lập từ hai tổng thể chuẩn, chưa biết $\sigma_1$, $\sigma_2$, có $n_1 = {{n1}}$, $s_1 = {{s1}}$ và $n_2 = {{n2}}$, $s_2 = {{s2}}$ ($s$ là độ lệch chuẩn mẫu đã hiệu chỉnh). Theo quy ước của môn, phát biểu đúng về việc gộp phương sai là
+  dap_an: Được gộp, vì $s_1/s_2 = {{ty}}$ nằm trong đoạn $[1/2; 2]$
+  sai:
+  - chon: Không gộp, vì $s_1^2/s_2^2 = {{ty2}}$ nằm ngoài $[1/2; 2]$
+    loi: khac
+    vi_sao: Quy ước xét tỷ số độ lệch chuẩn $s_1/s_2$, không xét tỷ số phương sai.
+  - chon: Không gộp, vì hai cỡ mẫu $n_1$ và $n_2$ không bằng nhau
+    loi: khac
+    vi_sao: Cỡ mẫu khác nhau không cản việc gộp.
+  - chon: Được gộp, vì cả hai cỡ mẫu đều nhỏ hơn 30 quan sát
+    loi: quen-dieu-kien
+    vi_sao: Mẫu nhỏ không đủ để gộp; phải kiểm $s_1/s_2$.
+  - chon: Không gộp, vì $s_1 = {{s1}}$ và $s_2 = {{s2}}$ không bằng nhau
+    loi: khac
+    vi_sao: Hai mẫu hầu như không bao giờ cho cùng $s$; chỉ cần tỷ số trong $[1/2; 2]$.
+  giai_thich: |
+    Quy ước: $s_1/s_2 \in [1/2; 2]$ thì coi $\sigma_1^2 = \sigma_2^2$. Ở đây $s_1/s_2 = {{ty}}$.
+- id: c6-dk-lon-lech
+  dang: dieu-kien
+  the: c6-dieu-kien-trung-binh
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 356-357 (Bảng 7b)
+  bien_the:
+  - boi_canh: So sánh thời gian chờ ở hai quầy.
+    n1: 60
+    n2: 75
+  - boi_canh: So sánh thu nhập thêm của sinh viên hai khoa.
+    n1: 45
+    n2: 52
+  - boi_canh: So sánh số lượt truy cập mỗi ngày của hai trang.
+    n1: 90
+    n2: 64
+  de: '{{boi_canh}} Dữ liệu của cả hai nhóm đều lệch phải rõ, chưa biết $\sigma_1$, $\sigma_2$, $n_1 = {{n1}}$, $n_2 = {{n2}}$ (cỡ hai mẫu). Theo quy ước của môn, phát biểu đúng về việc kiểm định $H_0: \mu_1 = \mu_2$ là'
+  dap_an: 'Đủ điều kiện: hai cỡ mẫu từ 30, dùng $Z$ với $s_1$, $s_2$'
+  sai:
+  - chon: 'Chưa đủ: dữ liệu lệch nên hai tổng thể không chuẩn'
+    loi: quen-dieu-kien
+    vi_sao: Cỡ mẫu lớn thì trung bình mẫu gần chuẩn dù dữ liệu lệch.
+  - chon: 'Chưa đủ: phải biết $\sigma_1$, $\sigma_2$ thì mới dùng được $Z$'
+    loi: khac
+    vi_sao: Mẫu lớn thì thay $\sigma$ bằng $s$.
+  - chon: 'Đủ điều kiện: dùng $T$ gộp vì hai nhóm cùng lệch phải'
+    loi: khac
+    vi_sao: $T$ gộp cần hai tổng thể chuẩn.
+  - chon: 'Chưa đủ: $n_1$ khác $n_2$ nên không so được hai trung bình'
+    loi: khac
+    vi_sao: Hai cỡ mẫu được phép khác nhau.
+  giai_thich: |
+    Dạng (4d): $n_1 = {{n1}} \ge 30$ và $n_2 = {{n2}} \ge 30$, không cần tổng thể chuẩn.
+- id: c6-z-biet-sigma
+  dang: tinh
+  the: c6-sai-so-chuan-hieu
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 356-357 (Bảng 7b)
+  tinh: tinh/z_sigma.py
+  bien_the:
+  - n1: 36
+    sg1: 4.8
+    xb1: 52.4
+    n2: 64
+    sg2: 4.8
+    xb2: 50.4
+    zqs: 2.0
+    sai_se: 0.2946
+    sai_sd: 4.3818
+    sai_cong: 1.4286
+    sai_dau: -2.0
+  - n1: 40
+    sg1: 5.0
+    xb1: 81.2
+    n2: 50
+    sg2: 6.0
+    xb2: 83.5
+    zqs: -1.9832
+    sai_se: -0.2945
+    sai_sd: -4.6467
+    sai_cong: -1.4032
+    sai_dau: 1.9832
+  - n1: 25
+    sg1: 3.0
+    xb1: 20.6
+    n2: 30
+    sg2: 4.0
+    xb2: 18.9
+    zqs: 1.7986
+    sai_se: 0.34
+    sai_sd: 3.3776
+    sai_cong: 1.2779
+    sai_dau: -1.7986
+  de: |-
+    Kiểm định $H_0: \mu_1 = \mu_2$ với $H_1: \mu_1 \ne \mu_2$; hai tổng thể chuẩn, đã biết $\sigma_1$, $\sigma_2$, hai mẫu độc lập:
+
+    | Nhóm | cỡ mẫu $n$ | trung bình mẫu $\bar x$ | độ lệch chuẩn tổng thể $\sigma$ |
+    |---|---|---|---|
+    | 1 | {{n1}} | {{xb1}} | {{sg1}} |
+    | 2 | {{n2}} | {{xb2}} | {{sg2}} |
+
+    Thống kê kiểm định $z$ bằng
+  dap_an: '{{zqs}}'
+  sai:
+  - chon: '{{sai_se}}'
+    loi: s-thay-se
+    vi_sao: 'Mẫu số là $\sqrt{\sigma_1^2 + \sigma_2^2}$: quên chia cỡ mẫu.'
+  - chon: '{{sai_sd}}'
+    loi: nham-tham-so
+    vi_sao: Đặt $\sigma$ thay cho $\sigma^2$ dưới dấu căn.
+  - chon: '{{sai_cong}}'
+    loi: khac
+    vi_sao: Cộng hai sai số chuẩn; phải cộng hai phương sai rồi mới lấy căn.
+  - chon: '{{sai_dau}}'
+    loi: sai-chieu-h1
+    vi_sao: Lấy $\bar x_2 - \bar x_1$, ngược thứ tự đã đặt.
+  giai_thich: |
+    Dạng (4a): $z = (\bar x_1 - \bar x_2)/\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2} = {{zqs}}$.
+- id: c6-sp2
+  dang: tinh
+  the: c6-phuong-sai-gop
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 356
+  tinh: tinh/sp2.py
+  bien_the:
+  - n1: 12
+    s1: 3.0
+    n2: 8
+    s2: 6.0
+    sp2: 19.5
+    sai_tb: 22.5
+    sai_n: 19.8
+    sai_bac: 17.55
+    sai_sd: 17.3611
+  - n1: 15
+    s1: 6.4
+    n2: 9
+    s2: 2.8
+    sp2: 28.9164
+    sai_tb: 24.4
+    sai_n: 28.54
+    sai_bac: 26.5067
+    sai_sd: 25.9174
+  - n1: 7
+    s1: 0.8
+    n2: 19
+    s2: 1.5
+    sp2: 1.8475
+    sai_tb: 1.445
+    sai_n: 1.8165
+    sai_bac: 1.7054
+    sai_sd: 1.7556
+  de: 'Hai mẫu độc lập từ hai tổng thể chuẩn có phương sai bằng nhau: $n_1 = {{n1}}$, $s_1 = {{s1}}$; $n_2 = {{n2}}$, $s_2 = {{s2}}$ ($n$ là cỡ mẫu, $s$ là độ lệch chuẩn mẫu đã hiệu chỉnh). Phương sai gộp $s_p^2$ bằng'
+  dap_an: '{{sp2}}'
+  sai:
+  - chon: '{{sai_tb}}'
+    loi: khac
+    vi_sao: Trung bình cộng hai phương sai, bỏ trọng số theo bậc tự do.
+  - chon: '{{sai_n}}'
+    loi: sai-bac-tu-do
+    vi_sao: Lấy trọng số $n$ thay cho $n - 1$.
+  - chon: '{{sai_bac}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia cho $n_1 + n_2$ thay cho $n_1 + n_2 - 2$.
+  - chon: '{{sai_sd}}'
+    loi: khac
+    vi_sao: Gộp hai độ lệch chuẩn rồi bình phương; phải gộp hai phương sai.
+  giai_thich: |
+    $s_p^2 = \dfrac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2} = {{sp2}}$.
+- id: c6-t-gop
+  dang: tinh
+  the: c6-phuong-sai-gop
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 356-357 (Bảng 7b)
+  tinh: tinh/t_gop.py
+  bien_the:
+  - h1: '$H_1: \mu_1 > \mu_2$'
+    boi_canh: 'Điểm hai nhóm học viên:'
+    n1: 10
+    xb1: 24.0
+    s1: 3.0
+    n2: 8
+    xb2: 20.5
+    s2: 4.0
+    sp2: 12.0625
+    tqs: 2.1245
+    sai_kg: 2.0553
+    sai_var: 0.6117
+    sai_se: 1.0077
+    sai_dau: -2.1245
+  - h1: '$H_1: \mu_1 \ne \mu_2$'
+    boi_canh: 'Thời gian lắp ráp (phút) của hai tổ:'
+    n1: 14
+    xb1: 41.3
+    s1: 5.1
+    n2: 9
+    xb2: 45.8
+    s2: 6.4
+    sp2: 31.7052
+    tqs: -1.8705
+    sai_kg: -1.7775
+    sai_var: -0.3322
+    sai_se: -0.7992
+    sai_dau: 1.8705
+  - h1: '$H_1: \mu_1 < \mu_2$'
+    boi_canh: 'Lượng nước tiêu thụ (lít) của hai mẫu máy giặt:'
+    n1: 8
+    xb1: 62.1
+    s1: 2.2
+    n2: 16
+    xb2: 65.0
+    s2: 3.5
+    sp2: 9.8923
+    tqs: -2.1294
+    sai_kg: -2.4771
+    sai_var: -0.677
+    sai_se: -0.922
+    sai_dau: 2.1294
+  de: |-
+    Kiểm định $H_0: \mu_1 = \mu_2$ với {{h1}}; hai tổng thể chuẩn, chưa biết $\sigma_1$, $\sigma_2$, hai mẫu độc lập. {{boi_canh}}
+
+    | Nhóm | cỡ mẫu $n$ | trung bình mẫu $\bar x$ | độ lệch chuẩn mẫu đã hiệu chỉnh $s$ |
+    |---|---|---|---|
+    | 1 | {{n1}} | {{xb1}} | {{s1}} |
+    | 2 | {{n2}} | {{xb2}} | {{s2}} |
+
+    Thống kê kiểm định $t$ bằng
+  dap_an: '{{tqs}}'
+  sai:
+  - chon: '{{sai_kg}}'
+    loi: khac
+    vi_sao: Không gộp phương sai dù $s_1/s_2$ nằm trong $[1/2; 2]$.
+  - chon: '{{sai_var}}'
+    loi: nham-tham-so
+    vi_sao: Đặt $s_p^2$ ở chỗ cần $s_p$.
+  - chon: '{{sai_se}}'
+    loi: s-thay-se
+    vi_sao: Mẫu số chỉ là $s_p$, quên nhân $\sqrt{1/n_1 + 1/n_2}$.
+  - chon: '{{sai_dau}}'
+    loi: sai-chieu-h1
+    vi_sao: Lấy $\bar x_2 - \bar x_1$, ngược thứ tự đã đặt.
+  giai_thich: |
+    Tỷ số $s_1/s_2$ nằm trong $[1/2; 2]$ nên gộp: $s_p^2 = {{sp2}}$, $t = \dfrac{\bar x_1 - \bar x_2}{s_p\sqrt{1/n_1 + 1/n_2}} = {{tqs}}$.
+- id: c6-t-cap-tho
+  dang: tinh
+  the: c6-theo-cap
+  muc: '6.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 357, 373
+  tinh: tinh/t_cap.py
+  bien_the:
+  - boi_canh: 'Cân nặng (kg) của 6 người trước và sau một chế độ tập:'
+    truoc: 78; 85; 69; 92; 74; 81
+    sau: 75; 83; 68; 87; 73; 77
+    n: 6
+    bac: 5
+    xd: 2.6667
+    sd: 1.633
+    tqs: 4.0
+    sai_dl: 0.613
+    sai_s: 1.633
+    sai_hc: 4.3818
+    sai_dau: -4.0
+  - boi_canh: 'Thời gian (giây) làm một thao tác của 5 công nhân trước và sau tập huấn:'
+    truoc: 34; 41; 29; 47; 38
+    sau: 31; 36; 28; 44; 36
+    n: 5
+    bac: 4
+    xd: 2.8
+    sd: 1.4832
+    tqs: 4.2212
+    sai_dl: 0.6844
+    sai_s: 1.8878
+    sai_hc: 4.7194
+    sai_dau: -4.2212
+  - boi_canh: 'Nhịp tim (lần/phút) của 7 người trước và sau khi nghỉ:'
+    truoc: 88; 76; 95; 82; 71; 90; 79
+    sau: 84; 75; 89; 80; 70; 85; 74
+    n: 7
+    bac: 6
+    xd: 3.4286
+    sd: 2.0702
+    tqs: 4.3818
+    sai_dl: 0.8341
+    sai_s: 1.6562
+    sai_hc: 4.7329
+    sai_dau: -4.3818
+  de: |-
+    Kiểm định $H_0: \mu_D = 0$ với $H_1: \mu_D > 0$, trong đó $D$ = trước − sau; hiệu xem là chuẩn. {{boi_canh}}
+
+    | Trước | {{truoc}} |
+    |---|---|
+    | Sau | {{sau}} |
+
+    (Các số cùng vị trí thuộc cùng một người.) Thống kê kiểm định $t$ bằng
+  dap_an: '{{tqs}}'
+  sai:
+  - chon: '{{sai_dl}}'
+    loi: khac
+    vi_sao: Coi hai hàng là hai mẫu độc lập trong khi chúng đi theo cặp.
+  - chon: '{{sai_s}}'
+    loi: s-thay-se
+    vi_sao: Chia cho $s_D$ thay vì $s_D/\sqrt n$.
+  - chon: '{{sai_hc}}'
+    loi: khac
+    vi_sao: Tính độ lệch chuẩn của hiệu bằng cách chia cho $n$ thay vì $n - 1$.
+  - chon: '{{sai_dau}}'
+    loi: sai-chieu-h1
+    vi_sao: Lấy sau − trước, ngược với định nghĩa $D$ trong đề.
+  giai_thich: |
+    Lấy hiệu từng cặp: $\bar x_D = {{xd}}$, $s_D = {{sd}}$, $n = {{n}}$; $t = \bar x_D / (s_D/\sqrt n) = {{tqs}}$.
+- id: c6-z-ty-le
+  dang: tinh
+  the: c6-ty-le-gop
+  muc: '6.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 355 (Bảng 7a)
+  tinh: tinh/z_ty_le.py
+  bien_the:
+  - h1: '$H_1: p_1 \ne p_2$'
+    boi_canh: Đếm sản phẩm lỗi của hai máy.
+    n1: 100
+    m1: 20
+    n2: 300
+    m2: 36
+    f1: 0.2
+    f2: 0.12
+    fg: 0.14
+    zqs: 1.9967
+    sai_kg: 1.8107
+    sai_tb: 1.8898
+    sai_se: 0.2306
+    sai_dau: -1.9967
+  - h1: '$H_1: p_1 > p_2$'
+    boi_canh: Đếm khách quay lại của hai cửa hàng.
+    n1: 250
+    m1: 105
+    n2: 80
+    m2: 24
+    f1: 0.42
+    f2: 0.3
+    fg: 0.3909
+    zqs: 1.9145
+    sai_kg: 2.0002
+    sai_tb: 1.9462
+    sai_se: 0.2459
+    sai_dau: -1.9145
+  - h1: '$H_1: p_1 < p_2$'
+    boi_canh: Đếm hạt không nảy mầm của hai lô.
+    n1: 400
+    m1: 34
+    n2: 150
+    m2: 24
+    f1: 0.085
+    f2: 0.16
+    fg: 0.1055
+    zqs: -2.5505
+    sai_kg: -2.2712
+    sai_tb: -2.3893
+    sai_se: -0.2442
+    sai_dau: 2.5505
+  de: 'Kiểm định $H_0: p_1 = p_2$ với {{h1}}. {{boi_canh}} Mẫu 1 có {{m1}} trong $n_1 = {{n1}}$; mẫu 2 có {{m2}} trong $n_2 = {{n2}}$. Thống kê kiểm định $z$ bằng'
+  dap_an: '{{zqs}}'
+  sai:
+  - chon: '{{sai_kg}}'
+    loi: f-thay-p0
+    vi_sao: Mẫu số dùng riêng $f_1$, $f_2$ thay vì tỷ lệ gộp.
+  - chon: '{{sai_tb}}'
+    loi: khac
+    vi_sao: Gộp bằng trung bình cộng $(f_1+f_2)/2$, bỏ qua cỡ mẫu.
+  - chon: '{{sai_se}}'
+    loi: s-thay-se
+    vi_sao: Quên nhân $1/n_1 + 1/n_2$ dưới dấu căn.
+  - chon: '{{sai_dau}}'
+    loi: sai-chieu-h1
+    vi_sao: Lấy $f_2 - f_1$, ngược thứ tự đã đặt.
+  giai_thich: |
+    $f_1 = {{f1}}$, $f_2 = {{f2}}$, $\bar f = {{fg}}$; $z = \dfrac{f_1 - f_2}{\sqrt{\bar f(1-\bar f)(1/n_1 + 1/n_2)}} = {{zqs}}$.
+- id: c6-ktc-tb-hai-phia
+  dang: tinh
+  the: c6-ktc-hai-tb
+  muc: '6.5'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 4, tr. 328-329 (Bảng 5)
+  tinh: tinh/ktc_tb.py
+  bien_the:
+  - boi_canh: Thời gian giao hàng (phút) của hai công ty.
+    n1: 64
+    xb1: 33.5
+    s1: 6.4
+    n2: 49
+    xb2: 31.2
+    s2: 5.6
+    conf: 0.95
+    za2: 1.96
+    za: 1.64
+    d: 2.3
+    se: 1.1314
+    ht: 4.5175
+    ht_sai_tam: 2.2175
+    ht_sai_za: 4.1554
+    ht_sai_s: 18.9681
+    mt: 4.1554
+    mt_sai_a2: 4.5175
+    mt_sai_duoi: 0.4446
+    mt_sai_tam: 1.8554
+    mt_sai_s: 16.2468
+  - boi_canh: Chi phí ăn trưa (nghìn đồng) ở hai cơ sở.
+    n1: 100
+    xb1: 42.8
+    s1: 8.0
+    n2: 81
+    xb2: 40.1
+    s2: 9.0
+    conf: 0.99
+    za2: 2.58
+    za: 2.33
+    d: 2.7
+    se: 1.2806
+    ht: 6.004
+    ht_sai_tam: 3.304
+    ht_sai_za: 5.6839
+    ht_sai_s: 33.7673
+    mt: 5.6839
+    mt_sai_a2: 6.004
+    mt_sai_duoi: -0.2839
+    mt_sai_tam: 2.9839
+    mt_sai_s: 30.7569
+  - boi_canh: Tuổi thọ (giờ) của hai loại đèn.
+    n1: 50
+    xb1: 812.0
+    s1: 20.0
+    n2: 72
+    xb2: 805.0
+    s2: 18.0
+    conf: 0.9
+    za2: 1.64
+    za: 1.28
+    d: 7.0
+    se: 3.5355
+    ht: 12.7983
+    ht_sai_tam: 5.7983
+    ht_sai_za: 11.5255
+    ht_sai_s: 51.1279
+    mt: 11.5255
+    mt_sai_a2: 12.7983
+    mt_sai_duoi: 2.4745
+    mt_sai_tam: 4.5255
+    mt_sai_s: 41.4413
+  de: '{{boi_canh}} Hai mẫu độc lập lớn, chưa biết $\sigma$: $n_1 = {{n1}}$, $\bar x_1 = {{xb1}}$, $s_1 = {{s1}}$; $n_2 = {{n2}}$, $\bar x_2 = {{xb2}}$, $s_2 = {{s2}}$ ($n$ cỡ mẫu, $\bar x$ trung bình mẫu, $s$ độ lệch chuẩn mẫu đã hiệu chỉnh). Cận trên của khoảng tin cậy hai phía độ tin cậy {{conf}} cho $\mu_1 - \mu_2$ là'
+  dap_an: '{{ht}}'
+  sai:
+  - chon: '{{ht_sai_tam}}'
+    loi: tam-p0
+    vi_sao: Đặt tâm khoảng ở $0$ của $H_0$ thay vì ở hiệu mẫu $\bar x_1 - \bar x_2$.
+  - chon: '{{ht_sai_za}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $z_\alpha$ ({{za}}) thay cho $z_{\alpha/2}$ ({{za2}}).
+  - chon: '{{ht_sai_s}}'
+    loi: s-thay-se
+    vi_sao: Dùng $\sqrt{s_1^2 + s_2^2}$, quên chia cỡ mẫu.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: |
+    Dạng (4d): sai số chuẩn $\sqrt{s_1^2/n_1 + s_2^2/n_2} = {{se}}$; cận trên $= {{d}} + {{za2}} \times {{se}} = {{ht}}$.
+- id: c6-ktc-tb-mot-phia
+  dang: tinh
+  the: c6-ktc-hai-tb
+  muc: '6.5'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 4, tr. 328-329 (Bảng 5)
+  tinh: tinh/ktc_tb.py
+  bien_the:
+  - boi_canh: Lượng điện (kWh) hai mẫu máy lạnh dùng trong một ngày.
+    n1: 36
+    xb1: 9.4
+    s1: 1.8
+    n2: 45
+    xb2: 8.1
+    s2: 1.5
+    conf: 0.95
+    za2: 1.96
+    za: 1.64
+    d: 1.3
+    se: 0.3742
+    ht: 2.0334
+    ht_sai_tam: 0.7334
+    ht_sai_za: 1.9136
+    ht_sai_s: 5.8924
+    mt: 1.9136
+    mt_sai_a2: 2.0334
+    mt_sai_duoi: 0.6864
+    mt_sai_tam: 0.6136
+    mt_sai_s: 5.1426
+  - boi_canh: Số trang đọc mỗi tuần của hai nhóm sinh viên.
+    n1: 80
+    xb1: 57.0
+    s1: 12.0
+    n2: 60
+    xb2: 52.5
+    s2: 10.0
+    conf: 0.99
+    za2: 2.58
+    za: 2.33
+    d: 4.5
+    se: 1.8619
+    ht: 9.3037
+    ht_sai_tam: 4.8037
+    ht_sai_za: 8.8382
+    ht_sai_s: 44.8009
+    mt: 8.8382
+    mt_sai_a2: 9.3037
+    mt_sai_duoi: 0.1618
+    mt_sai_tam: 4.3382
+    mt_sai_s: 40.8958
+  - boi_canh: Thời gian tải trang (giây) của hai phiên bản web.
+    n1: 100
+    xb1: 2.9
+    s1: 0.8
+    n2: 100
+    xb2: 2.4
+    s2: 0.6
+    conf: 0.9
+    za2: 1.64
+    za: 1.28
+    d: 0.5
+    se: 0.1
+    ht: 0.664
+    ht_sai_tam: 0.164
+    ht_sai_za: 0.628
+    ht_sai_s: 2.14
+    mt: 0.628
+    mt_sai_a2: 0.664
+    mt_sai_duoi: 0.372
+    mt_sai_tam: 0.128
+    mt_sai_s: 1.78
+  de: '{{boi_canh}} Hai mẫu độc lập lớn, chưa biết $\sigma$: $n_1 = {{n1}}$, $\bar x_1 = {{xb1}}$, $s_1 = {{s1}}$; $n_2 = {{n2}}$, $\bar x_2 = {{xb2}}$, $s_2 = {{s2}}$ ($n$ cỡ mẫu, $\bar x$ trung bình mẫu, $s$ độ lệch chuẩn mẫu đã hiệu chỉnh). Với độ tin cậy {{conf}}, cận trên của khoảng một phía "$\mu_1 - \mu_2 <$ cận trên" là'
+  dap_an: '{{mt}}'
+  sai:
+  - chon: '{{mt_sai_a2}}'
+    loi: alpha-2-mot-phia
+    vi_sao: Tra $z_{\alpha/2}$ ({{za2}}) cho khoảng một phía; phải dùng $z_\alpha$ ({{za}}).
+  - chon: '{{mt_sai_duoi}}'
+    loi: khac
+    vi_sao: Đây là cận dưới $\bar x_1 - \bar x_2 - \varepsilon_1$.
+  - chon: '{{mt_sai_tam}}'
+    loi: tam-p0
+    vi_sao: Đặt tâm ở $0$ thay vì ở hiệu mẫu.
+  - chon: '{{mt_sai_s}}'
+    loi: s-thay-se
+    vi_sao: Dùng $\sqrt{s_1^2 + s_2^2}$, quên chia cỡ mẫu.
+  giai_thich: |
+    Một phía dùng $z_\alpha = {{za}}$: cận trên $= {{d}} + {{za}} \times {{se}} = {{mt}}$.
+- id: c6-ktc-ty-le
+  dang: tinh
+  the: c6-ktc-hai-ty-le
+  muc: '6.5'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 4, tr. 328-329 (Bảng 5)
+  tinh: tinh/ktc_ty.py
+  bien_the:
+  - boi_canh: Tỷ lệ phế phẩm của hai dây chuyền.
+    n1: 200
+    m1: 50
+    n2: 600
+    m2: 60
+    conf: 0.95
+    za2: 1.96
+    za: 1.64
+    f1: 0.25
+    f2: 0.1
+    d: 0.15
+    se: 0.033
+    eps: 0.0646
+    cd: 0.0854
+    sai_gop: 0.0949
+    sai_za: 0.0959
+    sai_tam: -0.0646
+    sai_tren: 0.2146
+  - boi_canh: Tỷ lệ sinh viên đi làm thêm ở hai khoa.
+    n1: 120
+    m1: 78
+    n2: 400
+    m2: 140
+    conf: 0.99
+    za2: 2.58
+    za: 2.33
+    f1: 0.65
+    f2: 0.35
+    d: 0.3
+    se: 0.0496
+    eps: 0.1281
+    cd: 0.1719
+    sai_gop: 0.1675
+    sai_za: 0.1843
+    sai_tam: -0.1281
+    sai_tren: 0.4281
+  - boi_canh: Tỷ lệ khách chọn thanh toán điện tử ở hai chi nhánh.
+    n1: 500
+    m1: 300
+    n2: 100
+    m2: 38
+    conf: 0.9
+    za2: 1.64
+    za: 1.28
+    f1: 0.6
+    f2: 0.38
+    d: 0.22
+    se: 0.0533
+    eps: 0.0873
+    cd: 0.1327
+    sai_gop: 0.1309
+    sai_za: 0.1518
+    sai_tam: -0.0873
+    sai_tren: 0.3073
+  de: '{{boi_canh}} Mẫu 1 có {{m1}} trong $n_1 = {{n1}}$; mẫu 2 có {{m2}} trong $n_2 = {{n2}}$. Cận dưới của khoảng tin cậy hai phía độ tin cậy {{conf}} cho $p_1 - p_2$ là'
+  dap_an: '{{cd}}'
+  sai:
+  - chon: '{{sai_gop}}'
+    loi: khac
+    vi_sao: Dùng tỷ lệ gộp $\bar f$ như khi kiểm định; khoảng tin cậy dùng riêng $f_1$, $f_2$.
+  - chon: '{{sai_za}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $z_\alpha$ ({{za}}) thay cho $z_{\alpha/2}$ ({{za2}}).
+  - chon: '{{sai_tam}}'
+    loi: tam-p0
+    vi_sao: Đặt tâm khoảng ở $0$ thay vì ở $f_1 - f_2$.
+  - chon: '{{sai_tren}}'
+    loi: khac
+    vi_sao: Đây là cận trên của khoảng.
+  giai_thich: |
+    $f_1 = {{f1}}$, $f_2 = {{f2}}$; $SE = \sqrt{f_1(1-f_1)/n_1 + f_2(1-f_2)/n_2} = {{se}}$; $\varepsilon = {{za2}} \times SE = {{eps}}$; cận dưới $= {{d}} - {{eps}} = {{cd}}$.
+- id: c6-kl-gop-ro
+  dang: ket-luan
+  the: c6-phuong-sai-gop
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 338, 356
+  tinh: tinh/kl_t_gop.py
+  bien_the:
+  - ca: ro
+    boi_canh: Năng suất (sản phẩm/giờ) của hai ca.
+    n1: 10
+    xb1: 58.0
+    s1: 4.0
+    n2: 11
+    xb2: 50.5
+    s2: 4.5
+    bac: 19
+    tqs: 4.0195
+    tc: 1.73
+    zc: 1.64
+    tc_a2: 2.09
+  - ca: ro
+    boi_canh: Độ cứng của hai loại thép.
+    n1: 8
+    xb1: 46.2
+    s1: 1.9
+    n2: 9
+    xb2: 42.1
+    s2: 2.2
+    bac: 15
+    tqs: 4.0852
+    tc: 1.75
+    zc: 1.64
+    tc_a2: 2.13
+  - ca: ro
+    boi_canh: Điểm thi của hai lớp.
+    n1: 15
+    xb1: 7.8
+    s1: 0.9
+    n2: 14
+    xb2: 6.4
+    s2: 1.1
+    bac: 27
+    tqs: 3.7625
+    tc: 1.7
+    zc: 1.64
+    tc_a2: 2.05
+  de: 'Kiểm định $H_0: \mu_1 = \mu_2$ với $H_1: \mu_1 > \mu_2$ ở mức $\alpha = 0.05$; hai tổng thể chuẩn, chưa biết $\sigma_1$, $\sigma_2$, hai mẫu độc lập. {{boi_canh}} $n_1 = {{n1}}$, $\bar x_1 = {{xb1}}$, $s_1 = {{s1}}$; $n_2 = {{n2}}$, $\bar x_2 = {{xb2}}$, $s_2 = {{s2}}$ ($n$ cỡ mẫu, $\bar x$ trung bình mẫu, $s$ độ lệch chuẩn mẫu đã hiệu chỉnh). Kết luận đúng là'
+  dap_an: Bác bỏ $H_0$, vì $t = {{tqs}} > t_{0.05}({{bac}}) = {{tc}}$
+  sai:
+  - chon: Chưa bác bỏ $H_0$, vì $t = {{tqs}}$ không thuộc miền $t < -{{tc}}$
+    loi: sai-chieu-h1
+    vi_sao: '$H_1: \mu_1 > \mu_2$ có miền bác bỏ bên phải: $t > {{tc}}$.'
+  - chon: Chưa bác bỏ $H_0$, vì cả hai cỡ mẫu đều dưới 30
+    loi: quen-dieu-kien
+    vi_sao: Tổng thể chuẩn thì $T$ dùng được cho mẫu nhỏ.
+  - chon: Bác bỏ $H_0$, kết luận $\mu_1$ nhỏ hơn hẳn $\mu_2$
+    loi: sai-chieu-h1
+    vi_sao: $t > 0$ nghĩa là mẫu 1 lớn hơn.
+  - chon: Chưa bác bỏ $H_0$, vì $t = {{tqs}}$ lớn bất thường
+    loi: khac
+    vi_sao: Thống kê lớn là bằng chứng mạnh chống lại $H_0$.
+  giai_thich: |
+    Gộp phương sai, $t = {{tqs}}$ vượt xa $t_{0.05}({{bac}}) = {{tc}}$ nên bác bỏ $H_0$.
+- id: c6-kl-ty-sat
+  dang: ket-luan
+  the: c6-bay-khong-gop-ty-le
+  muc: '6.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 338, 355
+  tinh: tinh/kl_ty_sat.py
+  bien_the:
+  - n1: 100
+    m1: 19
+    n2: 300
+    m2: 36
+    zqs: 1.7603
+    zr: 1.6097
+    z1: 1.64
+    z2: 1.96
+  - n1: 120
+    m1: 19
+    n2: 400
+    m2: 40
+    zqs: 1.7671
+    zr: 1.5962
+    z1: 1.64
+    z2: 1.96
+  - n1: 200
+    m1: 19
+    n2: 600
+    m2: 36
+    zqs: 1.6941
+    zr: 1.5292
+    z1: 1.64
+    z2: 1.96
+  de: 'Kiểm định $H_0: p_1 = p_2$ với $H_1: p_1 > p_2$ ở mức $\alpha = 0.05$. Mẫu 1 có {{m1}} trong $n_1 = {{n1}}$; mẫu 2 có {{m2}} trong $n_2 = {{n2}}$. Kết luận đúng là'
+  dap_an: Bác bỏ $H_0$, vì $z = {{zqs}} > z_{0.05} = {{z1}}$
+  sai:
+  - chon: Chưa bác bỏ $H_0$, vì $z = {{zqs}} < z_{0.025} = {{z2}}$
+    loi: alpha-2-mot-phia
+    vi_sao: Một phía dùng $z_{0.05}$, không dùng $z_{0.025}$.
+  - chon: Chưa bác bỏ $H_0$, vì $z = {{zr}} < z_{0.05} = {{z1}}$
+    loi: f-thay-p0
+    vi_sao: ${{zr}}$ tính bằng mẫu số riêng $f_1$, $f_2$; kiểm định phải gộp.
+  - chon: Chưa bác bỏ $H_0$, vì $z = {{zqs}} > z_{0.05} = {{z1}}$
+    loi: nham-ket-luan
+    vi_sao: Thống kê vượt ngưỡng nghĩa là rơi vào miền bác bỏ.
+  - chon: Bác bỏ $H_0$, vì $z = {{zqs}} < z_{0.025} = {{z2}}$
+    loi: nham-ket-luan
+    vi_sao: 'So với ngưỡng sai và lý do ngược: miền bác bỏ là $z > {{z1}}$.'
+  giai_thich: |
+    Gộp tỷ lệ cho $z = {{zqs}} > {{z1}}$: bác bỏ $H_0$. Dùng $z_{0.025}$ hoặc mẫu số không gộp đều dẫn tới kết luận sai.
+- id: c6-kl-lon-ro
+  dang: ket-luan
+  the: c6-chon-dang
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 338, 357
+  tinh: tinh/kl_z_tb.py
+  bien_the:
+  - ca: ro
+    boi_canh: Thời gian đi học (phút) của hai cơ sở.
+    n1: 50
+    xb1: 28.0
+    s1: 8.0
+    n2: 60
+    xb2: 34.0
+    s2: 9.0
+    zqs: -3.6998
+    zabs: 3.6998
+    z1: 1.64
+    z2: 1.96
+  - ca: ro
+    boi_canh: Khối lượng quả (g) của hai vườn.
+    n1: 100
+    xb1: 201.0
+    s1: 12.0
+    n2: 80
+    xb2: 208.0
+    s2: 10.0
+    zqs: -4.268
+    zabs: 4.268
+    z1: 1.64
+    z2: 1.96
+  - ca: ro
+    boi_canh: Lương khởi điểm (triệu) của hai ngành.
+    n1: 40
+    xb1: 9.1
+    s1: 1.2
+    n2: 45
+    xb2: 10.2
+    s2: 1.4
+    zqs: -3.8999
+    zabs: 3.8999
+    z1: 1.64
+    z2: 1.96
+  de: 'Kiểm định $H_0: \mu_1 = \mu_2$ với $H_1: \mu_1 \ne \mu_2$ ở mức $\alpha = 0.05$, hai mẫu độc lập. {{boi_canh}} $n_1 = {{n1}}$, $\bar x_1 = {{xb1}}$, $s_1 = {{s1}}$; $n_2 = {{n2}}$, $\bar x_2 = {{xb2}}$, $s_2 = {{s2}}$ ($n$ cỡ mẫu, $\bar x$ trung bình mẫu, $s$ độ lệch chuẩn mẫu đã hiệu chỉnh). Kết luận đúng là'
+  dap_an: Bác bỏ $H_0$, vì $|z| = {{zabs}} > z_{0.025} = {{z2}}$
+  sai:
+  - chon: Chưa bác bỏ $H_0$, vì $z = {{zqs}} < z_{0.025} = {{z2}}$
+    loi: nham-ket-luan
+    vi_sao: Hai phía phải so $|z|$; $z = {{zqs}}$ nằm trong đuôi trái.
+  - chon: Chưa bác bỏ $H_0$, vì đề không cho phân phối chuẩn
+    loi: quen-dieu-kien
+    vi_sao: Cả hai cỡ mẫu từ 30 nên không cần.
+  - chon: Bác bỏ $H_0$, kết luận $\mu_1$ lớn hơn hẳn $\mu_2$
+    loi: sai-chieu-h1
+    vi_sao: $z < 0$ nghĩa là mẫu 1 nhỏ hơn.
+  - chon: Chưa bác bỏ $H_0$, vì $|z| = {{zabs}}$ lớn bất thường
+    loi: khac
+    vi_sao: $|z|$ lớn là bằng chứng mạnh chống lại $H_0$.
+  giai_thich: |
+    Dạng (4d): $z = {{zqs}}$, $|z| = {{zabs}} > {{z2}}$ nên bác bỏ $H_0$; $z < 0$ cho thấy $\mu_1$ nhỏ hơn $\mu_2$.
+- id: c6-kl-welch
+  dang: ket-luan
+  the: c6-khong-gop
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 356, 378
+  tinh: tinh/kl_welch.py
+  bien_the:
+  - n1: 10
+    xb1: 19.0
+    s1: 2.0
+    n2: 15
+    xb2: 15.0
+    s2: 6.0
+    nu: 18
+    tqs: 2.3905
+    tc: 2.1
+    bac: 23
+    tg: 2.0221
+    tcg: 2.07
+    ty: 0.3333
+  - n1: 10
+    xb1: 56.4
+    s1: 3.0
+    n2: 15
+    xb2: 50.4
+    s2: 9.0
+    nu: 18
+    tqs: 2.3905
+    tc: 2.1
+    bac: 23
+    tg: 2.0221
+    tcg: 2.07
+    ty: 0.3333
+  - n1: 8
+    xb1: 12.4
+    s1: 1.0
+    n2: 14
+    xb2: 10.4
+    s2: 3.0
+    nu: 17
+    tqs: 2.2824
+    tc: 2.11
+    bac: 20
+    tg: 1.8123
+    tcg: 2.09
+    ty: 0.3333
+  de: 'Kiểm định $H_0: \mu_1 = \mu_2$ với $H_1: \mu_1 \ne \mu_2$ ở mức $\alpha = 0.05$; hai tổng thể chuẩn, chưa biết $\sigma_1$, $\sigma_2$, hai mẫu độc lập: $n_1 = {{n1}}$, $\bar x_1 = {{xb1}}$, $s_1 = {{s1}}$; $n_2 = {{n2}}$, $\bar x_2 = {{xb2}}$, $s_2 = {{s2}}$ ($n$ cỡ mẫu, $\bar x$ trung bình mẫu, $s$ độ lệch chuẩn mẫu đã hiệu chỉnh). Kết luận đúng là'
+  dap_an: Bác bỏ $H_0$, vì $t = {{tqs}} > t_{0.025}({{nu}}) = {{tc}}$
+  sai:
+  - chon: Chưa bác bỏ $H_0$, vì $t = {{tg}} < t_{0.025}({{bac}}) = {{tcg}}$
+    loi: quen-dieu-kien
+    vi_sao: Số này gộp phương sai trong khi $s_1/s_2 = {{ty}}$ ngoài $[1/2; 2]$.
+  - chon: Chưa bác bỏ $H_0$, vì $s_1/s_2 = {{ty}}$ ngoài $[1/2; 2]$
+    loi: khac
+    vi_sao: Tỷ số ngoài đoạn chỉ có nghĩa là không gộp, vẫn kiểm định được.
+  - chon: Bác bỏ $H_0$, kết luận $\mu_1$ nhỏ hơn hẳn $\mu_2$
+    loi: sai-chieu-h1
+    vi_sao: $t > 0$ nghĩa là mẫu 1 lớn hơn.
+  - chon: Chưa bác bỏ $H_0$, vì $n_1$ quá nhỏ để kiểm định
+    loi: quen-dieu-kien
+    vi_sao: Tổng thể chuẩn thì dùng được $T$ cho mẫu nhỏ.
+  giai_thich: |
+    Không gộp: $\nu = {{nu}}$, $t = {{tqs}} > t_{0.025}({{nu}}) = {{tc}}$ nên bác bỏ $H_0$. Gộp nhầm cho $t = {{tg}}$ và kết luận ngược.
+- id: c6-kl-cap-chua
+  dang: ket-luan
+  the: c6-theo-cap
+  muc: '6.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 338, 357
+  tinh: tinh/kl_cap.py
+  bien_the:
+  - boi_canh: 'Điểm áp lực của 9 nhân viên trước và sau một hoạt động:'
+    truoc: 62; 55; 71; 48; 66; 59; 64; 53; 58
+    sau: 59; 57; 67; 51; 65; 57; 65; 53; 58
+    n: 9
+    bac: 8
+    xd: 0.4444
+    sd: 2.2973
+    tqs: 0.5804
+    tc: 1.86
+  - boi_canh: 'Số lỗi gõ của 5 người trước và sau khi đổi bàn phím:'
+    truoc: 14; 9; 17; 11; 13
+    sau: 12; 11; 14; 12; 12
+    n: 5
+    bac: 4
+    xd: 0.6
+    sd: 2.0736
+    tqs: 0.647
+    tc: 2.13
+  - boi_canh: 'Thời gian ngủ (giờ) của 7 người trước và sau khi đổi giờ học:'
+    truoc: 7.2; 6.5; 8.0; 5.9; 7.4; 6.8; 7.1
+    sau: 6.9; 6.8; 7.6; 6.1; 7.3; 6.9; 6.8
+    n: 7
+    bac: 6
+    xd: 0.0714
+    sd: 0.2752
+    tqs: 0.6868
+    tc: 1.94
+  de: |-
+    Kiểm định $H_0: \mu_D = 0$ với $H_1: \mu_D > 0$ ở mức $\alpha = 0.05$, $D$ = trước − sau, hiệu xem là chuẩn. {{boi_canh}}
+
+    | Trước | {{truoc}} |
+    |---|---|
+    | Sau | {{sau}} |
+
+    (Các số cùng vị trí thuộc cùng một người.) Kết luận đúng là
+  dap_an: Chưa bác bỏ $H_0$, vì $t = {{tqs}} < t_{0.05}({{bac}}) = {{tc}}$
+  sai:
+  - chon: Bác bỏ $H_0$, vì trung bình hiệu $\bar x_D = {{xd}}$ lớn hơn 0
+    loi: nham-ket-luan
+    vi_sao: Hiệu mẫu dương chưa đủ; phải so độ lệch với sai số chuẩn của nó.
+  - chon: Bác bỏ $H_0$, vì $t = {{tqs}}$ lớn hơn mức $\alpha = 0.05$
+    loi: khac
+    vi_sao: $t$ so với giá trị tới hạn, không so với $\alpha$.
+  - chon: Chưa bác bỏ $H_0$, nghĩa là chứng minh được $\mu_D = 0$
+    loi: khac
+    vi_sao: Chưa bác bỏ không chứng minh $H_0$ đúng.
+  - chon: Chưa bác bỏ $H_0$, vì {{n}} cặp là quá ít để dùng $T$
+    loi: quen-dieu-kien
+    vi_sao: Hiệu chuẩn thì $T$ với {{bac}} bậc tự do dùng được.
+  giai_thich: |
+    $\bar x_D = {{xd}}$, $s_D = {{sd}}$, $t = {{tqs}}$, nhỏ hơn nhiều so với $t_{0.05}({{bac}}) = {{tc}}$: chênh lệch này giải thích được bằng may rủi.
+- id: c6-kl-nguoc-dau
+  dang: ket-luan
+  the: c6-gia-thuyet-hai-mau
+  muc: '6.1'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 338, 357
+  tinh: tinh/kl_z_tb.py
+  bien_the:
+  - ca: nguoc
+    boi_canh: Điểm đánh giá của hai phương pháp dạy.
+    n1: 45
+    xb1: 6.8
+    s1: 1.2
+    n2: 50
+    xb2: 7.4
+    s2: 1.1
+    zqs: -2.5309
+    zabs: 2.5309
+    z1: 1.64
+    z2: 1.96
+  - ca: nguoc
+    boi_canh: Doanh thu ngày (triệu) của hai cách bày hàng.
+    n1: 36
+    xb1: 41.0
+    s1: 6.0
+    n2: 36
+    xb2: 45.5
+    s2: 7.0
+    zqs: -2.9286
+    zabs: 2.9286
+    z1: 1.64
+    z2: 1.96
+  - ca: nguoc
+    boi_canh: Quãng đường (km) trên một lần sạc của hai mẫu xe.
+    n1: 60
+    xb1: 182.0
+    s1: 15.0
+    n2: 55
+    xb2: 190.0
+    s2: 14.0
+    zqs: -2.9582
+    zabs: 2.9582
+    z1: 1.64
+    z2: 1.96
+  de: 'Kiểm định $H_0: \mu_1 = \mu_2$ với $H_1: \mu_1 > \mu_2$ ở mức $\alpha = 0.05$, hai mẫu độc lập. {{boi_canh}} $n_1 = {{n1}}$, $\bar x_1 = {{xb1}}$, $s_1 = {{s1}}$; $n_2 = {{n2}}$, $\bar x_2 = {{xb2}}$, $s_2 = {{s2}}$ ($n$ cỡ mẫu, $\bar x$ trung bình mẫu, $s$ độ lệch chuẩn mẫu đã hiệu chỉnh). Kết luận đúng là'
+  dap_an: Chưa bác bỏ $H_0$, vì $z = {{zqs}}$ không lớn hơn $z_{0.05} = {{z1}}$
+  sai:
+  - chon: Bác bỏ $H_0$, vì $|z| = {{zabs}}$ đã lớn hơn $z_{0.05} = {{z1}}$
+    loi: sai-chieu-h1
+    vi_sao: Phía phải chỉ xét $z > {{z1}}$; $z$ âm không thuộc miền đó.
+  - chon: Bác bỏ $H_0$, vì $z = {{zqs}}$ nhỏ hơn $-z_{0.05} = -{{z1}}$
+    loi: sai-chieu-h1
+    vi_sao: 'Miền $z < -{{z1}}$ là của $H_1: \mu_1 < \mu_2$.'
+  - chon: Bác bỏ $H_0$, và kết luận được rằng $\mu_1$ nhỏ hơn $\mu_2$
+    loi: sai-chieu-h1
+    vi_sao: $H_1$ đã đặt trước là $\mu_1 > \mu_2$, không đổi sau khi xem số.
+  - chon: Chưa bác bỏ $H_0$, vì phải đổi $H_1$ thành $\mu_1 < \mu_2$
+    loi: khac
+    vi_sao: $H_1$ lấy từ câu hỏi của đề, không sửa theo mẫu.
+  giai_thich: |
+    $z = {{zqs}}$ âm: mẫu lệch ngược chiều $H_1$ nên không thể là bằng chứng cho $\mu_1 > \mu_2$.
+- id: c6-kl-ty-hai-phia
+  dang: ket-luan
+  the: c6-ty-le-gop
+  muc: '6.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 338, 355
+  tinh: tinh/kl_ty_hai_phia.py
+  bien_the:
+  - n1: 200
+    m1: 76
+    n2: 250
+    m2: 75
+    zqs: 1.7859
+    z1: 1.64
+    z2: 1.96
+  - n1: 150
+    m1: 104
+    n2: 180
+    m2: 108
+    zqs: 1.7614
+    z1: 1.64
+    z2: 1.96
+  - n1: 300
+    m1: 156
+    n2: 300
+    m2: 135
+    zqs: 1.7154
+    z1: 1.64
+    z2: 1.96
+  de: 'Kiểm định $H_0: p_1 = p_2$ với $H_1: p_1 \ne p_2$ ở mức $\alpha = 0.05$. Mẫu 1 có {{m1}} trong $n_1 = {{n1}}$; mẫu 2 có {{m2}} trong $n_2 = {{n2}}$, cho $z = {{zqs}}$. Kết luận đúng là'
+  dap_an: Chưa bác bỏ $H_0$, vì $|z| = {{zqs}} < z_{0.025} = {{z2}}$
+  sai:
+  - chon: Bác bỏ $H_0$, vì $|z| = {{zqs}} > z_{0.05} = {{z1}}$
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Hai phía phải tra $z_{0.025} = {{z2}}$.
+  - chon: Bác bỏ $H_0$, vì $|z| = {{zqs}}$ lớn hơn 1
+    loi: khac
+    vi_sao: Ngưỡng là $z_{0.025} = {{z2}}$, không phải 1.
+  - chon: Chưa bác bỏ $H_0$, nên chắc chắn $p_1 = p_2$
+    loi: khac
+    vi_sao: Chưa bác bỏ chỉ là chưa đủ bằng chứng.
+  - chon: Bác bỏ $H_0$, kết luận $p_1$ nhỏ hơn $p_2$
+    loi: sai-chieu-h1
+    vi_sao: $z > 0$ nghĩa là $f_1 > f_2$, và chưa đủ để bác bỏ.
+  giai_thich: |
+    $|z| = {{zqs}} < {{z2}}$ nên chưa bác bỏ $H_0$, dù đã vượt ngưỡng một phía {{z1}}.
+- id: c6-kl-gop-sat
+  dang: ket-luan
+  the: c6-chon-dang
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 338, 356
+  tinh: tinh/kl_t_gop.py
+  bien_the:
+  - ca: sat
+    boi_canh: Sản lượng (kg) trên mỗi cây của hai giống.
+    n1: 10
+    xb1: 25.7
+    s1: 3.0
+    n2: 8
+    xb2: 23.0
+    s2: 3.6
+    bac: 16
+    tqs: 1.7375
+    tc: 1.75
+    zc: 1.64
+    tc_a2: 2.12
+  - ca: sat
+    boi_canh: Thời gian pin (giờ) của hai mẫu điện thoại.
+    n1: 9
+    xb1: 17.6
+    s1: 1.6
+    n2: 9
+    xb2: 16.3
+    s2: 1.6
+    bac: 16
+    tqs: 1.7236
+    tc: 1.75
+    zc: 1.64
+    tc_a2: 2.12
+  - ca: sat
+    boi_canh: Chiều cao cây (cm) với hai loại phân.
+    n1: 7
+    xb1: 48.9
+    s1: 4.0
+    n2: 9
+    xb2: 45.4
+    s2: 4.0
+    bac: 14
+    tqs: 1.7363
+    tc: 1.76
+    zc: 1.64
+    tc_a2: 2.15
+  de: 'Kiểm định $H_0: \mu_1 = \mu_2$ với $H_1: \mu_1 > \mu_2$ ở mức $\alpha = 0.05$; hai tổng thể chuẩn, chưa biết $\sigma_1$, $\sigma_2$, hai mẫu độc lập. {{boi_canh}} $n_1 = {{n1}}$, $\bar x_1 = {{xb1}}$, $s_1 = {{s1}}$; $n_2 = {{n2}}$, $\bar x_2 = {{xb2}}$, $s_2 = {{s2}}$ ($n$ cỡ mẫu, $\bar x$ trung bình mẫu, $s$ độ lệch chuẩn mẫu đã hiệu chỉnh). Kết luận đúng là'
+  dap_an: Chưa bác bỏ $H_0$, vì $t = {{tqs}} < t_{0.05}({{bac}}) = {{tc}}$
+  sai:
+  - chon: Bác bỏ $H_0$, vì $t = {{tqs}} > z_{0.05} = {{zc}}$
+    loi: z-khi-n-nho
+    vi_sao: 'Mẫu nhỏ, chưa biết $\sigma$: ngưỡng là $t_{0.05}({{bac}}) = {{tc}}$.'
+  - chon: Bác bỏ $H_0$, vì $t = {{tqs}} < t_{0.05}({{bac}}) = {{tc}}$
+    loi: nham-ket-luan
+    vi_sao: Nhỏ hơn ngưỡng thì chưa vào miền bác bỏ.
+  - chon: Chưa bác bỏ $H_0$, nên đã chứng minh $\mu_1 = \mu_2$
+    loi: khac
+    vi_sao: Chưa bác bỏ không chứng minh $H_0$ đúng.
+  - chon: Bác bỏ $H_0$, vì $\bar x_1 = {{xb1}}$ lớn hơn $\bar x_2 = {{xb2}}$
+    loi: nham-ket-luan
+    vi_sao: Phải xét độ chênh so với sai số chuẩn.
+  giai_thich: |
+    $t = {{tqs}}$ nằm giữa $z_{0.05} = {{zc}}$ và $t_{0.05}({{bac}}) = {{tc}}$: theo Student thì chưa bác bỏ.
+- id: c6-dien-f-gop
+  loai: dien
+  dang: tinh
+  the: c6-ty-le-gop
+  muc: '6.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 355
+  tinh: tinh/f_gop.py
+  bien_the:
+  - n1: 120
+    m1: 42
+    n2: 180
+    m2: 45
+    fg: 0.29
+  - n1: 250
+    m1: 30
+    n2: 90
+    m2: 18
+    fg: 0.1412
+  - n1: 64
+    m1: 40
+    n2: 150
+    m2: 72
+    fg: 0.5234
+  de: Mẫu 1 có {{m1}} phần tử đạt trong $n_1 = {{n1}}$; mẫu 2 có {{m2}} trong $n_2 = {{n2}}$. Tỷ lệ gộp $\bar f$ bằng bao nhiêu? Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{fg}}'
+  giai_thich: |
+    $\bar f = (m_1 + m_2)/(n_1 + n_2) = {{fg}}$.
+- id: c6-dien-se-hieu
+  loai: dien
+  dang: tinh
+  the: c6-sai-so-chuan-hieu
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 4, tr. 326
+  tinh: tinh/se_hieu.py
+  bien_the:
+  - n1: 40
+    s1: 6.0
+    n2: 50
+    s2: 8.0
+    se: 1.4765
+  - n1: 100
+    s1: 12.0
+    n2: 64
+    s2: 10.0
+    se: 1.7328
+  - n1: 36
+    s1: 2.5
+    n2: 45
+    s2: 3.2
+    se: 0.6334
+  de: 'Hai mẫu độc lập: $n_1 = {{n1}}$, $s_1 = {{s1}}$; $n_2 = {{n2}}$, $s_2 = {{s2}}$ ($n$ là cỡ mẫu, $s$ là độ lệch chuẩn mẫu đã hiệu chỉnh). Sai số chuẩn $\sqrt{s_1^2/n_1 + s_2^2/n_2}$ của $\bar x_1 - \bar x_2$ bằng bao nhiêu? Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.'
+  dap_an: '{{se}}'
+  giai_thich: |
+    Cộng hai phương sai của hai trung bình mẫu rồi lấy căn: ${{se}}$.
+- id: c6-dien-z-lon
+  loai: dien
+  dang: tinh
+  the: c6-chon-dang
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 356-357 (Bảng 7b)
+  tinh: tinh/z_lon.py
+  bien_the:
+  - n1: 80
+    xb1: 15.4
+    s1: 3.1
+    n2: 70
+    xb2: 14.2
+    s2: 2.8
+    zqs: 2.4907
+  - n1: 45
+    xb1: 66.0
+    s1: 9.0
+    n2: 55
+    xb2: 70.5
+    s2: 11.0
+    zqs: -2.25
+  - n1: 120
+    xb1: 4.82
+    s1: 0.65
+    n2: 100
+    xb2: 4.61
+    s2: 0.72
+    zqs: 2.2508
+  de: 'Kiểm định $H_0: \mu_1 = \mu_2$ với $H_1: \mu_1 \ne \mu_2$, hai mẫu độc lập: $n_1 = {{n1}}$, $\bar x_1 = {{xb1}}$, $s_1 = {{s1}}$; $n_2 = {{n2}}$, $\bar x_2 = {{xb2}}$, $s_2 = {{s2}}$ ($n$ cỡ mẫu, $\bar x$ trung bình mẫu, $s$ độ lệch chuẩn mẫu đã hiệu chỉnh). Thống kê $z$ (lấy $\bar x_1 - \bar x_2$) bằng bao nhiêu? Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.'
+  dap_an: '{{zqs}}'
+  giai_thich: |
+    Dạng (4d): $z = (\bar x_1 - \bar x_2)/\sqrt{s_1^2/n_1 + s_2^2/n_2} = {{zqs}}$.
+- id: c6-dien-welch-nu
+  loai: dien
+  dang: tinh
+  the: c6-khong-gop
+  muc: '6.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 356
+  tinh: tinh/welch.py
+  bien_the:
+  - n1: 10
+    s1: 2.0
+    n2: 15
+    s2: 6.0
+    nu: 18
+  - n1: 12
+    s1: 8.0
+    n2: 16
+    s2: 3.0
+    nu: 13
+  - n1: 9
+    s1: 1.0
+    n2: 21
+    s2: 3.0
+    nu: 27
+  de: 'Hai tổng thể chuẩn, chưa biết $\sigma$, không gộp phương sai: $n_1 = {{n1}}$, $s_1 = {{s1}}$; $n_2 = {{n2}}$, $s_2 = {{s2}}$ ($n$ là cỡ mẫu, $s$ là độ lệch chuẩn mẫu đã hiệu chỉnh). Bậc tự do $\nu$ bằng bao nhiêu? Không làm tròn ở bước giữa; kết quả cuối làm tròn thành số nguyên.'
+  dap_an: '{{nu}}'
+  giai_thich: |
+    $a = s_1^2/n_1$, $b = s_2^2/n_2$, $\nu = \dfrac{(a+b)^2}{a^2/(n_1-1) + b^2/(n_2-1)}$, làm tròn được {{nu}}.
+- id: c6-dien-t-cap
+  loai: dien
+  dang: tinh
+  the: c6-theo-cap
+  muc: '6.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 4, tr. 277; chương 5, tr. 357
+  tinh: tinh/t_cap_hc.py
+  bien_the:
+  - n: 10
+    xd: 1.8
+    sh: 2.4
+    bac: 9
+    sd: 2.5298
+    tqs: 2.25
+  - n: 8
+    xd: -2.5
+    sh: 3.0
+    bac: 7
+    sd: 3.2071
+    tqs: -2.2048
+  - n: 17
+    xd: 0.9
+    sh: 1.6
+    bac: 16
+    sd: 1.6492
+    tqs: 2.25
+  de: 'Kiểm định $H_0: \mu_D = 0$ với $H_1: \mu_D \ne 0$. Có $n = {{n}}$ cặp, hiệu xem là chuẩn, trung bình hiệu $\bar x_D = {{xd}}$, độ lệch chuẩn **chưa hiệu chỉnh** của hiệu (chia $n$) là {{sh}}. Thống kê $t$ bằng bao nhiêu? Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.'
+  dap_an: '{{tqs}}'
+  giai_thich: |
+    Đổi sang độ lệch chuẩn chia $n - 1$: $s_D = {{sh}}\sqrt{n/(n-1)} = {{sd}}$; $t = \bar x_D/(s_D/\sqrt n) = {{tqs}}$.
+- id: c6-dien-eps-ty
+  loai: dien
+  dang: tinh
+  the: c6-ktc-hai-ty-le
+  muc: '6.5'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 4, tr. 328-329 (Bảng 5)
+  tinh: tinh/ktc_ty.py
+  bien_the:
+  - n1: 250
+    m1: 90
+    n2: 200
+    m2: 50
+    conf: 0.95
+    za2: 1.96
+    za: 1.64
+    f1: 0.36
+    f2: 0.25
+    d: 0.11
+    se: 0.0431
+    eps: 0.0845
+    cd: 0.0255
+    sai_gop: 0.0239
+    sai_za: 0.0393
+    sai_tam: -0.0845
+    sai_tren: 0.1945
+  - n1: 160
+    m1: 24
+    n2: 140
+    m2: 35
+    conf: 0.99
+    za2: 2.58
+    za: 2.33
+    f1: 0.15
+    f2: 0.25
+    d: -0.1
+    se: 0.0462
+    eps: 0.1192
+    cd: -0.2192
+    sai_gop: -0.2187
+    sai_za: -0.2077
+    sai_tam: -0.1192
+    sai_tren: 0.0192
+  - n1: 400
+    m1: 220
+    n2: 350
+    m2: 154
+    conf: 0.9
+    za2: 1.64
+    za: 1.28
+    f1: 0.55
+    f2: 0.44
+    d: 0.11
+    se: 0.0364
+    eps: 0.0596
+    cd: 0.0504
+    sai_gop: 0.05
+    sai_za: 0.0634
+    sai_tam: -0.0596
+    sai_tren: 0.1696
+  de: Mẫu 1 có {{m1}} trong $n_1 = {{n1}}$; mẫu 2 có {{m2}} trong $n_2 = {{n2}}$. Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía độ tin cậy {{conf}} cho $p_1 - p_2$ bằng bao nhiêu? Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{eps}}'
+  giai_thich: |
+    $\varepsilon = z_{\alpha/2}\sqrt{f_1(1-f_1)/n_1 + f_2(1-f_2)/n_2} = {{za2}} \times {{se}} = {{eps}}$.
+- id: c6-tt-kl-ty-trai
+  nhom: thi-thu
+  dang: ket-luan
+  the: c6-ty-le-gop
+  muc: '6.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 338, 355
+  tinh: tinh/kl_ty_trai.py
+  bien_the:
+  - n1: 200
+    m1: 18
+    n2: 250
+    m2: 55
+    zqs: -3.7171
+    z1: 1.64
+    f1: 0.09
+    f2: 0.22
+  - n1: 300
+    m1: 45
+    n2: 200
+    m2: 60
+    zqs: -4.0342
+    z1: 1.64
+    f1: 0.15
+    f2: 0.3
+  - n1: 150
+    m1: 12
+    n2: 180
+    m2: 45
+    zqs: -4.0679
+    z1: 1.64
+    f1: 0.08
+    f2: 0.25
+  de: 'Kiểm định $H_0: p_1 = p_2$ với $H_1: p_1 < p_2$ ở mức $\alpha = 0.05$. Mẫu 1 có {{m1}} trong $n_1 = {{n1}}$; mẫu 2 có {{m2}} trong $n_2 = {{n2}}$, cho $z = {{zqs}}$. Kết luận đúng là'
+  dap_an: Bác bỏ $H_0$, vì $z = {{zqs}} < -z_{0.05} = -{{z1}}$
+  sai:
+  - chon: Chưa bác bỏ $H_0$, vì $z = {{zqs}} < z_{0.05} = {{z1}}$
+    loi: nham-ket-luan
+    vi_sao: 'Phía trái so với $-{{z1}}$: $z$ nhỏ hơn nên thuộc miền bác bỏ.'
+  - chon: Chưa bác bỏ $H_0$, vì $z$ âm không thuộc miền bác bỏ
+    loi: sai-chieu-h1
+    vi_sao: 'Miền bác bỏ của $H_1: p_1 < p_2$ nằm bên âm.'
+  - chon: Bác bỏ $H_0$, kết luận $p_1$ lớn hơn hẳn $p_2$
+    loi: sai-chieu-h1
+    vi_sao: $f_1 < f_2$ nên kết luận $p_1 < p_2$.
+  - chon: Chưa bác bỏ $H_0$, vì $f_1 = {{f1}}$ và $f_2 = {{f2}}$ đều nhỏ
+    loi: khac
+    vi_sao: Độ chênh phải so với sai số chuẩn, không xét tỷ lệ lớn hay nhỏ.
+  giai_thich: |
+    $z = {{zqs}} < -{{z1}}$ nằm trong miền bác bỏ bên trái: bác bỏ $H_0$, chấp nhận $p_1 < p_2$.
+- id: c6-tt-t-cap
+  nhom: thi-thu
+  dang: tinh
+  the: c6-theo-cap
+  muc: '6.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 357
+  tinh: tinh/t_cap_tt.py
+  bien_the:
+  - n: 9
+    xd: 2.4
+    sd: 3.6
+    tqs: 2.0
+    sai_s: 0.6667
+    sai_var: 0.5556
+    sai_n1: 1.8856
+  - n: 16
+    xd: 1.5
+    sd: 2.4
+    tqs: 2.5
+    sai_s: 0.625
+    sai_var: 1.0417
+    sai_n1: 2.4206
+  - n: 25
+    xd: 0.8
+    sd: 2.5
+    tqs: 1.6
+    sai_s: 0.32
+    sai_var: 0.64
+    sai_n1: 1.5677
+  de: 'Kiểm định $H_0: \mu_D = 0$ với $H_1: \mu_D > 0$. Có {{n}} cặp đo trước và sau, hiệu $D$ xem là chuẩn, trung bình hiệu $\bar x_D = {{xd}}$, độ lệch chuẩn đã hiệu chỉnh của hiệu $s_D = {{sd}}$. Thống kê kiểm định $t$ bằng'
+  dap_an: '{{tqs}}'
+  sai:
+  - chon: '{{sai_s}}'
+    loi: s-thay-se
+    vi_sao: Chia cho $s_D$ thay vì $s_D/\sqrt n$.
+  - chon: '{{sai_var}}'
+    loi: nham-tham-so
+    vi_sao: Dùng $s_D^2$ ở chỗ cần $s_D$.
+  - chon: '{{sai_n1}}'
+    loi: sai-bac-tu-do
+    vi_sao: Dùng $\sqrt{n-1}$ thay cho $\sqrt n$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: |
+    $t = \bar x_D/(s_D/\sqrt n) = {{tqs}}$, với $n = {{n}}$ là số cặp.
+- id: c6-tt-nd-ktc-ty
+  nhom: thi-thu
+  dang: nhan-dien
+  the: c6-ktc-hai-ty-le
+  muc: '6.5'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 4, tr. 328-329 (Bảng 5)
+  bien_the:
+  - boi_canh: Ước lượng chênh lệch tỷ lệ lỗi của hai máy.
+  - boi_canh: Ước lượng chênh lệch tỷ lệ hài lòng của khách hai chi nhánh.
+  - boi_canh: Ước lượng chênh lệch tỷ lệ đậu của hai lớp.
+  de: '{{boi_canh}} Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía cho $p_1 - p_2$ được tính theo'
+  dap_an: $z_{\alpha/2}\sqrt{f_1(1-f_1)/n_1 + f_2(1-f_2)/n_2}$
+  sai:
+  - chon: $z_{\alpha/2}\sqrt{\bar f(1-\bar f)/n_1 + \bar f(1-\bar f)/n_2}$
+    loi: khac
+    vi_sao: Tỷ lệ gộp $\bar f$ chỉ dùng khi kiểm định $p_1 = p_2$.
+  - chon: $z_{\alpha}\sqrt{f_1(1-f_1)/n_1 + f_2(1-f_2)/n_2}$
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Khoảng hai phía dùng $z_{\alpha/2}$.
+  - chon: $z_{\alpha/2}\sqrt{f_1(1-f_1) + f_2(1-f_2)}$
+    loi: s-thay-se
+    vi_sao: Quên chia cỡ mẫu.
+  - chon: $z_{\alpha/2}\sqrt{f_1(1-f_1)/n_1 - f_2(1-f_2)/n_2}$
+    loi: khac
+    vi_sao: Hai mẫu độc lập thì phương sai của hiệu là tổng, không phải hiệu.
+  giai_thich: |
+    Khoảng tin cậy không giả sử $p_1 = p_2$ nên giữ riêng $f_1$, $f_2$, cộng hai phương sai rồi lấy căn.

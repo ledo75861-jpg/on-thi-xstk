@@ -1,0 +1,343 @@
+- id: c2-bien-ngau-nhien
+  muc: "2.1"
+  tieu_de: 'Biến ngẫu nhiên: rời rạc và liên tục'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 102, 103) còn gọi là biến số ngẫu nhiên, đại lượng ngẫu nhiên. Chữ hoa $X, Y$ là biến, chữ thường $x, y$ là giá trị cụ thể.'
+  khoi:
+    - md: |
+        **Biến ngẫu nhiên** $X$ là một con số mà mỗi lần làm phép thử sẽ nhận đúng một giá trị, giá trị nào thì phụ thuộc may rủi.
+
+        Làm sao tính toán được với kết quả "may rủi"? Bằng cách gắn cho mỗi kết cục một con số.
+
+        Tung đồng xu cân đối 3 lần, gọi $X$ là số lần ra sấp: $X$ nhận 0, 1, 2 hoặc 3. Việc "$X = 2$" là một **biến cố** (gồm SSN, SNS, NSS), nên có xác suất $3/8$. Còn thời gian chờ từ 0 đến 10 phút nhận mọi số trong đoạn. Hình 2.1 đặt hai loại biến cạnh nhau.
+    - hinh: hinh/hai-loai.svg
+      chu_thich: 'Hình 2.1. Trên: số lần sấp chỉ nhận vài điểm rời nhau; dưới: thời gian chờ lấp đầy cả một đoạn'
+
+- id: c2-bien-phan-loai
+  muc: "2.1"
+  tieu_de: 'Phân loại: biến rời rạc và biến liên tục'
+  loai: tom-tat
+  khoi:
+    - md: |
+        Biến ngẫu nhiên $X$ (con số nhận được sau một phép thử may rủi) chia làm hai loại.
+
+        - **Rời rạc:** các giá trị đếm được, hữu hạn (số chấm xúc xắc) hoặc vô hạn (số vé số mua đến khi trúng: 1, 2, 3, …).
+        - **Liên tục:** các giá trị lấp đầy ít nhất một khoảng trên trục số, không đếm được (chiều cao, lượng mưa, thời gian chờ).
+
+        Cách nhận ra trong đề: đại lượng **đếm** thì rời rạc, đại lượng **đo** thì liên tục.
+
+- id: c2-bang-phan-phoi
+  muc: "2.2"
+  tieu_de: 'Bảng phân phối và hàm khối xác suất'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 106) gọi là hàm xác suất, hàm khối xác suất $f_X(x)$ (probability mass function).'
+  khoi:
+    - md: |
+        **Bảng phân phối xác suất** của biến rời rạc $X$ liệt kê mọi giá trị $x_i$ kèm xác suất $p_i = P(X = x_i)$.
+
+        $X$ có thể ra những gì, và mỗi giá trị hay gặp đến đâu?
+
+        Hộp 7 bi trắng, 3 bi xanh, lấy 3 bi, $X$ là số bi xanh. Ví dụ $P(X = 0) = C_7^3/C_{10}^3 = 7/24$ (cả ba đều trắng):
+
+        | $X$ | 0 | 1 | 2 | 3 |
+        |---|---|---|---|---|
+        | $P$ | 7/24 | 21/40 | 7/40 | 1/120 |
+
+        Hình 2.2 vẽ bảng này thành các cột.
+    - hinh: hinh/bang.svg
+      chu_thich: 'Hình 2.2. Mỗi cột cao bằng $p_i$; tổng chiều cao các cột bằng 1'
+
+- id: c2-bang-hang-so
+  muc: "2.2"
+  tieu_de: 'Điều kiện của bảng và cách tìm hằng số'
+  loai: tom-tat
+  khoi:
+    - md: |
+        Bảng phân phối liệt kê mỗi giá trị $x_i$ của biến rời rạc $X$ kèm xác suất $p_i = P(X = x_i)$.
+
+        Hai điều kiện của mọi bảng: $0 \le p_i \le 1$ và $\sum p_i = 1$ (mỗi lần thử $X$ chắc chắn nhận đúng một giá trị). Viết gọn, $f(x) = p_i$ khi $x = x_i$, và $f(x) = 0$ khi $x$ không phải giá trị nào.
+
+        Đề cho công thức có hằng số chưa biết thì dùng $\sum p_i = 1$. Ví dụ $f(x) = (x + c)/10$ với $x = 1, 2, 3$: $(6 + 3c)/10 = 1$, nên $c = 4/3$ (slide tr. 110).
+
+- id: c2-ham-mat-do
+  muc: "2.2"
+  tieu_de: 'Hàm mật độ của biến liên tục'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 107): hàm mật độ xác suất $f(x)$ (probability density function).'
+  khoi:
+    - md: |
+        **Hàm mật độ** $f(x)$ của biến liên tục $X$ là đường cong không âm mà **diện tích** phía dưới nó, trên một đoạn, bằng xác suất $X$ rơi vào đoạn đó.
+
+        Giá trị không đếm được thì "xác suất nằm trong khoảng nào đó" tính ra sao?
+
+        $$P(a \le X \le b) = \int_a^b f(x)\,dx$$
+
+        Ví dụ $f(x) = x/8$ khi $0 \le x \le 4$, ngoài ra bằng 0. Xác suất $P(1 < X < 3) = \int_1^3 x/8\,dx = (9 - 1)/16 = 0.5$, là vùng tô vàng ở Hình 2.3.
+    - hinh: hinh/mat-do.svg
+      chu_thich: 'Hình 2.3. Diện tích vùng vàng là $P(1 < X < 3) = 0.5$; diện tích cả tam giác bằng 1'
+
+- id: c2-mat-do-hang-so
+  muc: "2.2"
+  tieu_de: 'Điều kiện của hàm mật độ và tìm hằng số'
+  loai: tom-tat
+  khoi:
+    - md: |
+        Hàm mật độ $f(x)$ của biến liên tục $X$ cho xác suất bằng diện tích phía dưới đường cong.
+
+        Muốn $f$ là hàm mật độ cần đủ hai điều: $f(x) \ge 0$ mọi $x$ và $\int_{-\infty}^{+\infty} f(x)\,dx = 1$.
+
+        Đề cho hằng số $k$: lập tích phân toàn miền rồi cho bằng 1. Ví dụ $f(x) = kx$ trên $[0; 4]$: $k \cdot 4^2/2 = 1$, nên $k = 1/8$.
+
+- id: c2-bay-mat-do
+  muc: "2.2"
+  tieu_de: 'Mật độ không phải xác suất'
+  loai: bay
+  khoi:
+    - md: |
+        $X$ chọn ngẫu nhiên đều trên $[0;\ 0.5]$ có $f(x) = 2$ trên đoạn đó, vì diện tích $0.5 \times 2$ phải bằng 1.
+    - bay: Đọc $f(x_0)$ như $P(X = x_0)$
+      md: |
+        $f(0.2) = 2$ lớn hơn 1, nên không thể là xác suất. $f(x_0)$ chỉ cho biết xác suất **dày** đến đâu quanh $x_0$; muốn ra xác suất phải nhân với một bề rộng, tức lấy diện tích.
+
+        Bề rộng của một điểm bằng 0, nên $P(X = x_0) = 0$ với biến liên tục. Vì vậy $P(a < X < b)$, $P(a \le X \le b)$, $P(a \le X < b)$ và $P(a < X \le b)$ bằng nhau (slide tr. 107).
+
+- id: c2-ham-phan-phoi
+  muc: "2.2"
+  tieu_de: 'Hàm phân phối $F(x)$'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 108) còn gọi là hàm phân bố tích lũy (cumulative distribution function).'
+  khoi:
+    - md: |
+        **Hàm phân phối** $F(x) = P(X \le x)$ là xác suất $X$ không vượt quá $x$, tức xác suất dồn lại từ bên trái đến tận $x$.
+
+        Muốn hỏi "không quá $x$" cho mọi $x$ bằng một hàm duy nhất thì dùng gì?
+
+        Với $X$ là số bi xanh ở bảng $7/24,\ 21/40,\ 7/40,\ 1/120$: $F(-1) = 0$, $F(1) = 7/24 + 21/40$, và $F(2.3) = F(2) = 119/120$. Biến rời rạc cho đồ thị bậc thang; biến liên tục có $f(x) = x/8$ cho $F(x) = x^2/16$ trên $[0; 4]$, một đường cong liền. Hình 2.4 đặt hai dạng cạnh nhau.
+    - hinh: hinh/phan-phoi.svg
+      chu_thich: 'Hình 2.4. Trái: bậc thang của biến rời rạc (chấm đặc là giá trị tại điểm nhảy). Phải: đường liền của biến liên tục'
+    - md: |
+        - Luôn có $0 \le F \le 1$, $F$ không giảm, $F(-\infty) = 0$, $F(+\infty) = 1$.
+        - $P(a < X \le b) = F(b) - F(a)$.
+        - Rời rạc: $F(x) = \sum_{x_i \le x} p_i$; bước nhảy tại $x_i$ chính là $p_i$.
+        - Liên tục: $F(x) = \int_{-\infty}^x f(t)\,dt$ và ngược lại $f(x) = F'(x)$; $F$ liền nên dùng được điều kiện liên tục để tìm hằng số.
+
+- id: c2-bay-dau-bang
+  muc: "2.2"
+  tieu_de: 'Biến rời rạc: dấu bằng làm đổi kết quả'
+  loai: bay
+  khoi:
+    - md: |
+        $X$ nhận 1, 2, 3 với xác suất 0.2; 0.5; 0.3. Khi đó $F(1) = 0.2$, $F(3) = 1$.
+    - bay: Dùng $F(b) - F(a)$ cho mọi kiểu khoảng
+      md: |
+        $F(3) - F(1) = 0.8$ là $P(1 < X \le 3)$: điểm 3 được tính, điểm 1 bị trừ.
+
+        - $P(1 \le X \le 3) = 1$, phải cộng lại điểm 1.
+        - $P(1 < X < 3) = 0.5$, phải bỏ điểm 3.
+
+        Lý do: biến rời rạc có xác suất thật tại từng điểm. Cách chắc nhất là liệt kê các giá trị thỏa điều kiện rồi cộng $p_i$. Biến liên tục thì không lo vì mỗi điểm có xác suất 0.
+
+- id: c2-ky-vong
+  muc: "2.3"
+  tieu_de: 'Kỳ vọng $E(X)$'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 126) còn gọi là vọng số (Expectation, Mean).'
+  khoi:
+    - md: |
+        **Kỳ vọng** $E(X)$ là giá trị trung bình của $X$, mỗi giá trị được cân theo xác suất của nó.
+
+        Chơi nhiều lần thì trung bình mỗi lần được bao nhiêu?
+
+        $$E(X) = \sum_i x_i p_i \qquad\text{hoặc}\qquad E(X) = \int_{-\infty}^{+\infty} x\,f(x)\,dx$$
+
+        Số bi xanh: $E(X) = 0 \cdot \frac{7}{24} + 1 \cdot \frac{21}{40} + 2 \cdot \frac{7}{40} + 3 \cdot \frac{1}{120} = 0.9$. Không lần lấy nào ra 0.9 bi, đó là trung bình của rất nhiều lần. Trên Hình 2.5, 0.9 là chỗ đặt nêm để thanh cân bằng.
+    - hinh: hinh/ky-vong.svg
+      chu_thich: 'Hình 2.5. Coi $p_i$ là khối lượng đặt tại $x_i$; điểm thăng bằng là $E(X) = 0.9$'
+
+- id: c2-ky-vong-tinh-chat
+  muc: "2.3"
+  tieu_de: 'Tính chất của kỳ vọng'
+  loai: tom-tat
+  khoi:
+    - md: |
+        Kỳ vọng $E(X)$ là trung bình của $X$, mỗi giá trị cân theo xác suất.
+
+        Với $a$, $b$, $c$ là hằng số: $E(c) = c$, $E(aX + b) = aE(X) + b$, $E(X + Y) = E(X) + E(Y)$; nếu $X$, $Y$ độc lập thì $E(XY) = E(X)E(Y)$ (slide tr. 127).
+
+        Với biến liên tục $f(x) = x/8$ trên $[0; 4]$: $E(X) = \int_0^4 x^2/8\,dx = 8/3$, lớn hơn điểm giữa 2 vì mật độ dày ở phía phải.
+
+- id: c2-phuong-sai
+  muc: "2.3"
+  tieu_de: 'Phương sai và độ lệch chuẩn'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 130) viết $V(X)$ hoặc $D(X)$; độ lệch chuẩn là $\sigma_X$.'
+  khoi:
+    - md: |
+        **Phương sai** $V(X)$ là trung bình của bình phương độ lệch so với kỳ vọng: $V(X) = E\big[(X - E(X))^2\big]$.
+
+        Hai thứ có cùng trung bình thì cái nào "ổn định" hơn?
+
+        Slide (tr. 129) có $X_1$ nhận 3, 4, 6, 7, 9, 10 và $X_2$ nhận 2, 3, 5, 8, 9, 10, cùng $E = 6.2$ nhưng $V(X_1) = 4.36$, $V(X_2) = 11.16$: giá trị của $X_2$ văng xa trung bình hơn. Hình 2.6 đặt hai phân phối cạnh nhau.
+    - hinh: hinh/phuong-sai.svg
+      chu_thich: 'Hình 2.6. $X_1$ (vàng) tụm gần 6.2, $X_2$ (xanh) dạt ra hai đầu'
+
+- id: c2-do-lech-chuan
+  muc: "2.3"
+  tieu_de: 'Công thức tính phương sai và độ lệch chuẩn'
+  loai: vi-du
+  khoi:
+    - md: |
+        Phương sai $V(X) = E\big[(X - E(X))^2\big]$ đo độ phân tán quanh kỳ vọng $E(X)$. Ví dụ: số bi xanh $X$ khi lấy 3 bi từ hộp 7 trắng, 3 xanh có $E(X) = 0.9$.
+
+        Bình phương để độ lệch âm và dương không triệt tiêu nhau. Công thức tính nhanh:
+        $$V(X) = E(X^2) - [E(X)]^2$$
+        trong đó $E(X^2) = \sum x_i^2 p_i$ (hoặc $\int x^2 f(x)\,dx$). Số bi xanh: $E(X^2) = 1.3$, nên $V(X) = 1.3 - 0.81 = 0.49$.
+
+        **Độ lệch chuẩn** $\sigma_X = \sqrt{V(X)} = 0.7$ (bi). Lấy căn vì phương sai mang đơn vị bình phương, căn đưa về đúng đơn vị của $X$.
+
+- id: c2-bay-bien-doi
+  muc: "2.3"
+  tieu_de: 'Phương sai không tuyến tính'
+  loai: bay
+  khoi:
+    - md: |
+        Cho $E(X) = 10$, $V(X) = 4$, đặt $Y = 3X + 5$. Khi đó $E(Y) = 3 \cdot 10 + 5 = 35$.
+    - bay: 'Tính $V(Y)$ giống $E(Y)$'
+      md: |
+        Sai: $V(Y) = 3 \cdot 4 + 5 = 17$. Đúng: $V(Y) = 3^2 \cdot 4 = 36$, $\sigma_Y = 6 = 3\sigma_X$.
+
+        Lý do: cộng 5 dịch mọi giá trị và cả kỳ vọng cùng một đoạn, nên độ lệch không đổi ($V(c) = 0$). Nhân 3 làm mọi độ lệch gấp 3, bình phương lên gấp 9. Nhân $-3$ cũng cho $9V(X)$, phương sai không bao giờ âm.
+
+- id: c2-mot-trung-vi
+  muc: "2.3"
+  tieu_de: 'Mốt và trung vị'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 133): $\mathrm{mod}(X)$; trung vị $\mathrm{Med}(X)$, $\mathrm{Md}(X)$.'
+  khoi:
+    - md: |
+        **Mốt** là giá trị hay gặp nhất (xác suất hoặc mật độ lớn nhất). **Trung vị** $m_d$ là mốc chia đôi xác suất: $P(X \le m_d) \ge 0.5$ và $P(X \ge m_d) \ge 0.5$.
+
+        Giá trị nào "điển hình" khi trung bình bị vài số rất lớn kéo lệch?
+
+        $X$ nhận 1 đến 5 với xác suất 0.1; 0.35; 0.15; 0.2; 0.2. Mốt là 2. Cộng dồn: 0.1; 0.45; 0.6, lần đầu đạt 0.5 tại $x = 3$, nên $m_d = 3$. Hình 2.7 đánh dấu cả hai.
+    - hinh: hinh/trung-vi.svg
+      chu_thich: 'Hình 2.7. Cột vàng là mốt 2; đường cộng dồn vượt 0.5 tại trung vị 3'
+    - md: |
+        Biến liên tục: trung vị giải $F(m_d) = 0.5$, mốt là điểm cực đại của $f$. Với $f(x) = x/8$ trên $[0; 4]$: mốt là 4; $m_d^2/16 = 0.5$ cho $m_d = \sqrt 8 \approx 2.828$; còn $E(X) = 8/3 \approx 2.667$. Ba số trả lời ba câu khác nhau.
+
+        Nếu cộng dồn đúng bằng 0.5 tại một giá trị rời rạc thì cả một đoạn thỏa định nghĩa.
+
+- id: c2-ham-bnn
+  muc: "2.4"
+  tieu_de: 'Hàm của biến ngẫu nhiên $Y = g(X)$'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 144) viết $Y = f(X)$ hoặc $\varphi(X)$; thẻ dùng $g$ để khỏi lẫn với mật độ $f$.'
+  khoi:
+    - md: |
+        **Hàm của biến ngẫu nhiên** $Y = g(X)$ là biến mới: mỗi lần $X$ nhận $x$ thì $Y$ nhận $g(x)$.
+
+        Biết phân phối của khối lượng bưu kiện, phí gửi phân phối thế nào?
+
+        Rời rạc: $X$ nhận $-1, 0, 1, 2$ với xác suất 0.2; 0.3; 0.3; 0.2, đặt $Y = X^2$. $x = 2$ cho $y = 4$; hai giá trị $\pm 1$ cùng đổ về $y = 1$ nên cộng: $P(Y = 1) = 0.2 + 0.3 = 0.5$ (Hình 2.8).
+    - hinh: hinh/ham.svg
+      chu_thich: 'Hình 2.8. Mũi tên từ giá trị $x$ sang $y = x^2$; các mũi tên cùng đích thì cộng xác suất'
+
+- id: c2-ham-bnn-lien-tuc
+  muc: "2.4"
+  tieu_de: 'Hàm của biến liên tục'
+  loai: vi-du
+  khoi:
+    - md: |
+        Cho $Y = g(X)$ với $X$ liên tục. Hàm phân phối của $Y$ là $F_Y(y) = P(Y \le y)$, còn mật độ $f_Y$ là đạo hàm của nó.
+
+        Liên tục: đi qua hàm phân phối. $X$ có $f(x) = 1/2$ trên $[0; 2]$, $Y = X^2$: với $0 \le y \le 4$,
+        $$F_Y(y) = P(X^2 \le y) = P(X \le \sqrt y) = \frac{\sqrt y}{2}$$
+        rồi lấy đạo hàm: $f_Y(y) = F_Y'(y) = \dfrac{1}{4\sqrt y}$.
+
+        Chỉ cần kỳ vọng thì khỏi tìm phân phối của $Y$: $E(Y) = \sum g(x_i)p_i$ hoặc $\int g(x)f(x)\,dx$ (slide tr. 127). Ở đây $E(X^2) = \int_0^2 x^2/2\,dx = 4/3$.
+
+- id: c2-bang-dong-thoi
+  muc: "2.5"
+  tieu_de: 'Bảng đồng thời và phân phối lề'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 150, 151): $p_{ij} = P(X = x_i, Y = y_j)$; lề $p_i$ của $X$, $q_j$ của $Y$.'
+  khoi:
+    - md: |
+        **Bảng phân phối đồng thời** của $(X, Y)$ cho xác suất $p_{ij}$ của từng cặp giá trị; **phân phối lề** là phân phối riêng của một biến, được bằng cách cộng theo hàng hoặc cột.
+
+        Hai đại lượng đo trên cùng một phép thử đi cùng nhau thế nào?
+
+        $X$ là số lần đi trễ (0, 1), $Y$ là số lần đi sớm (0, 1, 2) trong một đợt:
+
+        | $X$ \ $Y$ | 0 | 1 | 2 | $P(X)$ |
+        |---|---|---|---|---|
+        | 0 | 0.1 | 0.2 | 0.1 | 0.4 |
+        | 1 | 0.2 | 0.3 | 0.1 | 0.6 |
+        | $P(Y)$ | 0.3 | 0.5 | 0.2 | 1 |
+
+        Hàng tổng và cột tổng nằm ở "lề" bảng, nên gọi là phân phối lề (Hình 2.9).
+    - hinh: hinh/dong-thoi.svg
+      chu_thich: 'Hình 2.9. Cộng cột vàng được $P(Y = 1) = 0.5$; cộng hàng xanh được $P(X = 0) = 0.4$'
+
+- id: c2-dong-thoi-tong
+  muc: "2.5"
+  tieu_de: 'Tổng cả bảng và hàm phân phối đồng thời'
+  loai: tom-tat
+  khoi:
+    - md: |
+        Bảng đồng thời ghi $p_{ij} = P(X = x_i, Y = y_j)$; ví dụ có hàng $X = 0$ là 0.1; 0.2; 0.1 với $Y = 0, 1, 2$.
+
+        Mọi $p_{ij} \ge 0$ và tổng cả bảng bằng 1; đề khuyết ô thì dùng điều này (và $E(Y)$ nếu khuyết hai ô).
+
+        Hàm phân phối đồng thời $F(x, y) = P(X \le x, Y \le y)$ cộng mọi ô có $x_i \le x$ và $y_j \le y$: $F(0, 1) = 0.1 + 0.2 = 0.3$ (slide tr. 153).
+
+- id: c2-co-dieu-kien
+  muc: "2.5"
+  tieu_de: 'Phân phối có điều kiện và độc lập'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 152): bảng $P^{X/Y = y_j}$ gồm các số $p_{ij}/q_j$.'
+  khoi:
+    - md: |
+        **Phân phối có điều kiện** của $X$ khi biết $Y = y_j$ là cột $y_j$ chia cho tổng cột: $P(X = x_i \mid Y = y_j) = p_{ij}/q_j$.
+
+        Biết $Y$ rồi thì phân phối của $X$ có đổi không?
+
+        Bảng có cột $Y = 1$ là 0.2 và 0.3, tổng 0.5. Chia cho 0.5 (để tổng lại bằng 1) được $0.4$ cho $X = 0$ và $0.6$ cho $X = 1$ (Hình 2.10). Kỳ vọng có điều kiện $E(X \mid Y = 1) = 0 \cdot 0.4 + 1 \cdot 0.6 = 0.6$.
+    - hinh: hinh/co-dieu-kien.svg
+      chu_thich: 'Hình 2.10. Cắt riêng cột $Y = 1$ rồi phóng cho tổng bằng 1'
+    - md: |
+        $X$, $Y$ **độc lập** khi $p_{ij} = p_i q_j$ ở **mọi** ô, tức biết $Y$ không đổi phân phối của $X$. Một ô lệch là đủ kết luận phụ thuộc: ở đây $p_{00} = 0.1$ còn $0.4 \times 0.3 = 0.12$, nên phụ thuộc, dù cột $Y = 1$ cho $0.4$ và $0.6$ trùng với lề của $X$.
+
+        Muốn kết luận độc lập thì phải kiểm đủ các ô.
+
+- id: c2-cov-tuong-quan
+  muc: "2.6"
+  tieu_de: 'Hiệp phương sai và hệ số tương quan'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 154) ghi hiệp phương sai (covarian, mômen tương quan) là phần tham khảo; hệ số tương quan $R_{XY}$.'
+  khoi:
+    - md: |
+        **Hiệp phương sai** $\mathrm{cov}(X,Y) = E(XY) - E(X)E(Y)$ cho biết hai biến có xu hướng cùng tăng (dương) hay ngược chiều (âm); **hệ số tương quan** $R_{XY} = \dfrac{\mathrm{cov}(X,Y)}{\sigma_X \sigma_Y}$ đưa nó về thang từ $-1$ đến 1.
+
+        Đi trễ nhiều thì đi sớm ít đi không?
+
+        Bảng ví dụ: $E(X) = 0.6$, $E(Y) = 0.9$, $E(XY) = \sum x_i y_j p_{ij} = 0.3 + 2 \cdot 0.1 = 0.5$, nên $\mathrm{cov} = 0.5 - 0.54 = -0.04$. Với $V(X) = 0.24$, $V(Y) = 0.49$ được $R = -0.04/\sqrt{0.24 \cdot 0.49} \approx -0.1166$: ngược chiều, rất yếu. Hình 2.11 cho ba kiểu quan hệ.
+    - hinh: hinh/tuong-quan.svg
+      chu_thich: 'Hình 2.11. Ba kiểu: $R$ gần $1$, gần $-1$ và bằng 0'
+    - md: |
+        Chia cho $\sigma_X \sigma_Y$ để bỏ đơn vị: đổi mét sang centimét làm cov lớn lên 100 lần, $R$ thì không đổi.
+
+        Với tổng: $E(aX + bY) = aE(X) + bE(Y)$; nếu độc lập thì $V(aX \pm bY) = a^2V(X) + b^2V(Y)$. Không độc lập thì thêm $\pm 2ab\,\mathrm{cov}(X,Y)$. **Lưu ý:** slide tr. 156 ghi "$\pm ab\,\mathrm{cov}$", thiếu thừa số 2 (mục này slide ghi là tham khảo).
+
+- id: c2-bay-khong-tuong-quan
+  muc: "2.6"
+  tieu_de: '$\mathrm{cov} = 0$ chưa chắc độc lập'
+  loai: bay
+  khoi:
+    - md: |
+        $X$ nhận $-1, 0, 1$ mỗi giá trị xác suất $1/3$, đặt $Y = X^2$. Khi đó $E(X) = 0$ và $E(XY) = E(X^3) = 0$, nên $\mathrm{cov}(X,Y) = 0$.
+    - bay: 'Thấy $\mathrm{cov} = 0$ rồi kết luận độc lập'
+      md: |
+        Biết $X$ là biết luôn $Y$: $P(X = 0, Y = 0) = 1/3$ còn $P(X = 0)P(Y = 0) = 1/9$, nên phụ thuộc hoàn toàn.
+
+        Lý do: cov chỉ đo xu hướng theo **đường thẳng**; quan hệ hình chữ U có nửa tăng, nửa giảm triệt tiêu nhau. Chiều đúng là: độc lập thì $\mathrm{cov} = 0$; $\mathrm{cov} \ne 0$ thì phụ thuộc (slide tr. 154).

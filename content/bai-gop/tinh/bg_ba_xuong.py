@@ -16,6 +16,7 @@ def tinh(bt):
     mu0, p0 = bt['mu0'], bt['p0']
     d = xbB - mu0
     tq = d / (sB / sqrt(nB))
+    bac_bo = tq < -t(0.05, nB - 1)
     return {
         'fA': lam_tron(xA / nA),
         'fB': lam_tron(xB / nB),
@@ -35,4 +36,9 @@ def tinh(bt):
         'zc': z(0.05),
         'mtc': -t(0.05, nB - 1),
         'mzc': -z(0.05),
+        'mtc2': -t(0.025, nB - 1),                                    # lỗi alpha-2-mot-phia
+        'kq': 'bác bỏ' if bac_bo else 'chưa bác bỏ',
+        'kq_sai': 'chưa bác bỏ' if bac_bo else 'bác bỏ',
+        'dau': '<' if bac_bo else '>',
+        'h_dung': '$H_1$' if bac_bo else '$H_0$',                     # phương án "chứng minh được ... đúng"
     }

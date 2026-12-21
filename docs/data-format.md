@@ -106,6 +106,7 @@ Mã câu con là `<mã bài>-1`, `-2`, … (trang tự đặt).
 - `npm run build` tạo `dist/`; `npm run dev` build rồi mở trang thử ở http://127.0.0.1:8080/.
 - Đề thi thử (`config/site.yaml > thi_thu`): 22 câu, 70 phút, chấm +1 / −0.25 / 0, quy về thang 10, âm tính 0,
   làm tròn mức 0.5. Mỗi phần lấy `so_nhom` bài gộp để riêng của khối và câu lẻ để riêng của các chương trong phần.
+  Hai phần cùng khối (một mẫu, hai mẫu): bài gộp chỉ vào phần có `chuong` chứa đủ mọi nhãn chương của bài.
   Các đề không trùng câu; số đề tối đa `so_de_toi_da`.
 - Bảng tra: sửa `config/bang-tra.yaml` rồi `npm run bang-tra` (cần scipy); CI so lại với `doi_chieu`.
 - Giải độc lập: `npm run giai-doc-lap -- xuat --chuong c5 > de.md` (đưa agent phụ file này và bảng tra),

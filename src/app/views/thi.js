@@ -91,7 +91,7 @@ export async function lamThi(main, { index }, so) {
   for (const m of bl.muc) {
     if (m.phan !== phanTruoc) {
       const p = de.phan[m.phan];
-      khoiHien.push(h('div.muc-thi', h('h2', { style: { margin: 0 } }, p.ten), h('span.phu', `${tt.phan.find((x) => x.khoi === p.khoi)?.so_cau ?? ''} câu`)));
+      khoiHien.push(h('div.muc-thi', h('h2', { style: { margin: 0 } }, p.ten), h('span.phu', `${tt.phan.find((x) => x.khoi === p.khoi && x.ten === p.ten)?.so_cau ?? ''} câu`)));
       phanTruoc = m.phan;
     }
     if (m.cau) {

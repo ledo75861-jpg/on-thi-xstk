@@ -83,7 +83,7 @@ writeFileSync(join(DIST, 'data', 'bai-gop.json'), JSON.stringify({ bai: gopLuyen
 
 const tt = cauHinh.thi_thu;
 const kho = { cau: khoCau, nhom: {} };
-for (const g of gopRieng) (kho.nhom[g.khoi] ??= []).push({ id: g.id, so_cau: g.cau.length });
+for (const g of gopRieng) (kho.nhom[g.khoi] ??= []).push({ id: g.id, so_cau: g.cau.length, chuong: g.chuong });
 const ghep = ghepDe(kho, tt);
 console.log(`Thi thử: ${ghep.de.length} đề.${ghep.gioiHan.length ? ' Phần giới hạn số đề: ' + ghep.gioiHan.join('; ') + '.' : ''}`);
 const dungCau = new Set(ghep.de.flatMap((d) => d.phan.flatMap((p) => p.muc.map((m) => m.cau).filter(Boolean))));
@@ -105,7 +105,7 @@ writeFileSync(
     mon: cauHinh.mon,
     chuong: index,
     bai_gop: demGop,
-    ten_khoi: Object.fromEntries((tt.phan ?? []).map((p) => [p.khoi, p.ten])),
+    ten_khoi: Object.fromEntries((tt.phan ?? []).map((p) => [p.khoi, p.ten_khoi ?? p.ten])),
     so_de_thi: ghep.de.length,
     luyen_tap: cauHinh.luyen_tap,
     bao_loi: cauHinh.bao_loi,

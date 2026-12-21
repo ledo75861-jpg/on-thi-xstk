@@ -1,0 +1,16 @@
+# Cấu hình thử cho test: một đề 4 câu (1 bài gộp 3 câu + 1 câu lẻ).
+mon: { ma: MT2013, ten: Xác suất và Thống kê, truong: ĐH Bách Khoa TP.HCM }
+bao_loi: { form_url: "", truong_ma_cau: "", github_repo: ledo75861-jpg/on-thi-xstk }
+file_cong_thuc: ""
+luyen_tap: { so_cau_moi_luot: 10, dung_lien_tiep_de_thuoc: 2, sai_so_dien: 0.01 }
+thi_thu:
+  so_cau: 4
+  thoi_gian_phut: 10
+  cham: { dung: 1, sai: -0.25, bo_trong: 0 }
+  thang_diem: 10
+  lam_tron_diem: 0.5
+  so_de_toi_da: 1
+  so_de_toi_thieu: 1
+  ghi_chu: Cấu hình thử.
+  phan:
+    - { khoi: kiem-dinh, ten: Ước lượng và kiểm định, chuong: [c5], so_cau: 4, so_nhom: 1 }

@@ -1,0 +1,61 @@
+# Bảng tra chuẩn, Student, Fisher α = 5% (đề thi cho bảng chuẩn (1a), (1b), Student, Fisher α = 5%; không có χ²).
+# tools/bang-tra/tao.py sinh bang-tra/bang-tra.json từ file này (cần scipy). Trang, script tính số
+# (tools/tinh/bang.py) và lời giải đều dùng số trong bang-tra.json.
+#
+# Student và Fisher: theo file "Phân vị Student và Fisher 0.05" người dùng gửi 21/12/2026 (Table V, VI của
+# Montgomery & Runger: t 3 chữ số thập phân, số từ 100 trở lên 2 chữ số; F 2 chữ số, từ 100 trở lên 1 chữ số).
+# Bảng chuẩn (1a), (1b): CHƯA có bản gốc; tạm dùng Φ(x) 4 chữ số.
+da_doi_chieu: false   # true khi cả bảng chuẩn đã đối chiếu
+nguon: "Phân vị Student và Fisher 0.05 (Table V, VI, Montgomery & Runger); bảng chuẩn chưa đối chiếu"
+
+# Quy ước làm tròn khi tính (người dùng 21/12/2026 và quy định thi):
+#  - phân vị t, F tra bảng làm tròn 2 chữ số thập phân theo quy tắc thông thường rồi mới tính (3.566 -> 3.57,
+#    1.644 -> 1.64, 1.645 -> 1.65);
+#  - bài toán ngược của phân phối chuẩn: lấy giá trị chính xác, xét chữ số thập phân thứ 3 rồi làm tròn 2 chữ số
+#    (quy định thi 5.1: Φ⁻¹(0.95) = 1.6449 -> 1.64). tao.py tự tính z.phan_vi theo cách này.
+lam_tron_phan_vi: 2
+
+z:
+  ten: Hàm phân phối chuẩn tắc
+  # cdf: Φ(x) = P(Z ≤ x), x từ 0. laplace: Φ₀(x) = P(0 ≤ Z ≤ x).
+  ham: cdf
+  x_tu: 0
+  x_den: 3.99
+  buoc: 0.01
+  chu_so: 4
+  # Các mức α cần phân vị z_α (P(Z > z_α) = α); giá trị do tao.py tính (giá trị chính xác làm tròn 2 chữ số).
+  phan_vi_alpha: [0.1, 0.05, 0.025, 0.02, 0.01, 0.005]
+
+t:
+  ten: Phân vị Student t_α(ν) với P(T > t_α(ν)) = α
+  alpha: [0.4, 0.25, 0.1, 0.05, 0.025, 0.01, 0.005, 0.0025, 0.001, 0.0005]
+  # inf: dòng ∞
+  bac_tu_do: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 60, 120, inf]
+  chu_so: 3
+  chu_so_tu_100: 2
+
+
+F:
+  ten: Phân vị Fisher f_α(ν₁, ν₂) với P(F > f_α(ν₁, ν₂)) = α
+  alpha: [0.05]   # đề thi chỉ cho bảng Fisher α = 5%
+  # ν₁: bậc tự do tử số (cột), ν₂: bậc tự do mẫu số (hàng)
+  n1: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 24, 30, 40, 60, 120, inf]
+  n2: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 60, 120, inf]
+  chu_so: 2
+  chu_so_tu_100: 1
+
+# Giá trị chép từ bảng người dùng gửi để đối chiếu (kiem-tra báo lỗi khi bảng sinh ra khác).
+doi_chieu:
+  - { bang: t, alpha: 0.4, n: 1, gia_tri: "0.325", nguon: "Table V, tr. 745" }
+  - { bang: t, alpha: 0.0005, n: 1, gia_tri: "636.62", nguon: "Table V, tr. 745" }
+  - { bang: t, alpha: 0.025, n: 10, gia_tri: "2.228", nguon: "Table V, tr. 745" }
+  - { bang: t, alpha: 0.05, n: 15, gia_tri: "1.753", nguon: "Table V, tr. 745" }
+  - { bang: t, alpha: 0.005, n: 29, gia_tri: "2.756", nguon: "Table V, tr. 745" }
+  - { bang: t, alpha: 0.025, n: inf, gia_tri: "1.960", nguon: "Table V, tr. 745" }
+  - { bang: t, alpha: 0.001, n: 120, gia_tri: "3.160", nguon: "Table V, tr. 745" }
+  - { bang: F, alpha: 0.05, n1: 1, n2: 1, gia_tri: "161.4", nguon: "Table VI, tr. 748" }
+  - { bang: F, alpha: 0.05, n1: inf, n2: 1, gia_tri: "254.3", nguon: "Table VI, tr. 748" }
+  - { bang: F, alpha: 0.05, n1: 1, n2: inf, gia_tri: "3.84", nguon: "Table VI, tr. 748" }
+  - { bang: F, alpha: 0.05, n1: 3, n2: 20, gia_tri: "3.10", nguon: "Table VI, tr. 748" }
+  - { bang: F, alpha: 0.05, n1: 2, n2: 2, gia_tri: "19.00", nguon: "Table VI, tr. 748" }
+  - { bang: F, alpha: 0.05, n1: inf, n2: inf, gia_tri: "1.00", nguon: "Table VI, tr. 748" }

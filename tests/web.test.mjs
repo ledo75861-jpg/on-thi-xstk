@@ -1,0 +1,110 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { ghepDe } from '../tools/lib/ghep-de.mjs';
+import { chonLuot } from '../src/app/chon-luot.js';
+import { thuTuPhuongAn, chiaChuCai, xepLuot, tinhDiem, thuTuDatDapAn } from '../src/core/luot-thi.js';
+import { khopSo, docSo } from '../src/core/so-sanh.js';
+import { tachToan } from '../src/core/toan.js';
+
+const tt = {
+  so_de_toi_da: 3,
+  phan: [
+    { khoi: 'xac-suat', ten: 'XS', chuong: ['c1', 'c2'], so_cau: 5, so_nhom: 1 },
+    { khoi: 'anova', ten: 'AN', chuong: ['c7'], so_cau: 3, so_nhom: 1 },
+  ],
+};
+const kho = {
+  cau: { c1: Array.from({ length: 6 }, (_, i) => ({ id: `c1-${i}` })), c2: Array.from({ length: 6 }, (_, i) => ({ id: `c2-${i}` })), c7: [] },
+  nhom: { 'xac-suat': Array.from({ length: 3 }, (_, i) => ({ id: `bg-xs-${i}`, so_cau: 3 })), anova: Array.from({ length: 3 }, (_, i) => ({ id: `bg-an-${i}`, so_cau: 3 })) },
+};
+
+test('ghepDe: đủ câu mỗi phần, không trùng, rải đều chương, cố định', () => {
+  const { de } = ghepDe(kho, tt);
+  assert.equal(de.length, 3);
+  const tat = de.flatMap((d) => d.phan.flatMap((p) => p.muc.map((m) => m.cau ?? m.nhom)));
+  assert.equal(new Set(tat).size, tat.length);
+  for (const d of de) {
+    const xs = d.phan[0].muc;
+    assert.equal(xs.filter((m) => m.nhom).length, 1);
+    assert.equal(xs.filter((m) => m.cau).length, 2);
+    assert.equal(xs.filter((m) => m.cau?.startsWith('c1')).length, 1);
+    assert.equal(d.phan[1].muc.length, 1);
+  }
+  assert.deepEqual(ghepDe(kho, tt), ghepDe(kho, tt));
+});
+
+test('ghepDe: thiếu thì bớt đề và nói rõ thiếu ở đâu', () => {
+  const r = ghepDe({ ...kho, nhom: { ...kho.nhom, anova: kho.nhom.anova.slice(0, 1) } }, tt);
+  assert.equal(r.de.length, 1);
+  assert.ok(r.gioiHan[0].includes('AN'));
+});
+
+test('thuTuPhuongAn: "Các câu kia sai" luôn ở cuối', () => {
+  const pa = [{ chon: 'a' }, { chon: 'b' }, { chon: 'c' }, { chon: 'd' }, { chon: 'Các câu kia sai', cuoi: true }];
+  for (let i = 0; i < 30; i++) assert.equal(thuTuPhuongAn(pa).at(-1), 4);
+  for (let v = 0; v < 4; v++) {
+    const pa2 = pa.map((p, i) => ({ ...p, dung: i === 2 }));
+    assert.equal(pa2[thuTuDatDapAn(pa2, v)[v]].dung, true);
+  }
+});
+
+test('chiaChuCai: 22 câu thì mỗi chữ cái A–E làm đáp án 4 hoặc 5 lần', () => {
+  const pa = (cuoi) => [{ dung: true }, {}, {}, {}, cuoi ? { cuoi: true } : {}];
+  const cau = Array.from({ length: 22 }, (_, i) => ({ id: 'q' + i, pa: pa(i % 4 === 0) }));
+  const kq = chiaChuCai(cau);
+  const dem = [0, 0, 0, 0, 0];
+  for (const v of Object.values(kq)) dem[v]++;
+  assert.ok(Math.max(...dem) - Math.min(...dem) <= 1, dem.join(','));
+  for (const c of cau) if (c.pa[4].cuoi) assert.notEqual(kq[c.id], 4);
+});
+
+test('xepLuot: giữ thứ tự phần, câu bài gộp liền nhau, đáp án chia đều', () => {
+  const pa = [{ chon: 'đ', dung: true }, { chon: 'a' }, { chon: 'b' }, { chon: 'c' }, { chon: 'd' }];
+  const cau = (id) => ({ id, bt: [{ pa }, { pa }] });
+  const nhom = (id) => ({ id, so_lieu: ['x', 'y'], cau: [cau(id + '-1'), cau(id + '-2'), cau(id + '-3')] });
+  const de = ghepDe(kho, tt).de[0];
+  const x = xepLuot(de, cau, nhom);
+  assert.deepEqual([...new Set(x.muc.map((m) => m.phan))], [0, 1]);
+  const vt = Object.values(x.dauVet.dung);
+  assert.equal(vt.length, 8);
+  const dem = [0, 0, 0, 0, 0];
+  vt.forEach((v) => dem[v]++);
+  assert.ok(Math.max(...dem) - Math.min(...dem) <= 1);
+  const y = xepLuot(de, cau, nhom, x.dauVet);
+  for (const id of Object.keys(x.bt)) assert.notEqual(y.bt[id], x.bt[id]);
+});
+
+test('tinhDiem: sai trừ 25%, âm tính 0, làm tròn mức 0.5', () => {
+  assert.equal(tinhDiem({ dung: 22, sai: 0, tong: 22 }, { dung: 1, sai: -0.25 }).diem_tron, 10);
+  assert.equal(tinhDiem({ dung: 0, sai: 10, tong: 22 }, { dung: 1, sai: -0.25 }).diem_tron, 0);
+  // 17 đúng, 2 sai trên 22 câu: (17 − 0.5)/22 × 10 = 7.5
+  assert.equal(tinhDiem({ dung: 17, sai: 2, tong: 22 }, { dung: 1, sai: -0.25 }).diem_tron, 7.5);
+  // ví dụ quy định: 7.72 -> 7.5, 7.8 -> 8
+  const lam = (x) => Math.round(x / 0.5 + 1e-9) * 0.5;
+  assert.equal(lam(7.72), 7.5);
+  assert.equal(lam(7.8), 8);
+});
+
+test('khopSo: sai số 1% tương đối, nhận dấu phẩy', () => {
+  assert.ok(khopSo('0,1234', '0.1234'));
+  assert.ok(khopSo('0.1240', '0.1234'));
+  assert.ok(!khopSo('0.126', '0.1234'));
+  assert.equal(docSo('abc'), null);
+});
+
+test('tachToan: tách công thức, \\$ là dấu $ thường', () => {
+  assert.deepEqual(tachToan('a $x$ b $$y$$ \\$5'), [{ chu: 'a ' }, { tex: 'x', dong: false }, { chu: ' b ' }, { tex: 'y', dong: true }, { chu: ' $5' }]);
+  assert.throws(() => tachToan('a $x'));
+});
+
+test('chonLuot: câu sai quay lại trước', () => {
+  const ds = Array.from({ length: 10 }, (_, i) => ({ id: 'c2-' + i }));
+  const r = chonLuot(ds, (id) => (id === 'c2-7' ? { sai_gan: true } : null), 3);
+  assert.ok(r.some((c) => c.id === 'c2-7'));
+});
+
+test('bảng tra: phân vị làm tròn 2 chữ số theo quy ước của đề', () => {
+  const r = spawnSync('python3', ['-c', 'from bang import *; print(z(0.05), z(0.025), t(0.025,15), t_bang(0.025,15), F(0.05,3,20), t(0.005,10))'], { cwd: 'tools/tinh', encoding: 'utf8' });
+  assert.equal(r.stdout.trim(), '1.64 1.96 2.13 2.131 3.1 3.17');
+});

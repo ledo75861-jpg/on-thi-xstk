@@ -1,0 +1,14 @@
+- id: c5-the-loi-hinh
+  muc: "5.2"
+  tieu_de: Hình màu cứng
+  loai: vi-du
+  khoi:
+    - md: Hình 5.1 dưới đây.
+    - hinh: hinh/mau-cung.svg
+      chu_thich: Hình 5.1. Màu cứng
+- id: c5-the-katex-loi
+  muc: "5.2"
+  tieu_de: Công thức lỗi
+  loai: tom-tat
+  khoi:
+    - md: 'Thống kê $\frac{f - p_0}{\sqrt{p_0}$.'

@@ -1,0 +1,46 @@
+- id: c5-z-ty-le
+  dang: tinh
+  the: c5-ty-le-mau
+  muc: "5.2"
+  nguon: { loai: moi }
+  tinh: tinh/ty-le.py
+  bien_the:
+    - { n: 200, x: 14, p0: 0.05, f: 0.07, zqs: 1.2978, sai_f: 1.1085, sai_khong_can: 0.0918, sai_dau: -1.2978, sai_hieu: 0.02, z_tra: 1.64 }
+    - { n: 400, x: 30, p0: 0.05, f: 0.075, zqs: 2.2942, sai_f: 1.8983, sai_khong_can: 0.1147, sai_dau: -2.2942, sai_hieu: 0.025, z_tra: 1.64 }
+    - { n: 250, x: 20, p0: 0.06, f: 0.08, zqs: 1.3316, sai_f: 1.1656, sai_khong_can: 0.0842, sai_dau: -1.3316, sai_hieu: 0.02, z_tra: 1.64 }
+  de: "Kiểm {{n}} sản phẩm thấy {{x}} lỗi. Với $H_0: p = {{p0}}$, giá trị thống kê kiểm định $z$ là"
+  dap_an: "{{zqs}}"
+  sai:
+    - { chon: "{{sai_f}}", loi: f-thay-p0, vi_sao: "Dùng $f$ thay $p_0$ ở mẫu số." }
+    - { chon: "{{sai_khong_can}}", loi: s-thay-se, vi_sao: "Quên chia cho $n$ trong căn." }
+    - { chon: "{{sai_dau}}", loi: sai-chieu-h1, vi_sao: "Lấy $p_0 - f$." }
+    - { chon: "{{sai_hieu}}", loi: khac, vi_sao: "Chỉ lấy hiệu $f - p_0$, chưa chia sai số chuẩn." }
+  giai_thich: |
+    $f = {{f}}$, $z = \dfrac{f - p_0}{\sqrt{p_0(1-p_0)/n}} = {{zqs}}$.
+- id: c5-dien-f
+  dang: tinh
+  loai: dien
+  muc: "5.2"
+  nguon: { loai: moi }
+  tinh: tinh/ty-le.py
+  bien_the:
+    - { n: 200, x: 14, p0: 0.05, f: 0.07, zqs: 1.2978, sai_f: 1.1085, sai_khong_can: 0.0918, sai_dau: -1.2978, sai_hieu: 0.02, z_tra: 1.64 }
+    - { n: 400, x: 30, p0: 0.05, f: 0.075, zqs: 2.2942, sai_f: 1.8983, sai_khong_can: 0.1147, sai_dau: -2.2942, sai_hieu: 0.025, z_tra: 1.64 }
+    - { n: 250, x: 20, p0: 0.06, f: 0.08, zqs: 1.3316, sai_f: 1.1656, sai_khong_can: 0.0842, sai_dau: -1.3316, sai_hieu: 0.02, z_tra: 1.64 }
+  de: Kiểm {{n}} sản phẩm thấy {{x}} lỗi. Tỷ lệ mẫu $f$ bằng bao nhiêu?
+  dap_an: "{{f}}"
+  giai_thich: $f = {{x}}/{{n}} = {{f}}$.
+- id: c5-ly-thuyet-p
+  dang: ly-thuyet
+  the: c5-dieu-kien-ty-le
+  muc: "5.1"
+  nhom: thi-thu
+  nguon: { loai: slide, chi_tiet: "Slide chương 5, tr. 12" }
+  de: Điều kiện để dùng thống kê $Z$ trong kiểm định tỷ lệ là
+  dap_an: $np_0 \ge 5$ và $n(1-p_0) \ge 5$
+  sai:
+    - { chon: '$nf \ge 5$ và $n(1-f) \ge 5$', loi: f-thay-p0, vi_sao: 'Điều kiện xét khi $H_0$ đúng nên dùng $p_0$.' }
+    - { chon: '$n \ge 30$ và đã biết $\sigma$', loi: khac, vi_sao: Đó là điều kiện của kiểm định trung bình. }
+    - { chon: '$np_0 \ge 30$ và $n \le 100$', loi: khac, vi_sao: Không có điều kiện này. }
+    - { chon: Các câu kia sai, loi: khac, vi_sao: Có phương án đúng. }
+  giai_thich: Xấp xỉ chuẩn cần đủ số "thành công" và "thất bại" kỳ vọng khi $H_0$ đúng.

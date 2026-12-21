@@ -1,0 +1,24 @@
+- id: c5-ty-le-mau
+  muc: "5.2"
+  tieu_de: Tỷ lệ mẫu $f$
+  loai: khai-niem
+  ky_hieu_khac: Giáo trình ký hiệu $\hat p$, slide ký hiệu $f$.
+  khoi:
+    - md: |
+        **Tỷ lệ mẫu** $f$ là tỷ lệ phần tử có tính chất cần xét trong mẫu.
+        Trong lô hàng vừa kiểm, bao nhiêu phần trăm là hàng lỗi?
+        Kiểm 200 sản phẩm thấy 14 lỗi thì $f = 14/200 = 0.07$. Hình 5.1 đặt 14 lỗi cạnh 200 sản phẩm.
+
+        $$f = \frac{m}{n}$$
+    - hinh: hinh/ty-le.svg
+      chu_thich: Hình 5.1. 14 lỗi trong 200 sản phẩm
+- id: c5-dieu-kien-ty-le
+  muc: "5.2"
+  tieu_de: Điều kiện kiểm định tỷ lệ
+  loai: dieu-kien
+  phuong_phap: kiem-dinh-ty-le
+  khoi:
+    - md: |
+        Cần $np_0 \ge 5$ và $n(1-p_0) \ge 5$ để thống kê $Z$ xấp xỉ chuẩn.
+    - bay: Kiểm điều kiện bằng $f$ thay vì $p_0$
+      md: Điều kiện xét trong giả thiết $H_0$ đúng nên dùng $p_0$.

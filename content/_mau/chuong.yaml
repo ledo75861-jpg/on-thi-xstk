@@ -1,0 +1,13 @@
+# CHƯƠNG MẪU. Cách dùng:
+#   1. Chép cả thư mục: cp -r content/_mau content/c5 && rm -r content/c5/bai-gop
+#   2. Đổi mọi "cX" thành mã chương, điền tên chương và các mục theo đề cương / slide.
+# Thư mục bắt đầu bằng "_" không được build và không bị kiểm. Định dạng: docs/data-format.md.
+ma: cX
+so: 0
+ten: Tên chương theo đề cương
+gioi_thieu: Một câu giới thiệu chương.
+khoi: kiem-dinh            # xac-suat | kiem-dinh | anova | hoi-quy
+doi_chieu_slide: true      # false: trang ghi "chưa đối chiếu slide"
+muc:
+  "X.1": Tên mục 1
+  "X.2": Tên mục 2

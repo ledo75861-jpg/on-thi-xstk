@@ -3,7 +3,7 @@ so: 5
 ten: So sánh một mẫu (kiểm định giả thuyết)
 gioi_thieu: Từ một mẫu, quyết định có đủ bằng chứng bác bỏ giả thuyết về trung bình hoặc tỷ lệ của tổng thể hay không.
 khoi: kiem-dinh
-doi_chieu_slide: false
+doi_chieu_slide: true
 muc:
   "5.1": Nguyên lý kiểm định giả thuyết
   "5.2": So sánh kỳ vọng (trung bình)

@@ -3,7 +3,7 @@
   dang: nhan-dien
   the: c5-gia-thuyet
   muc: '5.1'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 336, 344'}
   bien_the:
   - {boi_canh: Hãng sữa ghi mỗi hộp nặng 400 g. Kiểm tra viên nghi các hộp bị đóng thiếu., mu0: 400, dau: <, dau_nguoc: '>', y_nghi: giá trị thật nhỏ hơn 400}
   - {boi_canh: Một trạm sạc quảng cáo thời gian sạc đầy trung bình là 45 phút. Kỹ thuật viên nghi thời gian thực tế lâu hơn., mu0: 45, dau: '>', dau_nguoc: <, y_nghi: giá trị thật lớn hơn 45}
@@ -29,7 +29,7 @@
   dang: nhan-dien
   the: c5-chon-z-hay-t
   muc: '5.2'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343 (dạng 2b)'}
   bien_the:
   - {boi_canh: Đo thời gian phản hồi của một ứng dụng., n: 12, bac: 11, bac_2: 10}
   - {boi_canh: Đo hàm lượng đường của một loại nước giải khát., n: 18, bac: 17, bac_2: 16}
@@ -55,7 +55,7 @@
   dang: nhan-dien
   the: c5-kiem-dinh-ty-le
   muc: '5.3'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343 (dạng 1)'}
   bien_the:
   - {mo_ta: 'Kiểm 300 sản phẩm ngẫu nhiên, đếm số sản phẩm lỗi, so với mức lỗi 5% nhà sản xuất cam kết.'}
   - {mo_ta: 'Khảo sát 250 khách hàng, hỏi có hài lòng hay không, so với mức hài lòng 80% công ty công bố.'}
@@ -81,7 +81,7 @@
   dang: nhan-dien
   the: c5-khoang-tin-cay-hai-phia
   muc: '5.4'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 305'}
   bien_the:
   - {tham_so: khối lượng trung bình $\mu$ (gam), a: 498.2, b: 503.6}
   - {tham_so: thời gian phản hồi trung bình $\mu$ (giây), a: 1.42, b: 1.78}
@@ -133,34 +133,34 @@
   dang: dieu-kien
   the: c5-dieu-kien-ty-le
   muc: '5.3'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/dk_ty_le.py
   bien_the:
-  - {n: 80, x: 8, p0: 0.03, f: 0.1, np0: 2.4, n1p0: 77.6, nf: 8.0, n1f: 72.0}
-  - {n: 120, x: 9, p0: 0.02, f: 0.075, np0: 2.4, n1p0: 117.6, nf: 9.0, n1f: 111.0}
-  - {n: 60, x: 7, p0: 0.05, f: 0.1167, np0: 3.0, n1p0: 57.0, nf: 7.0, n1f: 53.0}
+  - {n: 20, x: 6, p0: 0.1, f: 0.3, np0: 2.0, n1p0: 18.0, nf: 6.0, n1f: 14.0}
+  - {n: 25, x: 7, p0: 0.08, f: 0.28, np0: 2.0, n1p0: 23.0, nf: 7.0, n1f: 18.0}
+  - {n: 28, x: 9, p0: 0.1, f: 0.3214, np0: 2.8, n1p0: 25.2, nf: 9.0, n1f: 19.0}
   de: 'Kiểm định $H_0: p = {{p0}}$ với mẫu $n = {{n}}$, trong đó {{x}} phần tử có tính chất đang xét (tỷ lệ mẫu $f = {{f}}$). Phát biểu đúng về điều kiện dùng thống kê $Z$ là'
-  dap_an: Không đủ điều kiện, vì $np_0 = {{np0}} < 5$
+  dap_an: Chưa đủ điều kiện, vì $n = {{n}} < 30$ (và $np_0 = {{np0}} < 5$)
   sai:
   - chon: Đủ điều kiện, vì $nf = {{nf}} \ge 5$ và $n(1-f) = {{n1f}} \ge 5$
     loi: f-thay-p0
-    vi_sao: Điều kiện xét khi $H_0$ đúng nên dùng $p_0$, không dùng $f$.
-  - chon: Đủ điều kiện, vì cỡ mẫu $n = {{n}}$ đã lớn hơn 30
+    vi_sao: Kiểm định tính khi $H_0$ đúng nên xét theo $p_0$ ($np_0 = {{np0}} < 5$), không theo $f$; hơn nữa $n = {{n}}$ chưa đạt $n \ge 30$ của slide.
+  - chon: Đủ điều kiện, vì mẫu ngẫu nhiên và mỗi phần tử chỉ có hai kết quả
     loi: quen-dieu-kien
-    vi_sao: Tỷ lệ cần $np_0 \ge 5$ và $n(1-p_0) \ge 5$, không chỉ cần $n$ lớn.
+    vi_sao: Còn phải có cỡ mẫu lớn, $n \ge 30$ (Bảng 6, slide tr. 343); ở đây $n = {{n}}$.
+  - chon: Chưa đủ điều kiện, vì tổng thể phải có phân phối chuẩn
+    loi: khac
+    vi_sao: Tổng thể Không-một không chuẩn; ta dùng bảng chuẩn nhờ $n$ lớn, nên điều kiện nằm ở cỡ mẫu.
   - chon: Đủ điều kiện, vì chỉ cần $n(1-p_0) = {{n1p0}} \ge 5$
     loi: quen-dieu-kien
-    vi_sao: 'Phải thỏa cả hai: $np_0 \ge 5$ và $n(1-p_0) \ge 5$.'
-  - chon: Không đủ điều kiện, vì $n(1-p_0) = {{n1p0}} < 5$
-    loi: khac
-    vi_sao: $n(1-p_0) = {{n1p0}}$ đủ lớn; chính $np_0 = {{np0}}$ mới nhỏ hơn 5.
+    vi_sao: 'Cỡ mẫu phải đạt $n \ge 30$ (và $np_0 \ge 5$); ở đây $n = {{n}}$ và $np_0 = {{np0}}$ đều chưa đạt.'
   giai_thich: |
-    Điều kiện xét theo $p_0$: $np_0 = {{np0}} < 5$ nên phân phối của $f$ lệch rõ, không dùng bảng chuẩn được.
+    Tỷ lệ cần cỡ mẫu lớn $n \ge 30$ (Bảng 6, slide tr. 343); ở đây $n = {{n}}$ chưa đạt, và $np_0 = {{np0}} < 5$ cũng cho cùng kết luận, nên phân phối của $f$ lệch, không dùng bảng chuẩn được.
 - id: c5-dk-tb-nho
   dang: dieu-kien
   the: c5-dieu-kien-trung-binh
   muc: '5.2'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   bien_the:
   - {n: 12, bac: 11, mo_ta: 'lệch phải rõ, có vài giá trị rất lớn'}
   - {n: 15, bac: 14, mo_ta: có hai đỉnh tách biệt}
@@ -186,7 +186,7 @@
   dang: dieu-kien
   the: c5-dieu-kien-trung-binh
   muc: '5.2'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343 (dạng 2c)'}
   bien_the:
   - {n: 150, mo_ta: lệch phải rõ}
   - {n: 200, mo_ta: có nhiều giá trị ngoại lai}
@@ -212,7 +212,7 @@
   dang: tinh
   the: c5-mien-bac-bo
   muc: '5.1'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 342'}
   tinh: tinh/z_tra.py
   bien_the:
   - {alpha: 0.05, z1: 1.64, sai_a2: 1.96, sai_am: -1.64, sai_tin: 0.95}
@@ -239,7 +239,7 @@
   dang: tinh
   the: c5-chon-z-hay-t
   muc: '5.2'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/t_tra.py
   bien_the:
   - {alpha: 0.05, n: 9, bac: 8, t1: 1.86, sai_z: 1.64, sai_n: 1.83, sai_a2: 2.31}
@@ -266,7 +266,7 @@
   dang: tinh
   the: c5-kiem-dinh-ty-le
   muc: '5.3'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343, 346'}
   tinh: tinh/z_ty_le.py
   bien_the:
   - {n: 250, x: 22, p0: 0.06, f: 0.088, se0: 0.015, zqs: 1.8642, sai_f: 1.5627, sai_khong_can: 0.1179, sai_dau: -1.8642, sai_hieu: 0.028}
@@ -293,7 +293,7 @@
   dang: tinh
   the: c5-kiem-dinh-ty-le
   muc: '5.3'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343, 346'}
   tinh: tinh/z_ty_le.py
   bien_the:
   - {n: 300, x: 12, p0: 0.07, f: 0.04, se0: 0.0147, zqs: -2.0365, sai_f: -2.6517, sai_khong_can: -0.1176, sai_dau: 2.0365, sai_hieu: -0.03}
@@ -320,7 +320,7 @@
   dang: tinh
   the: c5-kiem-dinh-ty-le
   muc: '5.3'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343, 346'}
   tinh: tinh/z_ty_le.py
   bien_the:
   - {n: 350, x: 28, p0: 0.06, f: 0.08, se0: 0.0127, zqs: 1.5755, sai_f: 1.3792, sai_khong_can: 0.0842, sai_dau: -1.5755, sai_hieu: 0.02}
@@ -348,7 +348,7 @@
   dang: tinh
   the: c5-thong-ke-kiem-dinh-tb
   muc: '5.2'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/z_tb_sigma.py
   bien_the:
   - {n: 25, xb: 73.6, mu0: 70, sigma: 8, se: 1.6, zqs: 2.25, sai_s: 0.45, sai_var: 0.2812, sai_n1: 2.2045, sai_dau: -2.25}
@@ -375,7 +375,7 @@
   dang: tinh
   the: c5-thong-ke-kiem-dinh-tb
   muc: '5.2'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/t_tb.py
   bien_the:
   - {n: 16, xb: 52.4, mu0: 50, s: 4.8, bac: 15, se: 1.2, tqs: 2.0, sai_s: 0.5, sai_var: 0.4167, sai_n1: 1.9365, sai_dau: -2.0}
@@ -402,13 +402,13 @@
   dang: tinh
   the: c5-chon-z-hay-t
   muc: '5.2'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/z_tb_lon.py
   bien_the:
   - {n: 100, xb: 252.4, mu0: 250, s: 12, se: 1.2, zqs: 2.0, sai_s: 0.2, sai_var: 0.1667, sai_n1: 1.99, sai_dau: -2.0}
   - {n: 144, xb: 61.8, mu0: 60, s: 9, se: 0.75, zqs: 2.4, sai_s: 0.2, sai_var: 0.2667, sai_n1: 2.3917, sai_dau: -2.4}
   - {n: 225, xb: 34.2, mu0: 33, s: 8, se: 0.5333, zqs: 2.25, sai_s: 0.15, sai_var: 0.2813, sai_n1: 2.245, sai_dau: -2.25}
-  de: 'Khảo sát $n = {{n}}$ hóa đơn, thấy giá trị trung bình $\bar x = {{xb}}$ nghìn đồng, độ lệch chuẩn mẫu $s = {{s}}$; chưa biết $\sigma$. Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu > {{mu0}}$, thống kê kiểm định $z$ bằng'
+  de: 'Khảo sát $n = {{n}}$ hóa đơn (không giả thiết phân phối chuẩn), thấy giá trị trung bình $\bar x = {{xb}}$ nghìn đồng, độ lệch chuẩn mẫu $s = {{s}}$; chưa biết $\sigma$. Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu > {{mu0}}$, thống kê kiểm định $z$ bằng'
   dap_an: '{{zqs}}'
   sai:
   - chon: '{{sai_s}}'
@@ -429,7 +429,7 @@
   dang: tinh
   the: c5-khoang-tin-cay-hai-phia
   muc: '5.4'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
   tinh: tinh/ktc_hai_tb.py
   bien_the:
   - {n: 16, xb: 24.5, sigma: 8.0, mu0: 20, conf: 0.95, za2: 1.96, za: 1.64, eps: 3.92, can_tren: 28.42, can_duoi: 20.58, sai_tam: 23.92, sai_za: 27.78, sai_s: 40.18}
@@ -456,7 +456,7 @@
   dang: tinh
   the: c5-khoang-tin-cay-mot-phia
   muc: '5.4'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
   tinh: tinh/ktc_mot_tb.py
   bien_the:
   - {n: 16, xb: 24.5, sigma: 8.0, mu0: 20, conf: 0.95, za: 1.64, za2: 1.96, can_tren: 27.78, sai_a2: 28.42, sai_duoi: 21.22, sai_s: 37.62, sai_tam: 23.28}
@@ -483,7 +483,7 @@
   dang: tinh
   the: c5-bay-tam-ktc
   muc: '5.4'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
   tinh: tinh/ktc_ty_le.py
   bien_the:
   - {n: 250, x: 30, p0: 0.1, conf: 0.95, f: 0.12, za2: 1.96, eps: 0.0403, can_duoi: 0.0797, can_tren: 0.1603, sai_tam: 0.0597, sai_p0: 0.0828, sai_za: 0.0863}
@@ -537,13 +537,13 @@
   dang: ket-luan
   the: c5-bay-z-khi-n-nho
   muc: '5.2'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 343'}
   tinh: tinh/kl_t_nho.py
   bien_the:
   - {n: 16, xb: 51.7, mu0: 50, s: 4.0, bac: 15, tqs: 1.7, zc: 1.64, tc: 1.75}
   - {n: 25, xb: 102.0, mu0: 100, s: 6.0, bac: 24, tqs: 1.6667, zc: 1.64, tc: 1.71}
   - {n: 20, xb: 81.5, mu0: 80, s: 4.0, bac: 19, tqs: 1.6771, zc: 1.64, tc: 1.73}
-  de: 'Kiểm định $H_1: \mu > {{mu0}}$ ở mức $\alpha = 0.05$, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, $s = {{s}}$, cho $t = {{tqs}}$. Kết luận đúng là'
+  de: 'Kiểm định $H_1: \mu > {{mu0}}$ ở mức $\alpha = 0.05$, tổng thể chuẩn, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, $s = {{s}}$, cho $t = {{tqs}}$. Kết luận đúng là'
   dap_an: Chưa bác bỏ $H_0$, vì ${{tqs}} < t_{0.05}({{bac}}) = {{tc}}$
   sai:
   - chon: Bác bỏ $H_0$, vì ${{tqs}} > z_{0.05} = {{zc}}$
@@ -564,7 +564,7 @@
   dang: ket-luan
   the: c5-kiem-dinh-ty-le
   muc: '5.3'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 343'}
   tinh: tinh/kl_ty_le.py
   bien_the:
   - {n: 300, x: 29, p0: 0.07, f: 0.0967, zqs: 1.8103, zf: 1.563, z1: 1.64, z2: 1.96, pv: 0.0351}
@@ -591,7 +591,7 @@
   dang: ket-luan
   the: c5-mien-bac-bo
   muc: '5.1'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 342'}
   tinh: tinh/kl_hai_tb.py
   bien_the:
   - {n: 36, xb: 73.75, mu0: 72, sigma: 6.0, zqs: 1.75, z1: 1.64, z2: 1.96, p1: 0.0401, p2: 0.0802}
@@ -618,7 +618,7 @@
   dang: ket-luan
   the: c5-p-value
   muc: '5.1'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338'}
   bien_the:
   - {boi_canh: Kiểm định xem máy đóng gói có đóng thiếu so với nhãn 500 g hay không., h0_noi: máy đóng đúng 500 g, h1_noi: máy đóng thiếu}
   - {boi_canh: Kiểm định xem thời gian sạc của một mẫu pin có lâu hơn 45 phút hay không., h0_noi: thời gian sạc đúng 45 phút, h1_noi: thời gian sạc lâu hơn 45 phút}
@@ -645,7 +645,7 @@
   dang: tinh
   the: c5-kiem-dinh-ty-le
   muc: '5.3'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 346'}
   tinh: tinh/se_ty_le.py
   bien_the:
   - {n: 250, p0: 0.06, se0: 0.015}
@@ -660,7 +660,7 @@
   dang: tinh
   the: c5-thong-ke-kiem-dinh-tb
   muc: '5.2'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/t_tb.py
   bien_the:
   - {n: 9, xb: 20.9, mu0: 20, s: 1.8, bac: 8, se: 0.6, tqs: 1.5, sai_s: 0.5, sai_var: 0.8333, sai_n1: 1.4142, sai_dau: -1.5}
@@ -675,7 +675,7 @@
   dang: tinh
   the: c5-kiem-dinh-ty-le
   muc: '5.3'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/z_ty_le.py
   bien_the:
   - {n: 240, x: 21, p0: 0.05, f: 0.0875, se0: 0.0141, zqs: 2.6656, sai_f: 2.056, sai_khong_can: 0.1721, sai_dau: -2.6656, sai_hieu: 0.0375}
@@ -690,7 +690,7 @@
   dang: tinh
   the: c5-chon-z-hay-t
   muc: '5.2'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/t_tra.py
   bien_the:
   - {alpha: 0.05, n: 16, bac: 15, t1: 1.75, sai_z: 1.64, sai_n: 1.75, sai_a2: 2.13}
@@ -705,7 +705,7 @@
   dang: tinh
   the: c5-khoang-tin-cay-hai-phia
   muc: '5.4'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
   tinh: tinh/ktc_hai_tb.py
   bien_the:
   - {n: 16, xb: 24.5, sigma: 8.0, mu0: 20, conf: 0.95, za2: 1.96, za: 1.64, eps: 3.92, can_tren: 28.42, can_duoi: 20.58, sai_tam: 23.92, sai_za: 27.78, sai_s: 40.18}
@@ -730,12 +730,91 @@
   dap_an: '{{p_mot}}'
   giai_thich: |
     $\Phi({{z}}) = {{phi_z}}$ nên $p = 1 - {{phi_z}} = {{p_mot}}$.
+- id: c5-dk-ty-le-du
+  dang: dieu-kien
+  the: c5-dieu-kien-ty-le
+  muc: '5.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
+  tinh: tinh/dk_ty_le.py
+  bien_the:
+  - {n: 150, x: 36, p0: 0.2, f: 0.24, np0: 30.0, n1p0: 120.0, nf: 36.0, n1f: 114.0}
+  - {n: 80, x: 30, p0: 0.35, f: 0.375, np0: 28.0, n1p0: 52.0, nf: 30.0, n1f: 50.0}
+  - {n: 200, x: 90, p0: 0.5, f: 0.45, np0: 100.0, n1p0: 100.0, nf: 90.0, n1f: 110.0}
+  de: 'Kiểm định $H_0: p = {{p0}}$ với mẫu $n = {{n}}$, trong đó {{x}} phần tử có tính chất đang xét (tỷ lệ mẫu $f = {{f}}$). Phát biểu đúng về điều kiện dùng thống kê $Z$ là'
+  dap_an: Đủ điều kiện, vì $n = {{n}} \ge 30$ (và $np_0 = {{np0}}$, $n(1-p_0) = {{n1p0}}$ đều $\ge 5$)
+  sai:
+  - chon: Chưa đủ điều kiện, vì chưa biết tổng thể có phân phối chuẩn
+    loi: quen-dieu-kien
+    vi_sao: Tỷ lệ dùng bảng chuẩn nhờ cỡ mẫu lớn, không cần tổng thể chuẩn.
+  - chon: Chưa đủ điều kiện, vì $f = {{f}}$ khác $p_0 = {{p0}}$
+    loi: khac
+    vi_sao: $f$ khác $p_0$ là chuyện thường của mẫu; chính độ lệch đó là thứ ta kiểm định.
+  - chon: Đủ điều kiện, nhưng phải dùng $T$ với $n - 1 = {{n}} - 1$ bậc tự do
+    loi: z-khi-n-nho
+    vi_sao: Kiểm định tỷ lệ dùng $Z$; bảng Student chỉ dành cho trung bình của tổng thể chuẩn chưa biết $\sigma$.
+  - chon: Chưa đủ điều kiện, vì chưa biết độ lệch chuẩn $\sigma$ của tổng thể
+    loi: khac
+    vi_sao: Với tỷ lệ, độ lệch chuẩn tính từ $p_0$ ($\sqrt{p_0(1-p_0)}$), không cần biết thêm.
+  giai_thich: |
+    Tỷ lệ cần cỡ mẫu lớn $n \ge 30$ (Bảng 6, slide tr. 343): $n = {{n}}$ đạt, và $np_0 = {{np0}}$, $n(1-p_0) = {{n1p0}}$ cũng đều lớn hơn 5, nên dùng $Z$ với mẫu số $\sqrt{p_0(1-p_0)/n}$.
+- id: c5-sai-lam-loai
+  dang: ly-thuyet
+  the: c5-sai-lam-loai-1-2
+  muc: '5.1'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 339, 340'}
+  bien_the:
+  - {tinh_huong: 'Hãng pin công bố tuổi thọ trung bình 500 giờ, ta đặt $H_0$: tuổi thọ đúng 500 giờ. Từ mẫu ta bác bỏ $H_0$, nhưng thực tế tuổi thọ đúng bằng 500 giờ.', loai_dung: I, kh_dung: α, loai_sai: II, kh_sai: β}
+  - {tinh_huong: 'Nhà máy cam kết tỷ lệ phế phẩm không quá 3%, ta đặt $H_0$: tỷ lệ phế phẩm là 3%. Từ mẫu ta chưa bác bỏ $H_0$, nhưng thực tế tỷ lệ phế phẩm là 5%.', loai_dung: II, kh_dung: β, loai_sai: I, kh_sai: α}
+  - {tinh_huong: 'Một trường tuyên bố điểm trung bình của sinh viên là 6.5, ta đặt $H_0$: điểm trung bình đúng 6.5. Từ mẫu ta bác bỏ $H_0$, nhưng thực tế điểm trung bình đúng bằng 6.5.', loai_dung: I, kh_dung: α, loai_sai: II, kh_sai: β}
+  de: '{{tinh_huong}} Sai sót của quyết định này là'
+  dap_an: Sai lầm loại {{loai_dung}}, xác suất {{kh_dung}}
+  sai:
+  - chon: Sai lầm loại {{loai_sai}}, xác suất {{kh_sai}}
+    loi: khac
+    vi_sao: Đã đổi chỗ hai loại sai lầm; hãy đối chiếu quyết định với việc $H_0$ thật sự đúng hay sai.
+  - chon: Sai lầm loại {{loai_dung}}, xác suất {{kh_sai}}
+    loi: khac
+    vi_sao: Đúng loại sai lầm nhưng nhầm ký hiệu xác suất; loại I ứng với α, loại II ứng với β.
+  - chon: Sai lầm loại {{loai_sai}}, xác suất {{kh_dung}}
+    loi: khac
+    vi_sao: Nhầm loại sai lầm; ký hiệu xác suất {{kh_dung}} thuộc loại {{loai_dung}}.
+  - chon: Không có sai sót, đây là quyết định đúng
+    loi: nham-ket-luan
+    vi_sao: Quyết định không khớp với sự thật nên là một sai lầm.
+  giai_thich: |
+    Sai lầm loại I là bác bỏ $H_0$ khi $H_0$ đúng, xác suất $\alpha$; sai lầm loại II là chưa bác bỏ $H_0$ khi $H_0$ sai, xác suất $\beta$ (slide tr. 339).
+- id: c5-ktc-ben-phai
+  dang: nhan-dien
+  the: c5-bay-ktc-ben-trai-phai
+  muc: '5.4'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
+  bien_the:
+  - {ten: bên phải, dung: '$(-\infty;\ \bar x + \varepsilon_1)$', nguoc: '$(\bar x - \varepsilon_1;\ +\infty)$', chan: trên, chan_nguoc: dưới}
+  - {ten: bên trái, dung: '$(\bar x - \varepsilon_1;\ +\infty)$', nguoc: '$(-\infty;\ \bar x + \varepsilon_1)$', chan: dưới, chan_nguoc: trên}
+  - {ten: bên phải, dung: '$(-\infty;\ \bar x + \varepsilon_1)$', nguoc: '$(\bar x - \varepsilon_1;\ +\infty)$', chan: trên, chan_nguoc: dưới}
+  de: Biết $\sigma$, mẫu lớn, độ tin cậy 95%. Theo cách gọi của slide, khoảng tin cậy {{ten}} cho trung bình $\mu$ có dạng ($\varepsilon_1 = z_\alpha\,\sigma/\sqrt n$)
+  dap_an: 'Khoảng {{dung}}, chỉ chặn {{chan}} cho $\mu$'
+  sai:
+  - chon: 'Khoảng {{nguoc}}, chỉ chặn {{chan_nguoc}} cho $\mu$'
+    loi: khac
+    vi_sao: Đã đổi tên hai khoảng; slide gọi theo vị trí cận hữu hạn so với $\bar x$ (cận bên trái $\bar x$ là khoảng bên trái).
+  - chon: Khoảng $(\bar x - \varepsilon;\ \bar x + \varepsilon)$ chặn cả hai phía
+    loi: khac
+    vi_sao: Đây là khoảng hai phía, không phải khoảng một phía mà đề hỏi.
+  - chon: Khoảng $(\bar x - \varepsilon_1;\ \bar x + \varepsilon_1)$ tra theo $z_\alpha$
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Khoảng một phía chỉ có một cận hữu hạn; dùng $z_\alpha$ cho khoảng hai phía là sai.
+  - chon: Không lập được, vì khoảng tin cậy luôn phải có hai cận
+    loi: khac
+    vi_sao: Khoảng một phía hợp lệ, có một đầu bỏ ngỏ (slide ch4 tr. 299).
+  giai_thich: |
+    Slide đặt tên theo cận hữu hạn: cận nằm bên trái $\bar x$ là khoảng bên trái $(\bar x - \varepsilon_1;\ +\infty)$, cận nằm bên phải $\bar x$ là khoảng bên phải $(-\infty;\ \bar x + \varepsilon_1)$ (slide ch4 tr. 299).
 - id: c5-tt-t-trai
   nhom: thi-thu
   dang: tinh
   the: c5-thong-ke-kiem-dinh-tb
   muc: '5.2'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/t_tb.py
   bien_the:
   - {n: 16, xb: 8.2, mu0: 9, s: 1.6, bac: 15, se: 0.4, tqs: -2.0, sai_s: -0.5, sai_var: -1.25, sai_n1: -1.9365, sai_dau: 2.0}
@@ -763,7 +842,7 @@
   dang: ket-luan
   the: c5-kiem-dinh-ty-le
   muc: '5.3'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 343'}
   tinh: tinh/kl_hai_ty.py
   bien_the:
   - {n: 250, x: 61, p0: 0.2, f: 0.244, zqs: 1.7393, z1: 1.64, z2: 1.96, p1: 0.0409, p2: 0.0818}
@@ -791,26 +870,26 @@
   dang: dieu-kien
   the: c5-dieu-kien-ty-le
   muc: '5.3'
-  nguon: {loai: moi}
+  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/dk_ty_le.py
   bien_the:
-  - {n: 100, x: 92, p0: 0.97, f: 0.92, np0: 97.0, n1p0: 3.0, nf: 92.0, n1f: 8.0}
-  - {n: 80, x: 76, p0: 0.98, f: 0.95, np0: 78.4, n1p0: 1.6, nf: 76.0, n1f: 4.0}
-  - {n: 120, x: 114, p0: 0.975, f: 0.95, np0: 117.0, n1p0: 3.0, nf: 114.0, n1f: 6.0}
+  - {n: 20, x: 15, p0: 0.9, f: 0.75, np0: 18.0, n1p0: 2.0, nf: 15.0, n1f: 5.0}
+  - {n: 25, x: 19, p0: 0.92, f: 0.76, np0: 23.0, n1p0: 2.0, nf: 19.0, n1f: 6.0}
+  - {n: 28, x: 21, p0: 0.9, f: 0.75, np0: 25.2, n1p0: 2.8, nf: 21.0, n1f: 7.0}
   de: 'Kiểm định $H_0: p = {{p0}}$ với mẫu $n = {{n}}$, trong đó {{x}} phần tử có tính chất đang xét (tỷ lệ mẫu $f = {{f}}$). Phát biểu đúng về điều kiện dùng thống kê $Z$ là'
-  dap_an: Không đủ điều kiện, vì $n(1-p_0) = {{n1p0}} < 5$
+  dap_an: Chưa đủ điều kiện, vì $n = {{n}} < 30$ (và $n(1-p_0) = {{n1p0}} < 5$)
   sai:
   - chon: Đủ điều kiện, vì $nf = {{nf}} \ge 5$ và $n(1-f) = {{n1f}} \ge 5$
     loi: f-thay-p0
-    vi_sao: Điều kiện xét khi $H_0$ đúng nên dùng $p_0$, không dùng $f$.
+    vi_sao: Kiểm định tính khi $H_0$ đúng nên xét theo $p_0$ ($n(1-p_0) = {{n1p0}} < 5$), không theo $f$; hơn nữa $n = {{n}}$ chưa đạt $n \ge 30$ của slide.
   - chon: Đủ điều kiện, vì chỉ cần $np_0 = {{np0}} \ge 5$
     loi: quen-dieu-kien
-    vi_sao: 'Phải thỏa cả hai: $np_0 \ge 5$ và $n(1-p_0) \ge 5$.'
-  - chon: Đủ điều kiện, vì cỡ mẫu $n = {{n}}$ đã lớn hơn 30
+    vi_sao: Cỡ mẫu phải đạt $n \ge 30$ (và cả $n(1-p_0) \ge 5$); ở đây $n = {{n}}$ và $n(1-p_0) = {{n1p0}}$ đều chưa đạt.
+  - chon: Đủ điều kiện, vì mẫu ngẫu nhiên và mỗi phần tử chỉ có hai kết quả
     loi: quen-dieu-kien
-    vi_sao: Tỷ lệ cần $np_0 \ge 5$ và $n(1-p_0) \ge 5$, không chỉ cần $n$ lớn.
-  - chon: Không đủ điều kiện, vì $np_0 = {{np0}} < 5$
+    vi_sao: Còn phải có cỡ mẫu lớn, $n \ge 30$ (Bảng 6, slide tr. 343); ở đây $n = {{n}}$.
+  - chon: Chưa đủ điều kiện, vì tổng thể phải có phân phối chuẩn
     loi: khac
-    vi_sao: $np_0 = {{np0}}$ đủ lớn; chính $n(1-p_0) = {{n1p0}}$ mới nhỏ hơn 5.
+    vi_sao: Tổng thể Không-một không chuẩn; ta dùng bảng chuẩn nhờ $n$ lớn, nên điều kiện nằm ở cỡ mẫu.
   giai_thich: |
-    Điều kiện xét theo $p_0$: $n(1-p_0) = {{n1p0}} < 5$ nên phân phối của $f$ lệch rõ, không dùng bảng chuẩn được.
+    Tỷ lệ cần cỡ mẫu lớn $n \ge 30$ (Bảng 6, slide tr. 343); ở đây $n = {{n}}$ chưa đạt, và $n(1-p_0) = {{n1p0}} < 5$ cũng cho cùng kết luận, nên phân phối của $f$ lệch, không dùng bảng chuẩn được.

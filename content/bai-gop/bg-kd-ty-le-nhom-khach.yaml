@@ -46,22 +46,22 @@ cau:
   chuong: c5
   the: c5-dieu-kien-ty-le
   de: Phát biểu đúng về điều kiện dùng thống kê $Z$ cho nhóm Y là
-  dap_an: 'Đủ điều kiện: $np_0 = {{np0}} \ge 5$ và $n(1-p_0) = {{n1p0}} \ge 5$'
+  dap_an: 'Đủ điều kiện: $n_Y = {{nY}} \ge 30$ (và $np_0 = {{np0}}$, $n(1-p_0) = {{n1p0}}$ đều $\ge 5$)'
   sai:
   - chon: Chưa kết luận được, vì phải kiểm $nf$ và $n(1-f)$ thay cho $p_0$
     loi: f-thay-p0
-    vi_sao: Điều kiện xét khi $H_0$ đúng nên dùng $p_0$, không dùng $f$.
-  - chon: Không đủ điều kiện, vì $np_0 = {{np0}}$ chưa lớn hơn 30
+    vi_sao: Điều kiện xét khi $H_0$ đúng nên dùng $p_0$, không dùng $f$; và cỡ mẫu $n_Y = {{nY}} \ge 30$ đã đủ.
+  - chon: Chưa đủ điều kiện, vì tổng thể phải có phân phối chuẩn
     loi: khac
-    vi_sao: Ngưỡng của tỷ lệ là 5, không phải 30.
-  - chon: Không cần kiểm điều kiện, vì $n = {{nY}}$ là cỡ mẫu lớn
+    vi_sao: Tổng thể Không-một không chuẩn; ta dùng bảng chuẩn nhờ cỡ mẫu lớn $n_Y \ge 30$.
+  - chon: Không cần kiểm điều kiện, vì tỷ lệ luôn xấp xỉ chuẩn
     loi: quen-dieu-kien
-    vi_sao: Với tỷ lệ phải kiểm $np_0 \ge 5$ và $n(1-p_0) \ge 5$, dù $n$ lớn.
-  - chon: Không đủ điều kiện, vì $f \ne p_0$ nên không xấp xỉ chuẩn
+    vi_sao: Bảng chuẩn chỉ dùng được khi cỡ mẫu lớn, $n \ge 30$ (Bảng 6, slide chương 5, tr. 343).
+  - chon: Chưa đủ điều kiện, vì $f \ne p_0$ nên không xấp xỉ chuẩn
     loi: khac
     vi_sao: $f$ khác $p_0$ là chuyện thường của mẫu, không ảnh hưởng điều kiện.
   giai_thich: |
-    $np_0 = {{nY}} \times {{p0}} = {{np0}} \ge 5$ và $n(1-p_0) = {{n1p0}} \ge 5$ nên dùng được $Z$.
+    Tỷ lệ cần cỡ mẫu lớn $n \ge 30$ (Bảng 6, slide chương 5, tr. 343): $n_Y = {{nY}}$ đạt; $np_0 = {{nY}} \times {{p0}} = {{np0}} \ge 5$ và $n(1-p_0) = {{n1p0}} \ge 5$ cũng thỏa nên dùng được $Z$.
 - buoc: tinh
   chuong: c5
   the: c5-kiem-dinh-ty-le

@@ -24,7 +24,11 @@ def Pois(lam, k):
 def tinh(bt):
     v = dict(bt)
     ra = {}
-    a, u, t, k = v['a'], v['u'], v['t'], v['k']
-    lam = a * t / u
-    ra = dict(lam=lam, dung=Pois(lam, k), s_giu=Pois(a, k), s_tl=sum(Pois(lam, i) for i in range(k + 1)), s_phut=Pois(a / u, k), s_e=lam**k / factorial(k) * exp(-1))
+    a, b, c = v['a'] / 100, v['b'] / 100, v['c'] / 100
+    L, m, mu, t = v['L'], v['m'], v['mu'], v['t']
+    sd = round(sqrt(v['vv']), 4)
+    pa, pb, k = (L - t) / L, exp(-t / m), (t - mu) / sd
+    pc = 1 - Phi(k)
+    tong = lambda x, y, w: a * x + b * y + c * w
+    ra = dict(k=round(k, 2), pa=so(pa), pc=so(pc), dung=tong(pa, pb, pc), s_deu=(pa + pb + pc) / 3, s_lam=tong(pa, exp(-t * m), pc), s_c=tong(pa, pb, Phi(k)), s_a=tong(t / L, pb, pc))
     return {k: (so(x) if isinstance(x, float) else x) for k, x in ra.items() if k in bt}

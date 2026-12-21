@@ -24,8 +24,6 @@ def Pois(lam, k):
 def tinh(bt):
     v = dict(bt)
     ra = {}
-    mu, sd, n, c = v['mu'], v['sd'], v['n'], v['c']
-    tmu, tsd = n * mu, sd * sqrt(n)
-    k = (c - tmu) / tsd
-    ra = dict(tmu=tmu, tsd=tsd, k=round(k, 2), dung=1 - Phi(k), s_n=1 - phi(round((c - tmu) / (sd * n), 2)), s_mot=1 - phi(round((c - tmu) / (sd**2 * n), 2)), s_bu=Phi(k), s_hai=2 * (1 - Phi(k)))
+    s, a, b = v['pt'] / 100, v['a'], v['b']
+    ra = dict(s=s, dung=s**(b / a), s_tt=s * a / b, s_dao=s**(a / b), s_bu=1 - s**(b / a), s_e=exp(-b / a))
     return {k: (so(x) if isinstance(x, float) else x) for k, x in ra.items() if k in bt}

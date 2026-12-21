@@ -25,5 +25,7 @@ def tinh(bt):
     v = dict(bt)
     ra = {}
     n, p = v['n'], v['p']
-    ra = dict(q=1 - p, dung=n * p * (1 - p), s_e=n * p, s_sd=sqrt(n * p * (1 - p)), s_1=p * (1 - p), s_q=n * (1 - p))
+    P0, P1 = B(n, p, 0), B(n, p, 1)
+    a, b = 1 - P0 - P1, 1 - P0
+    ra = dict(a=a, b=b, dung=a / b, s_a=a, s_2=B(n, p, 2) / b, s_b=b, s_nhan=a * b)
     return {k: (so(x) if isinstance(x, float) else x) for k, x in ra.items() if k in bt}

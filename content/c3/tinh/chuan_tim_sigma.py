@@ -24,7 +24,10 @@ def Pois(lam, k):
 def tinh(bt):
     v = dict(bt)
     ra = {}
-    m, a, k = v['m'], v['a'], v['k']
-    S_ = lambda x: exp(-x / m)
-    ra = dict(dung=S_(k), s_tong=S_(a + k), s_a=S_(a), s_bu=1 - S_(k), s_nhan=S_(a + k) * S_(a))
+    mu, c, d, al = v['mu'], v['c'], v['d'], v['pt'] / 100
+    za = z(al)
+    sd = (c - mu) / za
+    ph = lambda x: phi(round(x, 2))
+    k = (d - mu) / sd
+    ra = dict(al=al, za=za, sd=so(sd), zd=round(k, 2), dung=Phi(k), s_bu=1 - Phi(k), s_var=ph((d - mu) / sd**2), s_hai=ph((d - mu) / ((c - mu) / z(al / 2))), s_c=ph((d - mu) / (c - mu)))
     return {k: (so(x) if isinstance(x, float) else x) for k, x in ra.items() if k in bt}

@@ -24,7 +24,8 @@ def Pois(lam, k):
 def tinh(bt):
     v = dict(bt)
     ra = {}
-    m, t = v['m'], v['t']
-    l = 1 / m
-    ra = dict(dung=exp(-l * t), s_lam=exp(-l), s_bu=1 - exp(-l * t), s_mat=l * exp(-l * t), s_nguoc=exp(-m / t))
+    l, k = v['lam'], v['k']
+    P, P0 = Pois(l, k), Pois(l, 0)
+    ge = 1 - sum(Pois(l, i) for i in range(k))
+    ra = dict(dung=P / (1 - P0), s_p=P, s_nhan=P * (1 - P0), s_ge=ge / (1 - P0), s_dk=1 - P0)
     return {k: (so(x) if isinstance(x, float) else x) for k, x in ra.items() if k in bt}

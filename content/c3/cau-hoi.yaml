@@ -95,9 +95,9 @@
   - chon: '{{s_b}}'
     loi: khac
     vi_sao: Đây là xác suất của điều kiện $P(X \ge 1)$.
-  - chon: '{{s_nhan}}'
-    loi: doc-lap-thay-phu-thuoc
-    vi_sao: Nhân hai xác suất như hai biến cố độc lập.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $P(X \ge 2 \mid X \ge 1) = \dfrac{P(X \ge 2)}{P(X \ge 1)} = \dfrac{1 - P(X=0) - P(X=1)}{1 - P(X=0)} = {{dung}}$.
 - id: c3-nt-mot-xac-suat-lon
   dang: tinh
@@ -145,9 +145,9 @@
   - chon: '{{s_xa}}'
     loi: khac
     vi_sao: Lệch khỏi khoảng chứa mốt.
-  - chon: '{{s_truot}}'
-    loi: nham-tham-so
-    vi_sao: Tính mốt của số mũi trượt.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: Mốt nằm trong $[np - q;\ np - q + 1] = [{{lo}};\ {{hi}}]$, số nguyên duy nhất trong đó là {{dung}}.
 - id: c3-dien-nt-khong-qua
   loai: dien
@@ -263,9 +263,9 @@
   - chon: '{{s_xuong}}'
     loi: khac
     vi_sao: Làm tròn số câu đúng cần thiết xuống thay vì lên.
-  - chon: '{{s_var}}'
-    loi: nham-tham-so
-    vi_sao: Chia cho phương sai.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: Đúng $X$ câu thì điểm là $1.25X - {{c}} \ge {{s}}$, tức $X \ge {{x}}$, nên $X \ge {{k}}$. $X \sim B({{n}};\ 0.5) \approx N({{mu}};\ {{sd}}^2)$, $z = ({{k}} - 0.5 - {{mu}})/{{sd}} = {{zz}}$, $P = 1 - \Phi({{zz}}) = {{dung}}$.
 - id: c3-sb-bayes
   dang: tinh
@@ -319,9 +319,9 @@
   - chon: '{{s_nua}}'
     loi: khac
     vi_sao: Bỏ qua kết quả lấy mẫu.
-  - chon: '{{s_ii}}'
+  - chon: Các câu kia sai
     loi: khac
-    vi_sao: Đây là xác suất đã chọn thùng II.
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $P(0 \mid I) = C_{ {{a1}} }^{ {{n}} }/C_{ {{N}} }^{ {{n}} }$, $P(0 \mid II) = C_{ {{a2}} }^{ {{n}} }/C_{ {{N}} }^{ {{n}} }$. Theo Bayes, $P(I \mid 0) = \dfrac{P(0 \mid I)}{P(0 \mid I) + P(0 \mid II)} = {{dung}}$.
 - id: c3-sb-phuong-sai
   dang: tinh
@@ -539,7 +539,7 @@
     s_ge: 0.4828
     s_dk: 0.6988
   de: Số vết xước trên một tấm kính có phân phối Poisson, trung bình {{lam}} vết. Một tấm đã bị phát hiện **có vết xước**. Tính xác suất tấm đó có đúng {{k}} vết.
-  dap_an: '{{dung}}'
+  dap_an: Các câu kia sai
   sai:
   - chon: '{{s_p}}'
     loi: khac
@@ -553,7 +553,8 @@
   - chon: '{{s_dk}}'
     loi: khac
     vi_sao: Đây là xác suất của điều kiện.
-  giai_thich: $P(X = {{k}} \mid X \ge 1) = \dfrac{P(X = {{k}})}{1 - e^{-{{lam}}}} = {{dung}}$.
+  giai_thich: $P(X = {{k}} \mid X \ge 1) = \dfrac{P(X = {{k}})}{1 - e^{-{{lam}}}} = {{dung}}$. Số này không có trong các phương án số nên chọn "Các câu kia sai".
+  ket_qua: '{{dung}}'
 - id: c3-ps-tong
   dang: tinh
   muc: '3.3'
@@ -638,9 +639,9 @@
   - chon: '{{s_2l}}'
     loi: khac
     vi_sao: Cộng $E(X) + V(X)$, không bình phương kỳ vọng.
-  - chon: '{{s_tru}}'
+  - chon: Các câu kia sai
     loi: khac
-    vi_sao: Lấy $(E(X))^2 - V(X)$, sai dấu.
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: Poisson có $V(X) = E(X) = {{lam}}$, nên $E(X^2) = V(X) + (E(X))^2 = {{lam}} + {{lam}}^2 = {{dung}}$.
 - id: c3-dien-ps-it-nhat
   loai: dien
@@ -794,9 +795,9 @@
   - chon: '{{s_itmot}}'
     loi: khac
     vi_sao: Lấy $t$ chia cho cả khoảng.
-  - chon: '{{s_bu}}'
+  - chon: Các câu kia sai
     loi: khac
-    vi_sao: Lấy $1 - t/L$ với $L$ là cả khoảng đến.
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: 'Trong mỗi chu kỳ {{T}} phút, chờ hơn {{t}} phút khi đến trong {{d}} phút đầu chu kỳ. Khoảng {{L}} phút gồm 2 chu kỳ: $P = 2 \cdot {{d}}/{{L}} = {{dung}}$.'
 - id: c3-deu-phi-vuot
   dang: tinh
@@ -838,7 +839,7 @@
     s_dk: 25
     s_2: 31.25
     s_p: 1.25
-  de: Thời gian xử lý hồ sơ $X$ phân phối đều từ {{a}} đến {{b}} phút. Mỗi phút vượt quá {{c}} phút bị tính phí {{d}} nghìn đồng, không vượt thì không mất phí. Tính phí trung bình của một hồ sơ (nghìn đồng).
+  de: Thời gian xử lý hồ sơ $X$ phân phối đều từ {{a}} đến {{b}} phút. Phần thời gian vượt quá {{c}} phút bị tính phí {{d}} nghìn đồng mỗi phút, phần lẻ của một phút tính theo tỷ lệ; không vượt thì không mất phí. Tính phí trung bình của một hồ sơ (nghìn đồng).
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_tb}}'
@@ -850,9 +851,9 @@
   - chon: '{{s_2}}'
     loi: khac
     vi_sao: Quên chia 2 khi lấy tích phân.
-  - chon: '{{s_p}}'
+  - chon: Các câu kia sai
     loi: khac
-    vi_sao: Coi mỗi hồ sơ vượt mất phí của đúng một phút.
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $E = \int_{ {{c}} }^{ {{b}} } {{d}}(x - {{c}}) \dfrac{dx}{ {{w}} } = \dfrac{ {{d}} \cdot {{u}}^2 }{ 2 \cdot {{w}} } = {{dung}}$.
 - id: c3-dien-deu-dien-tich
   loai: dien
@@ -1513,9 +1514,9 @@
   - chon: '{{s_dung}}'
     loi: khac
     vi_sao: Tính "đúng $m$ máy".
-  - chon: '{{s_mot}}'
+  - chon: Các câu kia sai
     loi: khac
-    vi_sao: Đây mới là xác suất của một máy.
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: 'Một máy: $p = P(X > {{tong}} \mid X > {{a}}) = {{pt}}/{{pa}}$ (khoảng {{p}}). Số máy đạt $Y \sim B({{n}};\ p)$, $P(Y \ge {{m}}) = {{dung}}$ (giữ nguyên phân số ${{pt}}/{{pa}}$ khi bấm máy).'
 - id: c3-lt-chuan
   dang: ly-thuyet
@@ -1533,7 +1534,7 @@
   de: Cho $X \sim N(\mu, {{s1}}^2)$ và $Y \sim N(\mu, {{s2}}^2)$. So với đường mật độ của $X$, đường mật độ của $Y$
   dap_an: thấp hơn và bè rộng hơn, cùng tâm
   sai:
-  - chon: cao hơn và hẹp hơn, cùng tâm
+  - chon: cao hơn và hẹp hơn, vẫn có cùng một tâm
     loi: nham-tham-so
     vi_sao: Độ lệch chuẩn lớn hơn làm giá trị tản ra, không co lại.
   - chon: dời sang phải và giữ nguyên hình dạng như cũ
@@ -1923,9 +1924,9 @@
   - chon: '{{s_can}}'
     loi: nham-tham-so
     vi_sao: Coi phương sai của phân phối mũ bằng $m$.
-  - chon: '{{s_bu}}'
-    loi: sai-chieu-h1
-    vi_sao: Tính phần bên trái mốc.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: Phân phối mũ có $\mu = \sigma = {{m}}$. $\bar X \approx N({{m}};\ {{se}}^2)$, $z = ({{c}} - {{m}})/{{se}} = {{k}}$, $P = 1 - \Phi({{k}}) = {{dung}}$.
 - id: c3-clt-roi-rac
   dang: tinh
@@ -2053,9 +2054,9 @@
   - chon: '{{s_bu}}'
     loi: sai-chieu-h1
     vi_sao: Tính phần bên trái mốc.
-  - chon: '{{s_var}}'
-    loi: nham-tham-so
-    vi_sao: Chia cho phương sai.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $p = P(X > {{t}}) = {{p}}$. $Y \sim B({{n}};\ p) \approx N({{mu}};\ {{sd}}^2)$. $z = ({{k}} - 0.5 - {{mu}})/{{sd}} = {{zz}}$, $P = 1 - \Phi({{zz}}) = {{dung}}$.
 - id: c3-dk-xap-xi-poisson
   dang: dieu-kien
@@ -2065,17 +2066,17 @@
     chi_tiet: Slide chương 3, tr. 206
   bien_the:
   - d: $n = 500$, $p = 0.004$
-    s1: $n = 500$, $p = 0.4$
+    s1: $n = 500$, $p = 0.425$
     s2: $n = 8$, $p = 0.03$
     s3: $n = 40$, $p = 0.5$
     s4: $n = 200$, $p = 0.3$
   - d: $n = 300$, $p = 0.01$
-    s1: $n = 300$, $p = 0.6$
+    s1: $n = 300$, $p = 0.625$
     s2: $n = 6$, $p = 0.01$
     s3: $n = 90$, $p = 0.5$
     s4: $n = 150$, $p = 0.25$
   - d: $n = 1000$, $p = 0.002$
-    s1: $n = 100$, $p = 0.45$
+    s1: $n = 1000$, $p = 0.455$
     s2: $n = 10$, $p = 0.04$
     s3: $n = 60$, $p = 0.5$
     s4: $n = 250$, $p = 0.35$

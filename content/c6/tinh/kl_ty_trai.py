@@ -9,4 +9,7 @@ def tinh(bt):
     fg = (m1 + m2) / (n1 + n2)
     zqs = (f1 - f2) / sqrt(fg * (1 - fg) * (1 / n1 + 1 / n2))
     assert zqs < -3
-    return {'zqs': lam_tron(zqs), 'z1': z(0.05), 'f1': lam_tron(f1), 'f2': lam_tron(f2)}
+    z_tho = (f1 - f2) / sqrt(fg * (1 - fg))                # quên 1/n1 + 1/n2
+    assert z_tho > -z(0.05)
+    return {'zqs': lam_tron(zqs), 'z1': z(0.05), 'f1': lam_tron(f1), 'f2': lam_tron(f2),
+            'z_nguoc': lam_tron(-zqs), 'z_tho': lam_tron(z_tho)}

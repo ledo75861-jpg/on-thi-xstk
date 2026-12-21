@@ -1,0 +1,11 @@
+ma: c8
+so: 8
+ten: Hồi quy tuyến tính
+gioi_thieu: Từ các cặp số đo, tìm đường thẳng dự đoán y theo x, đo xem đường đó giải thích được bao nhiêu, và kiểm xem x có thật sự ảnh hưởng tới y.
+khoi: hoi-quy
+doi_chieu_slide: true
+muc:
+  "8.1": Mô hình và điều kiện áp dụng
+  "8.2": Tương quan và đường hồi quy mẫu
+  "8.3": Các tổng bình phương, hệ số xác định, sai số chuẩn
+  "8.4": Khoảng tin cậy và kiểm định

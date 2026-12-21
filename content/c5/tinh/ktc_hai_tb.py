@@ -20,6 +20,7 @@ def tinh(bt):
         'eps': lam_tron(za2 * se),
         'can_tren': lam_tron(xb + za2 * se),
         'can_duoi': lam_tron(xb - za2 * se),
+        'tam_duoi': lam_tron(mu0 - za2 * se), 'za_duoi': lam_tron(xb - za * se), 's_duoi': lam_tron(xb - za2 * sg),
         'sai_tam': lam_tron(mu0 + za2 * se),     # lỗi tam-p0: tâm ở mu0
         'sai_za': lam_tron(xb + za * se),        # lỗi alpha-mot-phia-hai-phia: tra alpha thay alpha/2
         'sai_s': lam_tron(xb + za2 * sg),        # lỗi s-thay-se

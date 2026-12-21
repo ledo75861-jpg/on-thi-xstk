@@ -2,6 +2,7 @@
 id: bg-kd-hai-chi-nhanh
 khoi: kiem-dinh
 chuong:
+- c4
 - c5
 nhom: luyen-tap
 tieu_de: Thời gian phục vụ tại các chi nhánh
@@ -24,7 +25,7 @@ so_lieu: |
 cau:
 - buoc: nhan-dien
   chuong: c5
-  the: c5-khoang-tin-cay-hai-phia
+  the: c4-khoang-tin-cay-hai-phia
   de: Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía cho $\mu$ của chi nhánh Y được tính theo
   dap_an: $\varepsilon = z_{\alpha/2}\, s/\sqrt n$, tra bảng chuẩn
   sai:
@@ -64,7 +65,7 @@ cau:
     $n_Y = {{nY}} \ge 30$ nên định lý giới hạn trung tâm cho $\bar x$ xấp xỉ chuẩn, và $s$ gần $\sigma$.
 - buoc: tinh
   chuong: c5
-  the: c5-khoang-tin-cay-hai-phia
+  the: c4-khoang-tin-cay-hai-phia
   de: Cận trên của khoảng tin cậy hai phía cho $\mu$ của chi nhánh Y là
   dap_an: '{{ht}}'
   sai:
@@ -84,7 +85,7 @@ cau:
     $s/\sqrt n = {{se}}$; $\varepsilon = z_{\alpha/2} \times {{se}} = {{za2}} \times {{se}}$; cận trên $= {{xbY}} + \varepsilon = {{ht}}$.
 - buoc: tinh
   chuong: c5
-  the: c5-khoang-tin-cay-mot-phia
+  the: c4-khoang-tin-cay-mot-phia
   de: Cận trên của khoảng tin cậy một phía "$\mu <$ cận trên" cho chi nhánh Y, cùng độ tin cậy, là
   dap_an: '{{mt}}'
   sai:

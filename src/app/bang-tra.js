@@ -1,6 +1,6 @@
 // Bảng tra chuẩn, Student, Fisher α = 5% (dữ liệu: data/bang-tra.json, sinh bằng tools/bang-tra/tao.py).
 // Dùng ở trang Bảng tra và hộp "Bảng tra" ngay tại câu hỏi (cả trong thi thử).
-import { h } from './ui.js';
+import { h, xoaVa } from './ui.js';
 import { layBangTra } from './du-lieu.js';
 
 const nhanN = (n) => (n === 'inf' ? '∞' : n);
@@ -57,7 +57,7 @@ export async function veBangTra() {
   );
   function chon(i) {
     nut.forEach((x, j) => x.setAttribute('aria-selected', String(i === j)));
-    vung.replaceChildren(tab[i][1]());
+    xoaVa(vung, tab[i][1]());
   }
   chon(0);
   return h(

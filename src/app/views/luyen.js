@@ -1,6 +1,6 @@
 // Phần Luyện tập một chương: mỗi lượt N câu (trắc nghiệm và điền số). Câu sai ở lượt trước quay lại trước tiên;
 // đúng 2 lần liên tiếp thì đã thuộc.
-import { h, thanhTienDo, dangGo, xoaVa } from '../ui.js';
+import { h, thanhTienDo, dangGo, xoaVa, them } from '../ui.js';
 import { chonLuot } from '../chon-luot.js';
 import { layChuong } from '../du-lieu.js';
 import { trangThaiCau, ghiCau, batDauLuot } from '../tien-do.js';
@@ -19,11 +19,11 @@ export async function luyen(main, { index, maChuong }) {
   const ch = await layChuong(maChuong);
   const cauHinh = index.luyen_tap;
   if (!ch.cau.length) {
-    main.append(h('div.doc', h('h1', 'Luyện tập'), h('p.thong-bao', 'Chương này chưa có câu luyện tập.')));
+    them(main, h('div.doc', h('h1', 'Luyện tập'), h('p.thong-bao', 'Chương này chưa có câu luyện tập.')));
     return;
   }
   const vung = h('div.doc');
-  main.append(vung);
+  them(main, vung);
   let phim = null;
   const datPhim = (f) => {
     if (phim) document.removeEventListener('keydown', phim);

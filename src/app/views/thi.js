@@ -1,7 +1,7 @@
 // Thi thử như đề thật: chỉ trắc nghiệm 5 phương án, số câu và thời gian trong config/site.yaml (22 câu, 70 phút).
 // Chấm: đúng +1, sai −0.25, bỏ trống 0; quy về thang 10, tổng < 0 tính 0, làm tròn mức 0.5. Cho phép bỏ trống,
 // cho bỏ chọn. Bảng tra mở được ngay trên trang. Nộp (hoặc hết giờ) mới chấm, rồi hiện đáp án và lời giải.
-import { h, xoaVa } from '../ui.js';
+import { h, xoaVa, them } from '../ui.js';
 import { md, mdDong } from '../md.js';
 import { layThiThu } from '../du-lieu.js';
 import { ghiThi, layTienDo } from '../tien-do.js';
@@ -21,7 +21,7 @@ export async function dsThi(main) {
   const daLam = layTienDo().thi;
   const dangLam = JSON.parse(localStorage.getItem(KHOA_DANG_LAM) || 'null');
   const tt = thi.cau_hinh;
-  main.append(
+  them(main,
     h(
       'div.doc',
       h('h1', 'Thi thử'),
@@ -142,7 +142,7 @@ export async function lamThi(main, { index }, so) {
   }
 
   const vungKq = h('div');
-  main.append(
+  them(main,
     h(
       'div.doc',
       { style: { maxWidth: '820px' } },
@@ -183,7 +183,7 @@ export async function lamThi(main, { index }, so) {
       else if (ok) (dung++, chiTiet.push({ id: p.c.id, kq: 'dung' }));
       else (sai++, chiTiet.push({ id: p.c.id, kq: 'sai' }));
       danhDau(p.nut, p.ds, chon);
-      p.el.append(
+      them(p.el,
         h('div.ket-qua', { class: ok ? 'dung' : 'sai' }, h('div.ket-qua-dau', ok ? '✓ Đúng' : chon == null ? '○ Bỏ trống' : '✗ Sai'), h('div', { html: md(p.bt.giai_thich) })),
         h(
           'div.hang-nut',

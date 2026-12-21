@@ -1,5 +1,5 @@
 // Vẽ một câu trắc nghiệm 5 phương án hoặc một ô điền số, và chấm (luyện tập).
-import { h } from './ui.js';
+import { h, them } from './ui.js';
 import { md, mdDong } from './md.js';
 import { thuTuPhuongAn, CHU } from '../core/luot-thi.js';
 import { khopSo } from '../core/so-sanh.js';
@@ -45,7 +45,7 @@ export function danhDau(nut, ds, chon) {
         b.classList.add('sai');
         dau.textContent = '✗';
       }
-      b.append(h('span.vi-sao', p.loi ? h('b', p.loi + '. ') : null, h('span', { html: mdDong(p.vi_sao) })));
+      them(b, h('span.vi-sao', p.loi ? h('b', p.loi + '. ') : null, h('span', { html: mdDong(p.vi_sao) })));
     }
   });
 }

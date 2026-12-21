@@ -1,5 +1,5 @@
 // Phần Học: đi qua từng thẻ của chương theo thứ tự, bấm "Đã hiểu, tiếp" để sang thẻ sau.
-import { h, thanhTienDo, dangGo } from '../ui.js';
+import { h, thanhTienDo, dangGo, them } from '../ui.js';
 import { layChuong } from '../du-lieu.js';
 import { veThe } from '../the.js';
 import { daXemThe, ghiViTriHoc, viTriHoc } from '../tien-do.js';
@@ -8,7 +8,7 @@ import { ghiChuSlide } from './trang-chu.js';
 export async function hoc(main, { maChuong }, viTri) {
   const ch = await layChuong(maChuong);
   if (!ch.the.length) {
-    main.append(h('div.doc', h('h1', `Chương ${ch.so}. ${ch.ten}`), h('p.thong-bao', 'Chương này chưa có thẻ học.')));
+    them(main, h('div.doc', h('h1', `Chương ${ch.so}. ${ch.ten}`), h('p.thong-bao', 'Chương này chưa có thẻ học.')));
     return;
   }
   let i = Number.isInteger(viTri) ? viTri : viTriHoc(maChuong);
@@ -31,7 +31,7 @@ export async function hoc(main, { maChuong }, viTri) {
     ? h('a.nut.nut-chinh.nut-to', { href: `#/${maChuong}/luyen` }, 'Luyện tập chương này')
     : h('button.nut.nut-chinh.nut-to', { type: 'button', onclick: () => di(i + 1) }, i === ch.the.length - 1 ? 'Đã hiểu, xong chương' : 'Đã hiểu, tiếp', h('kbd.an-tren-dt', { 'aria-hidden': 'true', style: { marginLeft: '4px' } }, 'Enter'));
   const nutLui = h('button.nut.nut-to', { type: 'button', disabled: i === 0, onclick: () => di(i - 1), 'aria-label': 'Thẻ trước' }, '←');
-  main.append(
+  them(main,
     h(
       'div.doc',
       h('div.hang-nut', { style: { justifyContent: 'space-between' } }, h('span.phu.nho', `Chương ${ch.so}. ${ch.ten}`), chonMuc),

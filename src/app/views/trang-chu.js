@@ -1,4 +1,4 @@
-import { h } from '../ui.js';
+import { h, them } from '../ui.js';
 import { thongKeChuong, viTriHoc } from '../tien-do.js';
 
 /** Chương soạn trước khi có slide: ghi rõ trên trang. */
@@ -8,7 +8,7 @@ export async function trangChu(main, { index, maChuong }) {
   const dangHoc = index.chuong.find((c) => c.ma === maChuong);
   const tt = index.thi_thu;
   const soGop = Object.values(index.bai_gop).reduce((a, b) => a + b, 0);
-  main.append(
+  them(main,
     h(
       'div.doc',
       h('h1', `Ôn thi ${index.mon.ten}`),

@@ -1,5 +1,5 @@
 // Hộp thoại "Xem lại thẻ", "Bảng tra", nút "Báo lỗi câu này", phần nguồn hiện sau khi trả lời.
-import { h } from './ui.js';
+import { h, them } from './ui.js';
 import { timThe, layChuong } from './du-lieu.js';
 import { veThe } from './the.js';
 import { veBangTra } from './bang-tra.js';
@@ -12,7 +12,7 @@ function moHop(tieuDe, noiDung, rong = false) {
   hop.addEventListener('click', (e) => {
     if (e.target === hop) hop.close();
   });
-  document.body.append(hop);
+  them(document.body, hop);
   hop.showModal();
 }
 

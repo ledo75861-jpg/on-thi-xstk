@@ -1,6 +1,6 @@
 // Bài gộp: nhóm 2–4 câu dùng chung một bộ số liệu, đi theo thứ tự nhận diện → điều kiện → tính → kết luận.
 // Danh sách theo khối; "Làm bài tiếp theo" chọn bài sai lần trước trước, rồi bài chưa làm.
-import { h, xoaVa } from '../ui.js';
+import { h, xoaVa, them } from '../ui.js';
 import { md, mdDong } from '../md.js';
 import { layBaiGop } from '../du-lieu.js';
 import { trangThaiCau, ghiCau } from '../tien-do.js';
@@ -23,7 +23,7 @@ export function khoiSoLieu(g, iBt, tuCau, denCau) {
 export async function dsBaiGop(main, { index }) {
   const { bai } = await layBaiGop();
   const tiepTheo = chonLuot(bai, trangThaiCau, 1)[0];
-  main.append(
+  them(main,
     h(
       'div.doc',
       h('h1', 'Bài gộp'),
@@ -54,7 +54,7 @@ export async function lamBaiGop(main, { index }, id) {
   const iBt = chonBienThe(g.id, g.so_lieu.length);
   const vung = h('div');
   const kq = [];
-  main.append(h('div.doc', h('div.hang-nut', { style: { justifyContent: 'space-between' } }, h('a.phu.nho', { href: '#/bai-gop' }, '← Bài gộp'), h('span', nutCongCu(index))), khoiSoLieu(g, iBt), vung));
+  them(main, h('div.doc', h('div.hang-nut', { style: { justifyContent: 'space-between' } }, h('a.phu.nho', { href: '#/bai-gop' }, '← Bài gộp'), h('span', nutCongCu(index))), khoiSoLieu(g, iBt), vung));
   function veCau(k) {
     const c = g.cau[k];
     const bt = c.bt[iBt];
@@ -68,15 +68,15 @@ export async function lamBaiGop(main, { index }, id) {
         h('div.hang-nut', c.the ? h('button.nut', { type: 'button', onclick: () => moTheTrongHop(c.the) }, 'Xem lại thẻ') : null, nutBaoLoi(index.bao_loi, c, { de: bt.de, chon: p.chon })),
         dongNguon(c, g.nguon),
       );
-      if (k + 1 < g.cau.length) vungKq.append(h('div.day-hanh-dong', h('button.nut.nut-chinh', { type: 'button', onclick: (e) => (e.target.remove(), veCau(k + 1)) }, 'Câu tiếp')));
+      if (k + 1 < g.cau.length) them(vungKq, h('div.day-hanh-dong', h('button.nut.nut-chinh', { type: 'button', onclick: (e) => (e.target.remove(), veCau(k + 1)) }, 'Câu tiếp')));
       else xong();
     });
-    vung.append(h('div.cau-thi', h('div.cau-thi-so', `Câu ${k + 1}/${g.cau.length} · ${TEN_BUOC[c.buoc] ?? c.buoc}`), deCau(bt), tl.el, vungKq));
+    them(vung, h('div.cau-thi', h('div.cau-thi-so', `Câu ${k + 1}/${g.cau.length} · ${TEN_BUOC[c.buoc] ?? c.buoc}`), deCau(bt), tl.el, vungKq));
   }
   function xong() {
     const dung = kq.every(Boolean);
     ghiCau(g.id, dung, { bienThe: iBt });
-    vung.append(
+    them(vung,
       h(
         'div.thong-bao',
         h('p', h('strong', `Đúng ${kq.filter(Boolean).length}/${kq.length} câu.`), dung ? '' : ' Bài này sẽ quay lại ở lần sau.'),

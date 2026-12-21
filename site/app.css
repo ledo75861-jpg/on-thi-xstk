@@ -297,6 +297,11 @@ dialog::backdrop { background: rgb(0 0 0 / 0.45); }
 .so-cu { border-left: 3px solid var(--line); padding-left: 10px; color: var(--muted); }
 .cau-thi { margin: 0 0 28px; }
 .cau-thi-so { font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+/* Bài gộp: mỗi lúc hiện một câu, cuộn tới thì không bị thanh trên che. */
+.cau-gop:focus { outline: none; }
+.cau-gop .cau-thi-so { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cau-gop, .so-lieu { scroll-margin-top: 12px; }
+@media (min-width: 760px) { .cau-gop, .so-lieu { scroll-margin-top: calc(var(--cao-dau, 0px) + 12px); } }
 .thanh-thi { position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 18px; }
 /* Màn hình lớn: thanh trên dính ở đỉnh nên thanh thi thử dính ngay bên dưới, không bị che. --cao-dau do main.js đo. */
 @media (min-width: 760px) { .thanh-thi { top: var(--cao-dau, 0px); } }

@@ -12,7 +12,15 @@
         Tung đồng xu cân đối 3 lần, gọi $X$ là số lần ra sấp: $X$ nhận 0, 1, 2 hoặc 3. Việc "$X = 2$" là một **biến cố** (gồm SSN, SNS, NSS), nên có xác suất $3/8$. Còn thời gian chờ từ 0 đến 10 phút nhận mọi số trong đoạn. Hình 2.1 đặt hai loại biến cạnh nhau.
     - hinh: hinh/hai-loai.svg
       chu_thich: 'Hình 2.1. Trên: số lần sấp chỉ nhận vài điểm rời nhau; dưới: thời gian chờ lấp đầy cả một đoạn'
+
+- id: c2-bien-phan-loai
+  muc: "2.1"
+  tieu_de: 'Phân loại: biến rời rạc và biến liên tục'
+  loai: tom-tat
+  khoi:
     - md: |
+        Biến ngẫu nhiên $X$ (con số nhận được sau một phép thử may rủi) chia làm hai loại.
+
         - **Rời rạc:** các giá trị đếm được, hữu hạn (số chấm xúc xắc) hoặc vô hạn (số vé số mua đến khi trúng: 1, 2, 3, …).
         - **Liên tục:** các giá trị lấp đầy ít nhất một khoảng trên trục số, không đếm được (chiều cao, lượng mưa, thời gian chờ).
 
@@ -38,7 +46,15 @@
         Hình 2.2 vẽ bảng này thành các cột.
     - hinh: hinh/bang.svg
       chu_thich: 'Hình 2.2. Mỗi cột cao bằng $p_i$; tổng chiều cao các cột bằng 1'
+
+- id: c2-bang-hang-so
+  muc: "2.2"
+  tieu_de: 'Điều kiện của bảng và cách tìm hằng số'
+  loai: tom-tat
+  khoi:
     - md: |
+        Bảng phân phối liệt kê mỗi giá trị $x_i$ của biến rời rạc $X$ kèm xác suất $p_i = P(X = x_i)$.
+
         Hai điều kiện của mọi bảng: $0 \le p_i \le 1$ và $\sum p_i = 1$ (mỗi lần thử $X$ chắc chắn nhận đúng một giá trị). Viết gọn, $f(x) = p_i$ khi $x = x_i$, và $f(x) = 0$ khi $x$ không phải giá trị nào.
 
         Đề cho công thức có hằng số chưa biết thì dùng $\sum p_i = 1$. Ví dụ $f(x) = (x + c)/10$ với $x = 1, 2, 3$: $(6 + 3c)/10 = 1$, nên $c = 4/3$ (slide tr. 110).
@@ -59,7 +75,15 @@
         Ví dụ $f(x) = x/8$ khi $0 \le x \le 4$, ngoài ra bằng 0. Xác suất $P(1 < X < 3) = \int_1^3 x/8\,dx = (9 - 1)/16 = 0.5$, là vùng tô vàng ở Hình 2.3.
     - hinh: hinh/mat-do.svg
       chu_thich: 'Hình 2.3. Diện tích vùng vàng là $P(1 < X < 3) = 0.5$; diện tích cả tam giác bằng 1'
+
+- id: c2-mat-do-hang-so
+  muc: "2.2"
+  tieu_de: 'Điều kiện của hàm mật độ và tìm hằng số'
+  loai: tom-tat
+  khoi:
     - md: |
+        Hàm mật độ $f(x)$ của biến liên tục $X$ cho xác suất bằng diện tích phía dưới đường cong.
+
         Muốn $f$ là hàm mật độ cần đủ hai điều: $f(x) \ge 0$ mọi $x$ và $\int_{-\infty}^{+\infty} f(x)\,dx = 1$.
 
         Đề cho hằng số $k$: lập tích phân toàn miền rồi cho bằng 1. Ví dụ $f(x) = kx$ trên $[0; 4]$: $k \cdot 4^2/2 = 1$, nên $k = 1/8$.
@@ -129,7 +153,15 @@
         Số bi xanh: $E(X) = 0 \cdot \frac{7}{24} + 1 \cdot \frac{21}{40} + 2 \cdot \frac{7}{40} + 3 \cdot \frac{1}{120} = 0.9$. Không lần lấy nào ra 0.9 bi, đó là trung bình của rất nhiều lần. Trên Hình 2.5, 0.9 là chỗ đặt nêm để thanh cân bằng.
     - hinh: hinh/ky-vong.svg
       chu_thich: 'Hình 2.5. Coi $p_i$ là khối lượng đặt tại $x_i$; điểm thăng bằng là $E(X) = 0.9$'
+
+- id: c2-ky-vong-tinh-chat
+  muc: "2.3"
+  tieu_de: 'Tính chất của kỳ vọng'
+  loai: tom-tat
+  khoi:
     - md: |
+        Kỳ vọng $E(X)$ là trung bình của $X$, mỗi giá trị cân theo xác suất.
+
         Với $a$, $b$, $c$ là hằng số: $E(c) = c$, $E(aX + b) = aE(X) + b$, $E(X + Y) = E(X) + E(Y)$; nếu $X$, $Y$ độc lập thì $E(XY) = E(X)E(Y)$ (slide tr. 127).
 
         Với biến liên tục $f(x) = x/8$ trên $[0; 4]$: $E(X) = \int_0^4 x^2/8\,dx = 8/3$, lớn hơn điểm giữa 2 vì mật độ dày ở phía phải.
@@ -148,7 +180,15 @@
         Slide (tr. 129) có $X_1$ nhận 3, 4, 6, 7, 9, 10 và $X_2$ nhận 2, 3, 5, 8, 9, 10, cùng $E = 6.2$ nhưng $V(X_1) = 4.36$, $V(X_2) = 11.16$: giá trị của $X_2$ văng xa trung bình hơn. Hình 2.6 đặt hai phân phối cạnh nhau.
     - hinh: hinh/phuong-sai.svg
       chu_thich: 'Hình 2.6. $X_1$ (vàng) tụm gần 6.2, $X_2$ (xanh) dạt ra hai đầu'
+
+- id: c2-do-lech-chuan
+  muc: "2.3"
+  tieu_de: 'Công thức tính phương sai và độ lệch chuẩn'
+  loai: vi-du
+  khoi:
     - md: |
+        Phương sai $V(X) = E\big[(X - E(X))^2\big]$ đo độ phân tán quanh kỳ vọng $E(X)$. Ví dụ: số bi xanh $X$ khi lấy 3 bi từ hộp 7 trắng, 3 xanh có $E(X) = 0.9$.
+
         Bình phương để độ lệch âm và dương không triệt tiêu nhau. Công thức tính nhanh:
         $$V(X) = E(X^2) - [E(X)]^2$$
         trong đó $E(X^2) = \sum x_i^2 p_i$ (hoặc $\int x^2 f(x)\,dx$). Số bi xanh: $E(X^2) = 1.3$, nên $V(X) = 1.3 - 0.81 = 0.49$.
@@ -201,33 +241,20 @@
         Rời rạc: $X$ nhận $-1, 0, 1, 2$ với xác suất 0.2; 0.3; 0.3; 0.2, đặt $Y = X^2$. $x = 2$ cho $y = 4$; hai giá trị $\pm 1$ cùng đổ về $y = 1$ nên cộng: $P(Y = 1) = 0.2 + 0.3 = 0.5$ (Hình 2.8).
     - hinh: hinh/ham.svg
       chu_thich: 'Hình 2.8. Mũi tên từ giá trị $x$ sang $y = x^2$; các mũi tên cùng đích thì cộng xác suất'
+
+- id: c2-ham-bnn-lien-tuc
+  muc: "2.4"
+  tieu_de: 'Hàm của biến liên tục'
+  loai: vi-du
+  khoi:
     - md: |
+        Cho $Y = g(X)$ với $X$ liên tục. Hàm phân phối của $Y$ là $F_Y(y) = P(Y \le y)$, còn mật độ $f_Y$ là đạo hàm của nó.
+
         Liên tục: đi qua hàm phân phối. $X$ có $f(x) = 1/2$ trên $[0; 2]$, $Y = X^2$: với $0 \le y \le 4$,
         $$F_Y(y) = P(X^2 \le y) = P(X \le \sqrt y) = \frac{\sqrt y}{2}$$
         rồi lấy đạo hàm: $f_Y(y) = F_Y'(y) = \dfrac{1}{4\sqrt y}$.
 
         Chỉ cần kỳ vọng thì khỏi tìm phân phối của $Y$: $E(Y) = \sum g(x_i)p_i$ hoặc $\int g(x)f(x)\,dx$ (slide tr. 127). Ở đây $E(X^2) = \int_0^2 x^2/2\,dx = 4/3$.
-
-- id: c2-noi-mat-do-bernoulli
-  muc: "2.4"
-  tieu_de: 'Nối: mật độ, xác suất có điều kiện, Bernoulli'
-  loai: noi-phan
-  chuong_lien_quan: [c1, c3]
-  khoi:
-    - md: |
-        Đề hay ghép ba bước: **mật độ** cho xác suất $p$ của một vật, **có điều kiện** (chương 1) khi biết vật đã sống đến một mốc, rồi **Bernoulli** (chương 1) cho nhiều vật độc lập.
-
-        Tuổi thọ $X$ (nghìn giờ) có $f(x) = 3/x^4$ khi $x \ge 1$.
-
-        1. $P(X > 2) = \int_2^{\infty} 3x^{-4}dx = 1/8$.
-        2. Biết đã sống quá 2, xác suất sống quá 4: $P(X > 4 \mid X > 2) = \dfrac{P(X > 4)}{P(X > 2)} = \dfrac{1/64}{1/8} = 1/8$. Giao của hai biến cố là $X > 4$.
-        3. 5 linh kiện độc lập, ít nhất một cái sống quá 2: $1 - (7/8)^5 \approx 0.4871$.
-
-        Hình 2.9 cho thấy bước 2 là tỷ số hai diện tích đuôi.
-    - hinh: hinh/noi-phan.svg
-      chu_thich: 'Hình 2.9. Vàng cộng xanh là $P(X > 2)$; riêng xanh là $P(X > 4)$, phần đuôi mỏng từ 4 trở đi'
-    - md: |
-        Chương 3 cho các mật độ có tên (đều, mũ, chuẩn); quy trình ba bước giữ nguyên, chỉ thay cách tính $p$.
 
 - id: c2-bang-dong-thoi
   muc: "2.5"
@@ -248,10 +275,18 @@
         | 1 | 0.2 | 0.3 | 0.1 | 0.6 |
         | $P(Y)$ | 0.3 | 0.5 | 0.2 | 1 |
 
-        Hàng tổng và cột tổng nằm ở "lề" bảng, nên gọi là phân phối lề (Hình 2.10).
+        Hàng tổng và cột tổng nằm ở "lề" bảng, nên gọi là phân phối lề (Hình 2.9).
     - hinh: hinh/dong-thoi.svg
-      chu_thich: 'Hình 2.10. Cộng cột vàng được $P(Y = 1) = 0.5$; cộng hàng xanh được $P(X = 0) = 0.4$'
+      chu_thich: 'Hình 2.9. Cộng cột vàng được $P(Y = 1) = 0.5$; cộng hàng xanh được $P(X = 0) = 0.4$'
+
+- id: c2-dong-thoi-tong
+  muc: "2.5"
+  tieu_de: 'Tổng cả bảng và hàm phân phối đồng thời'
+  loai: tom-tat
+  khoi:
     - md: |
+        Bảng đồng thời ghi $p_{ij} = P(X = x_i, Y = y_j)$; ví dụ có hàng $X = 0$ là 0.1; 0.2; 0.1 với $Y = 0, 1, 2$.
+
         Mọi $p_{ij} \ge 0$ và tổng cả bảng bằng 1; đề khuyết ô thì dùng điều này (và $E(Y)$ nếu khuyết hai ô).
 
         Hàm phân phối đồng thời $F(x, y) = P(X \le x, Y \le y)$ cộng mọi ô có $x_i \le x$ và $y_j \le y$: $F(0, 1) = 0.1 + 0.2 = 0.3$ (slide tr. 153).
@@ -267,9 +302,9 @@
 
         Biết $Y$ rồi thì phân phối của $X$ có đổi không?
 
-        Bảng có cột $Y = 1$ là 0.2 và 0.3, tổng 0.5. Chia cho 0.5 (để tổng lại bằng 1) được $0.4$ cho $X = 0$ và $0.6$ cho $X = 1$ (Hình 2.11). Kỳ vọng có điều kiện $E(X \mid Y = 1) = 0 \cdot 0.4 + 1 \cdot 0.6 = 0.6$.
+        Bảng có cột $Y = 1$ là 0.2 và 0.3, tổng 0.5. Chia cho 0.5 (để tổng lại bằng 1) được $0.4$ cho $X = 0$ và $0.6$ cho $X = 1$ (Hình 2.10). Kỳ vọng có điều kiện $E(X \mid Y = 1) = 0 \cdot 0.4 + 1 \cdot 0.6 = 0.6$.
     - hinh: hinh/co-dieu-kien.svg
-      chu_thich: 'Hình 2.11. Cắt riêng cột $Y = 1$ rồi phóng cho tổng bằng 1'
+      chu_thich: 'Hình 2.10. Cắt riêng cột $Y = 1$ rồi phóng cho tổng bằng 1'
     - md: |
         $X$, $Y$ **độc lập** khi $p_{ij} = p_i q_j$ ở **mọi** ô, tức biết $Y$ không đổi phân phối của $X$. Một ô lệch là đủ kết luận phụ thuộc: ở đây $p_{00} = 0.1$ còn $0.4 \times 0.3 = 0.12$, nên phụ thuộc, dù cột $Y = 1$ cho $0.4$ và $0.6$ trùng với lề của $X$.
 
@@ -286,9 +321,9 @@
 
         Đi trễ nhiều thì đi sớm ít đi không?
 
-        Bảng ví dụ: $E(X) = 0.6$, $E(Y) = 0.9$, $E(XY) = \sum x_i y_j p_{ij} = 0.3 + 2 \cdot 0.1 = 0.5$, nên $\mathrm{cov} = 0.5 - 0.54 = -0.04$. Với $V(X) = 0.24$, $V(Y) = 0.49$ được $R = -0.04/\sqrt{0.24 \cdot 0.49} \approx -0.1166$: ngược chiều, rất yếu. Hình 2.12 cho ba kiểu quan hệ.
+        Bảng ví dụ: $E(X) = 0.6$, $E(Y) = 0.9$, $E(XY) = \sum x_i y_j p_{ij} = 0.3 + 2 \cdot 0.1 = 0.5$, nên $\mathrm{cov} = 0.5 - 0.54 = -0.04$. Với $V(X) = 0.24$, $V(Y) = 0.49$ được $R = -0.04/\sqrt{0.24 \cdot 0.49} \approx -0.1166$: ngược chiều, rất yếu. Hình 2.11 cho ba kiểu quan hệ.
     - hinh: hinh/tuong-quan.svg
-      chu_thich: 'Hình 2.12. Ba kiểu: $R$ gần $1$, gần $-1$ và bằng 0'
+      chu_thich: 'Hình 2.11. Ba kiểu: $R$ gần $1$, gần $-1$ và bằng 0'
     - md: |
         Chia cho $\sigma_X \sigma_Y$ để bỏ đơn vị: đổi mét sang centimét làm cov lớn lên 100 lần, $R$ thì không đổi.
 

@@ -127,16 +127,6 @@ def ham():
     svg(180, b, 'ham.svg')
 
 
-def noi_phan():
-    X = lambda x: 60 + (x - 2) * 95
-    f = lambda x: 3 / x ** 4
-    Y = lambda v: 170 - v * 750
-    vung = lambda a, c, col: da([(X(a), 170)] + [(X(a + (c - a) * i / 30), Y(f(a + (c - a) * i / 30))) for i in range(31)] + [(X(c), 170)], col, INK, 1)
-    b = [vung(2, 4, YEL), vung(4, 6, XANH), ln(50, 170, 450, 170), tx(X(2), 190, '2'), tx(X(4), 190, '4'), tx(X(6), 190, '6'),
-         tx(X(2) + 90, 80, 'f(x) = 3/x⁴', 'start'), tx(X(4) + 60, 140, 'X &gt; 4: 1/64'), tx(X(2) + 90, 110, 'X &gt; 2: 1/8 (vàng và xanh)', 'start')]
-    svg(200, b, 'noi-phan.svg')
-
-
 def luoi(b, x0, y0, o_mau):
     V = [['0.1', '0.2', '0.1'], ['0.2', '0.3', '0.1']]
     for j in range(3):
@@ -175,5 +165,5 @@ def tuong_quan():
     svg(152, b, 'tuong-quan.svg')
 
 
-for ham_ve in [hai_loai, bang, mat_do, phan_phoi, ky_vong, phuong_sai, trung_vi, ham, noi_phan, dong_thoi, co_dieu_kien, tuong_quan]:
+for ham_ve in [hai_loai, bang, mat_do, phan_phoi, ky_vong, phuong_sai, trung_vi, ham, dong_thoi, co_dieu_kien, tuong_quan]:
     ham_ve()

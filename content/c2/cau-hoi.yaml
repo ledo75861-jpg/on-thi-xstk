@@ -1597,7 +1597,7 @@
 - id: c2-tt-mat-do-bernoulli
   nhom: thi-thu
   dang: tinh
-  the: c2-noi-mat-do-bernoulli
+  the: c2-ham-mat-do
   muc: '2.2'
   nguon:
     loai: slide

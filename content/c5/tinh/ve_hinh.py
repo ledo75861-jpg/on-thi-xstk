@@ -143,21 +143,8 @@ def h55():
     svg(480, 175, ''.join(b), 'bay-z-n-nho.svg')
 
 
-def h56():
-    """Hình 5.6: p-value của z = 2.00 (phía phải) là 0.0228."""
-    c = Cong(30, 150, 420, 100)
-    zt = 2.0
-    p = round(1 - phi(zt), 4)
-    b = [c.vung(zt, c.hi), c.vien(), line(c.X(zq(0.05)), c.y, c.X(zq(0.05)), 70, INK, 1.5, '5 4'),
-         line(c.X(zt), c.y, c.X(zt), 40, BLUE, 3),
-         text(c.X(zq(0.05)) - 4, 198, f'{zq(0.05)} (α = 0.05)', 'end', size=16),
-         text(c.X(zt), 174, f'z = {zt:.2f}', fill=BLUE, weight='bold'),
-         text(c.X(2.9), 115, f'p = {p}', size=16, weight='bold'), text(c.X(0), 120, 'Φ(2.00) = 0.9772', size=16)]
-    svg(480, 208, ''.join(b), 'p-value.svg')
-
-
 def h57():
-    """Hình 5.7: f = 0.088 cách p0 = 0.06 gần 1.86 sai số chuẩn (n = 250)."""
+    """Hình 5.6: f = 0.088 cách p0 = 0.06 gần 1.86 sai số chuẩn (n = 250)."""
     n, x, p0 = 250, 22, 0.06
     f = x / n
     se = math.sqrt(p0 * (1 - p0) / n)
@@ -194,7 +181,7 @@ def tim_seed():
 
 
 def h58():
-    """Hình 5.8: 50 khoảng tin cậy 95% (mu = 50, sigma = 4.8, n = 16), mỗi khoảng từ một mẫu mới."""
+    """Hình 5.7: 50 khoảng tin cậy 95% (mu = 50, sigma = 4.8, n = 16), mỗi khoảng từ một mẫu mới."""
     seed = tim_seed()
     ds, e = mo_phong(seed)
     x0, x1 = 20, 460
@@ -216,7 +203,7 @@ def h58():
 
 
 def h59():
-    """Hình 5.9: hai phía và một phía cho mu từ x̄ = 52.4, sigma = 4.8, n = 16, độ tin cậy 95%."""
+    """Hình 5.8: hai phía và một phía cho mu từ x̄ = 52.4, sigma = 4.8, n = 16, độ tin cậy 95%."""
     xb, se = 52.4, 4.8 / 4
     e2, e1 = zq(0.025) * se, zq(0.05) * se
     x0, x1 = 20, 460
@@ -241,6 +228,6 @@ def h59():
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
-    h51(); h52(); h53(); h54(); h55(); h56(); h57()
+    h51(); h52(); h53(); h54(); h55(); h57()
     print('h58 seed, trung, eps =', h58())
     h59()

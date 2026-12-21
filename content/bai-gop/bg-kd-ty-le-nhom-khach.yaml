@@ -91,9 +91,9 @@ cau:
   - chon: Bác bỏ $H_0$, vì $|z| = {{zqs}} > z_{0.05} = {{z1}}$
     loi: alpha-mot-phia-hai-phia
     vi_sao: Hai phía phải tra $z_{\alpha/2} = z_{0.025} = {{z2}}$.
-  - chon: Bác bỏ $H_0$, vì p-value ${{p1}}$ nhỏ hơn $\alpha = 0.05$
+  - chon: Bác bỏ $H_0$, vì $|z| = {{zqs}}$ lớn hơn 1
     loi: khac
-    vi_sao: Hai phía thì p-value nhân đôi thành ${{p2}}$, lớn hơn $\alpha$.
+    vi_sao: Ngưỡng hai phía là $z_{0.025} = {{z2}}$, không phải 1.
   - chon: Bác bỏ $H_0$, kết luận tỷ lệ thật nhỏ hơn {{p0}}
     loi: sai-chieu-h1
     vi_sao: $z > 0$ cho thấy $f > p_0$, và chưa đủ bằng chứng bác bỏ.
@@ -101,4 +101,4 @@ cau:
     loi: khac
     vi_sao: Chưa bác bỏ không chứng minh $H_0$ đúng.
   giai_thich: |
-    $|z| = {{zqs}} < z_{0.025} = {{z2}}$ nên chưa bác bỏ; p-value hai phía ${{p2}} > 0.05$.
+    $|z| = {{zqs}} < z_{0.025} = {{z2}}$ nên chưa bác bỏ.

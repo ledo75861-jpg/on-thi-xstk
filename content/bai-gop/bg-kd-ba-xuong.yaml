@@ -94,9 +94,9 @@ cau:
   - chon: Chưa bác bỏ $H_0$, nghĩa là chứng minh $\mu = {{mu0}}$
     loi: khac
     vi_sao: Chưa bác bỏ chỉ là chưa đủ bằng chứng, không chứng minh $H_0$ đúng.
-  - chon: Bác bỏ $H_0$, vì $p$ lớn hơn $\alpha = 0.05$
+  - chon: Bác bỏ $H_0$, vì ${{tqs}} > -t_{0.05}({{bacB}}) = {{mtc}}$
     loi: nham-ket-luan
-    vi_sao: $p$ lớn hơn $\alpha$ thì chưa bác bỏ, không phải bác bỏ.
+    vi_sao: Phía trái chỉ bác bỏ khi $t$ nhỏ hơn $-t_{0.05}({{bacB}}) = {{mtc}}$; ở đây $t$ lớn hơn nên chưa bác bỏ.
   - chon: Chưa bác bỏ $H_0$, vì $n_B$ nhỏ nên kiểm định không dùng được
     loi: quen-dieu-kien
     vi_sao: $T$ với {{bacB}} bậc tự do dùng được cho $n$ nhỏ khi tổng thể chuẩn.

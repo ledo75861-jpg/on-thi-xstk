@@ -79,7 +79,7 @@ cau:
     loi: khac
     vi_sao: Có phương án đúng.
   giai_thich: |
-    $f = {{xY}}/{{nY}} = {{fY}}$; $z = ({{fY}} - {{p0}})/{{se0}} = {{zqs}}$.
+    $f = {{xY}}/{{nY}} = {{fY}}$; $z = ({{xY}}/{{nY}} - {{p0}})/\sqrt{ {{p0}}(1-{{p0}})/{{nY}} } = {{zqs}}$.
 - buoc: ket-luan
   chuong: c5
   the: c5-mien-bac-bo

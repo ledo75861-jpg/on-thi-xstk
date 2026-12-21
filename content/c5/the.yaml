@@ -27,9 +27,9 @@
   ky_hieu_khac: 'Slide gọi là tiêu chuẩn kiểm định, ký hiệu $Z_{qs}$ (đã biết $\sigma$, hoặc $n \ge 30$ thay $\sigma$ bằng $s$) và $T_{qs}$ (tổng thể chuẩn, chưa biết $\sigma$) (Bảng 6, tr. 343).'
   khoi:
     - md: |
-        16 gói nặng trung bình 497 g, thiếu 3 g so với 500 g. Thế là nhiều hay ít?
+        16 gói nặng trung bình 497 g, thiếu 3 g so với 500 g. Nhiều hay ít?
 
-        Ta so nó với mức mà trung bình của 16 gói thường tự xê dịch.
+        Ta so 3 g với mức mà trung bình 16 gói thường tự xê dịch.
 
         Giữa các gói, độ chênh thường gặp là $s = 6$ g. Trung bình của $n = 16$ gói ổn định hơn, chỉ xê dịch cỡ
         $$\frac{s}{\sqrt n} = \frac{6}{\sqrt{16}} = 1.5 \text{ g}$$
@@ -37,8 +37,7 @@
     - hinh: hinh/lech-sai-so.svg
       chu_thich: 'Hình 5.2. Từ 500 g xuống 497 g là hai bước, mỗi bước 1.5 g'
     - md: |
-        $$t = \frac{497 - 500}{1.5} = -2$$
-        Dấu trừ nghĩa là nhẹ hơn. Số $t$ gọi là **thống kê kiểm định**.
+        Ta viết $t = (497 - 500)/1.5 = -2$, dấu trừ là nhẹ hơn. Số $t$ gọi là **thống kê kiểm định**.
     - nho: '$t$ cho biết mẫu lệch bao nhiêu lần sai số chuẩn.'
     - vi_sao: |
         **Vì sao chia cho $\sqrt n$?** Lấy trung bình nhiều gói thì gói nặng bù cho gói nhẹ. Gọi $\sigma$ là độ lệch chuẩn của mọi gói và $V$ là phương sai (bình phương của độ lệch chuẩn). Trung bình $\bar x$ của $n$ gói độc lập có

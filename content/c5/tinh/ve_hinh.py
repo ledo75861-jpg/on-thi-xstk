@@ -118,8 +118,8 @@ def h54():
     b.append(text(X(50), 118, 'μ₀ = 50'))
     b.append(text(X(52.4), 118, 'x̄ = 52.4', fill=BLUE, weight='bold'))
     for a, c, nhan in ((50, 51.2, '1.2'), (51.2, 52.4, '1.2')):
-        b.append(f'<rect x="{X(a):.1f}" y="62" width="{X(c) - X(a):.1f}" height="14" fill="{YEL}" stroke="{INK}" stroke-width="1"/>')
-        b.append(text((X(a) + X(c)) / 2, 74, nhan, size=16))
+        b.append(f'<rect x="{X(a):.1f}" y="58" width="{X(c) - X(a):.1f}" height="20" fill="{YEL}" stroke="{INK}" stroke-width="1"/>')
+        b.append(text((X(a) + X(c)) / 2, 73.5, nhan, size=15))
     b.append(text((X(50) + X(52.4)) / 2, 40, '2.4 = 2 × 1.2  →  t = 2.0', fill=BLUE, weight='bold'))
     b.append(text(x0, 150, 'mỗi ô vàng: một sai số chuẩn s/√n = 4.8/4 = 1.2', 'start', size=16))
     svg(480, 165, ''.join(b), 'thong-ke-tb.svg')

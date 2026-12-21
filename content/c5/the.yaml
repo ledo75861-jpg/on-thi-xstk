@@ -32,7 +32,7 @@
 
         Phía phải: bác bỏ khi $z > 1.64$ (cả $\alpha$ dồn vào một đuôi). Phía trái: $z < -1.64$. Hai phía: $\alpha$ chia đôi, mỗi đuôi $\alpha/2 = 0.025$, bác bỏ khi $|z| > z_{0.025} = 1.96$.
 
-        Vì sao vùng vàng đáng để bác bỏ? Khi $H_0$ đúng, chỉ $\alpha$ (5%) số mẫu cho $z$ rơi vào vùng vàng của Hình 5.2. Mẫu của ta rơi vào đó thì hoặc ta gặp chuyện hiếm 5%, hoặc $H_0$ sai. Ta chọn bác bỏ $H_0$ và chấp nhận rủi ro nhầm với xác suất $\alpha$.
+        Vì sao vùng vàng đáng để bác bỏ? Khi $H_0$ đúng, chỉ $\alpha$ (5%) số mẫu cho $z$ rơi vào vùng vàng của Hình 5.2. Mẫu của ta rơi vào đó thì hoặc ta gặp chuyện hiếm 5%, hoặc $H_0$ sai. Ta chọn bác bỏ $H_0$. Cách làm này có rủi ro: nếu $H_0$ thật ra đúng thì xác suất bác bỏ nhầm là $\alpha$.
     - hinh: hinh/mien-bac-bo.svg
       chu_thich: 'Hình 5.2. Miền bác bỏ (vùng vàng) của ba cách đặt $H_1$, $\alpha = 0.05$'
     - md: |
@@ -142,10 +142,7 @@
     - md: |
         Với $n = 16$, $\bar x = 52.4$, $\mu_0 = 50$, $s = 4.8$:
 
-        | Cách tính | Mẫu số | Thống kê |
-        |---|---|---|
-        | Đúng | $s/\sqrt n = 1.2$ | $2.4/1.2 = 2.0$ |
-        | Sai | $s = 4.8$ | $2.4/4.8 = 0.5$ |
+        Đúng là chia cho sai số chuẩn $s/\sqrt n = 1.2$, được $2.4/1.2 = 2.0$. Chia nhầm cho $s = 4.8$ thì chỉ được $2.4/4.8 = 0.5$.
     - bay: Mẫu số là $s$
       md: |
         $s$ đo độ phân tán của từng quan sát, còn $\bar x$ chỉ dao động $s/\sqrt n$. Chia cho $s$ là so độ lệch của trung bình với độ phân tán của một quan sát, nên thống kê nhỏ đi $\sqrt n$ lần và hầu như không bao giờ bác bỏ.
@@ -162,13 +159,10 @@
         Đổi sang $s$ bằng cách nhân $\hat s^2$ với $n/(n-1)$, vì $\dfrac{S_{xx}}{n} \cdot \dfrac{n}{n-1} = \dfrac{S_{xx}}{n-1}$:
         $$s^2 = \frac{n}{n-1}\,\hat s^2 = \frac{16}{15} \times 4^2 = 17.0667 \qquad s = 4.1312$$
 
-        | Cách tính | Độ lệch chuẩn dùng | Mẫu số | $t$ | So với $t_{0.05}(15) = 1.75$ |
-        |---|---|---|---|---|
-        | Đúng | $s = 4.1312$ | $s/\sqrt n = 1.0328$ | $1.7041$ | chưa bác bỏ |
-        | Sai | $\hat s = 4$ | $\hat s/\sqrt n = 1$ | $1.7600$ | bác bỏ |
+        Dùng đúng $s = 4.1312$ thì mẫu số là $s/\sqrt n = 1.0328$ và $t = 1.7041$, chưa vượt $t_{0.05}(15) = 1.75$ nên chưa bác bỏ. Đưa thẳng $\hat s = 4$ vào thì mẫu số là $1$, $t = 1.7600$ và kết luận đổi thành bác bỏ.
     - bay: Đưa $\hat s$ thẳng vào công thức của $t$
       md: |
-        $\hat s$ chia cho $n$ nên luôn nhỏ hơn $s$ (chia cho số lớn hơn là $n - 1$ thì nhỏ đi). Dùng $\hat s$ làm mẫu số bé đi, $t$ phình lên và có thể đổi kết luận, như bảng trên. Phân phối Student với $n - 1$ bậc tự do chỉ đúng khi dựng bằng $s$. Đề ghi "chưa hiệu chỉnh", "chia $n$" hay $\sigma_n$ thì đổi sang $s$ trước khi tính; đề ghi $s$ hay "độ lệch chuẩn mẫu hiệu chỉnh" thì dùng nguyên.
+        $\hat s$ chia cho $n$ nên luôn nhỏ hơn $s$ (chia cho số lớn hơn là $n - 1$ thì nhỏ đi). Dùng $\hat s$ làm mẫu số bé đi, $t$ phình lên và có thể đổi kết luận, như ví dụ trên. Phân phối Student với $n - 1$ bậc tự do chỉ đúng khi dựng bằng $s$. Đề ghi "chưa hiệu chỉnh", "chia $n$" hay $\sigma_n$ thì đổi sang $s$ trước khi tính; đề ghi $s$ hay "độ lệch chuẩn mẫu hiệu chỉnh" thì dùng nguyên.
 
 - id: c5-dieu-kien-trung-binh
   muc: "5.2"
@@ -183,14 +177,16 @@
 
         **Kiểm bằng số liệu của đề.**
 
+        **Không thỏa thì sai ở đâu.** Thống kê không còn theo phân phối đã tra, nên mức bác bỏ nhầm thật sự khác $\alpha$ và kết luận không còn đáng tin.
+
+        Bảng tra lại:
+
         | Đề cho | Kết luận về điều kiện |
         |---|---|
         | $n = 64$, dữ liệu lệch, chưa biết $\sigma$ | $n \ge 30$: dùng $Z$ với $s$ |
         | $n = 12$, tổng thể chuẩn, chưa biết $\sigma$ | dùng $T$ với 11 bậc tự do |
         | $n = 50$, đề nói tổng thể chuẩn, chưa biết $\sigma$ | dạng (2b): $T$ với 49 bậc tự do |
         | $n = 12$, dữ liệu lệch rõ | không đủ điều kiện |
-
-        **Không thỏa thì sai ở đâu.** Thống kê không còn theo phân phối đã tra, nên mức bác bỏ nhầm thật sự khác $\alpha$ và kết luận không còn đáng tin.
 
 - id: c5-kiem-dinh-ty-le
   muc: "5.3"
@@ -217,13 +213,10 @@
     - md: |
         Cùng số liệu $n = 250$, $f = 0.088$, $p_0 = 0.06$, $H_1: p > 0.06$, $\alpha = 0.05$:
 
-        | Cách tính | Mẫu số | $z$ | So với $1.64$ |
-        |---|---|---|---|
-        | Đúng | $\sqrt{p_0(1-p_0)/n} = 0.0150$ | $1.8642$ | bác bỏ $H_0$ |
-        | Sai | $\sqrt{f(1-f)/n} = 0.0179$ | $1.5627$ | chưa bác bỏ |
+        Đúng là lấy mẫu số $\sqrt{p_0(1-p_0)/n} = 0.0150$, được $z = 1.8642 > 1.64$ nên bác bỏ $H_0$. Lấy nhầm $\sqrt{f(1-f)/n} = 0.0179$ thì $z = 1.5627$, chưa bác bỏ.
     - bay: Mẫu số tính bằng $f$
       md: |
-        Kiểm định giả sử $H_0$ đúng, tức tỷ lệ thật là $p_0$, nên mức dao động phải tính từ $p_0$. Dùng $f$ làm sai số chuẩn lớn lên (vì $f$ gần 0.5 hơn $p_0$) và đổi kết luận, như bảng trên.
+        Kiểm định giả sử $H_0$ đúng, tức tỷ lệ thật là $p_0$, nên mức dao động phải tính từ $p_0$. Dùng $f$ làm sai số chuẩn lớn lên (vì $f$ gần 0.5 hơn $p_0$) và đổi kết luận, như ví dụ trên.
 
 - id: c5-dieu-kien-ty-le
   muc: "5.3"
@@ -237,16 +230,18 @@
 
         **Vì sao cần.** $x$ là số lần "có" trong $n$ lần, theo phân phối nhị thức. Chỉ khi $n$ đủ lớn thì nhị thức mới gần hình chuông để dùng bảng chuẩn. Khi kiểm tra ngưỡng 5 ở kiểm định thì dùng $p_0$, vì ta đang tính trong điều kiện $H_0$ đúng.
 
-        **Kiểm bằng số liệu của đề.**
+        **Kiểm bằng số liệu của đề.** So $n$ với 30 trước, rồi tính $np_0$ và $n(1-p_0)$. Với $n = 250$, $p_0 = 0.06$ thì $np_0 = 15$ và $n(1-p_0) = 235$, cả ba đều đạt nên dùng $Z$. Với $n = 20$ thì $n < 30$ và $np_0 = 1.2 < 5$ nên không dùng $Z$.
+
+        Hai cách ghi ngưỡng cho cùng kết luận ở cả hai ví dụ. Trường hợp $n \ge 30$ nhưng $np_0 < 5$ (ví dụ $n = 60$, $p_0 = 0.05$ cho $np_0 = 3$) slide không có ví dụ; Bảng 6 chỉ ghi $n \ge 30$ nên làm theo bảng đó, và các câu luyện tránh trường hợp này.
+
+        **Không thỏa thì sai ở đâu.** Phân phối của $f$ lệch rõ, bảng chuẩn cho giá trị tới hạn sai; phải tính trực tiếp bằng nhị thức.
+
+        Bảng tra lại:
 
         | $n$ | $p_0$ | $np_0$ | $n(1-p_0)$ | Kết luận |
         |---|---|---|---|---|
-        | 250 | 0.06 | 15 | 235 | $n \ge 30$ và cả hai tích $\ge 5$: dùng $Z$ |
-        | 20 | 0.06 | 1.2 | 18.8 | $n < 30$ và $np_0 < 5$: không dùng $Z$ |
-
-        Hai cách ghi ngưỡng cho cùng kết luận ở cả hai dòng. Trường hợp $n \ge 30$ nhưng $np_0 < 5$ (ví dụ $n = 60$, $p_0 = 0.05$ cho $np_0 = 3$) slide không có ví dụ; Bảng 6 chỉ ghi $n \ge 30$ nên làm theo bảng đó, và các câu luyện tránh trường hợp này.
-
-        **Không thỏa thì sai ở đâu.** Phân phối của $f$ lệch rõ, bảng chuẩn cho giá trị tới hạn sai; phải tính trực tiếp bằng nhị thức.
+        | 250 | 0.06 | 15 | 235 | dùng $Z$ |
+        | 20 | 0.06 | 1.2 | 18.8 | không dùng $Z$ |
 
 - id: c5-noi-xac-suat-kiem-dinh
   muc: "5.1"
@@ -255,11 +250,13 @@
   chuong_lien_quan: [c3, c4, c5]
   khoi:
     - md: |
-        **Cùng một mảnh ghép dùng ba lần.** Định lý giới hạn trung tâm (chương 3) cho $\bar x \approx N(\mu,\ \sigma^2/n)$, và tỷ lệ mẫu $f \approx N(p,\ p(1-p)/n)$. Chuẩn hóa ra $Z$ (đọc xác suất bằng $\Phi$, chương 3), rồi:
+        **Cùng một mảnh ghép dùng ba lần.** Định lý giới hạn trung tâm (chương 3) cho $\bar x \approx N(\mu,\ \sigma^2/n)$, và tỷ lệ mẫu $f \approx N(p,\ p(1-p)/n)$. Chuẩn hóa ra $Z$ (đọc xác suất bằng $\Phi$, chương 3), rồi lập khoảng tin cậy $\bar x \pm z_{\alpha/2}\,\sigma/\sqrt n$ (chương 4) hoặc so $z$ với $z_\alpha$, $z_{\alpha/2}$ để tìm miền bác bỏ (chương 5).
+
+        Ví dụ: $P(Z > 1.64) = 0.05$ chính là lý do ngưỡng phía phải ở mức 5% là $1.64$. Đề thường ghép các phần này, ví dụ cho bảng thống kê theo nhóm rồi hỏi khoảng tin cậy và kiểm định cùng lúc.
+
+        Bảng tra lại:
 
         | Việc | Dùng | Chương |
         |---|---|---|
         | Khoảng tin cậy | $\bar x \pm z_{\alpha/2}\,\sigma/\sqrt n$ | 4 |
         | Kiểm định, miền bác bỏ | so $z$ với $z_\alpha$ hoặc $z_{\alpha/2}$ | 5 |
-
-        Ví dụ: $P(Z > 1.64) = 0.05$ chính là lý do ngưỡng phía phải ở mức 5% là $1.64$. Đề thường ghép các phần này, ví dụ cho bảng thống kê theo nhóm rồi hỏi khoảng tin cậy và kiểm định cùng lúc.

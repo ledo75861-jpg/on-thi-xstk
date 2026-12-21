@@ -262,7 +262,7 @@
     loi: khac
     vi_sao: Mới lấy hiệu $f - p_0$, chưa chia sai số chuẩn.
   giai_thich: |
-    $f = {{x}}/{{n}} = {{f}}$; sai số chuẩn dưới $H_0$ là $\sqrt{p_0(1-p_0)/n} = {{se0}}$; $z = ({{f}} - {{p0}})/{{se0}} = {{zqs}}$.
+    $f = {{x}}/{{n}} = {{f}}$; sai số chuẩn dưới $H_0$ là $\sqrt{p_0(1-p_0)/n} = {{se0}}$; $z = ({{f}} - {{p0}})/{{se0}} = {{zqs}}$ (tính với sai số chuẩn chưa làm tròn).
 - id: c5-z-ty-le-trai
   dang: tinh
   the: c5-kiem-dinh-ty-le
@@ -289,7 +289,7 @@
     loi: khac
     vi_sao: Mới lấy hiệu $f - p_0$, chưa chia sai số chuẩn.
   giai_thich: |
-    $f = {{f}}$ thấp hơn $p_0$ nên $z$ âm: $z = ({{f}} - {{p0}})/{{se0}} = {{zqs}}$.
+    $f = {{f}}$ thấp hơn $p_0$ nên $z$ âm: $z = ({{f}} - {{p0}})/{{se0}} = {{zqs}}$ (tính với sai số chuẩn chưa làm tròn).
 - id: c5-z-ty-le-ccks
   dang: tinh
   the: c5-kiem-dinh-ty-le
@@ -355,7 +355,7 @@
   - {n: 16, xb: 52.4, mu0: 50, s: 4.8, bac: 15, se: 1.2, tqs: 2.0, sai_s: 0.5, sai_var: 0.4167, sai_n1: 1.9365, sai_dau: -2.0}
   - {n: 25, xb: 103.1, mu0: 100, s: 6.5, bac: 24, se: 1.3, tqs: 2.3846, sai_s: 0.4769, sai_var: 0.3669, sai_n1: 2.3364, sai_dau: -2.3846}
   - {n: 20, xb: 8.9, mu0: 8.2, s: 1.2, bac: 19, se: 0.2683, tqs: 2.6087, sai_s: 0.5833, sai_var: 2.174, sai_n1: 2.5427, sai_dau: -2.6087}
-  de: 'Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu > {{mu0}}$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$ và độ lệch chuẩn mẫu $s = {{s}}$; chưa biết $\sigma$, thống kê kiểm định $t$ bằng'
+  de: 'Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu > {{mu0}}$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$ và độ lệch chuẩn mẫu hiệu chỉnh $s = {{s}}$; chưa biết $\sigma$, thống kê kiểm định $t$ bằng'
   dap_an: '{{tqs}}'
   sai:
   - chon: '{{sai_s}}'
@@ -382,7 +382,7 @@
   - {n: 100, xb: 252.4, mu0: 250, s: 12, se: 1.2, zqs: 2.0, sai_s: 0.2, sai_var: 0.1667, sai_n1: 1.99, sai_dau: -2.0}
   - {n: 144, xb: 61.8, mu0: 60, s: 9, se: 0.75, zqs: 2.4, sai_s: 0.2, sai_var: 0.2667, sai_n1: 2.3917, sai_dau: -2.4}
   - {n: 225, xb: 34.2, mu0: 33, s: 8, se: 0.5333, zqs: 2.25, sai_s: 0.15, sai_var: 0.2813, sai_n1: 2.245, sai_dau: -2.25}
-  de: 'Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu > {{mu0}}$. Khảo sát $n = {{n}}$ hóa đơn (không giả thiết phân phối chuẩn), thấy giá trị trung bình $\bar x = {{xb}}$ nghìn đồng, độ lệch chuẩn mẫu $s = {{s}}$; chưa biết $\sigma$, thống kê kiểm định $z$ bằng'
+  de: 'Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu > {{mu0}}$. Khảo sát $n = {{n}}$ hóa đơn (không giả thiết phân phối chuẩn), thấy giá trị trung bình $\bar x = {{xb}}$ nghìn đồng, độ lệch chuẩn mẫu hiệu chỉnh $s = {{s}}$; chưa biết $\sigma$, thống kê kiểm định $z$ bằng'
   dap_an: '{{zqs}}'
   sai:
   - chon: '{{sai_s}}'
@@ -490,7 +490,7 @@
   - {n: 16, xb: 51.7, mu0: 50, s: 4.0, bac: 15, tqs: 1.7, zc: 1.64, tc: 1.75}
   - {n: 25, xb: 102.0, mu0: 100, s: 6.0, bac: 24, tqs: 1.6667, zc: 1.64, tc: 1.71}
   - {n: 20, xb: 81.5, mu0: 80, s: 4.0, bac: 19, tqs: 1.6771, zc: 1.64, tc: 1.73}
-  de: 'Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu > {{mu0}}$ ở mức $\alpha = 0.05$, tổng thể chuẩn, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, $s = {{s}}$, cho $t = {{tqs}}$. Kết luận đúng là'
+  de: 'Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu > {{mu0}}$ ở mức $\alpha = 0.05$, tổng thể chuẩn, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, độ lệch chuẩn mẫu hiệu chỉnh $s = {{s}}$, cho $t = {{tqs}}$. Kết luận đúng là'
   dap_an: Chưa bác bỏ $H_0$, vì ${{tqs}} < t_{0.05}({{bac}}) = {{tc}}$
   sai:
   - chon: Bác bỏ $H_0$, vì ${{tqs}} > z_{0.05} = {{zc}}$
@@ -570,7 +570,7 @@
   - {boi_canh: Kiểm định xem máy đóng gói có đóng thiếu so với nhãn 500 g hay không., h0: '$H_0: \mu = 500$', h1: '$H_1: \mu < 500$', h0_noi: máy đóng đúng 500 g, h1_noi: máy đóng thiếu}
   - {boi_canh: Kiểm định xem thời gian sạc của một mẫu pin có lâu hơn 45 phút hay không., h0: '$H_0: \mu = 45$', h1: '$H_1: \mu > 45$', h0_noi: thời gian sạc đúng 45 phút, h1_noi: thời gian sạc lâu hơn 45 phút}
   - {boi_canh: Kiểm định xem tỷ lệ hàng lỗi có vượt 5% hay không., h0: '$H_0: p = 0.05$', h1: '$H_1: p > 0.05$', h0_noi: tỷ lệ lỗi đúng 5%, h1_noi: tỷ lệ lỗi vượt 5%}
-  de: '{{boi_canh}} Đặt {{h0}} và {{h1}}. Kiểm định cho kết quả "chưa bác bỏ $H_0$". Diễn đạt đúng nhất là'
+  de: '{{boi_canh}} Đặt {{h0}} và {{h1}}. Kiểm định ở mức $\alpha = 0.05$ cho kết quả "chưa bác bỏ $H_0$". Diễn đạt đúng nhất là'
   dap_an: Chưa đủ bằng chứng chống lại $H_0$; độ lệch còn giải thích được bằng may rủi
   sai:
   - chon: Đã chứng minh được {{h0_noi}}, nên có thể chấp nhận $H_0$
@@ -613,7 +613,7 @@
   - {n: 9, xb: 20.9, mu0: 20, s: 1.8, bac: 8, se: 0.6, tqs: 1.5, sai_s: 0.5, sai_var: 0.8333, sai_n1: 1.4142, sai_dau: -1.5}
   - {n: 16, xb: 7.3, mu0: 8, s: 1.4, bac: 15, se: 0.35, tqs: -2.0, sai_s: -0.5, sai_var: -1.4286, sai_n1: -1.9365, sai_dau: 2.0}
   - {n: 25, xb: 118, mu0: 110, s: 20, bac: 24, se: 4.0, tqs: 2.0, sai_s: 0.4, sai_var: 0.1, sai_n1: 1.9596, sai_dau: -2.0}
-  de: 'Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu \ne {{mu0}}$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, $s = {{s}}$, chưa biết $\sigma$. Thống kê kiểm định $t$ bằng bao nhiêu?'
+  de: 'Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu \ne {{mu0}}$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, độ lệch chuẩn mẫu hiệu chỉnh $s = {{s}}$, chưa biết $\sigma$. Thống kê kiểm định $t$ bằng bao nhiêu?'
   dap_an: '{{tqs}}'
   giai_thich: |
     $t = ({{xb}} - {{mu0}})/({{s}}/\sqrt{ {{n}} }) = {{tqs}}$.
@@ -631,7 +631,7 @@
   de: 'Kiểm định $H_0: p = {{p0}}$ với $H_1: p > {{p0}}$. Kiểm {{n}} phần tử thấy {{x}} phần tử có tính chất đang xét. Thống kê kiểm định $z$ bằng bao nhiêu?'
   dap_an: '{{zqs}}'
   giai_thich: |
-    $f = {{f}}$, $z = ({{f}} - {{p0}})/{{se0}} = {{zqs}}$.
+    $f = {{f}}$, $z = ({{f}} - {{p0}})/{{se0}} = {{zqs}}$ (tính với sai số chuẩn chưa làm tròn).
 - id: c5-dien-t-toi-han
   loai: dien
   dang: tinh
@@ -643,7 +643,7 @@
   - {alpha: 0.05, n: 16, bac: 15, t1: 1.75, sai_z: 1.64, sai_n: 1.75, sai_a2: 2.13}
   - {alpha: 0.01, n: 25, bac: 24, t1: 2.49, sai_z: 2.33, sai_n: 2.49, sai_a2: 2.8}
   - {alpha: 0.005, n: 21, bac: 20, t1: 2.85, sai_z: 2.58, sai_n: 2.83, sai_a2: 3.15}
-  de: 'Kiểm định $H_0: \mu = \mu_0$ với $H_1: \mu > \mu_0$ (phía phải) về trung bình, chưa biết $\sigma$, $n = {{n}}$, tổng thể chuẩn, $\alpha = {{alpha}}$. Giá trị tới hạn $t_\alpha(n-1)$ (tra bảng, làm tròn 2 chữ số thập phân) bằng bao nhiêu?'
+  de: 'Kiểm định $H_0: \mu = \mu_0$ với $H_1: \mu > \mu_0$ (phía phải) về trung bình, chưa biết $\sigma$, $n = {{n}}$, tổng thể chuẩn, $\alpha = {{alpha}}$. Giá trị tới hạn $t_\alpha(n-1)$ (lấy theo quy ước của đề: số tra bảng làm tròn 2 chữ số thập phân) bằng bao nhiêu?'
   dap_an: '{{t1}}'
   giai_thich: |
     Bậc tự do $n - 1 = {{bac}}$, tra $t_{ {{alpha}} }({{bac}}) = {{t1}}$.
@@ -1027,7 +1027,7 @@
   - {n: 16, xb: 8.2, mu0: 9, s: 1.6, bac: 15, se: 0.4, tqs: -2.0, sai_s: -0.5, sai_var: -1.25, sai_n1: -1.9365, sai_dau: 2.0}
   - {n: 25, xb: 37.4, mu0: 40, s: 6.5, bac: 24, se: 1.3, tqs: -2.0, sai_s: -0.4, sai_var: -0.3077, sai_n1: -1.9596, sai_dau: 2.0}
   - {n: 36, xb: 14.1, mu0: 15, s: 3.6, bac: 35, se: 0.6, tqs: -1.5, sai_s: -0.25, sai_var: -0.4167, sai_n1: -1.479, sai_dau: 1.5}
-  de: 'Thời gian chờ trung bình được quảng cáo là {{mu0}} phút; kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu < {{mu0}}$. Khảo sát $n = {{n}}$ lượt, $\bar x = {{xb}}$ phút, $s = {{s}}$ phút (chưa biết $\sigma$, tổng thể chuẩn), thống kê kiểm định $t$ bằng'
+  de: 'Thời gian chờ trung bình được quảng cáo là {{mu0}} phút; kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu < {{mu0}}$. Khảo sát $n = {{n}}$ lượt, $\bar x = {{xb}}$ phút, độ lệch chuẩn mẫu hiệu chỉnh $s = {{s}}$ phút (chưa biết $\sigma$, tổng thể chuẩn), thống kê kiểm định $t$ bằng'
   dap_an: '{{tqs}}'
   sai:
   - chon: '{{sai_s}}'

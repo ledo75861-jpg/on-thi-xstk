@@ -140,8 +140,11 @@ const tongPhan = (tt.phan ?? []).reduce((s, p) => s + p.so_cau, 0);
 if (tongPhan !== tt.so_cau) loi.them('config/site.yaml', `thi_thu.phan có tổng ${tongPhan} câu, khác thi_thu.so_cau = ${tt.so_cau}`);
 const kho = { cau: {}, nhom: {} };
 for (const [ma, ds] of Object.entries(xuatChuong)) kho.cau[ma] = ds.filter((q) => q.nhom === 'thi-thu' && q.loai === 'trac-nghiem');
-for (const g of xuatGop.filter((g) => g.nhom === 'thi-thu')) (kho.nhom[g.khoi] ??= []).push({ id: g.id, so_cau: g.cau.length });
+for (const g of xuatGop.filter((g) => g.nhom === 'thi-thu')) (kho.nhom[g.khoi] ??= []).push({ id: g.id, so_cau: g.cau.length, chuong: g.chuong });
 const ghep = ghepDe(kho, tt);
+for (const g of xuatGop.filter((g) => g.nhom === 'thi-thu'))
+  if ((tt.phan ?? []).length && !tt.phan.some((p) => p.khoi === g.khoi && g.chuong.every((m) => (p.chuong ?? []).includes(m))))
+    loi.canh(`bai-gop/${g.id}.yaml`, `không phần thi thử nào chứa đủ các chương ${g.chuong.join(', ')} nên bài này không vào đề`);
 if (chuong.length || baiGop.length) {
   dem.push(`Thi thử: ghép được ${ghep.de.length} đề${ghep.gioiHan.length ? ` (${ghep.gioiHan.join('; ')})` : ''}`);
   if (ghep.de.length < (tt.so_de_toi_thieu ?? 0)) loi.canh('thi-thu', `phần để riêng mới đủ ${ghep.de.length}/${tt.so_de_toi_thieu} đề thi thử`);

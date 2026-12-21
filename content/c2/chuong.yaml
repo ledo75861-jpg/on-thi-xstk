@@ -1,0 +1,13 @@
+ma: c2
+so: 2
+ten: Biến ngẫu nhiên và véc tơ ngẫu nhiên
+gioi_thieu: Bảng phân phối, hàm mật độ, hàm phân phối, kỳ vọng, phương sai, mốt, trung vị, hàm của biến ngẫu nhiên, véc tơ ngẫu nhiên rời rạc hai chiều.
+khoi: xac-suat
+doi_chieu_slide: true
+muc:
+  "2.1": Định nghĩa và phân loại biến ngẫu nhiên
+  "2.2": Bảng phân phối, hàm mật độ, hàm phân phối
+  "2.3": Kỳ vọng, phương sai, mốt, trung vị
+  "2.4": Hàm của biến ngẫu nhiên
+  "2.5": Véc tơ ngẫu nhiên rời rạc hai chiều
+  "2.6": Hiệp phương sai và hệ số tương quan

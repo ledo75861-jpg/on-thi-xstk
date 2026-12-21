@@ -2,6 +2,7 @@
 // Build trang tĩnh vào dist/.
 //   node tools/build.mjs                      dùng content/
 //   node tools/build.mjs --noi-dung <thư mục> dùng thư mục nội dung khác (vd dữ liệu thử)
+//   node tools/build.mjs --ra <thư mục>       build vào thư mục khác dist/ (dùng trong test)
 //   node tools/build.mjs --xem-thu            vẫn build khi nội dung còn lỗi (chỉ để xem trên máy)
 //
 // Danh sách chương được tạo tự động từ các thư mục trong content/.
@@ -20,7 +21,7 @@ const lay = (ten) => {
   const i = args.indexOf(ten);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const DIST = 'dist';
+const DIST = lay('--ra') ?? 'dist';
 const nhanh = args.includes('--khong-nen');
 
 const cfgKiem = yaml.load(readFileSync('config/kiem-tra.yaml', 'utf8'));

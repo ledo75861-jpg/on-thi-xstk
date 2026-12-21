@@ -1,5 +1,5 @@
 // Trang Tiến độ: theo chương, kết quả thi thử, xuất/nhập file tiến độ.
-import { h } from '../ui.js';
+import { h, them, xoaVa } from '../ui.js';
 import { thongKeChuong, layTienDo, xuatFile, nhapFile, xoaHet } from '../tien-do.js';
 
 export async function trangTienDo(main, { index }) {
@@ -17,11 +17,11 @@ export async function trangTienDo(main, { index }) {
         await nhapFile(f);
         location.reload();
       } catch (err) {
-        thongBao.replaceChildren(h('p.thong-bao.loi', err.message));
+        xoaVa(thongBao, h('p.thong-bao.loi', err.message));
       }
     },
   });
-  main.append(
+  them(main,
     h(
       'div.doc',
       h('h1', 'Tiến độ'),

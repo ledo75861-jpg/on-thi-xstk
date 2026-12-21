@@ -30,6 +30,15 @@ function themCon(el, con) {
   }
 }
 
+/**
+ * Thêm con vào phần tử. Luôn dùng hàm này (hoặc h, xoaVa) thay cho el.append:
+ * append của DOM không trải mảng mà đổi mảng thành chữ ",[object HTMLDivElement],".
+ */
+export function them(el, ...con) {
+  themCon(el, con);
+  return el;
+}
+
 export function xoaVa(el, ...con) {
   el.replaceChildren();
   themCon(el, con);

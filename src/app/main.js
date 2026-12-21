@@ -1,5 +1,5 @@
 // Điểm vào của trang: thanh trên (chọn chương, chọn phần), bộ định tuyến theo #hash.
-import { h, xoaVa } from './ui.js';
+import { h, xoaVa, them } from './ui.js';
 import { layIndex } from './du-lieu.js';
 import { trangChu } from './views/trang-chu.js';
 import { hoc } from './views/hoc.js';
@@ -103,7 +103,7 @@ async function dinhTuyen() {
     } else if (phan[0]) tenPhan = phan[0];
     if (maChuong && !index.chuong.some((c) => c.ma === maChuong)) maChuong = index.chuong[0]?.ma ?? null;
     veDau(maChuong, tenPhan);
-    main.replaceChildren();
+    xoaVa(main);
     window.scrollTo(0, 0);
     const ctx = { index, maChuong };
     if (!phan.length) donDep = await trangChu(main, ctx);
@@ -116,7 +116,7 @@ async function dinhTuyen() {
     else if (phan[0] === 'tien-do') donDep = await trangTienDo(main, ctx);
     else if (phan[0] === 'bai-gop' && phan[1]) donDep = await lamBaiGop(main, ctx, phan[1]);
     else if (phan[0] === 'bai-gop') donDep = await dsBaiGop(main, ctx);
-    else if (phan[0] === 'bang-tra') main.append(h('div.doc', { style: { maxWidth: '1100px' } }, h('h1', 'Bảng tra'), await veBangTra()));
+    else if (phan[0] === 'bang-tra') them(main, h('div.doc', { style: { maxWidth: '1100px' } }, h('h1', 'Bảng tra'), await veBangTra()));
     else throw new Error('Không có trang này.');
   } catch (e) {
     console.error(e);

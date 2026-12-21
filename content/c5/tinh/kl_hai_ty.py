@@ -13,12 +13,9 @@ def tinh(bt):
     n, x, p0 = bt['n'], bt['x'], bt['p0']
     f = x / n
     zq = (f - p0) / sqrt(p0 * (1 - p0) / n)
-    a = lam2(abs(zq))
     return {
         'f': lam_tron(f),
         'zqs': lam_tron(zq),
         'z1': z(0.05),
         'z2': z(0.025),
-        'p1': lam_tron(1 - phi(a)),
-        'p2': lam_tron(2 * (1 - phi(a))),
     }

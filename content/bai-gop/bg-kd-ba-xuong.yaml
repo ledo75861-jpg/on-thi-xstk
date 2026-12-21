@@ -12,15 +12,13 @@ bien_the:
 - {mu0: 250, p0: 0.05, nA: 36, xA: 2, xbA: 251.0, sA: 3.9, nB: 25, xB: 6, xbB: 248.0, sB: 6.0, nC: 300, xC: 15, xbC: 249.4, sC: 5.2, fA: 0.0556, fB: 0.24, fC: 0.05, bacA: 35, bacB: 24, ntong: 361, np0B: 1.25, n1p0B: 23.75, nfB: 6.0, tqs: -1.6667, sai_s: -0.3333, sai_var: -0.2778, sai_dau: 1.6667, sai_A: 1.5385, tc: 1.71, zc: 1.64, mtc: -1.71, mzc: -1.64}
 - {mu0: 80, p0: 0.05, nA: 50, xA: 4, xbA: 79.8, sA: 2.9, nB: 20, xB: 5, xbB: 78.5, sB: 4.0, nC: 200, xC: 9, xbC: 80.3, sC: 3.1, fA: 0.08, fB: 0.25, fC: 0.045, bacA: 49, bacB: 19, ntong: 270, np0B: 1.0, n1p0B: 19.0, nfB: 5.0, tqs: -1.6771, sai_s: -0.375, sai_var: -0.4193, sai_dau: 1.6771, sai_A: -0.4877, tc: 1.73, zc: 1.64, mtc: -1.73, mzc: -1.64}
 so_lieu: |
-  Một công ty đóng gói có ba xưởng. Nhãn ghi khối lượng {{mu0}} g mỗi gói. Mỗi xưởng lấy một mẫu ngẫu nhiên; tổng thể khối lượng xem là chuẩn, chưa biết $\sigma$. Gói lỗi là gói không đạt tiêu chuẩn; $f$ là tỷ lệ gói lỗi trong mẫu.
+  Một công ty đóng gói có ba xưởng. Nhãn ghi khối lượng {{mu0}} g mỗi gói. Mỗi xưởng lấy một mẫu ngẫu nhiên; tổng thể khối lượng xem là chuẩn, chưa biết $\sigma$. Gói lỗi là gói không đạt tiêu chuẩn; $f$ là tỷ lệ gói lỗi trong mẫu. Nghi ngờ xưởng B đóng thiếu, nên kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu < {{mu0}}$, mức ý nghĩa $\alpha = 0.05$. Số liệu của ba xưởng như sau.
 
   | Xưởng | $n$ | $\bar x$ (g) | $s$ (g) | số gói lỗi | $f$ |
   |---|---|---|---|---|---|
   | A | {{nA}} | {{xbA}} | {{sA}} | {{xA}} | {{fA}} |
   | B | {{nB}} | {{xbB}} | {{sB}} | {{xB}} | {{fB}} |
   | C | {{nC}} | {{xbC}} | {{sC}} | {{xC}} | {{fC}} |
-
-  Nghi ngờ xưởng B đóng thiếu: $H_0: \mu = {{mu0}}$, $H_1: \mu < {{mu0}}$, mức ý nghĩa $\alpha = 0.05$.
 cau:
 - buoc: nhan-dien
   chuong: c5
@@ -45,7 +43,7 @@ cau:
 - buoc: dieu-kien
   chuong: c5
   the: c5-dieu-kien-ty-le
-  de: 'Xưởng B muốn thêm kiểm định tỷ lệ gói lỗi $H_0: p = {{p0}}$. Phát biểu đúng về điều kiện dùng thống kê $Z$ là'
+  de: 'Xưởng B muốn thêm kiểm định tỷ lệ gói lỗi $H_0: p = {{p0}}$ với $H_1: p > {{p0}}$. Phát biểu đúng về điều kiện dùng thống kê $Z$ là'
   dap_an: Chưa đủ điều kiện, vì $n_B = {{nB}} < 30$ (và $np_0 = {{np0B}} < 5$)
   sai:
   - chon: Đủ điều kiện, vì $nf = {{nfB}} \ge 5$ ở mẫu xưởng B

@@ -17,7 +17,6 @@ def tinh(bt):
     f = xY / nY
     se0 = sqrt(p0 * (1 - p0) / nY)
     zq = (f - p0) / se0
-    a = lam2(abs(zq))
     return {
         'fX': lam_tron(xX / nX),
         'fY': lam_tron(f),
@@ -31,6 +30,4 @@ def tinh(bt):
         'sai_khong_can': lam_tron((f - p0) / sqrt(p0 * (1 - p0))),
         'z1': z(0.05),
         'z2': z(0.025),
-        'p1': lam_tron(1 - phi(a)),
-        'p2': lam_tron(2 * (1 - phi(a))),
     }

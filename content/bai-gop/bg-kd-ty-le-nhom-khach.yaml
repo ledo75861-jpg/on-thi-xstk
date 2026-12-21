@@ -8,11 +8,11 @@ tieu_de: Tỷ lệ mua lại của các nhóm khách hàng
 nguon: {loai: moi}
 tinh: tinh/bg_ty_le_nhom.py
 bien_the:
-- {p0: 0.25, nX: 120, xX: 20, xbX: 210.5, sX: 40.0, nY: 300, xY: 88, xbY: 250.0, sY: 55.0, nZ: 90, xZ: 15, xbZ: 190.0, sZ: 35.0, fX: 0.1667, fY: 0.2933, fZ: 0.1667, np0: 75.0, n1p0: 225.0, se0: 0.025, zqs: 1.7333, sai_f: 1.6485, sai_dau: -1.7333, sai_khong_can: 0.1001, z1: 1.64, z2: 1.96, p1: 0.0418, p2: 0.0836}
-- {p0: 0.4, nX: 130, xX: 23, xbX: 211.5, sX: 41.0, nY: 180, xY: 84, xbY: 245.0, sY: 54.0, nZ: 100, xZ: 17, xbZ: 191.0, sZ: 36.0, fX: 0.1769, fY: 0.4667, fZ: 0.17, np0: 72.0, n1p0: 108.0, se0: 0.0365, zqs: 1.8257, sai_f: 1.7928, sai_dau: -1.8257, sai_khong_can: 0.1361, z1: 1.64, z2: 1.96, p1: 0.0336, p2: 0.0672}
-- {p0: 0.15, nX: 140, xX: 26, xbX: 212.5, sX: 42.0, nY: 400, xY: 73, xbY: 240.0, sY: 53.0, nZ: 110, xZ: 19, xbZ: 192.0, sZ: 37.0, fX: 0.1857, fY: 0.1825, fZ: 0.1727, np0: 60.0, n1p0: 340.0, se0: 0.0179, zqs: 1.8204, sai_f: 1.6828, sai_dau: -1.8204, sai_khong_can: 0.091, z1: 1.64, z2: 1.96, p1: 0.0344, p2: 0.0688}
+- {p0: 0.25, nX: 120, xX: 20, xbX: 210.5, sX: 40.0, nY: 300, xY: 88, xbY: 250.0, sY: 55.0, nZ: 90, xZ: 15, xbZ: 190.0, sZ: 35.0, fX: 0.1667, fY: 0.2933, fZ: 0.1667, np0: 75.0, n1p0: 225.0, se0: 0.025, zqs: 1.7333, sai_f: 1.6485, sai_dau: -1.7333, sai_khong_can: 0.1001, z1: 1.64, z2: 1.96}
+- {p0: 0.4, nX: 130, xX: 23, xbX: 211.5, sX: 41.0, nY: 180, xY: 84, xbY: 245.0, sY: 54.0, nZ: 100, xZ: 17, xbZ: 191.0, sZ: 36.0, fX: 0.1769, fY: 0.4667, fZ: 0.17, np0: 72.0, n1p0: 108.0, se0: 0.0365, zqs: 1.8257, sai_f: 1.7928, sai_dau: -1.8257, sai_khong_can: 0.1361, z1: 1.64, z2: 1.96}
+- {p0: 0.15, nX: 140, xX: 26, xbX: 212.5, sX: 42.0, nY: 400, xY: 73, xbY: 240.0, sY: 53.0, nZ: 110, xZ: 19, xbZ: 192.0, sZ: 37.0, fX: 0.1857, fY: 0.1825, fZ: 0.1727, np0: 60.0, n1p0: 340.0, se0: 0.0179, zqs: 1.8204, sai_f: 1.6828, sai_dau: -1.8204, sai_khong_can: 0.091, z1: 1.64, z2: 1.96}
 so_lieu: |
-  Một cửa hàng theo dõi ba nhóm khách hàng. Mỗi nhóm lấy một mẫu ngẫu nhiên; $f$ là tỷ lệ khách mua lại trong mẫu. Cửa hàng công bố tỷ lệ mua lại của nhóm Y là {{p0}}.
+  Một cửa hàng theo dõi ba nhóm khách hàng. Mỗi nhóm lấy một mẫu ngẫu nhiên; $f$ là tỷ lệ khách mua lại trong mẫu. Cửa hàng công bố tỷ lệ mua lại của nhóm Y là {{p0}}. Ta kiểm tra xem tỷ lệ mua lại thật của nhóm Y có khác {{p0}} hay không: $H_0: p = {{p0}}$, $H_1: p \ne {{p0}}$, mức ý nghĩa $\alpha = 0.05$. Số liệu của ba nhóm như sau.
 
   | Nhóm | $n$ | $\bar x$ (nghìn đồng) | $s$ (nghìn đồng) | số khách mua lại | $f$ |
   |---|---|---|---|---|---|
@@ -20,7 +20,6 @@ so_lieu: |
   | Y | {{nY}} | {{xbY}} | {{sY}} | {{xY}} | {{fY}} |
   | Z | {{nZ}} | {{xbZ}} | {{sZ}} | {{xZ}} | {{fZ}} |
 
-  Kiểm tra xem tỷ lệ mua lại thật của nhóm Y có khác {{p0}} hay không: $H_0: p = {{p0}}$, $H_1: p \ne {{p0}}$, mức ý nghĩa $\alpha = 0.05$.
 cau:
 - buoc: nhan-dien
   chuong: c5

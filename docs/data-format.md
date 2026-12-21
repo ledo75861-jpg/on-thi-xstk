@@ -59,7 +59,7 @@ Chuỗi YAML có `{{`, `$...: `, dấu phẩy trong `{ }` thì đặt trong nhá
 ```yaml
 - id: c5-z-ty-le
   nhom: luyen-tap        # luyen-tap (mặc định) | thi-thu (để riêng cho đề thi thử, chỉ trắc nghiệm)
-  loai: trac-nghiem      # trac-nghiem (mặc định) | dien (điền số, chỉ ở phần luyện; chấm lệch ≤ 1%)
+  loai: trac-nghiem      # trac-nghiem (mặc định) | dien (điền số, chỉ ở phần luyện; chấm lệch tối đa 0.0005)
   dang: tinh             # nhan-dien | dieu-kien | tinh | ket-luan | ly-thuyet
   the: c5-ty-le-mau      # làm sai thì nút "Xem lại thẻ" mở thẻ này
   muc: "5.2"
@@ -78,6 +78,8 @@ Chuỗi YAML có `{{`, `$...: `, dấu phẩy trong `{ }` thì đặt trong nhá
 ```
 
 - Câu `ly-thuyet` ghi nguồn slide hoặc giáo trình kèm số trang. Câu `tinh` phải có script.
+- Câu `dien`: đáp số làm tròn 4 chữ số thập phân, script không làm tròn ở bước giữa. Trang tự hiện lời nhắc
+  làm tròn dưới đề, không cần ghi lại trong `de`.
 - Cấm phương án dựa vào phương án khác ("Cả A và B đều đúng"); đề không nhắc "câu trên", "câu 14".
 - Độ cân phương án (đếm ký tự, bỏ `$`): mỗi chương, "luôn chọn phương án dài nhất" trúng quá 30% là lỗi;
   đáp án đúng dài lệch quá 30% so với trung bình phương án sai thì cảnh báo.
@@ -100,6 +102,11 @@ cau:                     # 2–4 câu trắc nghiệm, buoc theo thứ tự nhan
 ```
 
 Mã câu con là `<mã bài>-1`, `-2`, … (trang tự đặt).
+
+- `so_lieu` chỉ kể tình huống và số liệu; ký hiệu trong bảng giới thiệu bằng lời, độ lệch chuẩn ghi rõ đã hiệu
+  chỉnh hay chưa. $H_0$, $H_1$, $\alpha$, độ tin cậy ghi trong từng câu cần tới; nhiều nhóm thì tham số mang tên
+  nhóm ($\mu_B$, $p_B$) và câu nói rõ đang xét nhóm nào.
+- Câu sau (kể cả phương án của nó) không được làm lộ đáp án câu trước.
 
 ## 6. Trang, đề thi thử, bảng tra
 

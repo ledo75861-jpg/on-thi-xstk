@@ -1,0 +1,154 @@
+# Bài gộp bg-kd-hai-day-chuyen. Số của biến thể do tinh/bg_hai_day_chuyen.py tính.
+id: bg-kd-hai-day-chuyen
+khoi: kiem-dinh
+chuong:
+  - c6
+nhom: luyen-tap
+tieu_de: Tỷ lệ phế phẩm của hai dây chuyền
+nguon:
+  loai: moi
+tinh: tinh/bg_hai_day_chuyen.py
+bien_the:
+  - n1: 240
+    m1: 30
+    n2: 320
+    m2: 22
+    f1: 0.125
+    f2: 0.0688
+    fg: 0.0929
+    fg_tb: 0.0969
+    fg_tong: 0.1938
+    fg_tru: -0.1
+    zqs: 2.2697
+    z_rieng: 2.1965
+    z_tong: 4.5864
+    z_tho: 0.1938
+    z1: 1.64
+    z2: 1.96
+    kq: bác bỏ
+    kq_sai: chưa bác bỏ
+    kq_2: bác bỏ
+    kq_trai: chưa bác bỏ
+  - n1: 150
+    m1: 24
+    n2: 280
+    m2: 32
+    f1: 0.16
+    f2: 0.1143
+    fg: 0.1302
+    fg_tb: 0.1371
+    fg_tong: 0.2743
+    fg_tru: 0.0615
+    zqs: 1.3424
+    z_rieng: 1.2891
+    z_tong: 2.8166
+    z_tho: 0.1358
+    z1: 1.64
+    z2: 1.96
+    kq: chưa bác bỏ
+    kq_sai: bác bỏ
+    kq_2: chưa bác bỏ
+    kq_trai: chưa bác bỏ
+  - n1: 400
+    m1: 52
+    n2: 350
+    m2: 24
+    f1: 0.13
+    f2: 0.0686
+    fg: 0.1013
+    fg_tb: 0.0993
+    fg_tong: 0.1986
+    fg_tru: 0.56
+    zqs: 2.7812
+    z_rieng: 2.848
+    z_tong: 5.5748
+    z_tho: 0.2036
+    z1: 1.64
+    z2: 1.96
+    kq: bác bỏ
+    kq_sai: chưa bác bỏ
+    kq_2: bác bỏ
+    kq_trai: chưa bác bỏ
+so_lieu: |
+  Một nhà máy nghi ngờ dây chuyền 1 có tỷ lệ phế phẩm **cao hơn** dây chuyền 2. Kiểm ngẫu nhiên {{n1}} sản phẩm của dây chuyền 1 thấy {{m1}} phế phẩm; kiểm {{n2}} sản phẩm của dây chuyền 2 thấy {{m2}} phế phẩm. Hai mẫu độc lập. Kiểm định nghi ngờ này ở mức ý nghĩa 5%.
+cau:
+  - buoc: nhan-dien
+    chuong: c6
+    the: c6-gia-thuyet-hai-mau
+    de: 'Gọi $p_1$, $p_2$ là tỷ lệ phế phẩm của hai dây chuyền. Xác định giả thuyết không và giả thuyết đối.'
+    dap_an: '$H_0: p_1 = p_2$, $H_1: p_1 > p_2$'
+    sai:
+      - chon: '$H_0: p_1 = p_2$, $H_1: p_1 < p_2$'
+        loi: sai-chieu-h1
+        vi_sao: Ngược chiều với nghi ngờ dây chuyền 1 cao hơn.
+      - chon: '$H_0: p_1 = p_2$, $H_1: p_1 \ne p_2$'
+        loi: khac
+        vi_sao: 'Nghi ngờ nêu rõ một chiều nên $H_1$ là một phía.'
+      - chon: '$H_0: p_1 > p_2$, $H_1: p_1 = p_2$'
+        loi: khac
+        vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+      - chon: '$H_0: f_1 = f_2$, $H_1: f_1 > f_2$'
+        loi: nham-tham-so
+        vi_sao: Giả thuyết nói về tỷ lệ tổng thể.
+    giai_thich: |
+      Điều cần chứng minh là dây chuyền 1 cao hơn nên $H_1: p_1 > p_2$.
+  - buoc: tinh
+    chuong: c6
+    the: c6-ty-le-gop
+    de: Tỷ lệ mẫu gộp dùng trong thống kê kiểm định là
+    dap_an: '{{fg}}'
+    sai:
+      - chon: '{{fg_tb}}'
+        loi: khac
+        vi_sao: Lấy trung bình cộng hai tỷ lệ, bỏ qua cỡ mẫu.
+      - chon: '{{f1}}'
+        loi: khac
+        vi_sao: Lấy tỷ lệ của riêng dây chuyền 1.
+      - chon: '{{fg_tru}}'
+        loi: khac
+        vi_sao: Lấy hiệu chia hiệu thay vì tổng chia tổng.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $\bar f = (m_1 + m_2)/(n_1 + n_2) \approx {{fg}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: tinh
+    chuong: c6
+    the: c6-ty-le-gop
+    de: Giá trị thống kê kiểm định bằng
+    dap_an: '{{zqs}}'
+    sai:
+      - chon: '{{z_rieng}}'
+        loi: f-thay-p0
+        vi_sao: 'Dùng riêng $f_1$, $f_2$ ở mẫu số; khi $H_0$ đúng phải dùng tỷ lệ gộp.'
+      - chon: '{{z_tong}}'
+        loi: khac
+        vi_sao: 'Chia cho $n_1 + n_2$ thay vì nhân $1/n_1 + 1/n_2$.'
+      - chon: '{{z_tho}}'
+        loi: s-thay-se
+        vi_sao: 'Quên nhân $1/n_1 + 1/n_2$ dưới dấu căn.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $z = (f_1 - f_2)/\sqrt{\bar f(1-\bar f)(1/n_1 + 1/n_2)} \approx {{zqs}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: ket-luan
+    chuong: c6
+    the: c6-ty-le-gop
+    de: Miền bác bỏ và kết luận đúng là
+    dap_an: '$({{z1}}; +\infty)$, {{kq}} $H_0$'
+    sai:
+      - chon: '$({{z2}}; +\infty)$, {{kq_2}} $H_0$'
+        loi: alpha-2-mot-phia
+        vi_sao: 'Kiểm định một phía tra $z_\alpha$, không tra $z_{\alpha/2}$.'
+      - chon: '$(-\infty; -{{z1}})$, {{kq_trai}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: '$H_1: p_1 > p_2$ có miền bác bỏ bên phải.'
+      - chon: '$({{z1}}; +\infty)$, {{kq_sai}} $H_0$'
+        loi: nham-ket-luan
+        vi_sao: '$z \approx {{zqs}}$ cho kết luận ngược lại.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Một phía phải: miền bác bỏ $({{z1}}; +\infty)$; $z \approx {{zqs}}$ nên {{kq}} $H_0$.

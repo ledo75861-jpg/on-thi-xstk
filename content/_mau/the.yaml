@@ -1,0 +1,19 @@
+# Thẻ học, theo thứ tự học. Định dạng: docs/data-format.md, mục 3.
+#
+# - id: cX-ten-the
+#   muc: "X.1"
+#   tieu_de: Tiêu đề thẻ
+#   loai: khai-niem              # khai-niem | bay | dieu-kien | noi-phan | vi-du | tom-tat
+#   ky_hieu_khac: "Giáo trình ký hiệu $\hat p$, slide ký hiệu $f$."   # khi slide và giáo trình khác ký hiệu
+#   khoi:
+#     - md: |
+#         **Tỷ lệ mẫu** $f$ là tỷ lệ phần tử có tính chất cần xét trong mẫu.
+#         Trong 200 sản phẩm kiểm tra, bao nhiêu phần trăm là hàng lỗi?
+#         Ví dụ: 14 lỗi trong 200 thì $f = 14/200 = 0.07$. Hình X.1 ...
+#     - hinh: hinh/ten-hinh.svg
+#       chu_thich: Hình X.1. Chú thích, dùng đúng ký hiệu trong chữ
+#     - bay: Tên bẫy (mỗi thẻ tối đa một bẫy; thẻ loai bay có đúng một)
+#       md: Giải thích chỗ dễ nhầm.
+#   # thẻ dieu-kien: thêm  phuong_phap: kiem-dinh-ty-le
+#   # thẻ noi-phan:  thêm  chuong_lien_quan: [c1, c3]
+[]

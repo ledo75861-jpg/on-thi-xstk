@@ -1,0 +1,22 @@
+# Câu hỏi lẻ. Định dạng: docs/data-format.md, mục 4.
+# nhom: thi-thu là câu để riêng cho đề thi thử (không hiện khi luyện tập; chỉ trắc nghiệm).
+#
+# - id: cX-ten-cau
+#   dang: tinh                   # nhan-dien | dieu-kien | tinh | ket-luan | ly-thuyet
+#   loai: trac-nghiem            # trac-nghiem (mặc định) | dien (chỉ ở phần luyện)
+#   the: cX-ten-the
+#   muc: "X.1"
+#   nguon: { loai: moi }         # moi | slide | giao-trinh (chi_tiet có số trang) | de-cu (chi_tiet: đề nào, câu mấy)
+#   tinh: tinh/ten.py            # script tính số; mọi số trong phương án do script tính ra
+#   bien_the:                    # ít nhất 3; biến thể thay cả cách cho dữ liệu khi được
+#     - { n: 200, x: 14, p0: 0.05, z: 1.3, sai_f: 1.11, ... }
+#   de: Kiểm tra {{n}} sản phẩm thấy {{x}} lỗi. Giá trị thống kê kiểm định $z$ là
+#   dap_an: "{{z}}"
+#   sai:                         # đúng 4; mỗi phương án ứng với một lỗi (config/kiem-tra.yaml > loi)
+#     - { chon: "{{sai_f}}", loi: f-thay-p0, vi_sao: Dùng $f$ thay $p_0$ ở mẫu số. }
+#     - { chon: "...", loi: s-thay-se, vi_sao: ... }
+#     - { chon: "...", loi: khac, vi_sao: ... }
+#     - { chon: Các câu kia sai, loi: khac, vi_sao: ... }   # nếu dùng thì viết đúng chữ này; trang để cuối
+#   giai_thich: |
+#     Mẫu số dùng $p_0$ vì ta tính trong điều kiện $H_0$ đúng ...
+[]

@@ -1,0 +1,33 @@
+# BÀI GỘP MẪU. Chép vào content/bai-gop/<mã>.yaml (tên file trùng mã). Định dạng: docs/data-format.md, mục 5.
+# Một bài là một nhóm 2–4 câu trắc nghiệm dùng chung số liệu, đi theo thứ tự
+# nhan-dien -> dieu-kien -> tinh -> ket-luan. Chỉ soạn sau khi các chương liên quan đã gộp.
+#
+# id: bg-kd-ten-bai
+# khoi: kiem-dinh                # xac-suat | kiem-dinh | anova | hoi-quy
+# chuong: [c4, c5]               # nhãn mọi chương mà câu con hoặc thẻ liên quan thuộc về
+# nhom: luyen-tap                # luyen-tap | thi-thu (để riêng cho đề thi thử)
+# tieu_de: Tuổi thọ bóng đèn hai nhà máy
+# nguon: { loai: moi }
+# tinh: tinh/ten.py              # script trong content/bai-gop/tinh/, dùng chung cho cả bài
+# bien_the:
+#   - { n1: 40, ... }
+# so_lieu: |
+#   Bảng thống kê theo nhóm:
+#
+#   | Nhóm | $n$ | $\bar x$ | $f$ |
+#   |---|---|---|---|
+#   | A | {{n1}} | {{x1}} | {{f1}} |
+# cau:
+#   - buoc: nhan-dien
+#     chuong: c5
+#     the: c5-ten-the
+#     de: Bài toán so sánh trung bình hai nhóm thuộc dạng nào?
+#     dap_an: ...
+#     sai: [ {chon, loi, vi_sao} x 4 ]
+#     giai_thich: ...
+#   - buoc: tinh
+#     chuong: c5
+#     de: ...
+#     dap_an: "{{t}}"
+#     sai: [ ... ]
+#     giai_thich: ...

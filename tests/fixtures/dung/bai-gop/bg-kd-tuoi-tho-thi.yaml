@@ -1,0 +1,48 @@
+id: bg-kd-tuoi-tho-thi
+khoi: kiem-dinh
+nhom: thi-thu
+chuong: [c5]
+tieu_de: Trung bình một mẫu nhỏ
+nguon: { loai: moi }
+tinh: tinh/hai-trung-binh.py
+bien_the:
+  - { n: 16, xb: 52.4, s: 4.8, mu0: 50, tqs: 2.0, sai_s: 0.5, sai_n: 1.9365, sai_nguoc: -2.0, sai_sq: 1.6667, ttra: 1.75, bac: 15 }
+  - { n: 25, xb: 103.1, s: 6.5, mu0: 100, tqs: 2.3846, sai_s: 0.4769, sai_n: 2.3364, sai_nguoc: -2.3846, sai_sq: 1.8343, ttra: 1.71, bac: 24 }
+  - { n: 20, xb: 8.9, s: 1.2, mu0: 8.2, tqs: 2.6087, sai_s: 0.5833, sai_n: 2.5427, sai_nguoc: -2.6087, sai_sq: 9.7222, ttra: 1.73, bac: 19 }
+so_lieu: |
+  | $n$ | $\bar x$ | $s$ |
+  |---|---|---|
+  | {{n}} | {{xb}} | {{s}} |
+
+  Kiểm định $H_0: \mu = {{mu0}}$, $H_1: \mu > {{mu0}}$ với $\alpha = 0.05$.
+cau:
+  - buoc: nhan-dien
+    chuong: c5
+    de: Dùng thống kê nào?
+    dap_an: '$T$ với {{bac}} bậc tự do'
+    sai:
+      - { chon: '$Z$ vì đã có $s$', loi: z-khi-n-nho, vi_sao: $n$ nhỏ và chưa biết $\sigma$. }
+      - { chon: '$T$ với {{n}} bậc tự do', loi: sai-bac-tu-do, vi_sao: Bậc tự do là $n - 1$. }
+      - { chon: '$\chi^2$ với {{bac}} bậc tự do', loi: khac, vi_sao: Đó là kiểm định phương sai. }
+      - { chon: '$F$ với (1; {{bac}}) bậc tự do', loi: khac, vi_sao: Không phải ANOVA. }
+    giai_thich: Chưa biết $\sigma$, $n$ nhỏ nên dùng $T$ với $n-1$ bậc tự do.
+  - buoc: tinh
+    chuong: c5
+    de: Giá trị thống kê kiểm định là
+    dap_an: "{{tqs}}"
+    sai:
+      - { chon: "{{sai_s}}", loi: s-thay-se, vi_sao: "Chia cho $s$ thay vì $s/\\sqrt n$." }
+      - { chon: "{{sai_n}}", loi: khac, vi_sao: "Dùng $\\sqrt{n-1}$." }
+      - { chon: "{{sai_nguoc}}", loi: sai-chieu-h1, vi_sao: Lấy $\mu_0 - \bar x$. }
+      - { chon: "{{sai_sq}}", loi: khac, vi_sao: Chia cho $s^2/n$. }
+    giai_thich: $t = (\bar x - \mu_0)/(s/\sqrt n) = {{tqs}}$.
+  - buoc: ket-luan
+    chuong: c5
+    de: Với $t_{0.05}({{bac}}) = {{ttra}}$, kết luận là
+    dap_an: 'Bác bỏ $H_0$, trung bình lớn hơn {{mu0}}'
+    sai:
+      - { chon: 'Chưa bác bỏ $H_0$ ở mức 5%', loi: nham-ket-luan, vi_sao: Thống kê vượt giá trị tới hạn. }
+      - { chon: 'Bác bỏ $H_0$, trung bình nhỏ hơn {{mu0}}', loi: sai-chieu-h1, vi_sao: $H_1$ là phía phải. }
+      - { chon: 'Chấp nhận $H_1$ vì $p$ lớn hơn $\alpha$', loi: nham-ket-luan, vi_sao: Ngược quy tắc. }
+      - { chon: 'Không kết luận được vì $n$ nhỏ', loi: quen-dieu-kien, vi_sao: Kiểm định $T$ dùng được. }
+    giai_thich: $t > t_{0.05}$ nên bác bỏ $H_0$.

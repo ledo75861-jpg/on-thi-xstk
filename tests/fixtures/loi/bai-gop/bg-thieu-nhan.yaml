@@ -1,0 +1,26 @@
+id: bg-thieu-nhan
+khoi: kiem-dinh
+chuong: [c5]
+nguon: { loai: moi }
+so_lieu: Số liệu chung.
+cau:
+  - buoc: tinh
+    chuong: c5
+    de: Tính gì?
+    dap_an: Một
+    sai:
+      - { chon: Hai, loi: khac, vi_sao: x }
+      - { chon: Ba, loi: khac, vi_sao: x }
+      - { chon: Bốn, loi: khac, vi_sao: x }
+      - { chon: Năm, loi: khac, vi_sao: x }
+    giai_thich: x
+  - buoc: nhan-dien
+    chuong: c6
+    de: Dạng gì?
+    dap_an: Sáu
+    sai:
+      - { chon: Bảy, loi: khac, vi_sao: x }
+      - { chon: Tám, loi: khac, vi_sao: x }
+      - { chon: Chín, loi: khac, vi_sao: x }
+      - { chon: Mười, loi: khac, vi_sao: x }
+    giai_thich: x

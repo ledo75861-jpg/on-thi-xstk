@@ -1,0 +1,45 @@
+# Cấu hình trang. Chỉ thread khung sửa file này. Đổi số ở đây không cần sửa code.
+
+mon:
+  ma: MT2013
+  ten: Xác suất và Thống kê
+  truong: ĐH Bách Khoa TP.HCM
+
+# Nút "Báo lỗi câu này". Để trống form_url thì nút mở trang tạo issue trên GitHub (cần tài khoản GitHub),
+# đã điền sẵn mã câu. Muốn dùng Google Form: dán link form vào form_url và tên trường nhận mã câu
+# (dạng entry.123456789) vào truong_ma_cau.
+bao_loi:
+  form_url: ""
+  truong_ma_cau: ""
+  github_repo: ledo75861-jpg/on-thi-xstk
+
+# File công thức chính thức của môn (nếu có): link hoặc đường dẫn trong site/. Để trống thì không hiện nút.
+file_cong_thuc: ""
+
+luyen_tap:
+  so_cau_moi_luot: 10
+  dung_lien_tiep_de_thuoc: 2   # đúng 2 lần liên tiếp thì coi là đã thuộc; sai thì quay lại ở lượt sau
+  sai_so_dien: 0.01            # ô điền số: chấp nhận sai số 1% tương đối
+
+# Thi thử: chỉ trắc nghiệm 5 phương án, chấm như đề thật.
+# Số câu, thời gian: người dùng xác nhận 21/12/2026 (22 câu, 70 phút).
+# Cấu trúc theo phần dựa theo mô tả đề năm nay, CHƯA phải cấu trúc chính thức (trang ghi rõ).
+thi_thu:
+  so_cau: 22
+  thoi_gian_phut: 70
+  # Quy định thi: tổng 10 điểm, các câu bằng điểm; sai trừ 25% điểm câu đó; bỏ trống 0;
+  # tổng < 0 tính 0; điểm cuối làm tròn mức 0.5 (7.72 -> 7.5; 7.8 -> 8).
+  cham: { dung: 1, sai: -0.25, bo_trong: 0 }
+  thang_diem: 10
+  lam_tron_diem: 0.5
+  so_de_toi_da: 5
+  so_de_toi_thieu: 4           # kiem-tra nhắc khi câu để riêng chưa đủ cho số đề này
+  ghi_chu: Cấu trúc đề thi thử dựa theo mô tả đề năm nay, chưa phải cấu trúc chính thức của môn.
+  # Mỗi phần: lấy so_nhom bài gộp (nhóm 2–4 câu dùng chung số liệu) của khối, phần còn lại là câu lẻ
+  # để riêng của các chương trong `chuong`. Tổng so_cau các phần bằng thi_thu.so_cau.
+  # Người dùng duyệt 21/12/2026 (chia theo số buổi trong đề cương HK261).
+  phan:
+    - { khoi: xac-suat, ten: Xác suất, chuong: [c1, c2, c3], so_cau: 8, so_nhom: 2 }
+    - { khoi: kiem-dinh, ten: Ước lượng và kiểm định, chuong: [c4, c5, c6], so_cau: 8, so_nhom: 2 }
+    - { khoi: anova, ten: Phân tích phương sai, chuong: [c7], so_cau: 3, so_nhom: 1 }
+    - { khoi: hoi-quy, ten: Hồi quy tuyến tính, chuong: [c8], so_cau: 3, so_nhom: 1 }

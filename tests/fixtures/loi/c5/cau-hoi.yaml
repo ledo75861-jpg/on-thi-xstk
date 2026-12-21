@@ -1,0 +1,51 @@
+- id: c5-tinh-sai
+  dang: tinh
+  muc: "5.2"
+  nguon: { loai: moi }
+  tinh: tinh/ty-le.py
+  bien_the: [{ n: 200, x: 14, p0: 0.05, f: 0.07, zqs: 1.2978, sai_f: 1.1085, sai_khong_can: 0.0918, sai_dau: -1.2978, sai_hieu: 0.02, z_tra: 1.64 }, { n: 400, x: 30, p0: 0.05, f: 0.075, zqs: 9.9999, sai_f: 1.8983, sai_khong_can: 0.1147, sai_dau: -2.2942, sai_hieu: 0.025, z_tra: 1.64 }, { n: 250, x: 20, p0: 0.06, f: 0.08, zqs: 1.3316, sai_f: 1.1656, sai_khong_can: 0.0842, sai_dau: -1.3316, sai_hieu: 0.02, z_tra: 1.64 }]
+  de: "Kiểm {{n}} sản phẩm thấy {{x}} lỗi, p0 = {{p0}}. Thống kê z là"
+  dap_an: "{{zqs}}"
+  sai:
+    - { chon: "{{sai_f}}", loi: f-thay-p0, vi_sao: a }
+    - { chon: "{{sai_khong_can}}", loi: s-thay-se, vi_sao: b }
+    - { chon: "{{sai_dau}}", loi: sai-chieu-h1, vi_sao: c }
+    - { chon: "{{sai_hieu}}", loi: khac, vi_sao: d }
+  giai_thich: z = {{zqs}}
+- id: c5-go-tay
+  dang: tinh
+  muc: "5.2"
+  nguon: { loai: moi }
+  tinh: tinh/ty-le.py
+  bien_the:
+    - { n: 200, x: 14, p0: 0.05, f: 0.07, zqs: 1.2978, sai_f: 1.1085, sai_khong_can: 0.0918, sai_dau: -1.2978, sai_hieu: 0.02, z_tra: 1.64, bia: 1.5, gan: 1.2990, dai: 1.23456 }
+    - { n: 400, x: 30, p0: 0.05, f: 0.075, zqs: 2.2942, sai_f: 1.8983, sai_khong_can: 0.1147, sai_dau: -2.2942, sai_hieu: 0.025, z_tra: 1.64, bia: 2.5, gan: 2.2950, dai: 2.23456 }
+    - { n: 250, x: 20, p0: 0.06, f: 0.08, zqs: 1.3316, sai_f: 1.1656, sai_khong_can: 0.0842, sai_dau: -1.3316, sai_hieu: 0.02, z_tra: 1.64, bia: 1.9, gan: 1.3320, dai: 1.93456 }
+  de: "Kiểm {{n}} sản phẩm thấy {{x}} lỗi, p0 = {{p0}}. Thống kê z là"
+  dap_an: "{{zqs}}"
+  sai:
+    - { chon: "{{bia}}", loi: khac, vi_sao: số bịa }
+    - { chon: "{{gan}}", loi: khac, vi_sao: quá gần }
+    - { chon: "{{dai}}", loi: khac, vi_sao: năm chữ số }
+    - { chon: "{{sai_hieu}}", loi: loi-khong-co, vi_sao: d }
+  giai_thich: z = {{zqs}}
+- id: c5-thieu-phuong-an
+  dang: ly-thuyet
+  muc: "5.1"
+  nguon: { loai: slide, chi_tiet: Slide chương 5 }
+  de: Câu này có mấy phương án?
+  dap_an: Năm
+  sai:
+    - { chon: Một, loi: khac, vi_sao: a }
+    - { chon: Cả A và B đều đúng, loi: khac, vi_sao: b }
+    - { chon: Ba, loi: khac, vi_sao: c }
+  giai_thich: x
+- id: c5-dien-thi-thu
+  dang: tinh
+  loai: dien
+  nhom: thi-thu
+  muc: "5.2"
+  nguon: { loai: moi }
+  de: Điền số.
+  dap_an: "0.07"
+  giai_thich: x

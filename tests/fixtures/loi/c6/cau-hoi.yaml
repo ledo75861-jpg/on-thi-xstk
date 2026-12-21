@@ -1,0 +1,48 @@
+- id: c6-dai-nhat-0
+  dang: ly-thuyet
+  muc: "6.1"
+  nguon: { loai: giao-trinh, chi_tiet: "Giáo trình tr. 10" }
+  de: Câu a về hai mẫu
+  dap_an: Phương án đúng dài hơn hẳn các phương án khác số 0
+  sai:
+    - { chon: Ngắn a0, loi: khac, vi_sao: x }
+    - { chon: Ngắn b0, loi: khac, vi_sao: x }
+    - { chon: Ngắn c0, loi: khac, vi_sao: x }
+    - { chon: Ngắn d0, loi: khac, vi_sao: x }
+  giai_thich: x
+- id: c6-dai-nhat-1
+  dang: ly-thuyet
+  muc: "6.1"
+  nguon: { loai: giao-trinh, chi_tiet: "Giáo trình tr. 11" }
+  de: Câu b về hai mẫu
+  dap_an: Phương án đúng dài hơn hẳn các phương án khác số 1
+  sai:
+    - { chon: Ngắn a1, loi: khac, vi_sao: x }
+    - { chon: Ngắn b1, loi: khac, vi_sao: x }
+    - { chon: Ngắn c1, loi: khac, vi_sao: x }
+    - { chon: Ngắn d1, loi: khac, vi_sao: x }
+  giai_thich: x
+- id: c6-dai-nhat-2
+  dang: ly-thuyet
+  muc: "6.1"
+  nguon: { loai: giao-trinh, chi_tiet: "Giáo trình tr. 12" }
+  de: Câu c về hai mẫu
+  dap_an: Phương án đúng dài hơn hẳn các phương án khác số 2
+  sai:
+    - { chon: Ngắn a2, loi: khac, vi_sao: x }
+    - { chon: Ngắn b2, loi: khac, vi_sao: x }
+    - { chon: Ngắn c2, loi: khac, vi_sao: x }
+    - { chon: Ngắn d2, loi: khac, vi_sao: x }
+  giai_thich: x
+- id: c6-dai-nhat-3
+  dang: ly-thuyet
+  muc: "6.1"
+  nguon: { loai: giao-trinh, chi_tiet: "Giáo trình tr. 13" }
+  de: Câu d về hai mẫu
+  dap_an: Phương án đúng dài hơn hẳn các phương án khác số 3
+  sai:
+    - { chon: Ngắn a3, loi: khac, vi_sao: x }
+    - { chon: Ngắn b3, loi: khac, vi_sao: x }
+    - { chon: Ngắn c3, loi: khac, vi_sao: x }
+    - { chon: Ngắn d3, loi: khac, vi_sao: x }
+  giai_thich: x

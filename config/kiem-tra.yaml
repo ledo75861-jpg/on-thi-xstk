@@ -1,0 +1,71 @@
+# Cấu hình cho script kiểm tra (tools/kiem-tra.mjs). Chỉ thread khung sửa file này.
+
+# Số thẻ, câu mỗi chương (người dùng duyệt 21/12/2026). Script nhắc khi chưa đủ (cảnh báo, không chặn PR).
+# luyen_tap gồm khoảng 20% câu điền số; thi_thu là câu lẻ để riêng cho đề thi thử.
+so_cau:
+  c1: { the: 12, luyen_tap: 30, thi_thu: 3 }
+  c2: { the: 14, luyen_tap: 30, thi_thu: 3 }
+  c3: { the: 16, luyen_tap: 40, thi_thu: 4 }
+  c4: { the: 12, luyen_tap: 30, thi_thu: 4 }
+  c5: { the: 12, luyen_tap: 30, thi_thu: 3 }
+  c6: { the: 12, luyen_tap: 30, thi_thu: 3 }
+  c7: { the: 8, luyen_tap: 20, thi_thu: 0 }
+  c8: { the: 10, luyen_tap: 24, thi_thu: 0 }
+ti_le_dien_toi_thieu: 0.15
+# Số bài gộp mỗi khối: luyện tập và để riêng cho thi thử (đủ 5 đề không trùng).
+so_bai_gop:
+  xac-suat: { luyen_tap: 8, thi_thu: 10 }
+  kiem-dinh: { luyen_tap: 6, thi_thu: 10 }
+  anova: { luyen_tap: 4, thi_thu: 5 }
+  hoi-quy: { luyen_tap: 4, thi_thu: 5 }
+
+# Các khối của bài gộp (trùng khoi trong config/site.yaml > thi_thu.phan).
+khoi: [xac-suat, kiem-dinh, anova, hoi-quy]
+
+# Bước trong bài gộp và dạng câu lẻ, theo thứ tự nhận diện -> kiểm tra điều kiện -> tính -> kết luận.
+buoc: [nhan-dien, dieu-kien, tinh, ket-luan]
+# Dạng câu lẻ: các bước trên, thêm ly-thuyet.
+dang_them: [ly-thuyet]
+
+# Lỗi của phương án sai. Mỗi phương án sai ghi `loi:` là một mã dưới đây (hoặc "khac" kèm vi_sao rõ).
+# bat_buoc: kiem-tra nhắc khi cả trang chưa có câu nào dùng lỗi đó.
+loi:
+  f-thay-p0: { ten: "Dùng f thay p₀ ở mẫu số khi kiểm định tỷ lệ", bat_buoc: true }
+  tam-p0: { ten: "Đặt tâm khoảng tin cậy ở p₀ (hoặc μ₀) thay vì f (hoặc x̄)", bat_buoc: true }
+  alpha-2-mot-phia: { ten: "Tra α/2 cho kiểm định một phía", bat_buoc: true }
+  z-khi-n-nho: { ten: "Dùng z khi n nhỏ và chưa biết σ", bat_buoc: true }
+  s-thay-se: { ten: "Dùng s thay cho s/√n", bat_buoc: true }
+  alpha-mot-phia-hai-phia: { ten: "Tra α (một phía) cho khoảng hoặc kiểm định hai phía" }
+  sai-bac-tu-do: { ten: "Sai bậc tự do (n thay n − 1, n₁ + n₂ thay n₁ + n₂ − 2, ...)" }
+  sai-chieu-h1: { ten: "Đặt sai chiều H₁ hoặc sai miền bác bỏ" }
+  nham-ket-luan: { ten: "Kết luận ngược (p > α mà bác bỏ H₀, ...)" }
+  quen-dieu-kien: { ten: "Bỏ qua điều kiện (vd áp xấp xỉ chuẩn khi np < 5)" }
+  doc-lap-thay-phu-thuoc: { ten: "Coi hai biến cố phụ thuộc là độc lập (nhân thẳng xác suất)" }
+  nham-p-a-b: { ten: "Nhầm P(A|B) với P(B|A)" }
+  quen-mat-di-nho: { ten: "Quên tính chất không nhớ của phân phối mũ (hoặc áp sai chỗ)" }
+  nham-tham-so: { ten: "Nhầm tham số (λ với 1/λ, σ với σ², ...)" }
+  sai-bac-tu-do-anova: { ten: "Sai bậc tự do trong ANOVA (k thay k − 1, n thay n − k)" }
+  nham-ss-ms: { ten: "Nhầm SS với MS (quên chia bậc tự do)" }
+  nham-ssr-sse: { ten: "Nhầm SSR với SSE" }
+  lam-tron-som: { ten: "Làm tròn sớm ở bước trung gian" }
+  khac: { ten: "Lỗi khác (ghi rõ trong vi_sao)" }
+
+# Phương pháp phải có thẻ điều kiện áp dụng (thẻ loai: dieu-kien, phuong_phap: <mã>). Chỉ nhắc.
+the_dieu_kien: [khoang-tin-cay, kiem-dinh-trung-binh, kiem-dinh-ty-le, anova, hoi-quy]
+
+# Phương án là số: làm tròn tối đa 4 chữ số thập phân (số chính xác như 0.5 thì ghi đúng như vậy).
+chu_so_thap_phan_toi_da: 4
+# Đề thật: câu toàn số chọn số gần kết quả đúng nhất; có "Các câu kia sai" thì số lệch không quá 0.0005 là đúng.
+# Vì vậy phương án sai phải cách kết quả đúng ít nhất max(tuyet_doi, tuong_doi × |kết quả|), để cách làm tròn
+# khác (vd phân vị 1.645 hay 1.65) không làm đổi đáp án. Vi phạm là LỖI.
+phan_biet_phuong_an_so: { tuyet_doi: 0.001, tuong_doi: 0.01 }
+
+# Độ cân phương án, đếm theo ký tự (bỏ dấu $ của công thức).
+#  lech_toi_da: đáp án đúng dài lệch quá tỉ lệ này so với trung bình 4 phương án sai thì CẢNH BÁO (5 phương án dài gần bằng nhau).
+#  dai_nhat_toi_da: mỗi chương (và cả kho bài gộp), cách "luôn chọn phương án dài nhất" trúng quá tỉ lệ này là LỖI.
+# Vị trí đáp án đúng: trang xáo phương án mỗi lần hiện; đề thi thử xếp để mỗi chữ cái A–E làm đáp án đúng
+# gần bằng nhau (src/core/luot-thi.js, có test). "Các câu kia sai" luôn ở E.
+can_phuong_an:
+  lech_toi_da: 0.3
+  lech_bo_qua_duoi: 6
+  dai_nhat_toi_da: 0.30

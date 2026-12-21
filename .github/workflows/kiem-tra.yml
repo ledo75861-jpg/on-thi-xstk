@@ -1,0 +1,58 @@
+# Chạy trên mọi pull request và mỗi lần gộp vào main.
+# Job "kiem-tra" là required status check của nhánh main: PR không qua thì không gộp được.
+name: Kiểm tra
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kiem-tra:
+    name: kiem-tra
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Cài gói
+        run: |
+          npm ci
+          pip install scipy pyyaml
+      - name: Test script kiểm tra
+        run: npm test
+      - name: Kiểm tra nội dung (định dạng, script tính số, bảng tra, KaTeX, hình, độ cân phương án)
+        run: npm run kiem-tra
+      - name: Build trang
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        with:
+          path: dist
+
+  trien-khai:
+    # Chỉ đăng trang khi gộp vào main và kiem-tra đã qua.
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: kiem-tra
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.dang.outputs.page_url }}
+    steps:
+      - id: dang
+        uses: actions/deploy-pages@v4

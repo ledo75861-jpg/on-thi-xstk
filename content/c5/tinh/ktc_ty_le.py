@@ -22,6 +22,7 @@ def tinh(bt):
         'eps': lam_tron(za2 * se),
         'can_duoi': lam_tron(f - za2 * se),
         'can_tren': lam_tron(f + za2 * se),
+        'tam_tren': lam_tron(p0 + za2 * se), 'p0_tren': lam_tron(f + za2 * sqrt(p0 * (1 - p0) / n)), 'za_tren': lam_tron(f + za * se),
         'sai_tam': lam_tron(p0 - za2 * se),                       # lỗi tam-p0
         'sai_p0': lam_tron(f - za2 * sqrt(p0 * (1 - p0) / n)),    # dùng p0 trong căn
         'sai_za': lam_tron(f - za * se),                          # tra alpha thay alpha/2

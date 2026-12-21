@@ -100,45 +100,46 @@
   nguon:
     loai: slide
     chi_tiet: Slide chương 2, tr. 107
-  tinh: tinh/mat_do_k.py
+  tinh: tinh/mat_do_bac2.py
   bien_the:
-  - m: 2
-    a: 2
-    dung: 0.375
-    sai_khong_tich: 0.25
-    sai_quen_he_so: 0.125
-    sai_mu: 0.75
-    sai_dao: 2.6667
-  - m: 3
-    a: 2
-    dung: 0.25
-    sai_khong_tich: 0.125
-    sai_quen_he_so: 0.0625
-    sai_mu: 0.5
-    sai_dao: 4
-  - m: 4
-    a: 2
-    dung: 0.1563
-    sai_khong_tich: 0.0625
-    sai_quen_he_so: 0.0313
-    sai_mu: 0.3125
-    sai_dao: 6.4
-  de: Cho $f(x) = k\,x^{ {{m}} }$ khi $x \in [0; {{a}}]$ và $f(x) = 0$ khi $x$ khác. Để $f$ là hàm mật độ xác suất thì $k$ bằng
+    - boi: 'Thời gian $X$ (giờ) để sạc đầy một thiết bị'
+      a: 2
+      dung: 0.75
+      sai_dinh: 1
+      sai_bac2: 0.25
+      sai_nguyen_ham: 0.1875
+      sai_dao: 1.3333
+    - boi: 'Độ trễ $X$ (giây) của một gói tin'
+      a: 3
+      dung: 0.2222
+      sai_dinh: 0.4444
+      sai_bac2: 0.0741
+      sai_nguyen_ham: 0.0556
+      sai_dao: 4.5
+    - boi: 'Lượng mưa $X$ (cm) trong một trận mưa ngắn'
+      a: 5
+      dung: 0.048
+      sai_dinh: 0.16
+      sai_bac2: 0.016
+      sai_nguyen_ham: 0.012
+      sai_dao: 20.8333
+  de: '{{boi}} có hàm mật độ $f(x) = k\,x({{a}} - x)$ khi $x \in [0; {{a}}]$, và $f(x) = 0$ khi $x$ khác. Giá trị của $k$ là'
   dap_an: '{{dung}}'
   sai:
-  - chon: '{{sai_khong_tich}}'
-    loi: khac
-    vi_sao: Cho $f({{a}}) = 1$, tức coi giá trị mật độ là xác suất; điều kiện là **diện tích** dưới $f$ bằng 1.
-  - chon: '{{sai_quen_he_so}}'
-    loi: khac
-    vi_sao: Tích phân $x^{ {{m}} }$ quên chia cho số mũ mới, lấy $\int_0^{ {{a}} } x^{ {{m}} }dx = {{a}}^{ {{m}} + 1}$.
-  - chon: '{{sai_mu}}'
-    loi: khac
-    vi_sao: 'Lấy sai cận: dùng ${{a}}^{ {{m}} }$ thay cho ${{a}}^{ {{m}} + 1}$.'
-  - chon: '{{sai_dao}}'
-    loi: khac
-    vi_sao: Đó là $1/k$, tức giá trị tích phân $\int_0^{ {{a}} } x^{ {{m}} }dx$ chứ chưa lấy nghịch đảo.
-  giai_thich: $\int_0^{ {{a}} } k x^{ {{m}} }dx = k\,\dfrac{ {{a}}^{ {{m}}+1} }{ {{m}}+1} = 1$ nên $k = {{dung}}$.
+    - chon: '{{sai_dinh}}'
+      loi: khac
+      vi_sao: 'Cho giá trị lớn nhất $f({{a}}/2) = 1$; điều kiện là **diện tích** dưới $f$ bằng 1.'
+    - chon: '{{sai_bac2}}'
+      loi: khac
+      vi_sao: 'Chỉ tích phân số hạng $a x$, bỏ sót $-x^2$.'
+    - chon: '{{sai_nguyen_ham}}'
+      loi: khac
+      vi_sao: 'Lấy nguyên hàm của $a x$ là $a x^2$, quên chia cho 2.'
+    - chon: '{{sai_dao}}'
+      loi: khac
+      vi_sao: 'Đó là $1/k$, chưa lấy nghịch đảo.'
+  giai_thich: |
+    $\int_0^{ {{a}} } k x({{a}} - x)dx = k\,{{a}}^3/6 = 1$ nên $k = 6/{{a}}^3 \approx {{dung}}$.
 - id: c2-xs-mat-do
   dang: tinh
   the: c2-ham-mat-do
@@ -146,48 +147,108 @@
   nguon:
     loai: slide
     chi_tiet: Slide chương 2, tr. 107
-  tinh: tinh/xs_mat_do.py
+  tinh: tinh/xs_mat_do_dk.py
   bien_the:
-  - a: 4
-    b: 2
-    c: 3
-    dung: 0.3125
-    sai_deu: 0.25
-    sai_fc: 0.5625
-    sai_binh_hieu: 0.0625
-    sai_thay_f: 0.125
-  - a: 6
-    b: 1
-    c: 4
-    dung: 0.4167
-    sai_deu: 0.5
-    sai_fc: 0.4444
-    sai_binh_hieu: 0.25
-    sai_thay_f: 0.1667
-  - a: 8
-    b: 2
-    c: 7
-    dung: 0.7031
-    sai_deu: 0.625
-    sai_fc: 0.7656
-    sai_binh_hieu: 0.3906
-    sai_thay_f: 0.1563
-  de: Biến ngẫu nhiên $X$ có hàm mật độ $f(x) = \dfrac{2x}{ {{a}}^2 }$ khi $x \in [0; {{a}}]$, bằng 0 khi $x$ khác. Xác suất $P({{b}} < X < {{c}})$ là
+    - boi: 'Tuổi thọ $X$ (năm) của một cảm biến'
+      a: 10
+      b: 4
+      c: 7
+      dv: năm
+      dung: 0.6071
+      sai_khong_dk: 0.51
+      sai_bu: 0.3929
+      sai_deu: 0.5
+      sai_nhan: 0.4284
+    - boi: 'Thời gian $X$ (phút) để hoàn thành một thao tác'
+      a: 8
+      b: 3
+      c: 6
+      dv: phút
+      dung: 0.5091
+      sai_khong_dk: 0.4375
+      sai_bu: 0.4909
+      sai_deu: 0.4
+      sai_nhan: 0.376
+    - boi: 'Quãng đường $X$ (trăm km) một bộ lọc dùng được'
+      a: 12
+      b: 5
+      c: 10
+      dv: trăm km
+      dung: 0.3697
+      sai_khong_dk: 0.3056
+      sai_bu: 0.6303
+      sai_deu: 0.2857
+      sai_nhan: 0.2525
+  de: '{{boi}} có hàm mật độ $f(x) = \dfrac{2x}{ {{a}}^2 }$ khi $x \in [0; {{a}}]$, bằng 0 khi $x$ khác. Biết $X$ đã vượt {{b}} {{dv}}, xác suất $X$ vượt {{c}} {{dv}} là'
   dap_an: '{{dung}}'
   sai:
-  - chon: '{{sai_deu}}'
-    loi: khac
-    vi_sao: Lấy tỷ số độ dài $({{c}} - {{b}})/{{a}}$, tức coi mật độ không đổi; ở đây $f$ tăng theo $x$.
-  - chon: '{{sai_fc}}'
-    loi: khac
-    vi_sao: Đó là $P(X < {{c}})$, quên trừ phần dưới ${{b}}$.
-  - chon: '{{sai_binh_hieu}}'
-    loi: khac
-    vi_sao: Bình phương hiệu $(({{c}} - {{b}})/{{a}})^2$ thay vì hiệu hai bình phương.
-  - chon: '{{sai_thay_f}}'
-    loi: khac
-    vi_sao: Lấy $f({{c}}) - f({{b}})$; xác suất là diện tích (tích phân), không phải hiệu giá trị mật độ.
-  giai_thich: $P = \int_{ {{b}} }^{ {{c}} } \dfrac{2x}{ {{a}}^2 }dx = \dfrac{ {{c}}^2 - {{b}}^2 }{ {{a}}^2 } = {{dung}}$.
+    - chon: '{{sai_khong_dk}}'
+      loi: nham-p-a-b
+      vi_sao: 'Đó là $P(X > {{c}})$, chưa dùng điều kiện $X > {{b}}$.'
+    - chon: '{{sai_bu}}'
+      loi: khac
+      vi_sao: 'Đó là xác suất $X$ không vượt {{c}} khi đã vượt {{b}}.'
+    - chon: '{{sai_deu}}'
+      loi: khac
+      vi_sao: 'Coi $X$ phân phối đều, chia theo độ dài đoạn.'
+    - chon: '{{sai_nhan}}'
+      loi: nham-p-a-b
+      vi_sao: Nhân hai xác suất thay vì chia.
+  giai_thich: |
+    $P(X > {{c}} \mid X > {{b}}) = \dfrac{P(X > {{c}})}{P(X > {{b}})} = \dfrac{1 - ({{c}}/{{a}})^2}{1 - ({{b}}/{{a}})^2} \approx {{dung}}$.
+- id: c2-cdf-co-dieu-kien
+  dang: tinh
+  the: c2-ham-phan-phoi
+  muc: '2.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 115-120
+  tinh: tinh/logistic.py
+  bien_the:
+    - mu: 20
+      s: 4
+      a: 22
+      b: 28
+      dung: 0.3157
+      sai_khong_dk: 0.1192
+      sai_bu: 0.6843
+      sai_hieu: 0.2583
+      sai_F: 0.7067
+    - mu: 50
+      s: 8
+      a: 54
+      b: 62
+      dung: 0.4832
+      sai_khong_dk: 0.1824
+      sai_bu: 0.5168
+      sai_hieu: 0.1951
+      sai_F: 0.7613
+    - mu: 5
+      s: 2
+      a: 6
+      b: 9
+      dung: 0.3157
+      sai_khong_dk: 0.1192
+      sai_bu: 0.6843
+      sai_hieu: 0.2583
+      sai_F: 0.7067
+  de: 'Mức nhiễu $X$ (dB) đo được của một thiết bị có hàm phân phối $F(x) = \dfrac{1}{1 + e^{-(x - {{mu}})/{{s}}}}$ với mọi $x$. Biết mức nhiễu lớn hơn {{a}} dB, xác suất nó lớn hơn {{b}} dB là'
+  dap_an: '{{dung}}'
+  sai:
+    - chon: '{{sai_khong_dk}}'
+      loi: nham-p-a-b
+      vi_sao: 'Đó là $P(X > {{b}})$, chưa chia cho $P(X > {{a}})$.'
+    - chon: '{{sai_bu}}'
+      loi: khac
+      vi_sao: 'Đó là xác suất mức nhiễu không quá {{b}} dB khi đã lớn hơn {{a}} dB.'
+    - chon: '{{sai_hieu}}'
+      loi: khac
+      vi_sao: 'Đó là $P({{a}} < X \le {{b}})$.'
+    - chon: '{{sai_F}}'
+      loi: nham-p-a-b
+      vi_sao: 'Lấy $F({{a}})/F({{b}})$, tức điều kiện ở phía nhỏ hơn.'
+  giai_thich: |
+    $P(X > {{b}} \mid X > {{a}}) = \dfrac{1 - F({{b}})}{1 - F({{a}})} \approx {{dung}}$.
 - id: c2-f-roi-rac
   dang: tinh
   the: c2-ham-phan-phoi
@@ -197,62 +258,59 @@
     chi_tiet: Slide chương 2, tr. 113
   tinh: tinh/F_roi_rac.py
   bien_the:
-  - p1: 0.1
-    p2: 0.3
-    p3: 0.4
-    p4: 0.2
-    x0: 2.5
-    dung: 0.4
-    sai_diem: 0.3
-    sai_them: 0.8
-    sai_bu: 0.6
-    sai_bo: 0.1
-  - p1: 0.15
-    p2: 0.25
-    p3: 0.35
-    p4: 0.25
-    x0: 3.7
-    dung: 0.75
-    sai_diem: 0.35
-    sai_them: 1
-    sai_bu: 0.25
-    sai_bo: 0.4
-  - p1: 0.05
-    p2: 0.5
-    p3: 0.15
-    p4: 0.3
-    x0: 2.9
-    dung: 0.55
-    sai_diem: 0.5
-    sai_them: 0.7
-    sai_bu: 0.45
-    sai_bo: 0.05
-  de: 'Cho bảng phân phối của $X$:
-
+    - p1: 0.1
+      p2: 0.3
+      p3: 0.4
+      p4: 0.2
+      x0: 2.5
+      dung: 0.4
+      sai_diem: 0.3
+      sai_them: 0.8
+      sai_bu: 0.6
+      sai_bo: 0.1
+    - p1: 0.15
+      p2: 0.25
+      p3: 0.35
+      p4: 0.25
+      x0: 3.7
+      dung: 0.75
+      sai_diem: 0.35
+      sai_them: 1
+      sai_bu: 0.25
+      sai_bo: 0.4
+    - p1: 0.05
+      p2: 0.5
+      p3: 0.15
+      p4: 0.3
+      x0: 2.9
+      dung: 0.55
+      sai_diem: 0.5
+      sai_them: 0.7
+      sai_bu: 0.45
+      sai_bo: 0.05
+  de: |-
+    Gọi $X$ là số lần thử cho đến khi một thiết bị kết nối được. Cho bảng phân phối của $X$:
 
     | $X$ | 1 | 2 | 3 | 4 |
-
     |---|---|---|---|---|
-
     | $P$ | {{p1}} | {{p2}} | {{p3}} | {{p4}} |
 
-
-    Giá trị hàm phân phối $F({{x0}})$ là'
+    Giá trị hàm phân phối $F({{x0}})$ là
   dap_an: '{{dung}}'
   sai:
-  - chon: '{{sai_diem}}'
-    loi: khac
-    vi_sao: Chỉ lấy xác suất tại giá trị liền trước; $F$ cộng dồn mọi giá trị $\le x$.
-  - chon: '{{sai_them}}'
-    loi: khac
-    vi_sao: Cộng thêm cả giá trị lớn hơn ${{x0}}$.
-  - chon: '{{sai_bu}}'
-    loi: khac
-    vi_sao: Đó là $P(X > {{x0}}) = 1 - F({{x0}})$.
-  - chon: '{{sai_bo}}'
-    loi: khac
-    vi_sao: Bỏ sót giá trị liền trước ${{x0}}$.
-  giai_thich: $F({{x0}}) = P(X \le {{x0}})$ cộng mọi $p_i$ có $x_i \le {{x0}}$, được ${{dung}}$.
+    - chon: '{{sai_diem}}'
+      loi: khac
+      vi_sao: 'Chỉ lấy xác suất tại giá trị liền trước; $F$ cộng dồn mọi giá trị $\le x$.'
+    - chon: '{{sai_them}}'
+      loi: khac
+      vi_sao: 'Cộng thêm cả giá trị lớn hơn ${{x0}}$.'
+    - chon: '{{sai_bu}}'
+      loi: khac
+      vi_sao: 'Đó là $P(X > {{x0}}) = 1 - F({{x0}})$.'
+    - chon: '{{sai_bo}}'
+      loi: khac
+      vi_sao: 'Bỏ sót giá trị liền trước ${{x0}}$.'
+  giai_thich: '$F({{x0}}) = P(X \le {{x0}})$ cộng mọi $p_i$ có $x_i \le {{x0}}$, được ${{dung}}$.'
 - id: c2-dau-bang
   dang: tinh
   the: c2-bay-dau-bang
@@ -487,65 +545,62 @@
     chi_tiet: Slide chương 2, tr. 130
   tinh: tinh/phuong_sai.py
   bien_the:
-  - x1: 1
-    x2: 2
-    x3: 5
-    p1: 0.3
-    p2: 0.5
-    p3: 0.2
-    dung: 2.01
-    sai_e2: 7.3
-    sai_tru_e: 5
-    sai_sd: 1.4177
-    sai_khong_p: 3.0233
-  - x1: 0
-    x2: 3
-    x3: 4
-    p1: 0.2
-    p2: 0.3
-    p3: 0.5
-    dung: 2.29
-    sai_e2: 10.7
-    sai_tru_e: 7.8
-    sai_sd: 1.5133
-    sai_khong_p: 3.21
-  - x1: 2
-    x2: 4
-    x3: 9
-    p1: 0.5
-    p2: 0.3
-    p3: 0.2
-    dung: 7
-    sai_e2: 23
-    sai_tru_e: 19
-    sai_sd: 2.6458
-    sai_khong_p: 9.6667
-  de: 'Cho bảng phân phối của $X$:
-
+    - x1: 1
+      x2: 2
+      x3: 5
+      p1: 0.3
+      p2: 0.5
+      p3: 0.2
+      dung: 2.01
+      sai_e2: 7.3
+      sai_tru_e: 5
+      sai_sd: 1.4177
+      sai_khong_p: 3.0233
+    - x1: 0
+      x2: 3
+      x3: 4
+      p1: 0.2
+      p2: 0.3
+      p3: 0.5
+      dung: 2.29
+      sai_e2: 10.7
+      sai_tru_e: 7.8
+      sai_sd: 1.5133
+      sai_khong_p: 3.21
+    - x1: 2
+      x2: 4
+      x3: 9
+      p1: 0.5
+      p2: 0.3
+      p3: 0.2
+      dung: 7
+      sai_e2: 23
+      sai_tru_e: 19
+      sai_sd: 2.6458
+      sai_khong_p: 9.6667
+  de: |-
+    Gọi $X$ là số ngày cần để xử lý một yêu cầu bảo hành. Cho bảng phân phối của $X$:
 
     | $X$ | {{x1}} | {{x2}} | {{x3}} |
-
     |---|---|---|---|
-
     | $P$ | {{p1}} | {{p2}} | {{p3}} |
 
-
-    Phương sai $V(X)$ bằng'
+    Phương sai $V(X)$ bằng
   dap_an: '{{dung}}'
   sai:
-  - chon: '{{sai_e2}}'
-    loi: khac
-    vi_sao: Đó là $E(X^2)$, chưa trừ $[E(X)]^2$.
-  - chon: '{{sai_tru_e}}'
-    loi: khac
-    vi_sao: Trừ $E(X)$ thay vì $[E(X)]^2$.
-  - chon: '{{sai_sd}}'
-    loi: khac
-    vi_sao: Đó là độ lệch chuẩn $\sqrt{V(X)}$.
-  - chon: '{{sai_khong_p}}'
-    loi: khac
-    vi_sao: Lấy trung bình bình phương độ lệch không theo xác suất.
-  giai_thich: $V(X) = E(X^2) - [E(X)]^2 = {{dung}}$.
+    - chon: '{{sai_e2}}'
+      loi: khac
+      vi_sao: 'Đó là $E(X^2)$, chưa trừ $[E(X)]^2$.'
+    - chon: '{{sai_tru_e}}'
+      loi: khac
+      vi_sao: 'Trừ $E(X)$ thay vì $[E(X)]^2$.'
+    - chon: '{{sai_sd}}'
+      loi: khac
+      vi_sao: 'Đó là độ lệch chuẩn $\sqrt{V(X)}$.'
+    - chon: '{{sai_khong_p}}'
+      loi: khac
+      vi_sao: Lấy trung bình bình phương độ lệch không theo xác suất.
+  giai_thich: '$V(X) = E(X^2) - [E(X)]^2 = {{dung}}$.'
 - id: c2-bien-doi
   dang: tinh
   the: c2-bay-bien-doi
@@ -553,48 +608,58 @@
   nguon:
     loai: slide
     chi_tiet: Slide chương 2, tr. 132
-  tinh: tinh/bien_doi.py
+  tinh: tinh/bien_doi_mo_men.py
   bien_the:
-  - V: 4
-    a: 3
-    b: 5
-    dung: 36
-    sai_a: 12
-    sai_cong_b: 41
-    sai_tuyen: 17
-    sai_bb: 61
-  - V: 9
-    a: -2
-    b: 7
-    dung: 36
-    sai_a: 18
-    sai_cong_b: 43
-    sai_tuyen: -11
-    sai_bb: 85
-  - V: 2.5
-    a: 4
-    b: -3
-    dung: 40
-    sai_a: 10
-    sai_cong_b: 37
-    sai_tuyen: 7
-    sai_bb: 49
-  de: Biết $V(X) = {{V}}$. Đặt $Y = aX + b$ với $a = {{a}}$, $b = {{b}}$. Phương sai $V(Y)$ bằng
+    - boi: 'Sản lượng $X$ (tấn) mỗi ca'
+      e: 4
+      e2: 20
+      a: 3
+      b: 5
+      v: 4
+      dung: 36
+      sai_e2: 180
+      sai_a: 12
+      sai_b: 41
+      sai_tru_e: 144
+    - boi: 'Thời gian $X$ (giờ) sửa một thiết bị'
+      e: 2.5
+      e2: 8.5
+      a: -4
+      b: 10
+      v: 2.25
+      dung: 36
+      sai_e2: 136
+      sai_a: 9
+      sai_b: 46
+      sai_tru_e: 96
+    - boi: 'Số đơn $X$ nhận mỗi giờ'
+      e: 6
+      e2: 45
+      a: 5
+      b: -7
+      v: 9
+      dung: 225
+      sai_e2: 1125
+      sai_a: 45
+      sai_b: 218
+      sai_tru_e: 975
+  de: '{{boi}} có $E(X) = {{e}}$ và $E(X^2) = {{e2}}$. Đặt $Y = aX + b$ với $a = {{a}}$, $b = {{b}}$. Phương sai $V(Y)$ bằng'
   dap_an: '{{dung}}'
   sai:
-  - chon: '{{sai_a}}'
-    loi: nham-tham-so
-    vi_sao: Nhân $|a|$ thay vì $a^2$; phương sai có đơn vị bình phương.
-  - chon: '{{sai_cong_b}}'
-    loi: khac
-    vi_sao: Cộng thêm $b$; dịch cả phân phối đi không làm đổi độ phân tán.
-  - chon: '{{sai_tuyen}}'
-    loi: khac
-    vi_sao: Làm như kỳ vọng $aV(X) + b$; chỉ kỳ vọng mới tuyến tính như vậy.
-  - chon: '{{sai_bb}}'
-    loi: khac
-    vi_sao: Cộng $b^2$; hằng số có $V(b) = 0$.
-  giai_thich: '$V(aX + b) = a^2 V(X) = {{dung}}$: hằng số $b$ chỉ dịch phân phối, $a$ co giãn khoảng cách nên phương sai nhân $a^2$.'
+    - chon: '{{sai_e2}}'
+      loi: khac
+      vi_sao: 'Dùng $E(X^2)$ làm phương sai, quên trừ $[E(X)]^2$.'
+    - chon: '{{sai_a}}'
+      loi: nham-tham-so
+      vi_sao: 'Nhân $|a|$ thay vì $a^2$.'
+    - chon: '{{sai_b}}'
+      loi: khac
+      vi_sao: 'Cộng hằng số $b$ vào phương sai.'
+    - chon: '{{sai_tru_e}}'
+      loi: khac
+      vi_sao: 'Tính $V(X) = E(X^2) - E(X)$, quên bình phương.'
+  giai_thich: |
+    $V(X) = {{e2}} - ({{e}})^2 = {{v}}$; $V(aX + b) = a^2 V(X) = {{dung}}$.
 - id: c2-phuong-sai-lien-tuc
   dang: tinh
   the: c2-phuong-sai
@@ -602,45 +667,49 @@
   nguon:
     loai: slide
     chi_tiet: Slide chương 2, tr. 130
-  tinh: tinh/lien_tuc_V.py
+  tinh: tinh/lien_tuc_bac2.py
   bien_the:
-  - a: 3
-    E: 2
-    dung: 0.5
-    sai_e2: 4.5
-    sai_tru_e: 2.5
-    sai_deu: 0.75
-    sai_sd: 0.7071
-  - a: 6
-    E: 4
-    dung: 2
-    sai_e2: 18
-    sai_tru_e: 14
-    sai_deu: 3
-    sai_sd: 1.4142
-  - a: 9
-    E: 6
-    dung: 4.5
-    sai_e2: 40.5
-    sai_tru_e: 34.5
-    sai_deu: 6.75
-    sai_sd: 2.1213
-  de: Biến ngẫu nhiên $X$ có hàm mật độ $f(x) = \dfrac{2x}{ {{a}}^2 }$ khi $x \in [0; {{a}}]$, bằng 0 khi $x$ khác. Phương sai $V(X)$ bằng
+    - boi: 'Thời gian chờ $X$ (phút) tại một quầy'
+      a: 4
+      E: 2
+      dung: 0.8
+      sai_e2: 4.8
+      sai_tru_e: 2.8
+      sai_deu: 1.3333
+      sai_sd: 0.8944
+    - boi: 'Sai lệch $X$ (mm) của một chi tiết'
+      a: 5
+      E: 2.5
+      dung: 1.25
+      sai_e2: 7.5
+      sai_tru_e: 5
+      sai_deu: 2.0833
+      sai_sd: 1.118
+    - boi: 'Khối lượng $X$ (kg) của một kiện hàng'
+      a: 10
+      E: 5
+      dung: 5
+      sai_e2: 30
+      sai_tru_e: 25
+      sai_deu: 8.3333
+      sai_sd: 2.2361
+  de: '{{boi}} có hàm mật độ $f(x) = \dfrac{6x({{a}} - x)}{ {{a}}^3 }$ khi $x \in [0; {{a}}]$, bằng 0 khi $x$ khác. Phương sai $V(X)$ bằng'
   dap_an: '{{dung}}'
   sai:
-  - chon: '{{sai_e2}}'
-    loi: khac
-    vi_sao: Đó là $E(X^2)$, chưa trừ $[E(X)]^2$.
-  - chon: '{{sai_tru_e}}'
-    loi: khac
-    vi_sao: Trừ $E(X)$ thay vì $[E(X)]^2$.
-  - chon: '{{sai_deu}}'
-    loi: khac
-    vi_sao: Dùng công thức phương sai của phân phối đều $a^2/12$; mật độ ở đây không đều.
-  - chon: '{{sai_sd}}'
-    loi: khac
-    vi_sao: Đó là độ lệch chuẩn.
-  giai_thich: $E(X) = \int_0^{ {{a}} } x \cdot \frac{2x}{ {{a}}^2 }dx = {{E}}$, $E(X^2) = {{a}}^2/2$, nên $V(X) = E(X^2) - E(X)^2 = {{dung}}$.
+    - chon: '{{sai_e2}}'
+      loi: khac
+      vi_sao: 'Đó là $E(X^2)$, chưa trừ $[E(X)]^2$.'
+    - chon: '{{sai_tru_e}}'
+      loi: khac
+      vi_sao: 'Trừ $E(X)$ thay vì $[E(X)]^2$.'
+    - chon: '{{sai_deu}}'
+      loi: khac
+      vi_sao: 'Dùng công thức $a^2/12$ của phân phối đều.'
+    - chon: '{{sai_sd}}'
+      loi: nham-tham-so
+      vi_sao: Đó là độ lệch chuẩn, chưa phải phương sai.
+  giai_thich: |
+    $E(X) = {{E}}$, $E(X^2) = {{sai_e2}}$, $V(X) = E(X^2) - [E(X)]^2 = {{dung}}$.
 - id: c2-trung-vi
   dang: tinh
   the: c2-mot-trung-vi
@@ -650,58 +719,55 @@
     chi_tiet: Slide chương 2, tr. 133
   tinh: tinh/trung_vi_q.py
   bien_the:
-  - p1: 0.1
-    p2: 0.35
-    p3: 0.15
-    p4: 0.3
-    p5: 0.1
-    md: 3
-    mod: 2
-    E: 2.95
-    Fmd: 0.6
-  - p1: 0.3
-    p2: 0.1
-    p3: 0.05
-    p4: 0.2
-    p5: 0.35
-    md: 4
-    mod: 5
-    E: 3.2
-    Fmd: 0.65
-  - p1: 0.05
-    p2: 0.4
-    p3: 0.15
-    p4: 0.25
-    p5: 0.15
-    md: 3
-    mod: 2
-    E: 3.05
-    Fmd: 0.6
-  de: 'Cho bảng phân phối của $X$:
-
+    - p1: 0.1
+      p2: 0.35
+      p3: 0.15
+      p4: 0.3
+      p5: 0.1
+      md: 3
+      mod: 2
+      E: 2.95
+      Fmd: 0.6
+    - p1: 0.3
+      p2: 0.1
+      p3: 0.05
+      p4: 0.2
+      p5: 0.35
+      md: 4
+      mod: 5
+      E: 3.2
+      Fmd: 0.65
+    - p1: 0.05
+      p2: 0.4
+      p3: 0.15
+      p4: 0.25
+      p5: 0.15
+      md: 3
+      mod: 2
+      E: 3.05
+      Fmd: 0.6
+  de: |-
+    Gọi $X$ là mức đánh giá (từ 1 đến 5) mà khách chấm cho một dịch vụ. Cho bảng phân phối của $X$:
 
     | $X$ | 1 | 2 | 3 | 4 | 5 |
-
     |---|---|---|---|---|---|
-
     | $P$ | {{p1}} | {{p2}} | {{p3}} | {{p4}} | {{p5}} |
 
-
-    Trung vị $m_d$ là giá trị thỏa $P(X \le m_d) \ge 0.5$ và $P(X \ge m_d) \ge 0.5$. Trung vị của $X$ là'
+    Trung vị $m_d$ là giá trị thỏa $P(X \le m_d) \ge 0.5$ và $P(X \ge m_d) \ge 0.5$. Trung vị của $X$ là
   dap_an: '{{md}}'
   sai:
-  - chon: '{{mod}}'
-    loi: khac
-    vi_sao: Đó là mốt, giá trị có xác suất lớn nhất.
-  - chon: '{{E}}'
-    loi: khac
-    vi_sao: Đó là kỳ vọng $E(X)$.
-  - chon: '{{Fmd}}'
-    loi: khac
-    vi_sao: Đó là giá trị $F$ tại trung vị, một xác suất chứ không phải giá trị của $X$.
-  - chon: Các câu kia sai
-    loi: khac
-    vi_sao: Có phương án đúng.
+    - chon: '{{mod}}'
+      loi: khac
+      vi_sao: Đó là mốt, giá trị có xác suất lớn nhất.
+    - chon: '{{E}}'
+      loi: khac
+      vi_sao: 'Đó là kỳ vọng $E(X)$.'
+    - chon: '{{Fmd}}'
+      loi: khac
+      vi_sao: 'Đó là giá trị $F$ tại trung vị, một xác suất chứ không phải giá trị của $X$.'
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Có phương án đúng.
   giai_thich: 'Cộng dồn từ trái sang: giá trị đầu tiên có $F \ge 0.5$ là trung vị, $m_d = {{md}}$.'
 - id: c2-trung-vi-lien-tuc
   dang: tinh
@@ -749,6 +815,56 @@
     loi: khac
     vi_sao: Lấy $0.5^{ {{m}} }$ thay cho căn bậc ${{m}}$ của 0.5.
   giai_thich: 'Trung vị $m_d$ thỏa $F(m_d) = 0.5$: $(m_d/{{a}})^{ {{m}} } = 0.5$, nên $m_d = {{a}} \cdot 0.5^{1/{{m}}} = {{dung}}$.'
+- id: c2-phan-vi
+  dang: tinh
+  the: c2-mot-trung-vi
+  muc: '2.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 129-130
+  tinh: tinh/logistic.py
+  bien_the:
+    - mu: 20
+      s: 4
+      q: 0.9
+      dung: 28.7889
+      sai_dau: 11.2111
+      sai_log10: 23.817
+      sai_lnq: 19.5786
+      sai_mu: 8.7889
+    - mu: 50
+      s: 8
+      q: 0.8
+      dung: 61.0904
+      sai_dau: 38.9096
+      sai_log10: 54.8165
+      sai_lnq: 48.2149
+      sai_mu: 11.0904
+    - mu: 5
+      s: 2
+      q: 0.95
+      dung: 10.8889
+      sai_dau: -0.8889
+      sai_log10: 7.5575
+      sai_lnq: 4.8974
+      sai_mu: 5.8889
+  de: 'Điện áp ra $X$ (mV) của một mạch có hàm phân phối $F(x) = \dfrac{1}{1 + e^{-(x - {{mu}})/{{s}}}}$ với mọi $x$. Tìm mức $x$ sao cho $P(X \le x) = {{q}}$.'
+  dap_an: '{{dung}}'
+  sai:
+    - chon: '{{sai_dau}}'
+      loi: khac
+      vi_sao: 'Giải ra $x = \mu - s\ln\frac{q}{1-q}$, nhầm dấu khi lấy logarit.'
+    - chon: '{{sai_log10}}'
+      loi: khac
+      vi_sao: 'Dùng logarit cơ số 10 thay cho $\ln$.'
+    - chon: '{{sai_lnq}}'
+      loi: khac
+      vi_sao: 'Lấy $\ln q$ thay cho $\ln\frac{q}{1-q}$.'
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Có phương án đúng.
+  giai_thich: |
+    $F(x) = q$ cho $e^{-(x-\mu)/s} = \dfrac{1-q}{q}$ nên $x = \mu + s\ln\dfrac{q}{1-q} \approx {{dung}}$.
 - id: c2-ham-roi-rac
   dang: tinh
   the: c2-ham-bnn
@@ -758,59 +874,56 @@
     chi_tiet: Slide chương 2, tr. 164
   tinh: tinh/ham_roi_rac.py
   bien_the:
-  - a: 0.15
-    b: 0.3
-    c: 0.4
-    d: 0.15
-    dung: 0.55
-    sai_mot: 0.4
-    sai_am: 0.15
-    sai_hieu: 0.25
-    sai_bu: 0.45
-  - a: 0.25
-    b: 0.2
-    c: 0.45
-    d: 0.1
-    dung: 0.7
-    sai_mot: 0.45
-    sai_am: 0.25
-    sai_hieu: 0.2
-    sai_bu: 0.3
-  - a: 0.3
-    b: 0.25
-    c: 0.1
-    d: 0.35
-    dung: 0.4
-    sai_mot: 0.1
-    sai_am: 0.3
-    sai_hieu: 0.2
-    sai_bu: 0.6
-  de: 'Cho bảng phân phối của $X$:
-
+    - a: 0.15
+      b: 0.3
+      c: 0.4
+      d: 0.15
+      dung: 0.55
+      sai_mot: 0.4
+      sai_am: 0.15
+      sai_hieu: 0.25
+      sai_bu: 0.45
+    - a: 0.25
+      b: 0.2
+      c: 0.45
+      d: 0.1
+      dung: 0.7
+      sai_mot: 0.45
+      sai_am: 0.25
+      sai_hieu: 0.2
+      sai_bu: 0.3
+    - a: 0.3
+      b: 0.25
+      c: 0.1
+      d: 0.35
+      dung: 0.4
+      sai_mot: 0.1
+      sai_am: 0.3
+      sai_hieu: 0.2
+      sai_bu: 0.6
+  de: |-
+    Gọi $X$ là độ lệch của kim đo so với giá trị chuẩn, tính theo số vạch chia. Cho bảng phân phối của $X$:
 
     | $X$ | −1 | 0 | 1 | 2 |
-
     |---|---|---|---|---|
-
     | $P$ | {{a}} | {{b}} | {{c}} | {{d}} |
 
-
-    Đặt $Y = X^2$. Xác suất $P(Y = 1)$ bằng'
+    Đặt $Y = X^2$. Xác suất $P(Y = 1)$ bằng
   dap_an: '{{dung}}'
   sai:
-  - chon: '{{sai_mot}}'
-    loi: khac
-    vi_sao: Chỉ lấy $X = 1$, quên $X = -1$ cũng cho $Y = 1$.
-  - chon: '{{sai_am}}'
-    loi: khac
-    vi_sao: Chỉ lấy $X = -1$, quên $X = 1$.
-  - chon: '{{sai_hieu}}'
-    loi: khac
-    vi_sao: Trừ hai xác suất thay vì cộng hai trường hợp xung khắc.
-  - chon: '{{sai_bu}}'
-    loi: khac
-    vi_sao: Đó là $P(Y \ne 1)$.
-  giai_thich: $\{Y = 1\} = \{X = -1\} \cup \{X = 1\}$, nên $P = {{a}} + {{c}} = {{dung}}$.
+    - chon: '{{sai_mot}}'
+      loi: khac
+      vi_sao: 'Chỉ lấy $X = 1$, quên $X = -1$ cũng cho $Y = 1$.'
+    - chon: '{{sai_am}}'
+      loi: khac
+      vi_sao: 'Chỉ lấy $X = -1$, quên $X = 1$.'
+    - chon: '{{sai_hieu}}'
+      loi: khac
+      vi_sao: Trừ hai xác suất thay vì cộng hai trường hợp xung khắc.
+    - chon: '{{sai_bu}}'
+      loi: khac
+      vi_sao: 'Đó là $P(Y \ne 1)$.'
+  giai_thich: '$\{Y = 1\} = \{X = -1\} \cup \{X = 1\}$, nên $P = {{a}} + {{c}} = {{dung}}$.'
 - id: c2-ham-lien-tuc
   dang: tinh
   the: c2-ham-bnn
@@ -915,69 +1028,105 @@
   nguon:
     loai: slide
     chi_tiet: Slide chương 2, tr. 151
-  tinh: tinh/dong_thoi.py
+  tinh: tinh/bang_c.py
   bien_the:
-  - p00: 0.2
-    p01: 0.1
-    p02: 0.1
-    p10: 0.1
-    p11: 0.4
-    p12: 0.1
-    j: 1
-    qj: 0.5
-    p1: 0.6
-    sai_dong_thoi: 0.4
-    sai_tich: 0.2
-  - p00: 0.15
-    p01: 0.1
-    p02: 0.05
-    p10: 0.1
-    p11: 0.4
-    p12: 0.2
-    j: 1
-    qj: 0.5
-    p1: 0.7
-    sai_dong_thoi: 0.4
-    sai_tich: 0.2
-  - p00: 0.05
-    p01: 0.25
-    p02: 0.2
-    p10: 0.25
-    p11: 0.15
-    p12: 0.1
-    j: 1
-    qj: 0.4
-    p1: 0.5
-    sai_dong_thoi: 0.15
-    sai_tich: 0.06
-  de: 'Cho bảng phân phối đồng thời của $(X, Y)$:
-
+    - boi: 'Với một khách ghé cửa hàng, $X = 1$ nếu khách mua sản phẩm A (ngược lại $X = 0$) và $Y$ là số sản phẩm B khách mua. Hàm xác suất đồng thời của $(X, Y)$ cho bởi bảng sau.'
+      p00: 0.2
+      p01: 0.15
+      p02: 0.1
+      p10: 0.15
+      p11: 0.25
+      c: 0.15
+      dk2: 0.4
+      dk2_chia: 0.1
+      dk2_dao: 0.2222
+      dk2_le: 0.45
+      dk: 0.7273
+      dk_chia: 0.4
+      dk_bo: 0.625
+      dk_le: 0.65
+      dk_dao: 0.6154
+      exy: 0.55
+      exy_y: 0.4
+      exy_tich: 0.495
+      exy_bo: 0.25
+      cov: 0.055
+      cov_cong: 1.045
+      cov_nguoc: -0.055
+      cov_bo: -0.245
+    - boi: 'Trong một ca kiểm tra, $X$ là số lỗi ngoại quan và $Y$ là số lỗi kích thước trên một sản phẩm. Hàm xác suất đồng thời của $(X, Y)$ cho bởi bảng sau.'
+      p00: 0.3
+      p01: 0.05
+      p02: 0.15
+      p10: 0.1
+      p11: 0.1
+      c: 0.3
+      dk2: 0.3333
+      dk2_chia: 0.15
+      dk2_dao: 0.3
+      dk2_le: 0.5
+      dk: 0.8
+      dk_chia: 0.4
+      dk_bo: 0.5
+      dk_le: 0.6
+      dk_dao: 0.6667
+      exy: 0.7
+      exy_y: 0.4
+      exy_tich: 0.525
+      exy_bo: 0.1
+      cov: 0.175
+      cov_cong: 1.225
+      cov_nguoc: -0.175
+      cov_bo: -0.425
+    - boi: 'Gọi $X$ là số lần máy chủ khởi động lại và $Y$ là số lần mất kết nối trong một ngày. Hàm xác suất đồng thời của $(X, Y)$ cho bởi bảng sau.'
+      p00: 0.1
+      p01: 0.2
+      p02: 0.15
+      p10: 0.25
+      p11: 0.1
+      c: 0.2
+      dk2: 0.4286
+      dk2_chia: 0.15
+      dk2_dao: 0.3333
+      dk2_le: 0.45
+      dk: 0.5455
+      dk_chia: 0.3
+      dk_bo: 0.2857
+      dk_le: 0.65
+      dk_dao: 0.4615
+      exy: 0.5
+      exy_y: 0.3
+      exy_tich: 0.55
+      exy_bo: 0.1
+      cov: -0.05
+      cov_cong: 1.05
+      cov_nguoc: 0.05
+      cov_bo: -0.45
+  de: |-
+    {{boi}}
 
     | $X$ \ $Y$ | 0 | 1 | 2 |
-
     |---|---|---|---|
-
     | 0 | {{p00}} | {{p01}} | {{p02}} |
+    | 1 | {{p10}} | {{p11}} | $c$ |
 
-    | 1 | {{p10}} | {{p11}} | {{p12}} |
-
-
-    Xác suất $P(Y = 1)$ bằng'
-  dap_an: '{{qj}}'
+    Kỳ vọng $E(XY)$ bằng
+  dap_an: '{{exy}}'
   sai:
-  - chon: '{{p1}}'
-    loi: khac
-    vi_sao: Đó là $P(X = 1)$, tổng hàng chứ không phải tổng cột.
-  - chon: '{{sai_dong_thoi}}'
-    loi: khac
-    vi_sao: Đó là $P(X = 1, Y = 1)$, chỉ một ô.
-  - chon: '{{sai_tich}}'
-    loi: khac
-    vi_sao: Nhân hai xác suất thay vì cộng cả cột.
-  - chon: Các câu kia sai
-    loi: khac
-    vi_sao: Có phương án đúng.
-  giai_thich: 'Phân phối lề của $Y$ là tổng theo cột: $P(Y = 1) = {{p01}} + {{p11}} = {{qj}}$.'
+    - chon: '{{exy_y}}'
+      loi: khac
+      vi_sao: 'Quên nhân giá trị $y = 2$ ở ô $c$.'
+    - chon: '{{exy_tich}}'
+      loi: doc-lap-thay-phu-thuoc
+      vi_sao: 'Lấy $E(X)E(Y)$, chỉ đúng khi độc lập.'
+    - chon: '{{exy_bo}}'
+      loi: khac
+      vi_sao: 'Bỏ mất ô $c$.'
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Có phương án đúng.
+  giai_thich: |
+    $c = {{c}}$; chỉ hai ô có $x y \ne 0$: $E(XY) = 1 \cdot {{p11}} + 2 \cdot c = {{exy}}$.
 - id: c2-xs-co-dieu-kien
   dang: tinh
   the: c2-co-dieu-kien
@@ -985,72 +1134,105 @@
   nguon:
     loai: slide
     chi_tiet: Slide chương 2, tr. 152
-  tinh: tinh/dong_thoi.py
+  tinh: tinh/bang_c.py
   bien_the:
-  - p00: 0.2
-    p01: 0.1
-    p02: 0.1
-    p10: 0.1
-    p11: 0.4
-    p12: 0.1
-    j: 1
-    cond: 0.8
-    sai_dong_thoi: 0.4
-    sai_dao: 0.6667
-    sai_le: 0.6
-    sai_tich: 0.2
-  - p00: 0.15
-    p01: 0.1
-    p02: 0.05
-    p10: 0.1
-    p11: 0.4
-    p12: 0.2
-    j: 1
-    cond: 0.8
-    sai_dong_thoi: 0.4
-    sai_dao: 0.5714
-    sai_le: 0.7
-    sai_tich: 0.2
-  - p00: 0.05
-    p01: 0.25
-    p02: 0.2
-    p10: 0.25
-    p11: 0.15
-    p12: 0.1
-    j: 1
-    cond: 0.375
-    sai_dong_thoi: 0.15
-    sai_dao: 0.3
-    sai_le: 0.5
-    sai_tich: 0.06
-  de: 'Cho bảng phân phối đồng thời của $(X, Y)$:
-
+    - boi: 'Với một khách ghé cửa hàng, $X = 1$ nếu khách mua sản phẩm A (ngược lại $X = 0$) và $Y$ là số sản phẩm B khách mua. Hàm xác suất đồng thời của $(X, Y)$ cho bởi bảng sau.'
+      p00: 0.3
+      p01: 0.1
+      p02: 0.12
+      p10: 0.08
+      p11: 0.18
+      c: 0.22
+      dk2: 0.3529
+      dk2_chia: 0.12
+      dk2_dao: 0.2308
+      dk2_le: 0.52
+      dk: 0.8333
+      dk_chia: 0.4
+      dk_bo: 0.6923
+      dk_le: 0.62
+      dk_dao: 0.6452
+      exy: 0.62
+      exy_y: 0.4
+      exy_tich: 0.4608
+      exy_bo: 0.18
+      cov: 0.1592
+      cov_cong: 1.0808
+      cov_nguoc: -0.1592
+      cov_bo: -0.2808
+    - boi: 'Trong một ca kiểm tra, $X$ là số lỗi ngoại quan và $Y$ là số lỗi kích thước trên một sản phẩm. Hàm xác suất đồng thời của $(X, Y)$ cho bởi bảng sau.'
+      p00: 0.25
+      p01: 0.15
+      p02: 0.1
+      p10: 0.15
+      p11: 0.1
+      c: 0.25
+      dk2: 0.2857
+      dk2_chia: 0.1
+      dk2_dao: 0.2
+      dk2_le: 0.5
+      dk: 0.7
+      dk_chia: 0.35
+      dk_bo: 0.4
+      dk_le: 0.6
+      dk_dao: 0.5833
+      exy: 0.6
+      exy_y: 0.35
+      exy_tich: 0.475
+      exy_bo: 0.1
+      cov: 0.125
+      cov_cong: 1.075
+      cov_nguoc: -0.125
+      cov_bo: -0.375
+    - boi: 'Gọi $X$ là số lần máy chủ khởi động lại và $Y$ là số lần mất kết nối trong một ngày. Hàm xác suất đồng thời của $(X, Y)$ cho bởi bảng sau.'
+      p00: 0.18
+      p01: 0.22
+      p02: 0.1
+      p10: 0.05
+      p11: 0.15
+      c: 0.3
+      dk2: 0.25
+      dk2_chia: 0.1
+      dk2_dao: 0.2
+      dk2_le: 0.5
+      dk: 0.9
+      dk_chia: 0.45
+      dk_bo: 0.75
+      dk_le: 0.77
+      dk_dao: 0.5844
+      exy: 0.75
+      exy_y: 0.45
+      exy_tich: 0.585
+      exy_bo: 0.15
+      cov: 0.165
+      cov_cong: 1.335
+      cov_nguoc: -0.165
+      cov_bo: -0.435
+  de: |-
+    {{boi}}
 
     | $X$ \ $Y$ | 0 | 1 | 2 |
-
     |---|---|---|---|
-
     | 0 | {{p00}} | {{p01}} | {{p02}} |
+    | 1 | {{p10}} | {{p11}} | $c$ |
 
-    | 1 | {{p10}} | {{p11}} | {{p12}} |
-
-
-    Xác suất $P(X = 1 \mid Y = 1)$ bằng'
-  dap_an: '{{cond}}'
+    Biết $X = 1$, xác suất để $Y \ge 1$ là
+  dap_an: '{{dk}}'
   sai:
-  - chon: '{{sai_dong_thoi}}'
-    loi: nham-p-a-b
-    vi_sao: Đó là xác suất đồng thời $P(X = 1, Y = 1)$, chưa chia cho $P(Y = 1)$.
-  - chon: '{{sai_dao}}'
-    loi: nham-p-a-b
-    vi_sao: Chia cho $P(X = 1)$, tức tính $P(Y = 1 \mid X = 1)$.
-  - chon: '{{sai_le}}'
-    loi: doc-lap-thay-phu-thuoc
-    vi_sao: Coi $X$, $Y$ độc lập rồi lấy $P(X = 1)$.
-  - chon: '{{sai_tich}}'
-    loi: khac
-    vi_sao: Nhân ô đó với $P(Y = 1)$ thay vì chia.
-  giai_thich: $P(X = 1 \mid Y = 1) = \dfrac{P(X=1, Y=1)}{P(Y=1)} = \dfrac{ {{p11}} }{ {{p01}} + {{p11}} } = {{cond}}$.
+    - chon: '{{dk_chia}}'
+      loi: nham-p-a-b
+      vi_sao: 'Đó là $P(X = 1, Y \ge 1)$, chưa chia cho $P(X = 1)$.'
+    - chon: '{{dk_bo}}'
+      loi: khac
+      vi_sao: 'Bỏ mất ô $c$ khi tính cả tử lẫn mẫu.'
+    - chon: '{{dk_le}}'
+      loi: doc-lap-thay-phu-thuoc
+      vi_sao: 'Lấy $P(Y \ge 1)$, chỉ đúng khi $X$, $Y$ độc lập.'
+    - chon: '{{dk_dao}}'
+      loi: nham-p-a-b
+      vi_sao: 'Chia cho $P(Y \ge 1)$, tức tính $P(X = 1 \mid Y \ge 1)$.'
+  giai_thich: |
+    Tổng các ô bằng 1 nên $c = {{c}}$. $P(Y \ge 1 \mid X = 1) = \dfrac{ {{p11}} + c}{ {{p10}} + {{p11}} + c} \approx {{dk}}$.
 - id: c2-kl-doc-lap
   dang: ket-luan
   the: c2-co-dieu-kien
@@ -1106,78 +1288,105 @@
   nguon:
     loai: slide
     chi_tiet: Slide chương 2, tr. 154
-  tinh: tinh/dong_thoi.py
+  tinh: tinh/bang_c.py
   bien_the:
-  - p00: 0.2
-    p01: 0.1
-    p02: 0.1
-    p10: 0.1
-    p11: 0.4
-    p12: 0.1
-    EX: 0.6
-    EY: 0.9
-    EXY: 0.6
-    cov: 0.06
-    sai_exy: 0.6
-    sai_cong: 1.14
-    sai_tich_kv: 0.54
-    sai_nguoc: -0.06
-  - p00: 0.15
-    p01: 0.1
-    p02: 0.05
-    p10: 0.1
-    p11: 0.4
-    p12: 0.2
-    EX: 0.7
-    EY: 1
-    EXY: 0.8
-    cov: 0.1
-    sai_exy: 0.8
-    sai_cong: 1.5
-    sai_tich_kv: 0.7
-    sai_nguoc: -0.1
-  - p00: 0.05
-    p01: 0.25
-    p02: 0.2
-    p10: 0.25
-    p11: 0.15
-    p12: 0.1
-    EX: 0.5
-    EY: 1
-    EXY: 0.35
-    cov: -0.15
-    sai_exy: 0.35
-    sai_cong: 0.85
-    sai_tich_kv: 0.5
-    sai_nguoc: 0.15
-  de: 'Cho bảng phân phối đồng thời của $(X, Y)$:
-
+    - boi: 'Trong một ca kiểm tra, $X$ là số lỗi ngoại quan và $Y$ là số lỗi kích thước trên một sản phẩm. Hàm xác suất đồng thời của $(X, Y)$ cho bởi bảng sau.'
+      p00: 0.25
+      p01: 0.1
+      p02: 0.15
+      p10: 0.1
+      p11: 0.2
+      c: 0.2
+      dk2: 0.4286
+      dk2_chia: 0.15
+      dk2_dao: 0.3
+      dk2_le: 0.5
+      dk: 0.8
+      dk_chia: 0.4
+      dk_bo: 0.6667
+      dk_le: 0.65
+      dk_dao: 0.6154
+      exy: 0.6
+      exy_y: 0.4
+      exy_tich: 0.5
+      exy_bo: 0.2
+      cov: 0.1
+      cov_cong: 1.1
+      cov_nguoc: -0.1
+      cov_bo: -0.3
+    - boi: 'Gọi $X$ là số lần máy chủ khởi động lại và $Y$ là số lần mất kết nối trong một ngày. Hàm xác suất đồng thời của $(X, Y)$ cho bởi bảng sau.'
+      p00: 0.15
+      p01: 0.2
+      p02: 0.1
+      p10: 0.25
+      p11: 0.05
+      c: 0.25
+      dk2: 0.2857
+      dk2_chia: 0.1
+      dk2_dao: 0.2222
+      dk2_le: 0.45
+      dk: 0.5455
+      dk_chia: 0.3
+      dk_bo: 0.1667
+      dk_le: 0.6
+      dk_dao: 0.5
+      exy: 0.55
+      exy_y: 0.3
+      exy_tich: 0.5225
+      exy_bo: 0.05
+      cov: 0.0275
+      cov_cong: 1.0725
+      cov_nguoc: -0.0275
+      cov_bo: -0.4725
+    - boi: 'Với một khách ghé cửa hàng, $X = 1$ nếu khách mua sản phẩm A (ngược lại $X = 0$) và $Y$ là số sản phẩm B khách mua. Hàm xác suất đồng thời của $(X, Y)$ cho bởi bảng sau.'
+      p00: 0.3
+      p01: 0.12
+      p02: 0.08
+      p10: 0.1
+      p11: 0.15
+      c: 0.25
+      dk2: 0.2424
+      dk2_chia: 0.08
+      dk2_dao: 0.16
+      dk2_le: 0.5
+      dk: 0.8
+      dk_chia: 0.4
+      dk_bo: 0.6
+      dk_le: 0.6
+      dk_dao: 0.6667
+      exy: 0.65
+      exy_y: 0.4
+      exy_tich: 0.465
+      exy_bo: 0.15
+      cov: 0.185
+      cov_cong: 1.115
+      cov_nguoc: -0.185
+      cov_bo: -0.315
+  de: |-
+    {{boi}}
 
     | $X$ \ $Y$ | 0 | 1 | 2 |
-
     |---|---|---|---|
-
     | 0 | {{p00}} | {{p01}} | {{p02}} |
+    | 1 | {{p10}} | {{p11}} | $c$ |
 
-    | 1 | {{p10}} | {{p11}} | {{p12}} |
-
-
-    Hiệp phương sai $\operatorname{cov}(X, Y)$ bằng'
+    Hiệp phương sai $\operatorname{cov}(X, Y)$ bằng
   dap_an: '{{cov}}'
   sai:
-  - chon: '{{sai_exy}}'
-    loi: khac
-    vi_sao: Đó là $E(XY)$, quên trừ $E(X)E(Y)$.
-  - chon: '{{sai_cong}}'
-    loi: khac
-    vi_sao: Cộng $E(X)E(Y)$ thay vì trừ.
-  - chon: '{{sai_tich_kv}}'
-    loi: doc-lap-thay-phu-thuoc
-    vi_sao: Đó là $E(X)E(Y)$, tức $E(XY)$ chỉ khi độc lập.
-  - chon: '{{sai_nguoc}}'
-    loi: khac
-    vi_sao: Lấy $E(X)E(Y) - E(XY)$, ngược dấu.
-  giai_thich: $E(X) = {{EX}}$, $E(Y) = {{EY}}$, $E(XY) = {{EXY}}$; $\operatorname{cov} = E(XY) - E(X)E(Y) = {{cov}}$.
+    - chon: '{{exy}}'
+      loi: khac
+      vi_sao: 'Dừng ở $E(XY)$, chưa trừ $E(X)E(Y)$.'
+    - chon: '{{cov_cong}}'
+      loi: khac
+      vi_sao: 'Cộng $E(X)E(Y)$ thay vì trừ.'
+    - chon: '{{cov_bo}}'
+      loi: khac
+      vi_sao: 'Bỏ mất ô $c$ khi tính $E(XY)$.'
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Có phương án đúng.
+  giai_thich: |
+    $c = {{c}}$; $E(XY) = {{exy}}$, $E(X)E(Y) = {{exy_tich}}$; $\operatorname{cov} = E(XY) - E(X)E(Y) \approx {{cov}}$.
 - id: c2-tuong-quan
   dang: tinh
   the: c2-cov-tuong-quan
@@ -1234,54 +1443,58 @@
   nguon:
     loai: slide
     chi_tiet: Slide chương 2, tr. 156
-  tinh: tinh/tong_doc_lap.py
+  tinh: tinh/tong_sd.py
   bien_the:
-  - a: 2
-    b: 3
-    c: 1
-    vx: 4
-    vy: 1
-    dung: 25
-    sai_tru: 7
-    sai_he_so: 11
-    sai_cong_c: 26
-    sai_sd: 49
-  - a: 3
-    b: 2
-    c: 5
-    vx: 1
-    vy: 4
-    dung: 25
-    sai_tru: -7
-    sai_he_so: 11
-    sai_cong_c: 30
-    sai_sd: 49
-  - a: 4
-    b: 2
-    c: 3
-    vx: 2
-    vy: 3
-    dung: 44
-    sai_tru: 20
-    sai_he_so: 14
-    sai_cong_c: 47
-    sai_sd: 83.1918
-  de: $X$ và $Y$ độc lập, $V(X) = {{vx}}$, $V(Y) = {{vy}}$. Đặt $Z = {{a}}X - {{b}}Y + {{c}}$. Phương sai $V(Z)$ bằng
+    - boi: 'Hai công đoạn độc lập có thời gian $X$ và $Y$ (phút)'
+      a: 2
+      b: 3
+      c: 5
+      sx: 4
+      sy: 2
+      dung: 10
+      sai_cong: 14
+      sai_he_so: 6.6332
+      sai_tru: 5.2915
+      sai_c: 10.247
+    - boi: 'Hai máy độc lập có sản lượng $X$ và $Y$ (kiện)'
+      a: 3
+      b: 2
+      c: 4
+      sx: 2
+      sy: 1.5
+      dung: 6.7082
+      sai_cong: 9
+      sai_he_so: 4.062
+      sai_tru: 5.1962
+      sai_c: 7
+    - boi: 'Hai khoản đầu tư độc lập có lãi $X$ và $Y$ (triệu đồng)'
+      a: 4
+      b: 3
+      c: 2
+      sx: 1.5
+      sy: 1.2
+      dung: 6.9971
+      sai_cong: 9.6
+      sai_he_so: 3.6497
+      sai_tru: 4.8
+      sai_c: 7.1386
+  de: '{{boi}} với độ lệch chuẩn lần lượt là {{sx}} và {{sy}}. Đặt $Z = {{a}}X - {{b}}Y + {{c}}$. Độ lệch chuẩn của $Z$ bằng'
   dap_an: '{{dung}}'
   sai:
-  - chon: '{{sai_tru}}'
-    loi: khac
-    vi_sao: Trừ hai phương sai theo dấu trừ; hệ số $-{{b}}$ được bình phương nên vẫn **cộng**.
-  - chon: '{{sai_he_so}}'
-    loi: nham-tham-so
-    vi_sao: Không bình phương hệ số.
-  - chon: '{{sai_cong_c}}'
-    loi: khac
-    vi_sao: Cộng hằng số ${{c}}$ vào phương sai.
-  - chon: '{{sai_sd}}'
-    loi: khac
-    vi_sao: Cộng độ lệch chuẩn rồi mới bình phương; khi độc lập chỉ phương sai mới cộng được.
-  giai_thich: $V(Z) = {{a}}^2 V(X) + {{b}}^2 V(Y) = {{dung}}$.
+    - chon: '{{sai_cong}}'
+      loi: khac
+      vi_sao: Cộng trực tiếp độ lệch chuẩn; chỉ phương sai mới cộng được.
+    - chon: '{{sai_he_so}}'
+      loi: nham-tham-so
+      vi_sao: Không bình phương hệ số.
+    - chon: '{{sai_tru}}'
+      loi: khac
+      vi_sao: 'Trừ phương sai theo dấu trừ của $Y$.'
+    - chon: '{{sai_c}}'
+      loi: khac
+      vi_sao: 'Cộng hằng số {{c}} vào phương sai.'
+  giai_thich: |
+    $V(Z) = ({{a}} \cdot {{sx}})^2 + ({{b}} \cdot {{sy}})^2$, $\sigma(Z) = \sqrt{V(Z)} \approx {{dung}}$.
 - id: c2-lt-cov
   dang: ly-thuyet
   the: c2-bay-khong-tuong-quan
@@ -1444,6 +1657,47 @@
   de: Cho $F(x) = x^2/{{a}}^2$ khi $x \in [0; {{a}}]$ (bằng 0 khi $x < 0$, bằng 1 khi $x > {{a}}$). Tính $P({{b}} < X < {{c}})$. Làm tròn kết quả cuối cùng đến 4 chữ số thập phân, không làm tròn ở bước trung gian.
   dap_an: '{{dung}}'
   giai_thich: $P = F({{c}}) - F({{b}}) = ({{c}}^2 - {{b}}^2)/{{a}}^2 = {{dung}}$.
+- id: c2-d-cdf-dk
+  loai: dien
+  dang: tinh
+  the: c2-ham-phan-phoi
+  muc: '2.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 115-120
+  tinh: tinh/logistic.py
+  bien_the:
+    - mu: 10
+      s: 3
+      a: 11
+      b: 15
+      dung: 0.3806
+      sai_khong_dk: 0.1589
+      sai_bu: 0.6194
+      sai_hieu: 0.2586
+      sai_F: 0.6926
+    - mu: 30
+      s: 5
+      a: 28
+      b: 36
+      dung: 0.3866
+      sai_khong_dk: 0.2315
+      sai_bu: 0.6134
+      sai_hieu: 0.3672
+      sai_F: 0.5222
+    - mu: 8
+      s: 1.5
+      a: 9
+      b: 11
+      dung: 0.3514
+      sai_khong_dk: 0.1192
+      sai_bu: 0.6486
+      sai_hieu: 0.22
+      sai_F: 0.7502
+  de: 'Độ trễ $X$ (ms) của một đường truyền có hàm phân phối $F(x) = \dfrac{1}{1 + e^{-(x - {{mu}})/{{s}}}}$ với mọi $x$. Biết độ trễ lớn hơn {{a}} ms, tính xác suất nó lớn hơn {{b}} ms. Làm tròn kết quả cuối cùng đến 4 chữ số thập phân, không làm tròn ở bước trung gian.'
+  dap_an: '{{dung}}'
+  giai_thich: |
+    $\dfrac{1 - F({{b}})}{1 - F({{a}})} \approx {{dung}}$.
 - id: c2-d-phuong-sai
   loai: dien
   dang: tinh
@@ -1634,7 +1888,7 @@
     sai_dung_2: 0.1705
     sai_p2: 0.0123
     sai_dao_p: 1
-  de: Tuổi thọ $X$ (nghìn giờ) của một linh kiện có mật độ $f(x) = {{m}}/x^{ {{m1}} }$ khi $x \ge 1$, bằng 0 khi $x < 1$. Lắp {{n}} linh kiện hoạt động độc lập. Xác suất có **ít nhất 2** linh kiện sống quá {{t}} nghìn giờ là
+  de: Tuổi thọ $X$ (nghìn giờ) của một linh kiện có mật độ $f(x) = {{m}}/x^{ {{m1}} }$ khi $x \ge 1$, bằng 0 khi $x < 1$. Lắp {{n}} linh kiện hoạt động độc lập. Xác suất có **ít nhất 2** linh kiện có tuổi thọ trên {{t}} nghìn giờ là
   dap_an: '{{dung}}'
   sai:
   - chon: '{{sai_it_nhat_1}}'
@@ -1771,3 +2025,167 @@
     loi: khac
     vi_sao: Nhân cả phí cố định với $E(X)$.
   giai_thich: $E(X) = 2\cdot{{a}}/3$, phí là hàm bậc nhất nên $E(C) = {{c0}} + {{c1}}E(X) = {{dung}}$.
+- id: c2-tt-cdf-dem
+  nhom: thi-thu
+  dang: tinh
+  the: c2-ham-phan-phoi
+  muc: '2.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 115-120
+  tinh: tinh/logistic.py
+  bien_the:
+    - mu: 20
+      s: 4
+      a: 18
+      n: 5
+      p: 0.3775
+      dung: 0.2834
+      sai_he_so: 0.0567
+      sai_it_nhat: 0.9066
+      sai_dao: 0.0632
+      sai_np: 1.175
+    - mu: 50
+      s: 8
+      a: 45
+      n: 6
+      p: 0.3486
+      dung: 0.2453
+      sai_he_so: 0.0409
+      sai_it_nhat: 0.9236
+      sai_dao: 0.0201
+      sai_np: 1.3626
+    - mu: 5
+      s: 2
+      a: 3
+      n: 4
+      p: 0.2689
+      dung: 0.4203
+      sai_he_so: 0.1051
+      sai_it_nhat: 0.7144
+      sai_dao: 0.0569
+      sai_np: 0.7864
+  de: 'Nhiệt độ $X$ (°C) đo được ở một buồng thử có hàm phân phối $F(x) = \dfrac{1}{1 + e^{-(x - {{mu}})/{{s}}}}$ với mọi $x$. Một phép đo đạt yêu cầu nếu $X < {{a}}$. Đo {{n}} lần độc lập, xác suất có **đúng 1** lần đạt yêu cầu là'
+  dap_an: '{{dung}}'
+  sai:
+    - chon: '{{sai_he_so}}'
+      loi: khac
+      vi_sao: 'Quên nhân {{n}} cách chọn lần đạt.'
+    - chon: '{{sai_it_nhat}}'
+      loi: khac
+      vi_sao: Đó là xác suất có ít nhất 1 lần đạt.
+    - chon: '{{sai_dao}}'
+      loi: khac
+      vi_sao: 'Đổi chỗ $p$ và $1 - p$.'
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Có phương án đúng.
+  giai_thich: |
+    $p = F({{a}}) \approx {{p}}$; đúng 1 trong {{n}} lần: ${{n}}\,p(1-p)^{ {{n}} - 1} \approx {{dung}}$.
+- id: c2-tt-bang-dk
+  nhom: thi-thu
+  dang: tinh
+  the: c2-co-dieu-kien
+  muc: '2.5'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 152
+  tinh: tinh/bang_c.py
+  bien_the:
+    - boi: 'Với một khách ghé cửa hàng, $X = 1$ nếu khách mua sản phẩm A (ngược lại $X = 0$) và $Y$ là số sản phẩm B khách mua. Hàm xác suất đồng thời của $(X, Y)$ cho bởi bảng sau.'
+      p00: 0.22
+      p01: 0.13
+      p02: 0.15
+      p10: 0.12
+      p11: 0.2
+      c: 0.18
+      dk2: 0.4545
+      dk2_chia: 0.15
+      dk2_dao: 0.3
+      dk2_le: 0.5
+      dk: 0.76
+      dk_chia: 0.38
+      dk_bo: 0.625
+      dk_le: 0.66
+      dk_dao: 0.5758
+      exy: 0.56
+      exy_y: 0.38
+      exy_tich: 0.495
+      exy_bo: 0.2
+      cov: 0.065
+      cov_cong: 1.055
+      cov_nguoc: -0.065
+      cov_bo: -0.295
+    - boi: 'Trong một ca kiểm tra, $X$ là số lỗi ngoại quan và $Y$ là số lỗi kích thước trên một sản phẩm. Hàm xác suất đồng thời của $(X, Y)$ cho bởi bảng sau.'
+      p00: 0.12
+      p01: 0.2
+      p02: 0.18
+      p10: 0.15
+      p11: 0.1
+      c: 0.25
+      dk2: 0.4186
+      dk2_chia: 0.18
+      dk2_dao: 0.36
+      dk2_le: 0.5
+      dk: 0.7
+      dk_chia: 0.35
+      dk_bo: 0.4
+      dk_le: 0.73
+      dk_dao: 0.4795
+      exy: 0.6
+      exy_y: 0.35
+      exy_tich: 0.58
+      exy_bo: 0.1
+      cov: 0.02
+      cov_cong: 1.18
+      cov_nguoc: -0.02
+      cov_bo: -0.48
+    - boi: 'Gọi $X$ là số lần máy chủ khởi động lại và $Y$ là số lần mất kết nối trong một ngày. Hàm xác suất đồng thời của $(X, Y)$ cho bởi bảng sau.'
+      p00: 0.28
+      p01: 0.07
+      p02: 0.1
+      p10: 0.2
+      p11: 0.05
+      c: 0.3
+      dk2: 0.25
+      dk2_chia: 0.1
+      dk2_dao: 0.2222
+      dk2_le: 0.45
+      dk: 0.6364
+      dk_chia: 0.35
+      dk_bo: 0.2
+      dk_le: 0.52
+      dk_dao: 0.6731
+      exy: 0.65
+      exy_y: 0.35
+      exy_tich: 0.506
+      exy_bo: 0.05
+      cov: 0.144
+      cov_cong: 1.156
+      cov_nguoc: -0.144
+      cov_bo: -0.456
+  de: |-
+    {{boi}}
+
+    | $X$ \ $Y$ | 0 | 1 | 2 |
+    |---|---|---|---|
+    | 0 | {{p00}} | {{p01}} | {{p02}} |
+    | 1 | {{p10}} | {{p11}} | $c$ |
+
+    Biết $Y = 2$, xác suất để $X = 0$ là
+  dap_an: '{{dk2}}'
+  sai:
+    - chon: '{{dk2_chia}}'
+      loi: nham-p-a-b
+      vi_sao: 'Đó là $P(X = 0, Y = 2)$, chưa chia cho $P(Y = 2)$.'
+    - chon: '{{dk2_le}}'
+      loi: doc-lap-thay-phu-thuoc
+      vi_sao: 'Lấy $P(X = 0)$, chỉ đúng khi độc lập.'
+    - chon: '{{dk2_dao}}'
+      loi: nham-p-a-b
+      vi_sao: 'Chia cho $P(X = 0)$, tức tính $P(Y = 2 \mid X = 0)$.'
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Có phương án đúng.
+  giai_thich: |
+    $c = {{c}}$; $P(X = 0 \mid Y = 2) = \dfrac{ {{p02}} }{ {{p02}} + c} \approx {{dk2}}$.

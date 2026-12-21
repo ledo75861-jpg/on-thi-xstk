@@ -31,6 +31,8 @@
         Khi $H_0$ đúng, thống kê kiểm định $z$ (số lần sai số chuẩn mà $\bar x$ lệch khỏi $\mu_0$) có phân phối chuẩn tắc. Ta cắt đuôi sao cho diện tích đuôi bị loại đúng bằng $\alpha$. Ký hiệu $z_\alpha$ là số thỏa $P(Z > z_\alpha) = \alpha$; với $\alpha = 0.05$ ta có $z_{0.05} = 1.64$ (giá trị chính xác 1.6449, chữ số thứ ba là 4 nên làm tròn xuống). Hình 5.2 với $\alpha = 0.05$:
 
         Phía phải: bác bỏ khi $z > 1.64$ (cả $\alpha$ dồn vào một đuôi). Phía trái: $z < -1.64$. Hai phía: $\alpha$ chia đôi, mỗi đuôi $\alpha/2 = 0.025$, bác bỏ khi $|z| > z_{0.025} = 1.96$.
+
+        Vì sao vùng vàng đáng để bác bỏ? Khi $H_0$ đúng, chỉ $\alpha$ (5%) số mẫu cho $z$ rơi vào vùng vàng của Hình 5.2. Mẫu của ta rơi vào đó thì hoặc ta gặp chuyện hiếm 5%, hoặc $H_0$ sai. Ta chọn bác bỏ $H_0$ và chấp nhận rủi ro nhầm với xác suất $\alpha$.
     - hinh: hinh/mien-bac-bo.svg
       chu_thich: 'Hình 5.2. Miền bác bỏ (vùng vàng) của ba cách đặt $H_1$, $\alpha = 0.05$'
     - md: |
@@ -56,7 +58,9 @@
 
         Ví dụ: hãng pin công bố tuổi thọ trung bình 500 giờ, đặt $H_0: \mu = 500$. Kết luận "tuổi thọ khác 500 giờ" khi thực tế đúng 500 giờ là sai lầm loại I. Kết luận "chưa đủ bằng chứng" khi thực tế tuổi thọ chỉ 480 giờ là sai lầm loại II.
     - md: |
-        Với một mẫu cố định, hạ $\alpha$ thì miền bác bỏ hẹp lại, $H_0$ khó bị bác bỏ hơn nên khi $H_0$ sai càng dễ lọt qua, tức $\beta$ tăng; ngược lại tăng $\alpha$ thì $\beta$ giảm. Chỉ tăng cỡ mẫu $n$ mới giảm được cả hai, vì thế đề cho sẵn $\alpha$ rồi ta tìm miền bác bỏ.
+        Với một mẫu cố định, hạ $\alpha$ thì miền bác bỏ hẹp lại, $H_0$ khó bị bác bỏ hơn nên khi $H_0$ sai càng dễ lọt qua, tức $\beta$ tăng; ngược lại tăng $\alpha$ thì $\beta$ giảm. Hai sai lầm kéo nhau nên không thể cùng nhỏ bằng cách dời ngưỡng; chỉ tăng cỡ mẫu $n$ mới giảm được cả hai.
+
+        Vậy ta chọn kiểm soát sai lầm nào? Sai lầm loại I, vì chỉ khi giả sử $H_0$ đúng (tức $\mu = \mu_0$, một giá trị cụ thể) ta mới biết phân phối của thống kê để tính $\alpha$, còn $\beta$ phụ thuộc giá trị thật của $\mu$ mà ta không biết. Vì thế đề cho sẵn $\alpha$ rồi ta mới tìm miền bác bỏ.
 
 - id: c5-bay-alpha-mot-phia
   muc: "5.1"
@@ -75,7 +79,7 @@
   muc: "5.2"
   tieu_de: 'Thống kê kiểm định cho trung bình'
   loai: khai-niem
-  ky_hieu_khac: 'Slide gọi là tiêu chuẩn kiểm định, ký hiệu $Z_{qs}$ (đã biết $\sigma$, hoặc $n \ge 30$ thay $\sigma$ bằng $s$) và $T_{qs}$ (tổng thể chuẩn, chưa biết $\sigma$) (Bảng 6, tr. 343).'
+  ky_hieu_khac: 'Slide gọi là tiêu chuẩn kiểm định, ký hiệu $Z_{qs}$ (đã biết $\sigma$, hoặc $n \ge 30$ thay $\sigma$ bằng $s$) và $T_{qs}$ (tổng thể chuẩn, chưa biết $\sigma$) (Bảng 6, tr. 343). Phương sai viết $V(\cdot)$ (ch4 tr. 276).'
   khoi:
     - md: |
         **Thống kê kiểm định** là con số tính từ mẫu cho biết $\bar x$ (trung bình mẫu) lệch khỏi $\mu_0$ bao nhiêu lần **sai số chuẩn**, tức mức dao động thường gặp của $\bar x$ giữa các mẫu.
@@ -88,7 +92,9 @@
     - hinh: hinh/thong-ke-tb.svg
       chu_thich: 'Hình 5.4. $\bar x = 52.4$ cách $\mu_0 = 50$ đúng hai sai số chuẩn $s/\sqrt n = 1.2$'
     - md: |
-        Vì sao chia cho $\sqrt n$: trung bình của $n$ quan sát dao động ít hơn từng quan sát; với $n = 16$ độ dao động giảm $\sqrt{16} = 4$ lần.
+        Vì sao chia cho $\sqrt n$ chứ không chia cho $n$? Mỗi quan sát có phương sai $\sigma^2$ (bình phương của độ lệch chuẩn, đo độ dao động). $\bar x$ là trung bình của $n$ quan sát độc lập, nên cộng $n$ phương sai rồi chia cho $n^2$ (vì mỗi quan sát bị chia $n$, phương sai bị chia $n^2$):
+        $$V(\bar x) = \frac{\sigma^2 + \dots + \sigma^2}{n^2} = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}$$
+        Phương sai của $\bar x$ giảm $n$ lần. Độ lệch chuẩn là căn bậc hai của phương sai nên chỉ giảm $\sqrt n$ lần: $\sqrt{\sigma^2/n} = \sigma/\sqrt n$. Với $n = 16$, phương sai giảm 16 lần, độ lệch chuẩn giảm $\sqrt{16} = 4$ lần.
 
 - id: c5-chon-z-hay-t
   muc: "5.2"
@@ -101,15 +107,19 @@
 
         Khi nào tra bảng chuẩn, khi nào tra bảng Student?
 
+        Lý do nằm ở nguồn may rủi. Chưa biết $\sigma$ thì ta thay bằng $s$ (độ lệch chuẩn của mẫu), nhưng mỗi mẫu cho một $s$ khác nhau. Đó là thêm một nguồn may rủi so với khi biết $\sigma$, nên ngưỡng phải nới ra để bù. Đề nói tổng thể chuẩn mà chưa biết $\sigma$ thì dùng phân phối Student (đuôi dày hơn chuẩn, nên ngưỡng xa hơn) với mọi $n$.
+
+        Đề không nói tổng thể chuẩn thì cần $n \ge 30$: khi đó $s$ gần $\sigma$ và định lý giới hạn trung tâm làm $\bar x$ gần chuẩn, nên dùng $Z$ với $s$. Nếu $n$ lớn đến mức bảng Student không có dòng $n - 1$, slide chương 4 (tr. 313) cho tra gần đúng bằng bảng chuẩn.
+
+        Bậc tự do là $n - 1$ vì $s$ dùng $n$ độ lệch $x_i - \bar x$ nhưng chúng cộng lại luôn bằng 0, nên chỉ $n - 1$ số tự do. Với $n = 16$ ta có 15 bậc tự do, $t_{0.05}(15) = 1.753$, làm tròn theo chữ số thứ ba thành 1.75.
+
+        Bảng tra lại ba dạng:
+
         | Dạng | Tình huống | Thống kê | Tra bảng |
         |---|---|---|---|
         | (2a) | Tổng thể chuẩn, đã biết $\sigma$ | $Z = \dfrac{\bar x - \mu_0}{\sigma/\sqrt n}$ | chuẩn: $z_\alpha$ |
         | (2b) | Tổng thể chuẩn, chưa biết $\sigma$ | $T = \dfrac{\bar x - \mu_0}{s/\sqrt n}$ | Student: $t_\alpha(n-1)$ |
         | (2c) | Không nói phân phối, $n \ge 30$ | $Z$ với $s$ thay $\sigma$ | chuẩn: $z_\alpha$ |
-
-        Dùng $s$ thay $\sigma$ thêm một nguồn dao động (mỗi mẫu cho một $s$ khác). Đề nói tổng thể chuẩn mà chưa biết $\sigma$ thì dùng phân phối Student (đuôi dày hơn chuẩn) để bù, với mọi $n$. Đề không nói chuẩn thì cần $n \ge 30$: khi đó $s$ gần $\sigma$ và định lý giới hạn trung tâm làm $\bar x$ gần chuẩn. Nếu $n$ lớn đến mức bảng Student không có dòng $n - 1$, slide chương 4 (tr. 313) cho tra gần đúng bằng bảng chuẩn.
-
-        Bậc tự do là $n - 1$ vì $s$ dùng $n$ độ lệch $x_i - \bar x$ nhưng chúng cộng lại luôn bằng 0, nên chỉ $n - 1$ số tự do. Với $n = 16$ ta có 15 bậc tự do, $t_{0.05}(15) = 1.753$, làm tròn theo chữ số thứ ba thành 1.75.
 
 - id: c5-bay-z-khi-n-nho
   muc: "5.2"
@@ -139,6 +149,26 @@
     - bay: Mẫu số là $s$
       md: |
         $s$ đo độ phân tán của từng quan sát, còn $\bar x$ chỉ dao động $s/\sqrt n$. Chia cho $s$ là so độ lệch của trung bình với độ phân tán của một quan sát, nên thống kê nhỏ đi $\sqrt n$ lần và hầu như không bao giờ bác bỏ.
+
+- id: c5-bay-sd-chua-hieu-chinh
+  muc: "5.2"
+  tieu_de: 'Đề cho độ lệch chuẩn mẫu chưa hiệu chỉnh'
+  loai: bay
+  ky_hieu_khac: 'Slide chương 4 (tr. 277) viết $s^2 = S_{xx}/(n-1)$ (phương sai mẫu, độ lệch mẫu $s$) và $\hat s^2 = S_{xx}/n$ ("phương sai mẫu theo công thức XS", chưa hiệu chỉnh). Máy tính bỏ túi thường ghi $\hat s$ là $\sigma_n$ và $s$ là $s_{n-1}$.'
+  khoi:
+    - md: |
+        Ở đây $S_{xx} = \sum (x_i - \bar x)^2$ là tổng bình phương độ lệch của các quan sát so với $\bar x$. Công thức của $t$ cần $s$ (chia $n - 1$), còn đề có thể cho $\hat s$ (chia $n$). Với $n = 16$, $\bar x = 51.76$, $\mu_0 = 50$ và đề cho $\hat s = 4$:
+
+        Đổi sang $s$ bằng cách nhân $\hat s^2$ với $n/(n-1)$, vì $\dfrac{S_{xx}}{n} \cdot \dfrac{n}{n-1} = \dfrac{S_{xx}}{n-1}$:
+        $$s^2 = \frac{n}{n-1}\,\hat s^2 = \frac{16}{15} \times 4^2 = 17.0667 \qquad s = 4.1312$$
+
+        | Cách tính | Độ lệch chuẩn dùng | Mẫu số | $t$ | So với $t_{0.05}(15) = 1.75$ |
+        |---|---|---|---|---|
+        | Đúng | $s = 4.1312$ | $s/\sqrt n = 1.0328$ | $1.7041$ | chưa bác bỏ |
+        | Sai | $\hat s = 4$ | $\hat s/\sqrt n = 1$ | $1.7600$ | bác bỏ |
+    - bay: Đưa $\hat s$ thẳng vào công thức của $t$
+      md: |
+        $\hat s$ chia cho $n$ nên luôn nhỏ hơn $s$ (chia cho số lớn hơn là $n - 1$ thì nhỏ đi). Dùng $\hat s$ làm mẫu số bé đi, $t$ phình lên và có thể đổi kết luận, như bảng trên. Phân phối Student với $n - 1$ bậc tự do chỉ đúng khi dựng bằng $s$. Đề ghi "chưa hiệu chỉnh", "chia $n$" hay $\sigma_n$ thì đổi sang $s$ trước khi tính; đề ghi $s$ hay "độ lệch chuẩn mẫu hiệu chỉnh" thì dùng nguyên.
 
 - id: c5-dieu-kien-trung-binh
   muc: "5.2"

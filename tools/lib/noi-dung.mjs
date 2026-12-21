@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import * as yaml from 'js-yaml';
 import { thayMau, timBien } from '../../src/core/mau.js';
 import { chuNhinThay } from '../../src/core/toan.js';
-import { mauChuaCoBanToi, loiXml } from './hinh.mjs';
+import { mauChuaCoBanToi, loiXml, chuNgoaiViewBox } from './hinh.mjs';
 import { loiToan } from './toan.mjs';
 
 export const RE_MA_CHUONG = /^c([1-9]|1[0-9])$/;
@@ -121,6 +121,7 @@ function kiemHinh(k, nk, dir, loi, truoc) {
   if (laChuoi(k.hinh) && /\.svg$/i.test(k.hinh)) {
     const svg = readFileSync(join(dir, k.hinh), 'utf8');
     for (const e of loiXml(svg)) loi.them(nk, `hình ${k.hinh} ${e}`);
+    for (const e of chuNgoaiViewBox(svg)) loi.them(nk, `hình ${k.hinh} có ${e}`);
     const thieu = mauChuaCoBanToi(svg);
     if (thieu.length)
       loi.them(nk, `hình ${k.hinh} có màu viết cứng chưa có bản tối: ${thieu.join(', ')}. Dùng currentColor, khối @media (prefers-color-scheme: dark), hoặc màu trong BANG_TOI (tools/lib/hinh.mjs)`);

@@ -52,6 +52,7 @@ Chuỗi YAML có `{{`, `$...: `, dấu phẩy trong `{ }` thì đặt trong nhá
 - Dài khoảng một màn hình: trên 32 dòng ước tính thì cảnh báo, trên 45 dòng là lỗi.
 - Hình: SVG có `viewBox`, đặt ngay sau khối md nhắc "Hình <số>"; màu dùng `currentColor`, khối
   `@media (prefers-color-scheme: dark)`, hoặc màu trong `BANG_TOI` (`tools/lib/hinh.mjs`).
+  Chữ (`<text>` có `x`, `y`) nằm ngoài `viewBox` là lỗi (trang cắt mất chữ); `kiem-tra` ước lượng bề ngang chữ nên chỉ bắt lỗi lộ rõ.
 
 ## 4. Câu lẻ (`cau-hoi.yaml`)
 

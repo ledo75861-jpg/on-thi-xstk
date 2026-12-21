@@ -12,3 +12,11 @@
   loai: tom-tat
   khoi:
     - md: 'Thống kê $\frac{f - p_0}{\sqrt{p_0}$.'
+- id: c5-the-chu-ngoai-hinh
+  muc: "5.2"
+  tieu_de: Chữ ngoài khung hình
+  loai: vi-du
+  khoi:
+    - md: Hình 5.2 dưới đây.
+    - hinh: hinh/chu-ngoai.svg
+      chu_thich: Hình 5.2. Nhãn nằm dưới đáy viewBox

@@ -75,7 +75,7 @@ def h51():
         b.append(line(X(500), y - 16, X(500), y + 16, INK, 2))
         b.append(text(X(500), y + 34, 'μ₀ = 500') if i == 2 else '')
     b.append(text(8, 22, 'Vùng vàng: μ mà H₁ nghi ngờ', 'start', size=16))
-    svg(440, 195, ''.join(b), 'gia-thuyet.svg')
+    svg(440, 220, ''.join(b), 'gia-thuyet.svg')
 
 
 def h52():

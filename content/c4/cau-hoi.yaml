@@ -297,7 +297,7 @@
   - {n: 9, xb: 10, s: 6, mu0: 8, conf: 0.95, bac: 8, tq: 2.31, ta: 1.86, za2: 1.96, za: 1.64, se: 2.0, eps: 4.62, can_duoi: 5.38, can_tren: 14.62, sai_z_duoi: 6.08, sai_z_tren: 13.92, sai_tam_duoi: 3.38, sai_tam_tren: 12.62, sai_s_duoi: -3.86, sai_s_tren: 23.86, sai_ta_duoi: 6.28, sai_ta_tren: 13.72, mot_tren: 13.72, mot_duoi: 6.28, sai_mot_a2: 14.62, sai_mot_z: 13.28, sai_mot_s: 21.16}
   - {n: 16, xb: 12, s: 5, mu0: 9, conf: 0.9, bac: 15, tq: 1.75, ta: 1.34, za2: 1.64, za: 1.28, se: 1.25, eps: 2.1875, can_duoi: 9.8125, can_tren: 14.1875, sai_z_duoi: 9.95, sai_z_tren: 14.05, sai_tam_duoi: 6.8125, sai_tam_tren: 11.1875, sai_s_duoi: 3.25, sai_s_tren: 20.75, sai_ta_duoi: 10.325, sai_ta_tren: 13.675, mot_tren: 13.675, mot_duoi: 10.325, sai_mot_a2: 14.1875, sai_mot_z: 13.6, sai_mot_s: 18.7}
   - {n: 25, xb: 15, s: 8, mu0: 11, conf: 0.99, bac: 24, tq: 2.8, ta: 2.49, za2: 2.58, za: 2.33, se: 1.6, eps: 4.48, can_duoi: 10.52, can_tren: 19.48, sai_z_duoi: 10.872, sai_z_tren: 19.128, sai_tam_duoi: 6.52, sai_tam_tren: 15.48, sai_s_duoi: -7.4, sai_s_tren: 37.4, sai_ta_duoi: 11.016, sai_ta_tren: 18.984, mot_tren: 18.984, mot_duoi: 11.016, sai_mot_a2: 19.48, sai_mot_z: 18.728, sai_mot_s: 34.92}
-  de: Tổng thể chuẩn, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, $s = {{s}}$; giá trị công bố là {{mu0}}. Cận dưới của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho $\mu$ là
+  de: Tổng thể chuẩn, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, độ lệch chuẩn mẫu hiệu chỉnh $s = {{s}}$; giá trị công bố là {{mu0}}. Cận dưới của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho $\mu$ là
   dap_an: '{{can_duoi}}'
   sai:
   - chon: '{{sai_z_duoi}}'
@@ -326,9 +326,9 @@
   - {n: 12, xb: 8.5, s: 3.2, mu0: 7, conf: 0.95, bac: 11, tq: 2.2, ta: 1.8, za2: 1.96, za: 1.64, se: 0.9238, eps: 2.0323, can_duoi: 6.4677, can_tren: 10.5323, sai_z_duoi: 6.6894, sai_z_tren: 10.3106, sai_tam_duoi: 4.9677, sai_tam_tren: 9.0323, sai_s_duoi: 1.46, sai_s_tren: 15.54, sai_ta_duoi: 6.8372, sai_ta_tren: 10.1628, mot_tren: 10.1628, mot_duoi: 6.8372, sai_mot_a2: 10.5323, sai_mot_z: 10.015, sai_mot_s: 14.26}
   - {n: 20, xb: 31, s: 9, mu0: 28, conf: 0.99, bac: 19, tq: 2.86, ta: 2.54, za2: 2.58, za: 2.33, se: 2.0125, eps: 5.7556, can_duoi: 25.2444, can_tren: 36.7556, sai_z_duoi: 25.8079, sai_z_tren: 36.1921, sai_tam_duoi: 22.2444, sai_tam_tren: 33.7556, sai_s_duoi: 5.26, sai_s_tren: 56.74, sai_ta_duoi: 25.8883, sai_ta_tren: 36.1117, mot_tren: 36.1117, mot_duoi: 25.8883, sai_mot_a2: 36.7556, sai_mot_z: 35.689, sai_mot_s: 53.86}
   - {n: 8, xb: 14.2, s: 4.6, mu0: 12, conf: 0.9, bac: 7, tq: 1.9, ta: 1.42, za2: 1.64, za: 1.28, se: 1.6263, eps: 3.0901, can_duoi: 11.1099, can_tren: 17.2901, sai_z_duoi: 11.5328, sai_z_tren: 16.8672, sai_tam_duoi: 8.9099, sai_tam_tren: 15.0901, sai_s_duoi: 5.46, sai_s_tren: 22.94, sai_ta_duoi: 11.8906, sai_ta_tren: 16.5094, mot_tren: 16.5094, mot_duoi: 11.8906, sai_mot_a2: 17.2901, sai_mot_z: 16.2817, sai_mot_s: 20.732}
-  de: Tổng thể chuẩn, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, $s = {{s}}$; giá trị công bố là {{mu0}}. Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía với độ tin cậy {{conf}} bằng bao nhiêu (làm tròn 4 chữ số thập phân)?
+  de: Tổng thể chuẩn, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, độ lệch chuẩn mẫu hiệu chỉnh $s = {{s}}$; giá trị công bố là {{mu0}}. Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía với độ tin cậy {{conf}} bằng bao nhiêu (làm tròn 4 chữ số thập phân)?
   dap_an: '{{eps}}'
-  giai_thich: '$\varepsilon = t_{\alpha/2;{{bac}}} \times s/\sqrt n = {{tq}} \times {{se}} = {{eps}}$.
+  giai_thich: '$\varepsilon = t_{\alpha/2;{{bac}}} \times s/\sqrt n = {{tq}} \times {{se}} = {{eps}}$ (tính với $s/\sqrt n$ chưa làm tròn).
 
     '
 - id: c4-tinh-ktc-t-mot-phia
@@ -341,7 +341,7 @@
   - {n: 10, xb: 6, s: 4, mu0: 5, conf: 0.95, bac: 9, tq: 2.26, ta: 1.83, za2: 1.96, za: 1.64, se: 1.2649, eps: 2.8587, can_duoi: 3.1413, can_tren: 8.8587, sai_z_duoi: 3.5208, sai_z_tren: 8.4792, sai_tam_duoi: 2.1413, sai_tam_tren: 7.8587, sai_s_duoi: -3.04, sai_s_tren: 15.04, sai_ta_duoi: 3.6852, sai_ta_tren: 8.3148, mot_tren: 8.3148, mot_duoi: 3.6852, sai_mot_a2: 8.8587, sai_mot_z: 8.0745, sai_mot_s: 13.32}
   - {n: 8, xb: 20, s: 7, mu0: 16, conf: 0.95, bac: 7, tq: 2.37, ta: 1.9, za2: 1.96, za: 1.64, se: 2.4749, eps: 5.8655, can_duoi: 14.1345, can_tren: 25.8655, sai_z_duoi: 15.1492, sai_z_tren: 24.8508, sai_tam_duoi: 10.1345, sai_tam_tren: 21.8655, sai_s_duoi: 3.41, sai_s_tren: 36.59, sai_ta_duoi: 15.2977, sai_ta_tren: 24.7023, mot_tren: 24.7023, mot_duoi: 15.2977, sai_mot_a2: 25.8655, sai_mot_z: 24.0588, sai_mot_s: 33.3}
   - {n: 6, xb: 9, s: 5, mu0: 7, conf: 0.9, bac: 5, tq: 2.02, ta: 1.48, za2: 1.64, za: 1.28, se: 2.0412, eps: 4.1233, can_duoi: 4.8767, can_tren: 13.1233, sai_z_duoi: 5.6524, sai_z_tren: 12.3476, sai_tam_duoi: 2.8767, sai_tam_tren: 11.1233, sai_s_duoi: -1.1, sai_s_tren: 19.1, sai_ta_duoi: 5.979, sai_ta_tren: 12.021, mot_tren: 12.021, mot_duoi: 5.979, sai_mot_a2: 13.1233, sai_mot_z: 11.6128, sai_mot_s: 16.4}
-  de: Tổng thể chuẩn, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, $s = {{s}}$; giá trị công bố là {{mu0}}. Cận trên của khoảng tin cậy một phía "$\mu <$ cận trên" với độ tin cậy {{conf}} là
+  de: Tổng thể chuẩn, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, độ lệch chuẩn mẫu hiệu chỉnh $s = {{s}}$; giá trị công bố là {{mu0}}. Cận trên của khoảng tin cậy một phía "$\mu <$ cận trên" với độ tin cậy {{conf}} là
   dap_an: '{{mot_tren}}'
   sai:
   - chon: '{{sai_mot_a2}}'
@@ -771,7 +771,7 @@
   - {n: 16, xb: 14, s: 6, mu0: 11, conf: 0.95, bac: 15, tq: 2.13, ta: 1.75, za2: 1.96, za: 1.64, se: 1.5, eps: 3.195, can_duoi: 10.805, can_tren: 17.195, sai_z_duoi: 11.06, sai_z_tren: 16.94, sai_tam_duoi: 7.805, sai_tam_tren: 14.195, sai_s_duoi: 1.22, sai_s_tren: 26.78, sai_ta_duoi: 11.375, sai_ta_tren: 16.625, mot_tren: 16.625, mot_duoi: 11.375, sai_mot_a2: 17.195, sai_mot_z: 16.46, sai_mot_s: 24.5}
   - {n: 11, xb: 9.5, s: 4, mu0: 7, conf: 0.9, bac: 10, tq: 1.81, ta: 1.37, za2: 1.64, za: 1.28, se: 1.206, eps: 2.1829, can_duoi: 7.3171, can_tren: 11.6829, sai_z_duoi: 7.5221, sai_z_tren: 11.4779, sai_tam_duoi: 4.8171, sai_tam_tren: 9.1829, sai_s_duoi: 2.26, sai_s_tren: 16.74, sai_ta_duoi: 7.8477, sai_ta_tren: 11.1523, mot_tren: 11.1523, mot_duoi: 7.8477, sai_mot_a2: 11.6829, sai_mot_z: 11.0437, sai_mot_s: 14.98}
   - {n: 21, xb: 22, s: 7, mu0: 18, conf: 0.99, bac: 20, tq: 2.85, ta: 2.53, za2: 2.58, za: 2.33, se: 1.5275, eps: 4.3534, can_duoi: 17.6466, can_tren: 26.3534, sai_z_duoi: 18.059, sai_z_tren: 25.941, sai_tam_duoi: 13.6466, sai_tam_tren: 22.3534, sai_s_duoi: 2.05, sai_s_tren: 41.95, sai_ta_duoi: 18.1354, sai_ta_tren: 25.8646, mot_tren: 25.8646, mot_duoi: 18.1354, sai_mot_a2: 26.3534, sai_mot_z: 25.5591, sai_mot_s: 39.71}
-  de: Tổng thể chuẩn, chưa biết $\sigma$. Đo thời gian xử lý của $n = {{n}}$ yêu cầu ngẫu nhiên, được $\bar x = {{xb}}$ giây, $s = {{s}}$ giây; hệ thống công bố {{mu0}} giây. Cận trên của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho thời gian xử lý trung bình $\mu$ là
+  de: Tổng thể chuẩn, chưa biết $\sigma$. Đo thời gian xử lý của $n = {{n}}$ yêu cầu ngẫu nhiên, được $\bar x = {{xb}}$ giây, độ lệch chuẩn mẫu hiệu chỉnh $s = {{s}}$ giây; hệ thống công bố {{mu0}} giây. Cận trên của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho thời gian xử lý trung bình $\mu$ là
   dap_an: '{{can_tren}}'
   sai:
   - chon: '{{sai_z_tren}}'

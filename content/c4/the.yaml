@@ -61,15 +61,17 @@
 
         Khảo sát 50 công nhân may thấy thu nhập bình quân 8.2 triệu, ta ước lượng thu nhập trung bình của mọi công nhân trong khu vực là 8.2 triệu (slide ch4 tr. 290). Lấy 50 người khác, $\bar x$ sẽ khác (chẳng hạn 7.9 hoặc 8.5), mà ước lượng điểm không cho biết 8.2 có thể sai bao nhiêu.
 
+        Ba ước lượng này **không chệch**: lấy rất nhiều mẫu thì giá trị trung bình của chúng đúng bằng tham số, $E(\bar x) = \mu$, $E(f) = p$, $E(s^2) = \sigma^2$. Chia $n$ thay vì $n - 1$ thì $\hat s^2$ trung bình chỉ bằng $\dfrac{n-1}{n}\sigma^2$, thấp hơn thật (tiêu chuẩn này ở phần tham khảo của slide ch4 tr. 287).
+
+        Không chệch chỉ nói "trung bình các mẫu thì đúng", chưa nói một mẫu cụ thể lệch bao xa. Muốn biết độ lệch ta thêm sai số và độ tin cậy vào: đó là khoảng tin cậy ở các thẻ sau (slide ch4 tr. 291).
+
+        Bảng tra lại:
+
         | Tham số chưa biết | Ước lượng điểm | Cách tính |
         |---|---|---|
         | $\mu$ | $\bar x$ | trung bình cộng |
         | $p$ | $f$ | số phần tử có tính chất đang xét chia $n$ |
         | $\sigma^2$ | $s^2$ | $S_{xx}/(n-1)$ |
-
-        Ba ước lượng này **không chệch**: lấy rất nhiều mẫu thì giá trị trung bình của chúng đúng bằng tham số, $E(\bar x) = \mu$, $E(f) = p$, $E(s^2) = \sigma^2$. Chia $n$ thay vì $n - 1$ thì $\hat s^2$ trung bình chỉ bằng $\dfrac{n-1}{n}\sigma^2$, thấp hơn thật (tiêu chuẩn này ở phần tham khảo của slide ch4 tr. 287).
-
-        Không chệch chỉ nói "trung bình các mẫu thì đúng", chưa nói một mẫu cụ thể lệch bao xa. Muốn biết độ lệch ta thêm sai số và độ tin cậy vào: đó là khoảng tin cậy ở các thẻ sau (slide ch4 tr. 291).
 
 - id: c4-khoang-tin-cay-hai-phia
   muc: "4.3"
@@ -119,10 +121,9 @@
     - md: |
         Cùng số liệu $\sigma = 4.8$, $n = 16$, $\bar x = 52.4$, độ tin cậy 95%, $\varepsilon_1 = 1.64 \times 1.2 = 1.968$:
 
-        | Tên theo slide | Dạng | Với số liệu | Nghĩa |
-        |---|---|---|---|
-        | Khoảng bên trái | $(\bar x - \varepsilon_1;\ +\infty)$ | $(50.432;\ +\infty)$ | chỉ chặn dưới: $\mu$ ít nhất $50.432$ |
-        | Khoảng bên phải | $(-\infty;\ \bar x + \varepsilon_1)$ | $(-\infty;\ 54.368)$ | chỉ chặn trên: $\mu$ nhiều nhất $54.368$ |
+        Slide gọi $(\bar x - \varepsilon_1;\ +\infty)$ là **khoảng bên trái**: ở đây là $(50.432;\ +\infty)$, chỉ chặn dưới, nghĩa là $\mu$ ít nhất $50.432$.
+
+        Slide gọi $(-\infty;\ \bar x + \varepsilon_1)$ là **khoảng bên phải**: ở đây là $(-\infty;\ 54.368)$, chỉ chặn trên, nghĩa là $\mu$ nhiều nhất $54.368$.
     - bay: Hiểu "bên trái" là khoảng kéo dài về bên trái
       md: |
         Slide đặt tên theo vị trí của cận hữu hạn so với $\bar x$: cận nằm bên trái $\bar x$ thì gọi là khoảng bên trái, và khoảng đó kéo dài sang phải đến $+\infty$. Đề nói "khoảng tin cậy bên phải" thì lập $(-\infty;\ \bar x + \varepsilon_1)$ với $z_\alpha$, không phải $(\bar x - \varepsilon_1;\ +\infty)$. Với tỷ lệ, bên trái là $(f - \varepsilon_1;\ 1)$ và bên phải là $(0;\ f + \varepsilon_1)$.
@@ -135,10 +136,7 @@
     - md: |
         Với $n = 250$, $x = 22$ ($f = 0.088$), độ tin cậy 95%: $\varepsilon = 1.96\sqrt{f(1-f)/n} = 1.96 \times 0.0179 = 0.0351$.
 
-        | Cách tính | Tâm | Khoảng |
-        |---|---|---|
-        | Đúng | $f = 0.088$ | $(0.0529;\ 0.1231)$ |
-        | Sai | $p_0 = 0.06$ | $(0.0249;\ 0.0951)$ |
+        Dựng đúng thì tâm là tỷ lệ mẫu $f = 0.088$, được khoảng $(0.0529;\ 0.1231)$. Nếu lấy tỷ lệ công bố $p_0 = 0.06$ làm tâm thì ra $(0.0249;\ 0.0951)$, một khoảng lệch hẳn khỏi những gì mẫu cho thấy.
     - bay: Lấy $p_0$ làm tâm
       md: |
         Khoảng tin cậy ước lượng $p$ từ mẫu nên dựng quanh $f$ và dùng $\sqrt{f(1-f)/n}$; ở đây không có giả thuyết $H_0$ nào để mượn $p_0$. Đối lập với kiểm định, nơi mẫu số dùng $p_0$.
@@ -188,10 +186,7 @@
     - md: |
         Mẫu $n = 9$, $\bar x = 20$, $s = 3$ (chưa biết $\sigma$, tổng thể chuẩn), độ tin cậy 95%. Sai số chuẩn $s/\sqrt n = 3/3 = 1$.
 
-        | Cách tính | Ngưỡng | Khoảng | Độ dài |
-        |---|---|---|---|
-        | Đúng: $t$ với 8 bậc | $t_{0.025;8} = 2.31$ | $(17.69;\ 22.31)$ | 4.62 |
-        | Sai: $z$ | $z_{0.025} = 1.96$ | $(18.04;\ 21.96)$ | 3.92 |
+        Đúng là dùng Student với $n - 1 = 8$ bậc tự do: $t_{0.025;8} = 2.31$, nên khoảng là $(17.69;\ 22.31)$, dài 4.62. Dùng nhầm $z_{0.025} = 1.96$ thì khoảng là $(18.04;\ 21.96)$, chỉ dài 3.92.
     - bay: Dùng $z_{\alpha/2}$ thay cho $t_{\alpha/2;(n-1)}$ khi $n$ nhỏ
       md: |
         Khoảng $z$ hẹp hơn nên trông chính xác hơn, nhưng ngưỡng 1.96 chỉ đúng khi biết $\sigma$. Với $s$ tính từ 9 quan sát, khoảng dựng bằng 1.96 chỉ chứa $\mu$ khoảng 91% số lần chứ không phải 95% (tính bằng phân phối Student 8 bậc), nên độ tin cậy 95% ghi trên đề bị nói quá.
@@ -232,6 +227,8 @@
         - **Trung bình:** tổng thể chuẩn (dùng $z$ nếu biết $\sigma$, $t$ nếu chưa biết) hoặc $n \ge 30$ để định lý giới hạn trung tâm làm $\bar x$ gần chuẩn. Kiểm tra: đề nói "chuẩn" hay chỉ cho $n$.
         - **Tỷ lệ:** $n \ge 30$, vì $f$ là trung bình của $n$ giá trị 0 hoặc 1 nên cần $n$ lớn mới gần chuẩn (slide ch4 tr. 299). Kiểm tra: so $n$ với 30.
 
+        **Không thỏa thì sai ở đâu.** Ngưỡng $z$ hay $t$ lấy từ phân phối đã giả định nên không còn đúng; khoảng chứa tham số ít hơn mức ghi trên đề, nên "độ tin cậy 95%" thành nói quá.
+
         Áp vào số liệu của đề:
 
         | Đề cho | Đủ điều kiện? |
@@ -240,8 +237,6 @@
         | $n = 45$, không nói chuẩn | đủ, dùng $z$ với $s$ |
         | $n = 20$, không nói chuẩn | chưa đủ: $n < 30$ và không biết tổng thể chuẩn |
         | tỷ lệ, $n = 25$ | chưa đủ: $n < 30$ |
-
-        **Không thỏa thì sai ở đâu.** Ngưỡng $z$ hay $t$ lấy từ phân phối đã giả định nên không còn đúng; khoảng chứa tham số ít hơn mức ghi trên đề, nên "độ tin cậy 95%" thành nói quá.
 
 - id: c4-co-mau-toi-thieu
   muc: "4.4"
@@ -272,10 +267,7 @@
     - md: |
         Đề: độ dài khoảng tin cậy 95% không vượt 1.2, $\sigma = 3$. Khoảng $(\bar x - \varepsilon;\ \bar x + \varepsilon)$ có độ dài $2\varepsilon$.
 
-        | Cách làm | $\varepsilon$ | Cỡ mẫu |
-        |---|---|---|
-        | Đúng: $2\varepsilon \le 1.2$ | $0.6$ | $(1.96 \times 3/0.6)^2 = 96.04 \to 97$ |
-        | Sai: $\varepsilon \le 1.2$ | $1.2$ | $(1.96 \times 3/1.2)^2 = 24.01 \to 25$ |
+        Độ dài không vượt 1.2 nghĩa là $2\varepsilon \le 1.2$, tức $\varepsilon \le 0.6$, nên $n \ge (1.96 \times 3/0.6)^2 = 96.04$, lấy $n = 97$. Nếu coi 1.2 là $\varepsilon$ thì $n \ge (1.96 \times 3/1.2)^2 = 24.01$, lấy $n = 25$.
     - bay: Lấy độ dài làm $\varepsilon$
       md: |
         Đề cho "độ dài" thì $\varepsilon$ chỉ bằng một nửa, vì khoảng trải đều sang hai phía của $\bar x$. Lấy cả độ dài làm $\varepsilon$ cho ra cỡ mẫu nhỏ hơn nhiều (25 so với 97) và khoảng thật sự dài gấp đôi yêu cầu.
@@ -304,10 +296,7 @@
 
         Khoảng 95% cho $p$: $\varepsilon = 1.96\sqrt{0.16 \times 0.84/500} = 0.0321$, nên $p \in (0.1279;\ 0.1921)$. $N = 200/p$ nên $p$ lớn thì $N$ nhỏ:
 
-        | Cận của $p$ | Cận của $N$ |
-        |---|---|
-        | $0.1921$ (cận trên) | $200/0.1921 = 1041$ (cận dưới) |
-        | $0.1279$ (cận dưới) | $200/0.1279 = 1564$ (cận trên) |
+        $p$ lớn nhất là $0.1921$ thì $N = 200/0.1921 = 1041$ con, đó là cận **dưới** của $N$. $p$ nhỏ nhất là $0.1279$ thì $N = 200/0.1279 = 1564$ con, đó là cận **trên**.
     - bay: Ghép cận trên với cận trên
       md: |
         Khi $N$ chia cho $p$, hàm giảm nên thứ tự cận đảo ngược: cận dưới của $N$ ứng với cận trên của $p$. Ghép cùng phía sẽ ra khoảng $(1564;\ 1041)$ có cận dưới lớn hơn cận trên. Khác với thẻ trước, nơi nhân với $N$ giữ nguyên thứ tự. Khoảng đúng là $(1041;\ 1564)$ con cá.

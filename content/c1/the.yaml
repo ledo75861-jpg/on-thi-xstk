@@ -207,7 +207,7 @@
     - hinh: hinh/cay-toan-phan.svg
       chu_thich: 'Hình 1.8. Ba phân xưởng $H_1, H_2, H_3$ và nhánh phế phẩm $F$; số cuối nhánh là $P(H_i)P(F|H_i)$'
     - md: |
-        Cộng ba nhánh: $P(F) = 0.0045 + 0.007 + 0.008 = 0.0195$. Đây không phải trung bình cộng của ba tỷ lệ $(1\% + 2\% + 4\%)/3 = 2.33\%$, vì phân xưởng làm nhiều hơn thì kéo tỷ lệ chung về phía mình (trọng số $0.45, 0.35, 0.20$).
+        Cộng ba nhánh: $P(F) = 0.0045 + 0.007 + 0.008 = 0.0195$. Đây không phải trung bình cộng của ba tỷ lệ $(1\% + 2\% + 4\%)/3 \approx 2.33\%$, vì phân xưởng làm nhiều hơn thì kéo tỷ lệ chung về phía mình (trọng số $0.45, 0.35, 0.20$).
 
 - id: c1-bayes
   muc: "1.6"

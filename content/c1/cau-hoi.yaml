@@ -473,7 +473,7 @@
   - {pb: 0.008, se: 0.99, fp: 0.03, pd: 0.0377, dung: 0.2102, sai_se: 0.99, sai_tu: 0.0079, sai_1_fp: 0.97, sai_pd: 0.0377}
   de: Một bệnh có tỷ lệ mắc {{pb}}. Xét nghiệm cho kết quả dương tính với xác suất {{se}} ở người mắc bệnh và {{fp}} ở người không mắc bệnh. Người xét nghiệm dương tính thì xác suất mắc bệnh bằng bao nhiêu (làm tròn 4 chữ số thập phân)?
   dap_an: '{{dung}}'
-  giai_thich: $P(\text{bệnh}|\text{dương}) = {{pb}} \cdot {{se}}/P(\text{dương})$ với $P(\text{dương}) = {{pd}}$, được {{dung}} (tính với $P(\text{dương})$ chưa làm tròn).
+  giai_thich: $P(\text{bệnh}|\text{dương}) = {{pb}} \cdot {{se}}/({{pb}} \cdot {{se}} + (1 - {{pb}}) \cdot {{fp}}) = {{dung}}$, mẫu số là $P(\text{dương})$.
 - id: c1-bayes-hai-lan
   dang: tinh
   the: c1-bayes

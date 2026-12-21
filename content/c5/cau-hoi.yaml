@@ -1,0 +1,816 @@
+# Câu hỏi chương 5. Sinh bằng script (số của biến thể do content/c5/tinh/*.py tính ra); sửa đề thì sửa file này.
+- id: c5-h1-dang
+  dang: nhan-dien
+  the: c5-gia-thuyet
+  muc: '5.1'
+  nguon: {loai: moi}
+  bien_the:
+  - {boi_canh: Hãng sữa ghi mỗi hộp nặng 400 g. Kiểm tra viên nghi các hộp bị đóng thiếu., mu0: 400, dau: <, dau_nguoc: '>', y_nghi: giá trị thật nhỏ hơn 400}
+  - {boi_canh: Một trạm sạc quảng cáo thời gian sạc đầy trung bình là 45 phút. Kỹ thuật viên nghi thời gian thực tế lâu hơn., mu0: 45, dau: '>', dau_nguoc: <, y_nghi: giá trị thật lớn hơn 45}
+  - {boi_canh: Nhà máy cam kết điện áp trung bình của pin là 1.5 V. Khách hàng nghi pin yếu hơn cam kết., mu0: 1.5, dau: <, dau_nguoc: '>', y_nghi: giá trị thật nhỏ hơn 1.5}
+  de: '{{boi_canh}} Cặp giả thuyết phù hợp là'
+  dap_an: '$H_0: \mu = {{mu0}}$, $H_1: \mu {{dau}} {{mu0}}$'
+  sai:
+  - chon: '$H_0: \mu = {{mu0}}$, $H_1: \mu {{dau_nguoc}} {{mu0}}$'
+    loi: sai-chieu-h1
+    vi_sao: Đề nghi ngờ {{y_nghi}}, nên $H_1$ phải là $\mu {{dau}} {{mu0}}$.
+  - chon: '$H_0: \mu {{dau}} {{mu0}}$, $H_1: \mu = {{mu0}}$'
+    loi: khac
+    vi_sao: $H_0$ luôn chứa dấu bằng; điều ta nghi ngờ đặt ở $H_1$.
+  - chon: '$H_0: \mu = {{mu0}}$, $H_1: \mu \ne {{mu0}}$'
+    loi: khac
+    vi_sao: Đề chỉ nghi ngờ về một phía ({{y_nghi}}), nên dùng $H_1$ một phía.
+  - chon: '$H_0: \bar x = {{mu0}}$, $H_1: \bar x {{dau}} {{mu0}}$'
+    loi: nham-tham-so
+    vi_sao: Giả thuyết nói về trung bình tổng thể $\mu$, không phải trung bình mẫu $\bar x$.
+  giai_thich: |
+    Điều nghi ngờ ({{y_nghi}}) đi vào $H_1$, còn $H_0$ giữ dấu bằng với $\mu_0 = {{mu0}}$.
+- id: c5-chon-t-bac-tu-do
+  dang: nhan-dien
+  the: c5-chon-z-hay-t
+  muc: '5.2'
+  nguon: {loai: moi}
+  bien_the:
+  - {boi_canh: Đo thời gian phản hồi của một ứng dụng., n: 12, bac: 11, bac_2: 10}
+  - {boi_canh: Đo hàm lượng đường của một loại nước giải khát., n: 18, bac: 17, bac_2: 16}
+  - {boi_canh: Đo chiều dài của một loại ốc vít., n: 9, bac: 8, bac_2: 7}
+  de: '{{boi_canh}} Mẫu gồm $n = {{n}}$ quan sát, chưa biết $\sigma$, tổng thể xem là chuẩn. Thống kê kiểm định có phân phối'
+  dap_an: Student với {{bac}} bậc tự do
+  sai:
+  - chon: Chuẩn tắc $Z$, vì đã có $s$ thay cho $\sigma$
+    loi: z-khi-n-nho
+    vi_sao: $n$ nhỏ và chưa biết $\sigma$ nên phải dùng Student.
+  - chon: Student với {{n}} bậc tự do
+    loi: sai-bac-tu-do
+    vi_sao: Bậc tự do là $n - 1 = {{bac}}$, vì $s$ chỉ còn $n - 1$ số tự do.
+  - chon: Student với {{bac_2}} bậc tự do
+    loi: sai-bac-tu-do
+    vi_sao: Bậc tự do là $n - 1$, không phải $n - 2$.
+  - chon: Khi bình phương với {{bac}} bậc tự do
+    loi: khac
+    vi_sao: Đó là phân phối của kiểm định phương sai, không phải trung bình.
+  giai_thich: |
+    Chưa biết $\sigma$, $n = {{n}}$ nhỏ, tổng thể chuẩn: dùng $T$ với $n - 1 = {{bac}}$ bậc tự do.
+- id: c5-chon-ty-le-hay-tb
+  dang: nhan-dien
+  the: c5-kiem-dinh-ty-le
+  muc: '5.3'
+  nguon: {loai: moi}
+  bien_the:
+  - {mo_ta: 'Kiểm 300 sản phẩm ngẫu nhiên, đếm số sản phẩm lỗi, so với mức lỗi 5% nhà sản xuất cam kết.'}
+  - {mo_ta: 'Khảo sát 250 khách hàng, hỏi có hài lòng hay không, so với mức hài lòng 80% công ty công bố.'}
+  - {mo_ta: 'Phỏng vấn 400 cử tri, hỏi có ủng hộ một dự án hay không, so với mức 55% của một cuộc thăm dò cũ.'}
+  de: '{{mo_ta}} Dạng kiểm định phù hợp là'
+  dap_an: Kiểm định tỷ lệ một mẫu, thống kê $Z$ với $p_0$ ở mẫu số
+  sai:
+  - chon: Kiểm định tỷ lệ một mẫu, thống kê $Z$ với $f$ ở mẫu số
+    loi: f-thay-p0
+    vi_sao: Trong kiểm định, mẫu số tính theo $p_0$ vì ta xét khi $H_0$ đúng.
+  - chon: Kiểm định trung bình một mẫu, thống kê $T$ với $n - 1$ bậc tự do
+    loi: khac
+    vi_sao: Kết quả "có hay không" là biến hai giá trị, ta xét tỷ lệ chứ không xét trung bình.
+  - chon: Kiểm định hai tỷ lệ, thống kê $Z$ với tỷ lệ gộp
+    loi: khac
+    vi_sao: Chỉ có một mẫu và một mức cho trước, không có mẫu thứ hai để so.
+  - chon: Phân tích phương sai một yếu tố, thống kê $F$
+    loi: khac
+    vi_sao: ANOVA so sánh trung bình của từ ba nhóm trở lên, không phải một tỷ lệ.
+  giai_thich: |
+    Mỗi phần tử chỉ có hai kết quả, ta so tỷ lệ mẫu $f$ với mức $p_0$; dùng $Z$ với mẫu số $\sqrt{p_0(1-p_0)/n}$.
+- id: c5-ktc-y-nghia
+  dang: nhan-dien
+  the: c5-khoang-tin-cay-hai-phia
+  muc: '5.4'
+  nguon: {loai: moi}
+  bien_the:
+  - {tham_so: khối lượng trung bình $\mu$ (gam), a: 498.2, b: 503.6}
+  - {tham_so: thời gian phản hồi trung bình $\mu$ (giây), a: 1.42, b: 1.78}
+  - {tham_so: tuổi thọ trung bình $\mu$ (giờ), a: 1180, b: 1265}
+  de: Từ một mẫu, ta tính được khoảng tin cậy 95% cho {{tham_so}} là $({{a}};\ {{b}})$. Cách hiểu đúng nhất về độ tin cậy 95% là
+  dap_an: Làm cùng cách lấy mẫu nhiều lần, khoảng 95% số khoảng thu được chứa giá trị thật
+  sai:
+  - chon: Làm cùng cách lấy mẫu nhiều lần, 95% số mẫu cho đúng khoảng $({{a}};\ {{b}})$ này
+    loi: khac
+    vi_sao: Mỗi mẫu cho một khoảng khác nhau; chỉ giá trị thật là cố định.
+  - chon: Khoảng này chứa 95% các quan sát riêng lẻ của toàn bộ tổng thể
+    loi: khac
+    vi_sao: Khoảng tin cậy nói về tham số của tổng thể, không nói về từng quan sát.
+  - chon: Trung bình mẫu $\bar x$ nằm trong khoảng này với xác suất 95% mỗi lần lấy mẫu
+    loi: khac
+    vi_sao: $\bar x$ luôn nằm giữa khoảng vì khoảng được dựng quanh nó.
+  - chon: Có 95% quan sát của chính mẫu này nằm trong khoảng vừa tính được
+    loi: khac
+    vi_sao: Khoảng tin cậy không đo độ phân tán của từng quan sát trong mẫu.
+  giai_thich: |
+    Độ tin cậy là tỷ lệ khoảng đoán trúng khi lặp lại cùng một cách làm nhiều lần: làm 50 lần thì khoảng 47 đến 48 khoảng chứa giá trị thật (Hình 5.8).
+- id: c5-p-value-y-nghia
+  dang: ket-luan
+  the: c5-p-value
+  muc: '5.1'
+  nguon: {loai: moi}
+  bien_the:
+  - {p: 0.031, alpha: 0.05, qd: Bác bỏ $H_0$, qd_nguoc: Chưa bác bỏ $H_0$, ss: $\le$, ss_nguoc: $>$, y: 'Độ lệch của mẫu không giải thích nổi bằng may rủi khi $H_0$ đúng ($p \le \alpha$), nên bác bỏ $H_0$.'}
+  - {p: 0.12, alpha: 0.05, qd: Chưa bác bỏ $H_0$, qd_nguoc: Bác bỏ $H_0$, ss: $>$, ss_nguoc: $\le$, y: 'Độ lệch của mẫu còn giải thích được bằng may rủi khi $H_0$ đúng ($p > \alpha$), nên chưa bác bỏ $H_0$.'}
+  - {p: 0.008, alpha: 0.01, qd: Bác bỏ $H_0$, qd_nguoc: Chưa bác bỏ $H_0$, ss: $\le$, ss_nguoc: $>$, y: 'Độ lệch của mẫu không giải thích nổi bằng may rủi khi $H_0$ đúng ($p \le \alpha$), nên bác bỏ $H_0$.'}
+  de: Một kiểm định cho p-value $= {{p}}$ ở mức ý nghĩa $\alpha = {{alpha}}$. Kết luận hợp lý nhất là
+  dap_an: '{{qd}}, vì $p = {{p}}$ {{ss}} $\alpha = {{alpha}}$'
+  sai:
+  - chon: '{{qd_nguoc}}, vì $p = {{p}}$ {{ss}} $\alpha = {{alpha}}$'
+    loi: nham-ket-luan
+    vi_sao: 'Quy tắc: $p \le \alpha$ thì bác bỏ $H_0$, $p > \alpha$ thì chưa bác bỏ.'
+  - chon: '{{qd}}, và $p$ là xác suất để $H_0$ đúng'
+    loi: khac
+    vi_sao: $p$ được tính khi giả sử $H_0$ đúng, không phải xác suất của $H_0$.
+  - chon: '{{qd_nguoc}}, vì $p = {{p}}$ {{ss_nguoc}} $\alpha = {{alpha}}$'
+    loi: nham-ket-luan
+    vi_sao: So sánh $p$ với $\alpha$ sai chiều nên kết luận ngược.
+  - chon: Chưa kết luận được, vì phải so $p$ với $1 - \alpha$
+    loi: khac
+    vi_sao: So $p$ với $\alpha$, không phải với $1 - \alpha$.
+  giai_thich: |
+    {{y}}
+- id: c5-dk-ty-le
+  dang: dieu-kien
+  the: c5-dieu-kien-ty-le
+  muc: '5.3'
+  nguon: {loai: moi}
+  tinh: tinh/dk_ty_le.py
+  bien_the:
+  - {n: 80, x: 8, p0: 0.03, f: 0.1, np0: 2.4, n1p0: 77.6, nf: 8.0, n1f: 72.0}
+  - {n: 120, x: 9, p0: 0.02, f: 0.075, np0: 2.4, n1p0: 117.6, nf: 9.0, n1f: 111.0}
+  - {n: 60, x: 7, p0: 0.05, f: 0.1167, np0: 3.0, n1p0: 57.0, nf: 7.0, n1f: 53.0}
+  de: 'Kiểm định $H_0: p = {{p0}}$ với mẫu $n = {{n}}$, trong đó {{x}} phần tử có tính chất đang xét (tỷ lệ mẫu $f = {{f}}$). Phát biểu đúng về điều kiện dùng thống kê $Z$ là'
+  dap_an: Không đủ điều kiện, vì $np_0 = {{np0}} < 5$
+  sai:
+  - chon: Đủ điều kiện, vì $nf = {{nf}} \ge 5$ và $n(1-f) = {{n1f}} \ge 5$
+    loi: f-thay-p0
+    vi_sao: Điều kiện xét khi $H_0$ đúng nên dùng $p_0$, không dùng $f$.
+  - chon: Đủ điều kiện, vì cỡ mẫu $n = {{n}}$ đã lớn hơn 30
+    loi: quen-dieu-kien
+    vi_sao: Tỷ lệ cần $np_0 \ge 5$ và $n(1-p_0) \ge 5$, không chỉ cần $n$ lớn.
+  - chon: Đủ điều kiện, vì chỉ cần $n(1-p_0) = {{n1p0}} \ge 5$
+    loi: quen-dieu-kien
+    vi_sao: 'Phải thỏa cả hai: $np_0 \ge 5$ và $n(1-p_0) \ge 5$.'
+  - chon: Không đủ điều kiện, vì $n(1-p_0) = {{n1p0}} < 5$
+    loi: khac
+    vi_sao: $n(1-p_0) = {{n1p0}}$ đủ lớn; chính $np_0 = {{np0}}$ mới nhỏ hơn 5.
+  giai_thich: |
+    Điều kiện xét theo $p_0$: $np_0 = {{np0}} < 5$ nên phân phối của $f$ lệch rõ, không dùng bảng chuẩn được.
+- id: c5-dk-tb-nho
+  dang: dieu-kien
+  the: c5-dieu-kien-trung-binh
+  muc: '5.2'
+  nguon: {loai: moi}
+  bien_the:
+  - {n: 12, bac: 11, mo_ta: 'lệch phải rõ, có vài giá trị rất lớn'}
+  - {n: 15, bac: 14, mo_ta: có hai đỉnh tách biệt}
+  - {n: 10, bac: 9, mo_ta: 'lệch trái rõ, có vài giá trị rất nhỏ'}
+  de: Kiểm định trung bình với $n = {{n}}$ quan sát, chưa biết $\sigma$. Biểu đồ của mẫu {{mo_ta}}. Phát biểu đúng là
+  dap_an: 'Chưa đủ điều kiện: $n$ nhỏ, dữ liệu không giống chuẩn'
+  sai:
+  - chon: Dùng $Z$ với $s$ thay $\sigma$, vì mẫu đã cho tính được $s$
+    loi: z-khi-n-nho
+    vi_sao: $n$ nhỏ và chưa biết $\sigma$ không dùng $Z$ được.
+  - chon: Dùng $T$ với {{bac}} bậc tự do, vì chưa biết $\sigma$ của tổng thể
+    loi: quen-dieu-kien
+    vi_sao: $T$ cũng cần tổng thể chuẩn khi $n$ nhỏ; dữ liệu lệch rõ nên không thỏa.
+  - chon: Dùng $T$ với {{n}} bậc tự do, vì dữ liệu lệch nên cần bảng Student
+    loi: sai-bac-tu-do
+    vi_sao: Bậc tự do là $n - 1$, và điều kiện chuẩn vẫn chưa thỏa.
+  - chon: Dùng kiểm định tỷ lệ thay cho kiểm định trung bình của mẫu
+    loi: khac
+    vi_sao: Đề xét trung bình của biến số liệu, không phải tỷ lệ.
+  giai_thich: |
+    Cả hai thống kê $Z$ và $T$ đều cần $\bar x$ gần chuẩn; $n = {{n}}$ nhỏ mà dữ liệu lệch rõ thì điều đó không đảm bảo.
+- id: c5-dk-tb-n-lon
+  dang: dieu-kien
+  the: c5-dieu-kien-trung-binh
+  muc: '5.2'
+  nguon: {loai: moi}
+  bien_the:
+  - {n: 150, mo_ta: lệch phải rõ}
+  - {n: 200, mo_ta: có nhiều giá trị ngoại lai}
+  - {n: 120, mo_ta: lệch trái rõ}
+  de: Kiểm định trung bình với $n = {{n}}$ quan sát, chưa biết $\sigma$, dữ liệu {{mo_ta}}. Phát biểu đúng là
+  dap_an: Đủ điều kiện, vì $n$ lớn nên $\bar x$ xấp xỉ chuẩn; dùng $Z$ với $s$ thay $\sigma$
+  sai:
+  - chon: Không đủ điều kiện, vì dữ liệu không có phân phối chuẩn
+    loi: quen-dieu-kien
+    vi_sao: $n$ lớn thì định lý giới hạn trung tâm làm $\bar x$ xấp xỉ chuẩn dù dữ liệu không chuẩn.
+  - chon: Không đủ điều kiện, vì chưa biết độ lệch chuẩn $\sigma$
+    loi: khac
+    vi_sao: $n$ lớn thì $s$ gần $\sigma$ nên thay $s$ vào được.
+  - chon: Đủ điều kiện, dùng $Z$ với $\sigma$ lấy bằng $s/\sqrt n$
+    loi: s-thay-se
+    vi_sao: Thay $\sigma$ bằng $s$; sai số chuẩn $s/\sqrt n$ mới là mẫu số.
+  - chon: Không đủ điều kiện, vì $n = {{n}}$ chưa đủ lớn để xấp xỉ chuẩn
+    loi: khac
+    vi_sao: $n = {{n}}$ đã lớn hơn nhiều so với ngưỡng 30.
+  giai_thich: |
+    $n = {{n}}$ lớn: định lý giới hạn trung tâm cho $\bar x$ xấp xỉ chuẩn; $s$ gần $\sigma$ nên dùng $Z$ với $s$.
+- id: c5-tra-z-mot-phia
+  dang: tinh
+  the: c5-mien-bac-bo
+  muc: '5.1'
+  nguon: {loai: moi}
+  tinh: tinh/z_tra.py
+  bien_the:
+  - {alpha: 0.05, z1: 1.64, sai_a2: 1.96, sai_am: -1.64, sai_tin: 0.95}
+  - {alpha: 0.01, z1: 2.33, sai_a2: 2.58, sai_am: -2.33, sai_tin: 0.99}
+  - {alpha: 0.1, z1: 1.28, sai_a2: 1.64, sai_am: -1.28, sai_tin: 0.9}
+  de: 'Kiểm định phía phải $H_1: \mu > \mu_0$, đã biết $\sigma$, mức ý nghĩa $\alpha = {{alpha}}$. Miền bác bỏ là $z > c$ với $c$ bằng'
+  dap_an: '{{z1}}'
+  sai:
+  - chon: '{{sai_a2}}'
+    loi: alpha-2-mot-phia
+    vi_sao: Tra $z_{\alpha/2}$ cho kiểm định một phía; một phía dùng $z_\alpha$.
+  - chon: '{{sai_am}}'
+    loi: sai-chieu-h1
+    vi_sao: Đó là ngưỡng của phía trái; $H_1$ phía phải lấy ngưỡng dương.
+  - chon: '{{sai_tin}}'
+    loi: khac
+    vi_sao: Đây là độ tin cậy $1 - \alpha$, không phải phân vị chuẩn.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: |
+    Phía phải: toàn bộ $\alpha$ dồn vào một đuôi nên $c = z_{\alpha} = {{z1}}$.
+- id: c5-tra-t-mot-phia
+  dang: tinh
+  the: c5-chon-z-hay-t
+  muc: '5.2'
+  nguon: {loai: moi}
+  tinh: tinh/t_tra.py
+  bien_the:
+  - {alpha: 0.05, n: 9, bac: 8, t1: 1.86, sai_z: 1.64, sai_n: 1.83, sai_a2: 2.31}
+  - {alpha: 0.01, n: 7, bac: 6, t1: 3.14, sai_z: 2.33, sai_n: 3.0, sai_a2: 3.71}
+  - {alpha: 0.005, n: 8, bac: 7, t1: 3.5, sai_z: 2.58, sai_n: 3.36, sai_a2: 4.03}
+  de: Kiểm định phía phải về trung bình, chưa biết $\sigma$, $n = {{n}}$, tổng thể chuẩn, $\alpha = {{alpha}}$. Giá trị tới hạn tra bảng là
+  dap_an: '{{t1}}'
+  sai:
+  - chon: '{{sai_z}}'
+    loi: z-khi-n-nho
+    vi_sao: Dùng bảng chuẩn khi $n$ nhỏ và chưa biết $\sigma$.
+  - chon: '{{sai_n}}'
+    loi: sai-bac-tu-do
+    vi_sao: Tra dòng $n = {{n}}$ thay vì $n - 1 = {{bac}}$ bậc tự do.
+  - chon: '{{sai_a2}}'
+    loi: alpha-2-mot-phia
+    vi_sao: Tra $t_{\alpha/2}$ cho kiểm định một phía.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: |
+    Dùng $t_{\alpha}(n-1) = t_{ {{alpha}} }({{bac}}) = {{t1}}$.
+- id: c5-z-ty-le
+  dang: tinh
+  the: c5-kiem-dinh-ty-le
+  muc: '5.3'
+  nguon: {loai: moi}
+  tinh: tinh/z_ty_le.py
+  bien_the:
+  - {n: 250, x: 22, p0: 0.06, f: 0.088, se0: 0.015, zqs: 1.8642, sai_f: 1.5627, sai_khong_can: 0.1179, sai_dau: -1.8642, sai_hieu: 0.028}
+  - {n: 400, x: 34, p0: 0.07, f: 0.085, se0: 0.0128, zqs: 1.1758, sai_f: 1.0757, sai_khong_can: 0.0588, sai_dau: -1.1758, sai_hieu: 0.015}
+  - {n: 180, x: 27, p0: 0.1, f: 0.15, se0: 0.0224, zqs: 2.2361, sai_f: 1.8787, sai_khong_can: 0.1667, sai_dau: -2.2361, sai_hieu: 0.05}
+  de: 'Kiểm {{n}} sản phẩm thấy {{x}} sản phẩm lỗi. Với $H_0: p = {{p0}}$ và $H_1: p > {{p0}}$, thống kê kiểm định $z$ bằng'
+  dap_an: '{{zqs}}'
+  sai:
+  - chon: '{{sai_f}}'
+    loi: f-thay-p0
+    vi_sao: Dùng $f$ thay $p_0$ ở mẫu số.
+  - chon: '{{sai_khong_can}}'
+    loi: khac
+    vi_sao: Quên chia $n$ trong căn của sai số chuẩn.
+  - chon: '{{sai_dau}}'
+    loi: sai-chieu-h1
+    vi_sao: Lấy $p_0 - f$ thay vì $f - p_0$.
+  - chon: '{{sai_hieu}}'
+    loi: khac
+    vi_sao: Mới lấy hiệu $f - p_0$, chưa chia sai số chuẩn.
+  giai_thich: |
+    $f = {{x}}/{{n}} = {{f}}$; sai số chuẩn dưới $H_0$ là $\sqrt{p_0(1-p_0)/n} = {{se0}}$; $z = ({{f}} - {{p0}})/{{se0}} = {{zqs}}$.
+- id: c5-z-ty-le-trai
+  dang: tinh
+  the: c5-kiem-dinh-ty-le
+  muc: '5.3'
+  nguon: {loai: moi}
+  tinh: tinh/z_ty_le.py
+  bien_the:
+  - {n: 300, x: 12, p0: 0.07, f: 0.04, se0: 0.0147, zqs: -2.0365, sai_f: -2.6517, sai_khong_can: -0.1176, sai_dau: 2.0365, sai_hieu: -0.03}
+  - {n: 200, x: 9, p0: 0.08, f: 0.045, se0: 0.0192, zqs: -1.8245, sai_f: -2.3877, sai_khong_can: -0.129, sai_dau: 1.8245, sai_hieu: -0.035}
+  - {n: 500, x: 36, p0: 0.1, f: 0.072, se0: 0.0134, zqs: -2.087, sai_f: -2.4222, sai_khong_can: -0.0933, sai_dau: 2.087, sai_hieu: -0.028}
+  de: 'Một hãng tuyên bố tỷ lệ khách hài lòng là {{p0}}. Khảo sát {{n}} khách thấy {{x}} người hài lòng; nghi ngờ tỷ lệ thật thấp hơn. Với $H_1: p < {{p0}}$, thống kê kiểm định $z$ bằng'
+  dap_an: '{{zqs}}'
+  sai:
+  - chon: '{{sai_f}}'
+    loi: f-thay-p0
+    vi_sao: Dùng $f$ thay $p_0$ ở mẫu số.
+  - chon: '{{sai_dau}}'
+    loi: sai-chieu-h1
+    vi_sao: Đảo hiệu thành $p_0 - f$, ra giá trị dương dù mẫu thấp hơn $p_0$.
+  - chon: '{{sai_khong_can}}'
+    loi: khac
+    vi_sao: Quên chia $n$ trong căn của sai số chuẩn.
+  - chon: '{{sai_hieu}}'
+    loi: khac
+    vi_sao: Mới lấy hiệu $f - p_0$, chưa chia sai số chuẩn.
+  giai_thich: |
+    $f = {{f}}$ thấp hơn $p_0$ nên $z$ âm: $z = ({{f}} - {{p0}})/{{se0}} = {{zqs}}$.
+- id: c5-z-ty-le-ccks
+  dang: tinh
+  the: c5-kiem-dinh-ty-le
+  muc: '5.3'
+  nguon: {loai: moi}
+  tinh: tinh/z_ty_le.py
+  bien_the:
+  - {n: 350, x: 28, p0: 0.06, f: 0.08, se0: 0.0127, zqs: 1.5755, sai_f: 1.3792, sai_khong_can: 0.0842, sai_dau: -1.5755, sai_hieu: 0.02}
+  - {n: 120, x: 15, p0: 0.08, f: 0.125, se0: 0.0248, zqs: 1.817, sai_f: 1.4905, sai_khong_can: 0.1659, sai_dau: -1.817, sai_hieu: 0.045}
+  - {n: 600, x: 57, p0: 0.08, f: 0.095, se0: 0.0111, zqs: 1.3543, sai_f: 1.2531, sai_khong_can: 0.0553, sai_dau: -1.3543, sai_hieu: 0.015}
+  de: 'Một app ghi nhận {{x}} lượt lỗi trong {{n}} lượt chạy. Kiểm định $H_0: p = {{p0}}$ với $H_1: p > {{p0}}$, thống kê kiểm định $z$ bằng'
+  dap_an: Các câu kia sai
+  sai:
+  - chon: '{{sai_f}}'
+    loi: f-thay-p0
+    vi_sao: Dùng $f$ thay $p_0$ ở mẫu số.
+  - chon: '{{sai_khong_can}}'
+    loi: khac
+    vi_sao: Quên chia $n$ trong căn của sai số chuẩn.
+  - chon: '{{sai_dau}}'
+    loi: sai-chieu-h1
+    vi_sao: Lấy $p_0 - f$ thay vì $f - p_0$.
+  - chon: '{{sai_hieu}}'
+    loi: khac
+    vi_sao: Mới lấy hiệu $f - p_0$, chưa chia sai số chuẩn.
+  ket_qua: '{{zqs}}'
+  giai_thich: |
+    Kết quả đúng là $z = {{zqs}}$, không trùng phương án nào trong bốn phương án đã cho.
+- id: c5-z-tb-sigma
+  dang: tinh
+  the: c5-thong-ke-kiem-dinh-tb
+  muc: '5.2'
+  nguon: {loai: moi}
+  tinh: tinh/z_tb_sigma.py
+  bien_the:
+  - {n: 25, xb: 73.6, mu0: 70, sigma: 8, se: 1.6, zqs: 2.25, sai_s: 0.45, sai_var: 0.2812, sai_n1: 2.2045, sai_dau: -2.25}
+  - {n: 36, xb: 15.9, mu0: 15.5, sigma: 1.5, se: 0.25, zqs: 1.6, sai_s: 0.2667, sai_var: 1.0667, sai_n1: 1.5776, sai_dau: -1.6}
+  - {n: 16, xb: 502.4, mu0: 500, sigma: 4.8, se: 1.2, zqs: 2.0, sai_s: 0.5, sai_var: 0.4167, sai_n1: 1.9365, sai_dau: -2.0}
+  de: 'Biết độ lệch chuẩn của tổng thể $\sigma = {{sigma}}$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$. Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu > {{mu0}}$, thống kê kiểm định $z$ bằng'
+  dap_an: '{{zqs}}'
+  sai:
+  - chon: '{{sai_s}}'
+    loi: s-thay-se
+    vi_sao: Chia cho $\sigma$ thay vì $\sigma/\sqrt n$.
+  - chon: '{{sai_var}}'
+    loi: nham-tham-so
+    vi_sao: Dùng $\sigma^2$ ở mẫu số thay cho $\sigma$.
+  - chon: '{{sai_n1}}'
+    loi: sai-bac-tu-do
+    vi_sao: Dùng $\sqrt{n-1}$ thay cho $\sqrt n$ (chỉ $s$ mới dính $n - 1$ ở bậc tự do).
+  - chon: '{{sai_dau}}'
+    loi: sai-chieu-h1
+    vi_sao: Lấy $\mu_0 - \bar x$ thay vì $\bar x - \mu_0$.
+  giai_thich: |
+    Sai số chuẩn $\sigma/\sqrt n = {{se}}$, nên $z = ({{xb}} - {{mu0}})/{{se}} = {{zqs}}$.
+- id: c5-t-tb
+  dang: tinh
+  the: c5-thong-ke-kiem-dinh-tb
+  muc: '5.2'
+  nguon: {loai: moi}
+  tinh: tinh/t_tb.py
+  bien_the:
+  - {n: 16, xb: 52.4, mu0: 50, s: 4.8, bac: 15, se: 1.2, tqs: 2.0, sai_s: 0.5, sai_var: 0.4167, sai_n1: 1.9365, sai_dau: -2.0}
+  - {n: 25, xb: 103.1, mu0: 100, s: 6.5, bac: 24, se: 1.3, tqs: 2.3846, sai_s: 0.4769, sai_var: 0.3669, sai_n1: 2.3364, sai_dau: -2.3846}
+  - {n: 20, xb: 8.9, mu0: 8.2, s: 1.2, bac: 19, se: 0.2683, tqs: 2.6087, sai_s: 0.5833, sai_var: 2.174, sai_n1: 2.5427, sai_dau: -2.6087}
+  de: 'Mẫu $n = {{n}}$ có $\bar x = {{xb}}$ và độ lệch chuẩn mẫu $s = {{s}}$; chưa biết $\sigma$. Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu > {{mu0}}$, thống kê kiểm định $t$ bằng'
+  dap_an: '{{tqs}}'
+  sai:
+  - chon: '{{sai_s}}'
+    loi: s-thay-se
+    vi_sao: Chia cho $s$ thay vì $s/\sqrt n$.
+  - chon: '{{sai_var}}'
+    loi: nham-tham-so
+    vi_sao: Dùng $s^2$ ở mẫu số thay cho $s$.
+  - chon: '{{sai_n1}}'
+    loi: sai-bac-tu-do
+    vi_sao: Dùng $\sqrt{n-1}$ thay cho $\sqrt n$ trong sai số chuẩn.
+  - chon: '{{sai_dau}}'
+    loi: sai-chieu-h1
+    vi_sao: Lấy $\mu_0 - \bar x$ thay vì $\bar x - \mu_0$.
+  giai_thich: |
+    Sai số chuẩn $s/\sqrt n = {{se}}$, nên $t = ({{xb}} - {{mu0}})/{{se}} = {{tqs}}$ với {{bac}} bậc tự do.
+- id: c5-z-tb-n-lon
+  dang: tinh
+  the: c5-chon-z-hay-t
+  muc: '5.2'
+  nguon: {loai: moi}
+  tinh: tinh/z_tb_lon.py
+  bien_the:
+  - {n: 100, xb: 252.4, mu0: 250, s: 12, se: 1.2, zqs: 2.0, sai_s: 0.2, sai_var: 0.1667, sai_n1: 1.99, sai_dau: -2.0}
+  - {n: 144, xb: 61.8, mu0: 60, s: 9, se: 0.75, zqs: 2.4, sai_s: 0.2, sai_var: 0.2667, sai_n1: 2.3917, sai_dau: -2.4}
+  - {n: 225, xb: 34.2, mu0: 33, s: 8, se: 0.5333, zqs: 2.25, sai_s: 0.15, sai_var: 0.2813, sai_n1: 2.245, sai_dau: -2.25}
+  de: 'Khảo sát $n = {{n}}$ hóa đơn, thấy giá trị trung bình $\bar x = {{xb}}$ nghìn đồng, độ lệch chuẩn mẫu $s = {{s}}$; chưa biết $\sigma$. Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu > {{mu0}}$, thống kê kiểm định $z$ bằng'
+  dap_an: '{{zqs}}'
+  sai:
+  - chon: '{{sai_s}}'
+    loi: s-thay-se
+    vi_sao: Chia cho $s$ thay vì $s/\sqrt n$.
+  - chon: '{{sai_var}}'
+    loi: nham-tham-so
+    vi_sao: Dùng $s^2$ ở mẫu số thay cho $s$.
+  - chon: '{{sai_dau}}'
+    loi: sai-chieu-h1
+    vi_sao: Lấy $\mu_0 - \bar x$ thay vì $\bar x - \mu_0$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: |
+    $n = {{n}}$ lớn nên thay $\sigma$ bằng $s$: $z = ({{xb}} - {{mu0}})/({{s}}/\sqrt{ {{n}} }) = {{zqs}}$.
+- id: c5-ktc-hai-phia-tb
+  dang: tinh
+  the: c5-khoang-tin-cay-hai-phia
+  muc: '5.4'
+  nguon: {loai: moi}
+  tinh: tinh/ktc_hai_tb.py
+  bien_the:
+  - {n: 16, xb: 24.5, sigma: 8.0, mu0: 20, conf: 0.95, za2: 1.96, za: 1.64, eps: 3.92, can_tren: 28.42, can_duoi: 20.58, sai_tam: 23.92, sai_za: 27.78, sai_s: 40.18}
+  - {n: 25, xb: 46.0, sigma: 10.0, mu0: 40, conf: 0.9, za2: 1.64, za: 1.28, eps: 3.28, can_tren: 49.28, can_duoi: 42.72, sai_tam: 43.28, sai_za: 48.56, sai_s: 62.4}
+  - {n: 36, xb: 31.2, sigma: 9.0, mu0: 28, conf: 0.95, za2: 1.96, za: 1.64, eps: 2.94, can_tren: 34.14, can_duoi: 28.26, sai_tam: 30.94, sai_za: 33.66, sai_s: 48.84}
+  de: Biết $\sigma = {{sigma}}$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$. Cận trên của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho $\mu$ là
+  dap_an: '{{can_tren}}'
+  sai:
+  - chon: '{{sai_tam}}'
+    loi: tam-p0
+    vi_sao: Đặt tâm khoảng ở $\mu_0 = {{mu0}}$; khoảng tin cậy dựng quanh $\bar x$.
+  - chon: '{{sai_za}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $z_\alpha$ ({{za}}) thay cho $z_{\alpha/2}$ ({{za2}}) cho khoảng hai phía.
+  - chon: '{{sai_s}}'
+    loi: s-thay-se
+    vi_sao: Dùng $\sigma$ thay cho $\sigma/\sqrt n$ trong độ chính xác.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: |
+    $\varepsilon = z_{\alpha/2}\sigma/\sqrt n = {{za2}} \times {{sigma}}/\sqrt{ {{n}} } = {{eps}}$; cận trên $= \bar x + \varepsilon = {{can_tren}}$.
+- id: c5-ktc-mot-phia-tb
+  dang: tinh
+  the: c5-khoang-tin-cay-mot-phia
+  muc: '5.4'
+  nguon: {loai: moi}
+  tinh: tinh/ktc_mot_tb.py
+  bien_the:
+  - {n: 16, xb: 24.5, sigma: 8.0, mu0: 20, conf: 0.95, za: 1.64, za2: 1.96, can_tren: 27.78, sai_a2: 28.42, sai_duoi: 21.22, sai_s: 37.62, sai_tam: 23.28}
+  - {n: 25, xb: 46.0, sigma: 10.0, mu0: 40, conf: 0.9, za: 1.28, za2: 1.64, can_tren: 48.56, sai_a2: 49.28, sai_duoi: 43.44, sai_s: 58.8, sai_tam: 42.56}
+  - {n: 49, xb: 18.2, sigma: 7.7, mu0: 15, conf: 0.95, za: 1.64, za2: 1.96, can_tren: 20.004, sai_a2: 20.356, sai_duoi: 16.396, sai_s: 30.828, sai_tam: 16.804}
+  de: Biết $\sigma = {{sigma}}$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$. Cận trên của khoảng tin cậy một phía "$\mu <$ cận trên" với độ tin cậy {{conf}} là
+  dap_an: '{{can_tren}}'
+  sai:
+  - chon: '{{sai_a2}}'
+    loi: alpha-2-mot-phia
+    vi_sao: Tra $z_{\alpha/2}$ ({{za2}}) cho khoảng một phía; một phía dùng $z_\alpha$ ({{za}}).
+  - chon: '{{sai_duoi}}'
+    loi: khac
+    vi_sao: Đây là cận dưới $\bar x - \varepsilon_1$, không phải cận trên.
+  - chon: '{{sai_s}}'
+    loi: s-thay-se
+    vi_sao: Dùng $\sigma$ thay cho $\sigma/\sqrt n$ trong độ chính xác.
+  - chon: '{{sai_tam}}'
+    loi: tam-p0
+    vi_sao: Đặt tâm ở $\mu_0 = {{mu0}}$; khoảng dựng quanh $\bar x$.
+  giai_thich: |
+    $\varepsilon_1 = z_\alpha\sigma/\sqrt n = {{za}} \times {{sigma}}/\sqrt{ {{n}} }$; cận trên $= \bar x + \varepsilon_1 = {{can_tren}}$.
+- id: c5-ktc-ty-le
+  dang: tinh
+  the: c5-bay-tam-ktc
+  muc: '5.4'
+  nguon: {loai: moi}
+  tinh: tinh/ktc_ty_le.py
+  bien_the:
+  - {n: 250, x: 30, p0: 0.1, conf: 0.95, f: 0.12, za2: 1.96, eps: 0.0403, can_duoi: 0.0797, can_tren: 0.1603, sai_tam: 0.0597, sai_p0: 0.0828, sai_za: 0.0863}
+  - {n: 300, x: 54, p0: 0.12, conf: 0.9, f: 0.18, za2: 1.64, eps: 0.0364, can_duoi: 0.1436, can_tren: 0.2164, sai_tam: 0.0836, sai_p0: 0.1492, sai_za: 0.1516}
+  - {n: 200, x: 26, p0: 0.08, conf: 0.95, f: 0.13, za2: 1.96, eps: 0.0466, can_duoi: 0.0834, can_tren: 0.1766, sai_tam: 0.0334, sai_p0: 0.0924, sai_za: 0.091}
+  de: Kiểm {{n}} sản phẩm thấy {{x}} sản phẩm lỗi; nhà máy cam kết tỷ lệ lỗi $p_0 = {{p0}}$. Cận dưới của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho tỷ lệ lỗi thật là
+  dap_an: '{{can_duoi}}'
+  sai:
+  - chon: '{{sai_tam}}'
+    loi: tam-p0
+    vi_sao: Đặt tâm ở $p_0$; khoảng tin cậy dựng quanh $f = {{f}}$.
+  - chon: '{{sai_p0}}'
+    loi: f-thay-p0
+    vi_sao: Dùng $p_0$ trong căn của độ chính xác; khoảng tin cậy dùng $f$.
+  - chon: '{{sai_za}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $z_\alpha$ ({{za2}} mới là $z_{\alpha/2}$) thay cho $z_{\alpha/2}$ ở khoảng hai phía.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: |
+    $\varepsilon = z_{\alpha/2}\sqrt{f(1-f)/n} = {{eps}}$; cận dưới $= f - \varepsilon = {{can_duoi}}$.
+- id: c5-p-value-hai-phia
+  dang: tinh
+  the: c5-p-value
+  muc: '5.1'
+  nguon: {loai: moi}
+  tinh: tinh/p_value.py
+  bien_the:
+  - {z: 2.6, phi_z: 0.9953, p_mot: 0.0047, p_hai: 0.0094, sai_phi: 0.9953, sai_nua: 0.0024}
+  - {z: 1.5, phi_z: 0.9332, p_mot: 0.0668, p_hai: 0.1336, sai_phi: 0.9332, sai_nua: 0.0334}
+  - {z: 1.8, phi_z: 0.9641, p_mot: 0.0359, p_hai: 0.0718, sai_phi: 0.9641, sai_nua: 0.018}
+  de: 'Kiểm định hai phía $H_1: \mu \ne \mu_0$ cho thống kê $z = {{z}}$. Tra bảng chuẩn, p-value bằng'
+  dap_an: '{{p_hai}}'
+  sai:
+  - chon: '{{p_mot}}'
+    loi: khac
+    vi_sao: Chỉ lấy một đuôi; kiểm định hai phía tính cả hai đuôi nên nhân đôi.
+  - chon: '{{sai_phi}}'
+    loi: khac
+    vi_sao: Đó là $\Phi(z)$, diện tích bên trái $z$, chưa phải diện tích đuôi.
+  - chon: '{{sai_nua}}'
+    loi: khac
+    vi_sao: Chia đôi thay vì nhân đôi diện tích một đuôi.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: |
+    $\Phi({{z}}) = {{phi_z}}$; diện tích một đuôi $= 1 - {{phi_z}} = {{p_mot}}$; hai phía nhân đôi: $p = {{p_hai}}$.
+- id: c5-kl-t-nho
+  dang: ket-luan
+  the: c5-bay-z-khi-n-nho
+  muc: '5.2'
+  nguon: {loai: moi}
+  tinh: tinh/kl_t_nho.py
+  bien_the:
+  - {n: 16, xb: 51.7, mu0: 50, s: 4.0, bac: 15, tqs: 1.7, zc: 1.64, tc: 1.75}
+  - {n: 25, xb: 102.0, mu0: 100, s: 6.0, bac: 24, tqs: 1.6667, zc: 1.64, tc: 1.71}
+  - {n: 20, xb: 81.5, mu0: 80, s: 4.0, bac: 19, tqs: 1.6771, zc: 1.64, tc: 1.73}
+  de: 'Kiểm định $H_1: \mu > {{mu0}}$ ở mức $\alpha = 0.05$, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, $s = {{s}}$, cho $t = {{tqs}}$. Kết luận đúng là'
+  dap_an: Chưa bác bỏ $H_0$, vì ${{tqs}} < t_{0.05}({{bac}}) = {{tc}}$
+  sai:
+  - chon: Bác bỏ $H_0$, vì ${{tqs}} > z_{0.05} = {{zc}}$
+    loi: z-khi-n-nho
+    vi_sao: '$n$ nhỏ, chưa biết $\sigma$: phải so với $t_{0.05}({{bac}}) = {{tc}}$, không phải $z_{0.05}$.'
+  - chon: Chưa bác bỏ $H_0$, nghĩa là chứng minh $\mu = {{mu0}}$
+    loi: khac
+    vi_sao: Chưa bác bỏ chỉ là chưa đủ bằng chứng, không chứng minh $H_0$ đúng.
+  - chon: Bác bỏ $H_0$, vì $p$ lớn hơn $\alpha = 0.05$
+    loi: nham-ket-luan
+    vi_sao: $p$ lớn hơn $\alpha$ thì chưa bác bỏ, không phải bác bỏ.
+  - chon: Chưa bác bỏ $H_0$, vì $n$ nhỏ nên kiểm định không dùng được
+    loi: quen-dieu-kien
+    vi_sao: $T$ với {{bac}} bậc tự do dùng được cho $n$ nhỏ khi tổng thể chuẩn.
+  giai_thich: |
+    So với ngưỡng đúng $t_{0.05}({{bac}}) = {{tc}}$: ${{tqs}} < {{tc}}$ nên chưa bác bỏ $H_0$; riêng $z_{0.05} = {{zc}}$ sẽ cho kết luận sai.
+- id: c5-kl-ty-le
+  dang: ket-luan
+  the: c5-kiem-dinh-ty-le
+  muc: '5.3'
+  nguon: {loai: moi}
+  tinh: tinh/kl_ty_le.py
+  bien_the:
+  - {n: 300, x: 29, p0: 0.07, f: 0.0967, zqs: 1.8103, zf: 1.563, z1: 1.64, z2: 1.96, pv: 0.0351}
+  - {n: 200, x: 39, p0: 0.15, f: 0.195, zqs: 1.7823, zf: 1.6062, z1: 1.64, z2: 1.96, pv: 0.0375}
+  - {n: 400, x: 51, p0: 0.1, f: 0.1275, zqs: 1.8333, zf: 1.649, z1: 1.64, z2: 1.96, pv: 0.0336}
+  de: 'Kiểm {{n}} phần tử thấy {{x}} phần tử có tính chất đang xét. Kiểm định $H_0: p = {{p0}}$ với $H_1: p > {{p0}}$ ở mức $\alpha = 0.05$ cho $z = {{zqs}}$. Kết luận đúng là'
+  dap_an: Bác bỏ $H_0$, vì ${{zqs}} > z_{0.05} = {{z1}}$
+  sai:
+  - chon: Chưa bác bỏ $H_0$, vì ${{zqs}} < z_{0.025} = {{z2}}$
+    loi: alpha-2-mot-phia
+    vi_sao: Kiểm định một phía dùng $z_{0.05}$, không dùng $z_{0.025}$.
+  - chon: Chưa bác bỏ $H_0$, vì $z = {{zf}} < {{z1}}$ (mẫu số dùng $f$)
+    loi: f-thay-p0
+    vi_sao: Mẫu số phải dùng $p_0$; dùng $f$ làm $z$ nhỏ đi và kết luận sai.
+  - chon: Bác bỏ $H_0$, kết luận tỷ lệ thật nhỏ hơn {{p0}}
+    loi: sai-chieu-h1
+    vi_sao: $H_1$ là $p > {{p0}}$ và $f > p_0$, nên tỷ lệ thật lớn hơn.
+  - chon: Chưa bác bỏ $H_0$, vì p-value ${{pv}}$ nhỏ hơn $\alpha$
+    loi: nham-ket-luan
+    vi_sao: p-value nhỏ hơn $\alpha$ thì bác bỏ $H_0$.
+  giai_thich: |
+    $z = {{zqs}} > z_{0.05} = {{z1}}$ nên bác bỏ $H_0$ (p-value ${{pv}} \le 0.05$). Chọn nhầm $z_{0.025} = {{z2}}$ hoặc mẫu số $f$ sẽ cho kết luận ngược.
+- id: c5-kl-hai-phia-tb
+  dang: ket-luan
+  the: c5-mien-bac-bo
+  muc: '5.1'
+  nguon: {loai: moi}
+  tinh: tinh/kl_hai_tb.py
+  bien_the:
+  - {n: 36, xb: 73.75, mu0: 72, sigma: 6.0, zqs: 1.75, z1: 1.64, z2: 1.96, p1: 0.0401, p2: 0.0802}
+  - {n: 49, xb: 15.87, mu0: 15.5, sigma: 1.4, zqs: 1.85, z1: 1.64, z2: 1.96, p1: 0.0322, p2: 0.0644}
+  - {n: 64, xb: 250.95, mu0: 250, sigma: 4.0, zqs: 1.9, z1: 1.64, z2: 1.96, p1: 0.0287, p2: 0.0574}
+  de: 'Đã biết $\sigma = {{sigma}}$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$. Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu \ne {{mu0}}$ ở mức $\alpha = 0.05$ cho $z = {{zqs}}$. Kết luận đúng là'
+  dap_an: Chưa bác bỏ $H_0$, vì $|z| = {{zqs}} < z_{0.025} = {{z2}}$
+  sai:
+  - chon: Bác bỏ $H_0$, vì $|z| = {{zqs}} > z_{0.05} = {{z1}}$
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Hai phía phải tra $z_{\alpha/2} = z_{0.025} = {{z2}}$.
+  - chon: Bác bỏ $H_0$, vì p-value ${{p1}}$ nhỏ hơn $\alpha = 0.05$
+    loi: khac
+    vi_sao: Hai phía thì p-value nhân đôi thành ${{p2}}$, lớn hơn $\alpha$.
+  - chon: Bác bỏ $H_0$, kết luận $\mu$ nhỏ hơn {{mu0}}
+    loi: sai-chieu-h1
+    vi_sao: $z > 0$ cho thấy $\bar x$ lớn hơn $\mu_0$, và chưa đủ bằng chứng bác bỏ.
+  - chon: Chưa bác bỏ $H_0$, nghĩa là $H_0$ chắc chắn đúng
+    loi: khac
+    vi_sao: Chưa bác bỏ chỉ là chưa đủ bằng chứng, không khẳng định $H_0$ đúng.
+  giai_thich: |
+    Hai phía: $|z| = {{zqs}} < z_{0.025} = {{z2}}$ nên chưa bác bỏ. Dùng $z_{0.05} = {{z1}}$ hoặc p-value một đuôi ${{p1}}$ (chưa nhân đôi thành ${{p2}}$) sẽ sai.
+- id: c5-kl-chua-bac-bo
+  dang: ket-luan
+  the: c5-p-value
+  muc: '5.1'
+  nguon: {loai: moi}
+  bien_the:
+  - {boi_canh: Kiểm định xem máy đóng gói có đóng thiếu so với nhãn 500 g hay không., h0_noi: máy đóng đúng 500 g, h1_noi: máy đóng thiếu}
+  - {boi_canh: Kiểm định xem thời gian sạc của một mẫu pin có lâu hơn 45 phút hay không., h0_noi: thời gian sạc đúng 45 phút, h1_noi: thời gian sạc lâu hơn 45 phút}
+  - {boi_canh: Kiểm định xem tỷ lệ hàng lỗi có vượt 5% hay không., h0_noi: tỷ lệ lỗi đúng 5%, h1_noi: tỷ lệ lỗi vượt 5%}
+  de: '{{boi_canh}} Kiểm định cho kết quả "chưa bác bỏ $H_0$". Diễn đạt đúng nhất là'
+  dap_an: Chưa đủ bằng chứng chống lại $H_0$; độ lệch còn giải thích được bằng may rủi
+  sai:
+  - chon: Đã chứng minh được {{h0_noi}}, nên có thể chấp nhận $H_0$
+    loi: nham-ket-luan
+    vi_sao: Chưa bác bỏ không có nghĩa là chứng minh $H_0$ đúng.
+  - chon: Chắc chắn {{h1_noi}}, vì mẫu có lệch khỏi giá trị giả thuyết
+    loi: nham-ket-luan
+    vi_sao: 'Ngược lại: không bác bỏ được $H_0$ nên chưa có bằng chứng cho $H_1$.'
+  - chon: Xác suất $H_0$ đúng bằng $1 - \alpha$, với $\alpha$ là mức ý nghĩa đã chọn
+    loi: khac
+    vi_sao: $\alpha$ là xác suất bác bỏ nhầm khi $H_0$ đúng, không phải xác suất của $H_0$.
+  - chon: Mẫu quá nhỏ nên kiểm định bị coi là vô hiệu và phải làm lại
+    loi: khac
+    vi_sao: Kết quả "chưa bác bỏ" vẫn là kết quả hợp lệ, không làm vô hiệu kiểm định.
+  giai_thich: |
+    Chưa bác bỏ chỉ cho biết bằng chứng chưa đủ mạnh chống lại $H_0$, nên độ lệch còn giải thích được bằng may rủi.
+- id: c5-dien-se-ty-le
+  loai: dien
+  dang: tinh
+  the: c5-kiem-dinh-ty-le
+  muc: '5.3'
+  nguon: {loai: moi}
+  tinh: tinh/se_ty_le.py
+  bien_the:
+  - {n: 250, p0: 0.06, se0: 0.015}
+  - {n: 400, p0: 0.07, se0: 0.0128}
+  - {n: 180, p0: 0.1, se0: 0.0224}
+  de: 'Kiểm định $H_0: p = {{p0}}$ với mẫu $n = {{n}}$. Sai số chuẩn của $f$ dưới $H_0$, $\sqrt{p_0(1-p_0)/n}$, bằng bao nhiêu (làm tròn 4 chữ số thập phân)?'
+  dap_an: '{{se0}}'
+  giai_thich: |
+    Dưới $H_0$ tỷ lệ thật là $p_0$: $\sqrt{ {{p0}}(1-{{p0}})/{{n}} } = {{se0}}$.
+- id: c5-dien-t-tb
+  loai: dien
+  dang: tinh
+  the: c5-thong-ke-kiem-dinh-tb
+  muc: '5.2'
+  nguon: {loai: moi}
+  tinh: tinh/t_tb.py
+  bien_the:
+  - {n: 9, xb: 20.9, mu0: 20, s: 1.8, bac: 8, se: 0.6, tqs: 1.5, sai_s: 0.5, sai_var: 0.8333, sai_n1: 1.4142, sai_dau: -1.5}
+  - {n: 16, xb: 7.3, mu0: 8, s: 1.4, bac: 15, se: 0.35, tqs: -2.0, sai_s: -0.5, sai_var: -1.4286, sai_n1: -1.9365, sai_dau: 2.0}
+  - {n: 25, xb: 118, mu0: 110, s: 20, bac: 24, se: 4.0, tqs: 2.0, sai_s: 0.4, sai_var: 0.1, sai_n1: 1.9596, sai_dau: -2.0}
+  de: 'Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, $s = {{s}}$, chưa biết $\sigma$. Với $H_0: \mu = {{mu0}}$, thống kê kiểm định $t$ bằng bao nhiêu?'
+  dap_an: '{{tqs}}'
+  giai_thich: |
+    $t = ({{xb}} - {{mu0}})/({{s}}/\sqrt{ {{n}} }) = {{tqs}}$.
+- id: c5-dien-z-ty-le
+  loai: dien
+  dang: tinh
+  the: c5-kiem-dinh-ty-le
+  muc: '5.3'
+  nguon: {loai: moi}
+  tinh: tinh/z_ty_le.py
+  bien_the:
+  - {n: 240, x: 21, p0: 0.05, f: 0.0875, se0: 0.0141, zqs: 2.6656, sai_f: 2.056, sai_khong_can: 0.1721, sai_dau: -2.6656, sai_hieu: 0.0375}
+  - {n: 500, x: 62, p0: 0.1, f: 0.124, se0: 0.0134, zqs: 1.7889, sai_f: 1.6283, sai_khong_can: 0.08, sai_dau: -1.7889, sai_hieu: 0.024}
+  - {n: 150, x: 24, p0: 0.12, f: 0.16, se0: 0.0265, zqs: 1.5076, sai_f: 1.3363, sai_khong_can: 0.1231, sai_dau: -1.5076, sai_hieu: 0.04}
+  de: 'Kiểm {{n}} phần tử thấy {{x}} phần tử có tính chất đang xét. Với $H_0: p = {{p0}}$, thống kê kiểm định $z$ bằng bao nhiêu?'
+  dap_an: '{{zqs}}'
+  giai_thich: |
+    $f = {{f}}$, $z = ({{f}} - {{p0}})/{{se0}} = {{zqs}}$.
+- id: c5-dien-t-toi-han
+  loai: dien
+  dang: tinh
+  the: c5-chon-z-hay-t
+  muc: '5.2'
+  nguon: {loai: moi}
+  tinh: tinh/t_tra.py
+  bien_the:
+  - {alpha: 0.05, n: 16, bac: 15, t1: 1.75, sai_z: 1.64, sai_n: 1.75, sai_a2: 2.13}
+  - {alpha: 0.01, n: 25, bac: 24, t1: 2.49, sai_z: 2.33, sai_n: 2.49, sai_a2: 2.8}
+  - {alpha: 0.005, n: 21, bac: 20, t1: 2.85, sai_z: 2.58, sai_n: 2.83, sai_a2: 3.15}
+  de: Kiểm định phía phải về trung bình, chưa biết $\sigma$, $n = {{n}}$, tổng thể chuẩn, $\alpha = {{alpha}}$. Giá trị tới hạn $t_\alpha(n-1)$ (tra bảng, làm tròn 2 chữ số thập phân) bằng bao nhiêu?
+  dap_an: '{{t1}}'
+  giai_thich: |
+    Bậc tự do $n - 1 = {{bac}}$, tra $t_{ {{alpha}} }({{bac}}) = {{t1}}$.
+- id: c5-dien-eps-tb
+  loai: dien
+  dang: tinh
+  the: c5-khoang-tin-cay-hai-phia
+  muc: '5.4'
+  nguon: {loai: moi}
+  tinh: tinh/ktc_hai_tb.py
+  bien_the:
+  - {n: 16, xb: 24.5, sigma: 8.0, mu0: 20, conf: 0.95, za2: 1.96, za: 1.64, eps: 3.92, can_tren: 28.42, can_duoi: 20.58, sai_tam: 23.92, sai_za: 27.78, sai_s: 40.18}
+  - {n: 25, xb: 46.0, sigma: 10.0, mu0: 40, conf: 0.9, za2: 1.64, za: 1.28, eps: 3.28, can_tren: 49.28, can_duoi: 42.72, sai_tam: 43.28, sai_za: 48.56, sai_s: 62.4}
+  - {n: 49, xb: 18.2, sigma: 7.7, mu0: 15, conf: 0.99, za2: 2.58, za: 2.33, eps: 2.838, can_tren: 21.038, can_duoi: 15.362, sai_tam: 17.838, sai_za: 20.763, sai_s: 38.066}
+  de: Biết $\sigma = {{sigma}}$, mẫu $n = {{n}}$. Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía với độ tin cậy {{conf}} bằng bao nhiêu?
+  dap_an: '{{eps}}'
+  giai_thich: |
+    $\varepsilon = z_{\alpha/2}\sigma/\sqrt n = {{za2}} \times {{sigma}}/\sqrt{ {{n}} } = {{eps}}$.
+- id: c5-dien-p-mot-phia
+  loai: dien
+  dang: tinh
+  the: c5-p-value
+  muc: '5.1'
+  nguon: {loai: moi}
+  tinh: tinh/p_value.py
+  bien_the:
+  - {z: 2.33, phi_z: 0.9901, p_mot: 0.0099, p_hai: 0.0198, sai_phi: 0.9901, sai_nua: 0.005}
+  - {z: 1.96, phi_z: 0.975, p_mot: 0.025, p_hai: 0.05, sai_phi: 0.975, sai_nua: 0.0125}
+  - {z: 1.28, phi_z: 0.8997, p_mot: 0.1003, p_hai: 0.2006, sai_phi: 0.8997, sai_nua: 0.0501}
+  de: Kiểm định phía phải cho thống kê $z = {{z}}$. Tra bảng chuẩn, p-value bằng bao nhiêu?
+  dap_an: '{{p_mot}}'
+  giai_thich: |
+    $\Phi({{z}}) = {{phi_z}}$ nên $p = 1 - {{phi_z}} = {{p_mot}}$.
+- id: c5-tt-t-trai
+  nhom: thi-thu
+  dang: tinh
+  the: c5-thong-ke-kiem-dinh-tb
+  muc: '5.2'
+  nguon: {loai: moi}
+  tinh: tinh/t_tb.py
+  bien_the:
+  - {n: 16, xb: 8.2, mu0: 9, s: 1.6, bac: 15, se: 0.4, tqs: -2.0, sai_s: -0.5, sai_var: -1.25, sai_n1: -1.9365, sai_dau: 2.0}
+  - {n: 25, xb: 37.4, mu0: 40, s: 6.5, bac: 24, se: 1.3, tqs: -2.0, sai_s: -0.4, sai_var: -0.3077, sai_n1: -1.9596, sai_dau: 2.0}
+  - {n: 36, xb: 14.1, mu0: 15, s: 3.6, bac: 35, se: 0.6, tqs: -1.5, sai_s: -0.25, sai_var: -0.4167, sai_n1: -1.479, sai_dau: 1.5}
+  de: 'Thời gian chờ trung bình được quảng cáo là {{mu0}} phút. Khảo sát $n = {{n}}$ lượt, $\bar x = {{xb}}$ phút, $s = {{s}}$ phút (chưa biết $\sigma$, tổng thể chuẩn). Với $H_0: \mu = {{mu0}}$ và $H_1: \mu < {{mu0}}$, thống kê kiểm định $t$ bằng'
+  dap_an: '{{tqs}}'
+  sai:
+  - chon: '{{sai_s}}'
+    loi: s-thay-se
+    vi_sao: Chia cho $s$ thay vì $s/\sqrt n$.
+  - chon: '{{sai_var}}'
+    loi: nham-tham-so
+    vi_sao: Dùng $s^2$ ở mẫu số thay cho $s$.
+  - chon: '{{sai_dau}}'
+    loi: sai-chieu-h1
+    vi_sao: Lấy $\mu_0 - \bar x$, ra giá trị dương dù $\bar x < \mu_0$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: |
+    Sai số chuẩn $s/\sqrt n = {{se}}$; $t = ({{xb}} - {{mu0}})/{{se}} = {{tqs}}$, âm vì $\bar x < \mu_0$.
+- id: c5-tt-kl-hai-phia-ty-le
+  nhom: thi-thu
+  dang: ket-luan
+  the: c5-kiem-dinh-ty-le
+  muc: '5.3'
+  nguon: {loai: moi}
+  tinh: tinh/kl_hai_ty.py
+  bien_the:
+  - {n: 250, x: 61, p0: 0.2, f: 0.244, zqs: 1.7393, z1: 1.64, z2: 1.96, p1: 0.0409, p2: 0.0818}
+  - {n: 150, x: 55, p0: 0.3, f: 0.3667, zqs: 1.7817, z1: 1.64, z2: 1.96, p1: 0.0375, p2: 0.075}
+  - {n: 500, x: 73, p0: 0.12, f: 0.146, zqs: 1.7891, z1: 1.64, z2: 1.96, p1: 0.0367, p2: 0.0734}
+  de: 'Kiểm {{n}} phần tử thấy {{x}} phần tử có tính chất đang xét. Kiểm định hai phía $H_0: p = {{p0}}$ với $H_1: p \ne {{p0}}$ ở mức $\alpha = 0.05$ cho $z = {{zqs}}$. Kết luận đúng là'
+  dap_an: Chưa bác bỏ $H_0$, vì $|z| = {{zqs}} < z_{0.025} = {{z2}}$
+  sai:
+  - chon: Bác bỏ $H_0$, vì $|z| = {{zqs}} > z_{0.05} = {{z1}}$
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Hai phía phải tra $z_{\alpha/2} = z_{0.025} = {{z2}}$.
+  - chon: Bác bỏ $H_0$, vì p-value ${{p1}}$ nhỏ hơn $\alpha = 0.05$
+    loi: khac
+    vi_sao: Hai phía thì p-value nhân đôi thành ${{p2}}$, lớn hơn $\alpha$.
+  - chon: Bác bỏ $H_0$, kết luận tỷ lệ thật nhỏ hơn {{p0}}
+    loi: sai-chieu-h1
+    vi_sao: $z > 0$ cho thấy $f > p_0$, và chưa đủ bằng chứng bác bỏ.
+  - chon: Chưa bác bỏ $H_0$, nghĩa là chứng minh được $p = {{p0}}$
+    loi: khac
+    vi_sao: Chưa bác bỏ không chứng minh $H_0$ đúng.
+  giai_thich: |
+    $|z| = {{zqs}} < z_{0.025} = {{z2}}$ nên chưa bác bỏ $H_0$; p-value hai phía là ${{p2}} > 0.05$.
+- id: c5-tt-dk-ty-le
+  nhom: thi-thu
+  dang: dieu-kien
+  the: c5-dieu-kien-ty-le
+  muc: '5.3'
+  nguon: {loai: moi}
+  tinh: tinh/dk_ty_le.py
+  bien_the:
+  - {n: 100, x: 92, p0: 0.97, f: 0.92, np0: 97.0, n1p0: 3.0, nf: 92.0, n1f: 8.0}
+  - {n: 80, x: 76, p0: 0.98, f: 0.95, np0: 78.4, n1p0: 1.6, nf: 76.0, n1f: 4.0}
+  - {n: 120, x: 114, p0: 0.975, f: 0.95, np0: 117.0, n1p0: 3.0, nf: 114.0, n1f: 6.0}
+  de: 'Kiểm định $H_0: p = {{p0}}$ với mẫu $n = {{n}}$, trong đó {{x}} phần tử có tính chất đang xét (tỷ lệ mẫu $f = {{f}}$). Phát biểu đúng về điều kiện dùng thống kê $Z$ là'
+  dap_an: Không đủ điều kiện, vì $n(1-p_0) = {{n1p0}} < 5$
+  sai:
+  - chon: Đủ điều kiện, vì $nf = {{nf}} \ge 5$ và $n(1-f) = {{n1f}} \ge 5$
+    loi: f-thay-p0
+    vi_sao: Điều kiện xét khi $H_0$ đúng nên dùng $p_0$, không dùng $f$.
+  - chon: Đủ điều kiện, vì chỉ cần $np_0 = {{np0}} \ge 5$
+    loi: quen-dieu-kien
+    vi_sao: 'Phải thỏa cả hai: $np_0 \ge 5$ và $n(1-p_0) \ge 5$.'
+  - chon: Đủ điều kiện, vì cỡ mẫu $n = {{n}}$ đã lớn hơn 30
+    loi: quen-dieu-kien
+    vi_sao: Tỷ lệ cần $np_0 \ge 5$ và $n(1-p_0) \ge 5$, không chỉ cần $n$ lớn.
+  - chon: Không đủ điều kiện, vì $np_0 = {{np0}} < 5$
+    loi: khac
+    vi_sao: $np_0 = {{np0}}$ đủ lớn; chính $n(1-p_0) = {{n1p0}}$ mới nhỏ hơn 5.
+  giai_thich: |
+    Điều kiện xét theo $p_0$: $n(1-p_0) = {{n1p0}} < 5$ nên phân phối của $f$ lệch rõ, không dùng bảng chuẩn được.

@@ -1,0 +1,104 @@
+# Bài gộp bg-kd-ty-le-nhom-khach. Sinh bằng script: số của biến thể do content/bai-gop/tinh/bg_ty_le_nhom.py tính ra.
+id: bg-kd-ty-le-nhom-khach
+khoi: kiem-dinh
+chuong:
+- c5
+nhom: thi-thu
+tieu_de: Tỷ lệ mua lại của các nhóm khách hàng
+nguon: {loai: moi}
+tinh: tinh/bg_ty_le_nhom.py
+bien_the:
+- {p0: 0.25, nX: 120, xX: 20, xbX: 210.5, sX: 40.0, nY: 300, xY: 88, xbY: 250.0, sY: 55.0, nZ: 90, xZ: 15, xbZ: 190.0, sZ: 35.0, fX: 0.1667, fY: 0.2933, fZ: 0.1667, np0: 75.0, n1p0: 225.0, se0: 0.025, zqs: 1.7333, sai_f: 1.6485, sai_dau: -1.7333, sai_khong_can: 0.1001, z1: 1.64, z2: 1.96, p1: 0.0418, p2: 0.0836}
+- {p0: 0.4, nX: 130, xX: 23, xbX: 211.5, sX: 41.0, nY: 180, xY: 84, xbY: 245.0, sY: 54.0, nZ: 100, xZ: 17, xbZ: 191.0, sZ: 36.0, fX: 0.1769, fY: 0.4667, fZ: 0.17, np0: 72.0, n1p0: 108.0, se0: 0.0365, zqs: 1.8257, sai_f: 1.7928, sai_dau: -1.8257, sai_khong_can: 0.1361, z1: 1.64, z2: 1.96, p1: 0.0336, p2: 0.0672}
+- {p0: 0.15, nX: 140, xX: 26, xbX: 212.5, sX: 42.0, nY: 400, xY: 73, xbY: 240.0, sY: 53.0, nZ: 110, xZ: 19, xbZ: 192.0, sZ: 37.0, fX: 0.1857, fY: 0.1825, fZ: 0.1727, np0: 60.0, n1p0: 340.0, se0: 0.0179, zqs: 1.8204, sai_f: 1.6828, sai_dau: -1.8204, sai_khong_can: 0.091, z1: 1.64, z2: 1.96, p1: 0.0344, p2: 0.0688}
+so_lieu: |
+  Một cửa hàng theo dõi ba nhóm khách hàng. Mỗi nhóm lấy một mẫu ngẫu nhiên; $f$ là tỷ lệ khách mua lại trong mẫu. Cửa hàng công bố tỷ lệ mua lại của nhóm Y là {{p0}}.
+
+  | Nhóm | $n$ | $\bar x$ (nghìn đồng) | $s$ (nghìn đồng) | số khách mua lại | $f$ |
+  |---|---|---|---|---|---|
+  | X | {{nX}} | {{xbX}} | {{sX}} | {{xX}} | {{fX}} |
+  | Y | {{nY}} | {{xbY}} | {{sY}} | {{xY}} | {{fY}} |
+  | Z | {{nZ}} | {{xbZ}} | {{sZ}} | {{xZ}} | {{fZ}} |
+
+  Kiểm tra xem tỷ lệ mua lại thật của nhóm Y có khác {{p0}} hay không: $H_0: p = {{p0}}$, $H_1: p \ne {{p0}}$, mức ý nghĩa $\alpha = 0.05$.
+cau:
+- buoc: nhan-dien
+  chuong: c5
+  the: c5-kiem-dinh-ty-le
+  de: Dạng kiểm định và thống kê phù hợp cho nhóm Y là
+  dap_an: Kiểm định tỷ lệ hai phía, $Z$ với $p_0$ ở mẫu số
+  sai:
+  - chon: Kiểm định tỷ lệ hai phía, $Z$ với $f$ ở mẫu số
+    loi: f-thay-p0
+    vi_sao: Trong kiểm định, mẫu số tính theo $p_0$ vì xét khi $H_0$ đúng.
+  - chon: Kiểm định tỷ lệ phía phải, $Z$ với $p_0$ ở mẫu số
+    loi: sai-chieu-h1
+    vi_sao: $H_1$ có dấu $\ne$ nên là hai phía.
+  - chon: Kiểm định trung bình hai phía, $T$ với $n - 1$ bậc tự do
+    loi: khac
+    vi_sao: Biến là có mua lại hay không, ta xét tỷ lệ chứ không xét $\bar x$.
+  - chon: Kiểm định tỷ lệ hai phía, $Z$ với $p_0$ ở mẫu số và $n_X$ làm cỡ mẫu
+    loi: khac
+    vi_sao: Cỡ mẫu của nhóm Y là $n_Y = {{nY}}$, không phải $n_X = {{nX}}$.
+  giai_thich: |
+    Biến chỉ có hai kết quả, $H_1$ có dấu $\ne$: kiểm định tỷ lệ hai phía, mẫu số $\sqrt{p_0(1-p_0)/n}$.
+- buoc: dieu-kien
+  chuong: c5
+  the: c5-dieu-kien-ty-le
+  de: Phát biểu đúng về điều kiện dùng thống kê $Z$ cho nhóm Y là
+  dap_an: 'Đủ điều kiện: $np_0 = {{np0}} \ge 5$ và $n(1-p_0) = {{n1p0}} \ge 5$'
+  sai:
+  - chon: Chưa kết luận được, vì phải kiểm $nf$ và $n(1-f)$ thay cho $p_0$
+    loi: f-thay-p0
+    vi_sao: Điều kiện xét khi $H_0$ đúng nên dùng $p_0$, không dùng $f$.
+  - chon: Không đủ điều kiện, vì $np_0 = {{np0}}$ chưa lớn hơn 30
+    loi: khac
+    vi_sao: Ngưỡng của tỷ lệ là 5, không phải 30.
+  - chon: Không cần kiểm điều kiện, vì $n = {{nY}}$ là cỡ mẫu lớn
+    loi: quen-dieu-kien
+    vi_sao: Với tỷ lệ phải kiểm $np_0 \ge 5$ và $n(1-p_0) \ge 5$, dù $n$ lớn.
+  - chon: Không đủ điều kiện, vì $f \ne p_0$ nên không xấp xỉ chuẩn
+    loi: khac
+    vi_sao: $f$ khác $p_0$ là chuyện thường của mẫu, không ảnh hưởng điều kiện.
+  giai_thich: |
+    $np_0 = {{nY}} \times {{p0}} = {{np0}} \ge 5$ và $n(1-p_0) = {{n1p0}} \ge 5$ nên dùng được $Z$.
+- buoc: tinh
+  chuong: c5
+  the: c5-kiem-dinh-ty-le
+  de: Thống kê kiểm định $z$ của nhóm Y bằng
+  dap_an: '{{zqs}}'
+  sai:
+  - chon: '{{sai_f}}'
+    loi: f-thay-p0
+    vi_sao: Dùng $f$ thay $p_0$ ở mẫu số.
+  - chon: '{{sai_dau}}'
+    loi: sai-chieu-h1
+    vi_sao: Lấy $p_0 - f$ thay vì $f - p_0$.
+  - chon: '{{sai_khong_can}}'
+    loi: khac
+    vi_sao: Quên chia $n$ trong căn của sai số chuẩn.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: |
+    $f = {{xY}}/{{nY}} = {{fY}}$; $z = ({{fY}} - {{p0}})/{{se0}} = {{zqs}}$.
+- buoc: ket-luan
+  chuong: c5
+  the: c5-mien-bac-bo
+  de: Kết luận đúng ở mức $\alpha = 0.05$ là
+  dap_an: Chưa bác bỏ $H_0$, vì $|z| = {{zqs}} < z_{0.025} = {{z2}}$
+  sai:
+  - chon: Bác bỏ $H_0$, vì $|z| = {{zqs}} > z_{0.05} = {{z1}}$
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Hai phía phải tra $z_{\alpha/2} = z_{0.025} = {{z2}}$.
+  - chon: Bác bỏ $H_0$, vì p-value ${{p1}}$ nhỏ hơn $\alpha = 0.05$
+    loi: khac
+    vi_sao: Hai phía thì p-value nhân đôi thành ${{p2}}$, lớn hơn $\alpha$.
+  - chon: Bác bỏ $H_0$, kết luận tỷ lệ thật nhỏ hơn {{p0}}
+    loi: sai-chieu-h1
+    vi_sao: $z > 0$ cho thấy $f > p_0$, và chưa đủ bằng chứng bác bỏ.
+  - chon: Chưa bác bỏ $H_0$, nghĩa là chứng minh được $p = {{p0}}$
+    loi: khac
+    vi_sao: Chưa bác bỏ không chứng minh $H_0$ đúng.
+  giai_thich: |
+    $|z| = {{zqs}} < z_{0.025} = {{z2}}$ nên chưa bác bỏ; p-value hai phía ${{p2}} > 0.05$.

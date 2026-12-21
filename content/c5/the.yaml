@@ -1,0 +1,280 @@
+- id: c5-gia-thuyet
+  muc: "5.1"
+  tieu_de: 'Cặp giả thuyết $H_0$ và $H_1$'
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Cặp giả thuyết** gồm $H_0$ (giả thuyết gốc: "chưa có gì khác thường", luôn chứa dấu bằng) và $H_1$ (đối thuyết: điều ta nghi ngờ và đi tìm bằng chứng).
+
+        Máy đóng gói ghi 500 g mỗi gói, kiểm 16 gói thấy trung bình 497 g: máy đóng thiếu thật, hay chỉ là may rủi khi lấy mẫu?
+
+        Gọi $\mu$ là khối lượng trung bình thật của mọi gói máy đóng ra (ta không biết), $\mu_0 = 500$ là giá trị ghi trên nhãn. Nghi máy đóng thiếu nên ta đặt
+        $$H_0: \mu = 500 \qquad H_1: \mu < 500$$
+        Ta giả sử $H_0$ đúng để tính, rồi xem mẫu có lệch về phía $H_1$ đến mức may rủi không giải thích nổi hay không. Hình 5.1 đặt ba cách viết $H_1$ cạnh nhau: hai phía ($\mu \ne \mu_0$, nghi "khác"), phía phải ($\mu > \mu_0$, chỉ lo lớn hơn), phía trái ($\mu < \mu_0$, chỉ lo nhỏ hơn).
+    - hinh: hinh/gia-thuyet.svg
+      chu_thich: 'Hình 5.1. Vùng vàng là các giá trị $\mu$ mà $H_1$ nghi ngờ, với $\mu_0 = 500$'
+    - md: |
+        Chiều của $H_1$ lấy từ chữ trong đề ("khác", "tăng", "thấp hơn"), không từ việc $\bar x$ lệch bên nào.
+
+- id: c5-mien-bac-bo
+  muc: "5.1"
+  tieu_de: 'Mức ý nghĩa $\alpha$ và miền bác bỏ'
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Mức ý nghĩa** $\alpha$ là xác suất ta chấp nhận bác bỏ nhầm $H_0$ khi $H_0$ thật ra đúng (thường 0.05); **miền bác bỏ** là các giá trị của thống kê kiểm định mà ta coi là "lệch quá mức" để bác bỏ $H_0$.
+
+        Lệch bao nhiêu thì đủ gọi là "quá mức"?
+
+        Khi $H_0$ đúng, thống kê kiểm định $z$ (số lần sai số chuẩn mà $\bar x$ lệch khỏi $\mu_0$) có phân phối chuẩn tắc. Ta cắt đuôi sao cho diện tích đuôi bị loại đúng bằng $\alpha$. Ký hiệu $z_\alpha$ là số thỏa $P(Z > z_\alpha) = \alpha$; với $\alpha = 0.05$ ta có $z_{0.05} = 1.64$ (giá trị chính xác 1.6449, chữ số thứ ba là 4 nên làm tròn xuống). Hình 5.2 với $\alpha = 0.05$:
+
+        Phía phải: bác bỏ khi $z > 1.64$ (cả $\alpha$ dồn vào một đuôi). Phía trái: $z < -1.64$. Hai phía: $\alpha$ chia đôi, mỗi đuôi $\alpha/2 = 0.025$, bác bỏ khi $|z| > z_{0.025} = 1.96$.
+    - hinh: hinh/mien-bac-bo.svg
+      chu_thich: 'Hình 5.2. Miền bác bỏ (vùng vàng) của ba cách đặt $H_1$, $\alpha = 0.05$'
+    - md: |
+        Hai phía có ngưỡng xa hơn (1.96 so với 1.64) vì mỗi đuôi chỉ được nhận một nửa $\alpha$.
+
+- id: c5-bay-alpha-mot-phia
+  muc: "5.1"
+  tieu_de: 'Tra $\alpha/2$ cho kiểm định một phía'
+  loai: bay
+  khoi:
+    - md: |
+        Kiểm định phía phải $H_1: \mu > \mu_0$ ở mức $\alpha = 0.05$ cho $z = 1.80$. Giá trị tới hạn đúng là $z_{0.05} = 1.64$: vì $1.80 > 1.64$ nên bác bỏ $H_0$. Hình 5.3 đặt $z = 1.80$ giữa hai ngưỡng 1.64 và 1.96.
+    - hinh: hinh/bay-alpha.svg
+      chu_thich: 'Hình 5.3. $z = 1.80$ nằm trong miền bác bỏ phía phải ($z > 1.64$) nhưng chưa vượt $1.96$'
+    - bay: Tra $z_{\alpha/2}$ khi $H_1$ chỉ một phía
+      md: |
+        Tra $z_{0.025} = 1.96$ rồi so $1.80 < 1.96$ sẽ kết luận "chưa bác bỏ", ngược với đúng. Lý do: kiểm định một phía dồn cả $\alpha$ vào một đuôi nên dùng $z_\alpha$; chỉ khi $H_1$ có dấu $\ne$ mới chia đôi thành $\alpha/2$.
+
+- id: c5-thong-ke-kiem-dinh-tb
+  muc: "5.2"
+  tieu_de: 'Thống kê kiểm định cho trung bình'
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Thống kê kiểm định** là con số tính từ mẫu cho biết $\bar x$ (trung bình mẫu) lệch khỏi $\mu_0$ bao nhiêu lần **sai số chuẩn**, tức mức dao động thường gặp của $\bar x$ giữa các mẫu.
+
+        Mẫu lệch 2.4 g so với nhãn là nhiều hay ít?
+
+        Còn tùy $\bar x$ thường dao động bao nhiêu. Lấy $n = 16$, $\bar x = 52.4$, $\mu_0 = 50$, $s = 4.8$ ($s$ là độ lệch chuẩn của mẫu). Sai số chuẩn là $s/\sqrt n = 4.8/4 = 1.2$, nên lệch $52.4 - 50 = 2.4$ là đúng $2$ sai số chuẩn (Hình 5.4):
+        $$t = \frac{\bar x - \mu_0}{s/\sqrt n} = \frac{2.4}{1.2} = 2.0$$
+        Nếu đã biết $\sigma$ (độ lệch chuẩn của cả tổng thể) thì thay $s$ bằng $\sigma$ và gọi thống kê là $z = \dfrac{\bar x - \mu_0}{\sigma/\sqrt n}$.
+    - hinh: hinh/thong-ke-tb.svg
+      chu_thich: 'Hình 5.4. $\bar x = 52.4$ cách $\mu_0 = 50$ đúng hai sai số chuẩn $s/\sqrt n = 1.2$'
+    - md: |
+        Vì sao chia cho $\sqrt n$: trung bình của $n$ quan sát dao động ít hơn từng quan sát; với $n = 16$ độ dao động giảm $\sqrt{16} = 4$ lần.
+
+- id: c5-chon-z-hay-t
+  muc: "5.2"
+  tieu_de: 'Chọn thống kê $Z$ hay $T$'
+  loai: khai-niem
+  khoi:
+    - md: |
+        Chọn thống kê theo hai câu hỏi: đã biết $\sigma$ chưa, và $n$ lớn hay nhỏ.
+
+        Khi nào tra bảng chuẩn, khi nào tra bảng Student?
+
+        | Tình huống | Thống kê | Tra bảng |
+        |---|---|---|
+        | Đã biết $\sigma$ | $Z = \dfrac{\bar x - \mu_0}{\sigma/\sqrt n}$ | chuẩn: $z_\alpha$ |
+        | Chưa biết $\sigma$, $n$ lớn ($n \ge 30$) | $Z$ với $s$ thay $\sigma$ | chuẩn: $z_\alpha$ |
+        | Chưa biết $\sigma$, $n$ nhỏ, tổng thể chuẩn | $T = \dfrac{\bar x - \mu_0}{s/\sqrt n}$ | Student: $t_\alpha(n-1)$ |
+
+        Dùng $s$ thay $\sigma$ thêm một nguồn dao động (mỗi mẫu cho một $s$ khác). $n$ lớn thì $s$ gần $\sigma$ nên ảnh hưởng nhỏ; $n$ nhỏ thì phải dùng phân phối Student, có đuôi dày hơn chuẩn, để bù.
+
+        Bậc tự do là $n - 1$ vì $s$ dùng $n$ độ lệch $x_i - \bar x$ nhưng chúng cộng lại luôn bằng 0, nên chỉ $n - 1$ số tự do. Với $n = 16$ ta có 15 bậc tự do, $t_{0.05}(15) = 1.753$, làm tròn theo chữ số thứ ba thành 1.75.
+
+- id: c5-bay-z-khi-n-nho
+  muc: "5.2"
+  tieu_de: 'Dùng $Z$ khi $n$ nhỏ và chưa biết $\sigma$'
+  loai: bay
+  khoi:
+    - md: |
+        Kiểm định $H_1: \mu > 50$, $\alpha = 0.05$, $n = 16$, $s = 4$, $\bar x = 51.7$. Sai số chuẩn $s/\sqrt n = 1$ nên thống kê là $1.70$. Hình 5.5 đặt thống kê này giữa $z_{0.05} = 1.64$ và $t_{0.05}(15) = 1.75$.
+    - hinh: hinh/bay-z-n-nho.svg
+      chu_thich: 'Hình 5.5. Cùng thống kê $1.70$: dùng ngưỡng $z$ thì bác bỏ, dùng ngưỡng $t$ thì chưa bác bỏ'
+    - bay: Dùng $z_\alpha$ thay cho $t_\alpha(n-1)$
+      md: |
+        Dùng $z_{0.05} = 1.64$ sẽ bác bỏ $H_0$ (sai). Đúng là $t_{0.05}(15) = 1.75$ nên chưa bác bỏ. Lý do: $n = 16$ nhỏ và chưa biết $\sigma$, đuôi của Student dày hơn chuẩn nên ngưỡng phải xa hơn.
+
+- id: c5-bay-s-thay-se
+  muc: "5.2"
+  tieu_de: 'Chia cho $s$ thay vì $s/\sqrt n$'
+  loai: bay
+  khoi:
+    - md: |
+        Với $n = 16$, $\bar x = 52.4$, $\mu_0 = 50$, $s = 4.8$:
+
+        | Cách tính | Mẫu số | Thống kê |
+        |---|---|---|
+        | Đúng | $s/\sqrt n = 1.2$ | $2.4/1.2 = 2.0$ |
+        | Sai | $s = 4.8$ | $2.4/4.8 = 0.5$ |
+    - bay: Mẫu số là $s$
+      md: |
+        $s$ đo độ phân tán của từng quan sát, còn $\bar x$ chỉ dao động $s/\sqrt n$. Chia cho $s$ là so độ lệch của trung bình với độ phân tán của một quan sát, nên thống kê nhỏ đi $\sqrt n$ lần và hầu như không bao giờ bác bỏ.
+
+- id: c5-dieu-kien-trung-binh
+  muc: "5.2"
+  tieu_de: 'Điều kiện áp dụng kiểm định trung bình'
+  loai: dieu-kien
+  phuong_phap: kiem-dinh-trung-binh
+  khoi:
+    - md: |
+        **Điều kiện là gì.** (1) Mẫu ngẫu nhiên, các quan sát độc lập. (2) Tổng thể phân phối chuẩn, hoặc $n$ lớn ($n \ge 30$). (3) Biết $\sigma$ hay chưa, để chọn $Z$ hay $T$.
+
+        **Vì sao cần.** Giá trị tới hạn ở bảng chuẩn hay Student chỉ đúng khi thống kê có đúng phân phối đó. Tổng thể chuẩn thì $\bar x$ chuẩn với mọi $n$; $n$ lớn thì định lý giới hạn trung tâm làm $\bar x$ xấp xỉ chuẩn dù tổng thể không chuẩn.
+
+        **Kiểm bằng số liệu của đề.**
+
+        | Đề cho | Kết luận về điều kiện |
+        |---|---|
+        | $n = 64$, dữ liệu lệch, chưa biết $\sigma$ | $n \ge 30$: dùng $Z$ với $s$ |
+        | $n = 12$, tổng thể chuẩn, chưa biết $\sigma$ | dùng $T$ với 11 bậc tự do |
+        | $n = 12$, dữ liệu lệch rõ | không đủ điều kiện |
+
+        **Không thỏa thì sai ở đâu.** Thống kê không còn theo phân phối đã tra, nên mức bác bỏ nhầm thật sự khác $\alpha$ và kết luận không còn đáng tin.
+
+- id: c5-p-value
+  muc: "5.1"
+  tieu_de: 'p-value'
+  loai: khai-niem
+  khoi:
+    - md: |
+        **p-value** là xác suất, tính khi $H_0$ đúng, để thống kê kiểm định lệch về phía $H_1$ ít nhất bằng giá trị mẫu cho.
+
+        Độ lệch của mẫu này về phía $H_1$ có giải thích được bằng may rủi khi lấy mẫu, trong điều kiện $H_0$ đúng, hay không?
+
+        Lấy $z = 2.00$, $H_1$ phía phải. Gọi $\Phi(x)$ là diện tích dưới đường chuẩn tắc bên trái $x$; tra bảng $\Phi(2.00) = 0.9772$. Diện tích đuôi phải (Hình 5.6) là
+        $$p = P(Z > 2.00) = 1 - \Phi(2.00) = 1 - 0.9772 = 0.0228$$
+        - $p > \alpha$: may rủi giải thích được độ lệch, chưa bác bỏ $H_0$.
+        - $p \le \alpha$: may rủi không giải thích nổi, bác bỏ $H_0$. Ở đây $0.0228 \le 0.05$ nên bác bỏ, trùng kết luận $2.00 > 1.64$.
+
+        Phía trái: $p = \Phi(z)$. Hai phía: $p = 2\,(1 - \Phi(|z|))$, vì cả hai đuôi đều là độ lệch lớn như vậy.
+    - hinh: hinh/p-value.svg
+      chu_thich: 'Hình 5.6. $p = 0.0228$ là diện tích đuôi phải sau $z = 2.00$ (vùng vàng); đường nét đứt ở $1.64$ ứng với $\alpha = 0.05$'
+
+- id: c5-kiem-dinh-ty-le
+  muc: "5.3"
+  tieu_de: 'Thống kê kiểm định cho tỷ lệ'
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Tỷ lệ mẫu** $f = x/n$ là tỷ lệ phần tử có tính chất đang xét trong mẫu ($x$ phần tử trong $n$); kiểm định tỷ lệ xét xem $f$ lệch khỏi $p_0$ (tỷ lệ tổng thể theo $H_0$) bao nhiêu lần sai số chuẩn.
+
+        Lô hàng có thật sự hỏng nhiều hơn 6% không?
+
+        Kiểm $n = 250$ sản phẩm thấy $x = 22$ hỏng, nên $f = 22/250 = 0.088$. Đặt $H_0: p = 0.06$, $H_1: p > 0.06$. Trong điều kiện $H_0$ đúng, tỷ lệ thật là $p_0$, nên độ dao động của $f$ cũng tính từ $p_0$:
+        $$z = \frac{f - p_0}{\sqrt{p_0(1-p_0)/n}} = \frac{0.088 - 0.06}{0.0150} = 1.8642$$
+        Với $\alpha = 0.05$: $1.8642 > z_{0.05} = 1.64$ nên bác bỏ $H_0$ (Hình 5.7).
+    - hinh: hinh/ty-le-mau.svg
+      chu_thich: 'Hình 5.7. $f = 0.088$ cách $p_0 = 0.06$ khoảng $1.86$ sai số chuẩn $0.0150$'
+
+- id: c5-bay-f-thay-p0
+  muc: "5.3"
+  tieu_de: 'Dùng $f$ thay $p_0$ ở mẫu số khi kiểm định'
+  loai: bay
+  khoi:
+    - md: |
+        Cùng số liệu $n = 250$, $f = 0.088$, $p_0 = 0.06$, $H_1: p > 0.06$, $\alpha = 0.05$:
+
+        | Cách tính | Mẫu số | $z$ | So với $1.64$ |
+        |---|---|---|---|
+        | Đúng | $\sqrt{p_0(1-p_0)/n} = 0.0150$ | $1.8642$ | bác bỏ $H_0$ |
+        | Sai | $\sqrt{f(1-f)/n} = 0.0179$ | $1.5627$ | chưa bác bỏ |
+    - bay: Mẫu số tính bằng $f$
+      md: |
+        Kiểm định giả sử $H_0$ đúng, tức tỷ lệ thật là $p_0$, nên mức dao động phải tính từ $p_0$. Dùng $f$ làm sai số chuẩn lớn lên (vì $f$ gần 0.5 hơn $p_0$) và đổi kết luận, như bảng trên.
+
+- id: c5-dieu-kien-ty-le
+  muc: "5.3"
+  tieu_de: 'Điều kiện áp dụng kiểm định tỷ lệ'
+  loai: dieu-kien
+  phuong_phap: kiem-dinh-ty-le
+  khoi:
+    - md: |
+        **Điều kiện là gì.** Mẫu ngẫu nhiên, và $np_0 \ge 5$, $n(1-p_0) \ge 5$ (kỳ vọng số phần tử có và không có tính chất đều đủ lớn).
+
+        **Vì sao cần.** $x$ là số lần "có" trong $n$ lần, theo phân phối nhị thức. Chỉ khi cả hai kỳ vọng đủ lớn thì nhị thức mới gần hình chuông để dùng bảng chuẩn. Dùng $p_0$ vì ta đang tính trong điều kiện $H_0$ đúng.
+
+        **Kiểm bằng số liệu của đề.**
+
+        | $n$ | $p_0$ | $np_0$ | $n(1-p_0)$ | Kết luận |
+        |---|---|---|---|---|
+        | 250 | 0.06 | 15 | 235 | dùng $Z$ |
+        | 60 | 0.06 | 3.6 | 56.4 | không dùng $Z$ |
+
+        Dòng 2 có $nf = 60 \times 0.1 = 6 \ge 5$ nếu mẫu cho $f = 0.1$, nhưng điều kiện xét theo $p_0$ nên vẫn không thỏa.
+
+        **Không thỏa thì sai ở đâu.** Phân phối của $f$ lệch rõ, bảng chuẩn cho giá trị tới hạn và p-value sai; phải tính trực tiếp bằng nhị thức.
+
+- id: c5-khoang-tin-cay-hai-phia
+  muc: "5.4"
+  tieu_de: 'Khoảng tin cậy hai phía cho trung bình'
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Khoảng tin cậy hai phía** với độ tin cậy $1 - \alpha$ cho $\mu$ là khoảng $(\bar x - \varepsilon,\ \bar x + \varepsilon)$, với $\varepsilon$ là độ chính xác (nửa bề rộng khoảng).
+
+        Từ một mẫu, giá trị thật $\mu$ nằm ở khoảng nào?
+
+        Biết $\sigma = 4.8$, $n = 16$, $\bar x = 52.4$, độ tin cậy 95% ($\alpha = 0.05$):
+        $$\varepsilon = z_{\alpha/2}\,\frac{\sigma}{\sqrt n} = 1.96 \times 1.2 = 2.352 \qquad (50.048;\ 54.752)$$
+        Dùng $z_{\alpha/2}$ vì sai số $\alpha$ chia đều cho hai đầu khoảng.
+
+        **Hiểu "95%"**: làm cùng một cách lấy mẫu và ước lượng 50 lần thì khoảng 47 đến 48 khoảng đoán trúng $\mu$. Hình 5.8 mô phỏng 50 lần với $\mu = 50$: 47 khoảng chứa $\mu$, 3 khoảng trật. Mỗi lần được một khoảng khác nhau, còn $\mu$ thì cố định.
+    - hinh: hinh/ktc-50-lan.svg
+      chu_thich: 'Hình 5.8. 50 khoảng tin cậy 95% từ 50 mẫu ($n = 16$, $\sigma = 4.8$), vạch nét đứt là $\mu = 50$; 47 khoảng chứa $\mu$'
+
+- id: c5-khoang-tin-cay-mot-phia
+  muc: "5.4"
+  tieu_de: 'Khoảng tin cậy một phía'
+  loai: khai-niem
+  khoi:
+    - md: |
+        **Khoảng tin cậy một phía** chỉ chặn $\mu$ ở một đầu: cận trên $\mu < \bar x + \varepsilon_1$ hoặc cận dưới $\mu > \bar x - \varepsilon_1$, với $\varepsilon_1 = z_\alpha\,\sigma/\sqrt n$.
+
+        Khi chỉ cần biết "tối đa bao nhiêu" hoặc "tối thiểu bao nhiêu" thì dùng loại nào?
+
+        Cùng số liệu $\sigma = 4.8$, $n = 16$, $\bar x = 52.4$, độ tin cậy 95%: $\varepsilon_1 = z_{0.05} \times 1.2 = 1.64 \times 1.2 = 1.968$. Hình 5.9 đặt ba khoảng cạnh nhau:
+
+        - Hai phía: $(50.048;\ 54.752)$, dùng $z_{0.025} = 1.96$.
+        - Cận trên: $\mu < 54.368$, dùng $z_{0.05} = 1.64$.
+        - Cận dưới: $\mu > 50.432$, dùng $z_{0.05} = 1.64$.
+
+        Một phía dồn cả $\alpha$ vào một đầu nên dùng $z_\alpha$ nhỏ hơn $z_{\alpha/2}$: cận gần $\bar x$ hơn, đổi lại đầu kia bỏ ngỏ.
+    - hinh: hinh/ktc-mot-hai-phia.svg
+      chu_thich: 'Hình 5.9. Ba khoảng tin cậy 95% quanh $\bar x = 52.4$: hai phía, cận trên, cận dưới'
+
+- id: c5-bay-tam-ktc
+  muc: "5.4"
+  tieu_de: 'Đặt tâm khoảng tin cậy ở $p_0$'
+  loai: bay
+  khoi:
+    - md: |
+        Với $n = 250$, $x = 22$ ($f = 0.088$), độ tin cậy 95%: $\varepsilon = 1.96\sqrt{f(1-f)/n} = 1.96 \times 0.0179 = 0.0351$.
+
+        | Cách tính | Tâm | Khoảng |
+        |---|---|---|
+        | Đúng | $f = 0.088$ | $(0.0529;\ 0.1231)$ |
+        | Sai | $p_0 = 0.06$ | $(0.0249;\ 0.0951)$ |
+    - bay: Lấy $p_0$ làm tâm
+      md: |
+        Khoảng tin cậy ước lượng $p$ từ mẫu nên dựng quanh $f$ và dùng $\sqrt{f(1-f)/n}$; ở đây không có giả thuyết $H_0$ nào để mượn $p_0$. Đối lập với kiểm định, nơi mẫu số dùng $p_0$.
+
+- id: c5-noi-xac-suat-kiem-dinh
+  muc: "5.1"
+  tieu_de: 'Từ phân phối chuẩn đến kiểm định'
+  loai: noi-phan
+  chuong_lien_quan: [c3, c4, c5]
+  khoi:
+    - md: |
+        **Cùng một mảnh ghép dùng ba lần.** Định lý giới hạn trung tâm (chương 3) cho $\bar x \approx N(\mu,\ \sigma^2/n)$, và tỷ lệ mẫu $f \approx N(p,\ p(1-p)/n)$. Chuẩn hóa ra $Z$ (đọc xác suất bằng $\Phi$, chương 3), rồi:
+
+        | Việc | Dùng | Chương |
+        |---|---|---|
+        | Khoảng tin cậy | $\bar x \pm z_{\alpha/2}\,\sigma/\sqrt n$ | 4 |
+        | Kiểm định, miền bác bỏ | so $z$ với $z_\alpha$ hoặc $z_{\alpha/2}$ | 5 |
+        | Kiểm định, p-value | $1 - \Phi(z)$ | 5 |
+
+        Ví dụ: $P(Z > 1.64) = 0.05$ chính là lý do ngưỡng phía phải ở mức 5% là $1.64$. Đề thường ghép các phần này, ví dụ cho bảng thống kê theo nhóm rồi hỏi khoảng tin cậy và kiểm định cùng lúc.

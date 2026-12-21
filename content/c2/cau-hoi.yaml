@@ -1,0 +1,1773 @@
+# Câu hỏi chương 2. Số của biến thể do content/c2/tinh/*.py tính ra; sửa đề thì sửa biến thể theo script.
+- id: c2-nd-loai-bnn
+  dang: nhan-dien
+  the: c2-bien-ngau-nhien
+  muc: '2.1'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 103
+  bien_the:
+  - dung: Thời gian chờ xe buýt tại một trạm (phút)
+    s1: Số cuộc gọi đến tổng đài trong một giờ
+    s2: Số sản phẩm lỗi trong một hộp 20 sản phẩm
+    s3: Số lần tung xúc xắc đến khi ra mặt 6 chấm
+    s4: Số sinh viên đi trễ trong một buổi học
+    v1: Đại lượng này đếm được nên là biến rời rạc
+    v2: Đại lượng này đếm được nên là biến rời rạc
+    v3: Đại lượng này đếm được nên là biến rời rạc
+    v4: Đại lượng này đếm được nên là biến rời rạc
+  - dung: Khối lượng của một bưu kiện gửi đi (kg)
+    s1: Số khách vào một cửa hàng trong ngày
+    s2: Số chấm lớn nhất khi tung hai xúc xắc
+    s3: Số lỗi in trên một trang sách bất kỳ
+    s4: Số vé số đã mua đến khi trúng giải đặc biệt
+    v1: Đại lượng này đếm được nên là biến rời rạc
+    v2: Đại lượng này đếm được nên là biến rời rạc
+    v3: Đại lượng này đếm được nên là biến rời rạc
+    v4: Đại lượng này đếm được nên là biến rời rạc
+  - dung: Lượng mưa đo được sau một trận mưa (mm)
+    s1: Số xe qua trạm thu phí trong một phút
+    s2: Số câu đúng của một bài thi 22 câu
+    s3: Số con trong một gia đình chọn ngẫu nhiên
+    s4: Số bi xanh khi lấy 3 bi từ một hộp
+    v1: Đại lượng này đếm được nên là biến rời rạc
+    v2: Đại lượng này đếm được nên là biến rời rạc
+    v3: Đại lượng này đếm được nên là biến rời rạc
+    v4: Đại lượng này đếm được nên là biến rời rạc
+  de: Biến ngẫu nhiên nào dưới đây là biến ngẫu nhiên **liên tục**?
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{s1}}'
+    loi: khac
+    vi_sao: '{{v1}}'
+  - chon: '{{s2}}'
+    loi: khac
+    vi_sao: '{{v2}}'
+  - chon: '{{s3}}'
+    loi: khac
+    vi_sao: '{{v3}}'
+  - chon: '{{s4}}'
+    loi: khac
+    vi_sao: '{{v4}}'
+  giai_thich: Biến liên tục có các giá trị lấp đầy ít nhất một khoảng (thời gian, khối lượng, lượng mưa); các đại lượng đếm (0, 1, 2, …) là rời rạc, kể cả khi đếm không có giới hạn trên (slide tr. 103).
+- id: c2-hang-so
+  dang: tinh
+  the: c2-bang-phan-phoi
+  muc: '2.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 110
+  tinh: tinh/hang_so.py
+  bien_the:
+  - d: 15
+    dung: 3
+    sai_mot_c: 9
+    sai_quen_c: 0.4
+    sai_tong_x: 4
+    sai_dau: -3
+  - d: 18
+    dung: 4
+    sai_mot_c: 12
+    sai_quen_c: 0.3333
+    sai_tong_x: 5
+    sai_dau: -4
+  - d: 24
+    dung: 6
+    sai_mot_c: 18
+    sai_quen_c: 0.25
+    sai_tong_x: 7
+    sai_dau: -6
+  de: Biến ngẫu nhiên $X$ có hàm khối xác suất $f(x) = \dfrac{x + c}{ {{d}} }$ khi $x \in \{1; 2; 3\}$ và $f(x) = 0$ khi $x$ khác. Giá trị của $c$ là
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_mot_c}}'
+    loi: khac
+    vi_sao: 'Chỉ cộng $c$ một lần: $(6 + c)/{{d}} = 1$; có ba số hạng nên phải cộng $3c$.'
+  - chon: '{{sai_quen_c}}'
+    loi: khac
+    vi_sao: Giải $6c/{{d}} = 1$, nhầm $x + c$ thành $x \cdot c$.
+  - chon: '{{sai_tong_x}}'
+    loi: khac
+    vi_sao: Cộng phần $x$ thành 3 (đếm số giá trị) thay vì $1 + 2 + 3 = 6$.
+  - chon: '{{sai_dau}}'
+    loi: khac
+    vi_sao: 'Sai dấu khi chuyển vế: $c = (6 - {{d}})/3$.'
+  giai_thich: 'Tổng các xác suất bằng 1: $\dfrac{(1+c) + (2+c) + (3+c)}{ {{d}} } = \dfrac{6 + 3c}{ {{d}} } = 1$ nên $c = ({{d}} - 6)/3 = {{dung}}$.'
+- id: c2-mat-do-k
+  dang: tinh
+  the: c2-ham-mat-do
+  muc: '2.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 107
+  tinh: tinh/mat_do_k.py
+  bien_the:
+  - m: 2
+    a: 2
+    dung: 0.375
+    sai_khong_tich: 0.25
+    sai_quen_he_so: 0.125
+    sai_mu: 0.75
+    sai_dao: 2.6667
+  - m: 3
+    a: 2
+    dung: 0.25
+    sai_khong_tich: 0.125
+    sai_quen_he_so: 0.0625
+    sai_mu: 0.5
+    sai_dao: 4
+  - m: 4
+    a: 2
+    dung: 0.1563
+    sai_khong_tich: 0.0625
+    sai_quen_he_so: 0.0313
+    sai_mu: 0.3125
+    sai_dao: 6.4
+  de: Cho $f(x) = k\,x^{ {{m}} }$ khi $x \in [0; {{a}}]$ và $f(x) = 0$ khi $x$ khác. Để $f$ là hàm mật độ xác suất thì $k$ bằng
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_khong_tich}}'
+    loi: khac
+    vi_sao: Cho $f({{a}}) = 1$, tức coi giá trị mật độ là xác suất; điều kiện là **diện tích** dưới $f$ bằng 1.
+  - chon: '{{sai_quen_he_so}}'
+    loi: khac
+    vi_sao: Tích phân $x^{ {{m}} }$ quên chia cho số mũ mới, lấy $\int_0^{ {{a}} } x^{ {{m}} }dx = {{a}}^{ {{m}} + 1}$.
+  - chon: '{{sai_mu}}'
+    loi: khac
+    vi_sao: 'Lấy sai cận: dùng ${{a}}^{ {{m}} }$ thay cho ${{a}}^{ {{m}} + 1}$.'
+  - chon: '{{sai_dao}}'
+    loi: khac
+    vi_sao: Đó là $1/k$, tức giá trị tích phân $\int_0^{ {{a}} } x^{ {{m}} }dx$ chứ chưa lấy nghịch đảo.
+  giai_thich: $\int_0^{ {{a}} } k x^{ {{m}} }dx = k\,\dfrac{ {{a}}^{ {{m}}+1} }{ {{m}}+1} = 1$ nên $k = {{dung}}$.
+- id: c2-xs-mat-do
+  dang: tinh
+  the: c2-ham-mat-do
+  muc: '2.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 107
+  tinh: tinh/xs_mat_do.py
+  bien_the:
+  - a: 4
+    b: 2
+    c: 3
+    dung: 0.3125
+    sai_deu: 0.25
+    sai_fc: 0.5625
+    sai_binh_hieu: 0.0625
+    sai_thay_f: 0.125
+  - a: 6
+    b: 1
+    c: 4
+    dung: 0.4167
+    sai_deu: 0.5
+    sai_fc: 0.4444
+    sai_binh_hieu: 0.25
+    sai_thay_f: 0.1667
+  - a: 8
+    b: 2
+    c: 7
+    dung: 0.7031
+    sai_deu: 0.625
+    sai_fc: 0.7656
+    sai_binh_hieu: 0.3906
+    sai_thay_f: 0.1563
+  de: Biến ngẫu nhiên $X$ có hàm mật độ $f(x) = \dfrac{2x}{ {{a}}^2 }$ khi $x \in [0; {{a}}]$, bằng 0 khi $x$ khác. Xác suất $P({{b}} < X < {{c}})$ là
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_deu}}'
+    loi: khac
+    vi_sao: Lấy tỷ số độ dài $({{c}} - {{b}})/{{a}}$, tức coi mật độ không đổi; ở đây $f$ tăng theo $x$.
+  - chon: '{{sai_fc}}'
+    loi: khac
+    vi_sao: Đó là $P(X < {{c}})$, quên trừ phần dưới ${{b}}$.
+  - chon: '{{sai_binh_hieu}}'
+    loi: khac
+    vi_sao: Bình phương hiệu $(({{c}} - {{b}})/{{a}})^2$ thay vì hiệu hai bình phương.
+  - chon: '{{sai_thay_f}}'
+    loi: khac
+    vi_sao: Lấy $f({{c}}) - f({{b}})$; xác suất là diện tích (tích phân), không phải hiệu giá trị mật độ.
+  giai_thich: $P = \int_{ {{b}} }^{ {{c}} } \dfrac{2x}{ {{a}}^2 }dx = \dfrac{ {{c}}^2 - {{b}}^2 }{ {{a}}^2 } = {{dung}}$.
+- id: c2-f-roi-rac
+  dang: tinh
+  the: c2-ham-phan-phoi
+  muc: '2.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 113
+  tinh: tinh/F_roi_rac.py
+  bien_the:
+  - p1: 0.1
+    p2: 0.3
+    p3: 0.4
+    p4: 0.2
+    x0: 2.5
+    dung: 0.4
+    sai_diem: 0.3
+    sai_them: 0.8
+    sai_bu: 0.6
+    sai_bo: 0.1
+  - p1: 0.15
+    p2: 0.25
+    p3: 0.35
+    p4: 0.25
+    x0: 3.7
+    dung: 0.75
+    sai_diem: 0.35
+    sai_them: 1
+    sai_bu: 0.25
+    sai_bo: 0.4
+  - p1: 0.05
+    p2: 0.5
+    p3: 0.15
+    p4: 0.3
+    x0: 2.9
+    dung: 0.55
+    sai_diem: 0.5
+    sai_them: 0.7
+    sai_bu: 0.45
+    sai_bo: 0.05
+  de: 'Cho bảng phân phối của $X$:
+
+
+    | $X$ | 1 | 2 | 3 | 4 |
+
+    |---|---|---|---|---|
+
+    | $P$ | {{p1}} | {{p2}} | {{p3}} | {{p4}} |
+
+
+    Giá trị hàm phân phối $F({{x0}})$ là'
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_diem}}'
+    loi: khac
+    vi_sao: Chỉ lấy xác suất tại giá trị liền trước; $F$ cộng dồn mọi giá trị $\le x$.
+  - chon: '{{sai_them}}'
+    loi: khac
+    vi_sao: Cộng thêm cả giá trị lớn hơn ${{x0}}$.
+  - chon: '{{sai_bu}}'
+    loi: khac
+    vi_sao: Đó là $P(X > {{x0}}) = 1 - F({{x0}})$.
+  - chon: '{{sai_bo}}'
+    loi: khac
+    vi_sao: Bỏ sót giá trị liền trước ${{x0}}$.
+  giai_thich: $F({{x0}}) = P(X \le {{x0}})$ cộng mọi $p_i$ có $x_i \le {{x0}}$, được ${{dung}}$.
+- id: c2-dau-bang
+  dang: tinh
+  the: c2-bay-dau-bang
+  muc: '2.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 109
+  tinh: tinh/dau_bang.py
+  bien_the:
+  - F1: 0.2
+    F2: 0.5
+    F3: 0.9
+    dung: 0.7
+    sai_hieu_F: 0.5
+    sai_ca_hai: 0.8
+    sai_mo_hai: 0.4
+    sai_tong: 0.9
+  - F1: 0.1
+    F2: 0.4
+    F3: 0.85
+    dung: 0.75
+    sai_hieu_F: 0.6
+    sai_ca_hai: 0.9
+    sai_mo_hai: 0.45
+    sai_tong: 0.85
+  - F1: 0.3
+    F2: 0.45
+    F3: 0.8
+    dung: 0.5
+    sai_hieu_F: 0.55
+    sai_ca_hai: 0.7
+    sai_mo_hai: 0.35
+    sai_tong: 0.95
+  de: 'Biến ngẫu nhiên rời rạc $X$ nhận các giá trị 1, 2, 3, 4 và có $F(x) = P(X \le x)$ như sau: $F = {{F1}}$ trên $[1; 2)$, $F = {{F2}}$ trên $[2; 3)$, $F = {{F3}}$ trên $[3; 4)$, $F = 1$ khi $x \ge 4$. Xác suất $P(2 \le X < 4)$ là'
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_hieu_F}}'
+    loi: khac
+    vi_sao: 'Lấy $F(4) - F(2)$, đó là $P(2 < X \le 4)$: mất điểm 2 và thêm điểm 4.'
+  - chon: '{{sai_ca_hai}}'
+    loi: khac
+    vi_sao: Đó là $P(2 \le X \le 4)$, tính cả điểm 4.
+  - chon: '{{sai_mo_hai}}'
+    loi: khac
+    vi_sao: Đó là $P(2 < X < 4)$, bỏ mất điểm 2.
+  - chon: '{{sai_tong}}'
+    loi: khac
+    vi_sao: Cộng các giá trị $F$ như thể chúng là xác suất từng điểm.
+  giai_thich: $\{2 \le X < 4\} = \{X = 2\} \cup \{X = 3\}$, nên bằng $F(3) - F(1) = {{F3}} - {{F1}} = {{dung}}$.
+- id: c2-lt-mat-do
+  dang: ly-thuyet
+  the: c2-bay-mat-do
+  muc: '2.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 107
+  bien_the:
+  - dung: Với mọi số thực $x_0$ thì $P(X = x_0) = 0$
+    s1: $f(x_0)$ là xác suất để $X$ bằng $x_0$
+    s2: $f(x)$ không bao giờ lớn hơn 1
+    s3: $\int_{-\infty}^{+\infty} f(x)dx$ có thể nhỏ hơn 1
+    s4: $P(a < X < b) = f(b) - f(a)$
+    v1: $f(x_0)$ là mật độ, không phải xác suất.
+    v2: Mật độ có thể lớn hơn 1, chỉ diện tích mới bị chặn bởi 1.
+    v3: Tổng diện tích luôn bằng 1.
+    v4: Xác suất là diện tích, tức $F(b) - F(a)$.
+  - dung: Với mọi $a < b$ thì $P(a \le X \le b) = P(a < X < b)$
+    s1: $P(X = x_0) = f(x_0)$ với mọi $x_0$
+    s2: $f(x)$ luôn nhỏ hơn hoặc bằng 1
+    s3: $f(x)$ có thể âm trên một đoạn nhỏ
+    s4: $P(a < X < b) = f(b) - f(a)$
+    v1: Biến liên tục có $P(X = x_0) = 0$.
+    v2: Mật độ có thể lớn hơn 1.
+    v3: Mật độ không âm ở mọi điểm.
+    v4: Xác suất là diện tích, tức $F(b) - F(a)$.
+  - dung: $\int_{-\infty}^{+\infty} f(x)dx = 1$ và $f(x) \ge 0$
+    s1: $f(x_0)$ là xác suất để $X$ bằng $x_0$
+    s2: $f(x) \le 1$ với mọi $x$ trên trục số
+    s3: $P(a < X < b) = f(b) - f(a)$
+    s4: $P(a \le X \le b) > P(a < X < b)$
+    v1: $f(x_0)$ là mật độ, không phải xác suất.
+    v2: Mật độ có thể lớn hơn 1.
+    v3: Xác suất là diện tích, tức $F(b) - F(a)$.
+    v4: Hai đầu mút không đổi xác suất vì $P(X = a) = 0$.
+  de: Cho $X$ là biến ngẫu nhiên liên tục có hàm mật độ $f(x)$. Khẳng định nào **đúng**?
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{s1}}'
+    loi: khac
+    vi_sao: '{{v1}}'
+  - chon: '{{s2}}'
+    loi: khac
+    vi_sao: '{{v2}}'
+  - chon: '{{s3}}'
+    loi: khac
+    vi_sao: '{{v3}}'
+  - chon: '{{s4}}'
+    loi: khac
+    vi_sao: '{{v4}}'
+  giai_thich: Hàm mật độ cần $f \ge 0$ và tổng diện tích bằng 1; xác suất là diện tích nên một điểm có xác suất 0, còn $f$ tại một điểm không phải xác suất (slide tr. 107).
+- id: c2-lt-ham-pp
+  dang: ly-thuyet
+  the: c2-ham-phan-phoi
+  muc: '2.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 109
+  bien_the:
+  - dung: $F = 0$ khi $x < 0$; $x/2$ khi $0 \le x < 2$; $1$ khi $x \ge 2$
+    s1: $F = 0$ khi $x < 0$; $x$ khi $0 \le x < 2$; $1$ khi $x \ge 2$
+    s2: $F = 0$ khi $x < 0$; $1 - x/2$ khi $0 \le x < 2$; $1$ khi $x \ge 2$
+    s3: $F = 0$ khi $x < 0$; $x/4$ khi $0 \le x < 2$; $1/2$ khi $x \ge 2$
+    s4: $F = -1$ khi $x < 0$; $x - 1$ khi $0 \le x < 2$; $1$ khi $x \ge 2$
+    v1: Trên $(1; 2)$ thì $F > 1$.
+    v2: Đoạn giữa giảm, $F$ phải không giảm.
+    v3: $F(+\infty) = 1/2$, phải bằng 1.
+    v4: $F$ âm, phải nằm trong $[0; 1]$.
+  - dung: $F = 0$ khi $x < 1$; $0.4$ khi $1 \le x < 3$; $1$ khi $x \ge 3$
+    s1: $F = 0$ khi $x < 1$; $0.4$ khi $1 \le x < 3$; $0.9$ khi $x \ge 3$
+    s2: $F = 0$ khi $x < 1$; $0.7$ khi $1 \le x < 3$; $0.4$ khi $x \ge 3$
+    s3: $F = 0$ khi $x < 1$; $1.4$ khi $1 \le x < 3$; $1$ khi $x \ge 3$
+    s4: $F = 0.2$ khi $x < 1$; $0.4$ khi $1 \le x < 3$; $1$ khi $x \ge 3$
+    v1: $F(+\infty) = 0.9$, phải bằng 1.
+    v2: $F$ giảm từ 0.7 xuống 0.4.
+    v3: $F$ vượt quá 1.
+    v4: $F(-\infty) = 0.2$, phải bằng 0.
+  - dung: $F = 0$ khi $x < 0$; $x^2$ khi $0 \le x < 1$; $1$ khi $x \ge 1$
+    s1: $F = 0$ khi $x < 0$; $x^2$ khi $0 \le x < 2$; $1$ khi $x \ge 2$
+    s2: $F = 0$ khi $x < 0$; $1 - x^2$ khi $0 \le x < 1$; $1$ khi $x \ge 1$
+    s3: $F = 0$ khi $x < 0$; $x^2/2$ khi $0 \le x < 1$; $0.5$ khi $x \ge 1$
+    s4: $F = 0$ khi $x < 0$; $-x^2$ khi $0 \le x < 1$; $1$ khi $x \ge 1$
+    v1: Với $1 < x < 2$ thì $F > 1$.
+    v2: Đoạn giữa giảm, $F$ phải không giảm.
+    v3: $F(+\infty) = 0.5$, phải bằng 1.
+    v4: $F$ âm, phải nằm trong $[0; 1]$.
+  de: Hàm nào dưới đây có thể là hàm phân phối $F(x) = P(X \le x)$ của một biến ngẫu nhiên?
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{s1}}'
+    loi: khac
+    vi_sao: '{{v1}}'
+  - chon: '{{s2}}'
+    loi: khac
+    vi_sao: '{{v2}}'
+  - chon: '{{s3}}'
+    loi: khac
+    vi_sao: '{{v3}}'
+  - chon: '{{s4}}'
+    loi: khac
+    vi_sao: '{{v4}}'
+  giai_thich: Hàm phân phối phải không giảm, nằm trong $[0; 1]$, có $F(-\infty) = 0$ và $F(+\infty) = 1$ (slide tr. 109).
+- id: c2-ky-vong-bang
+  dang: tinh
+  the: c2-ky-vong
+  muc: '2.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 126
+  tinh: tinh/ky_vong.py
+  bien_the:
+  - x1: 0
+    x2: 1
+    x3: 2
+    x4: 5
+    p1: 0.4
+    p2: 0.3
+    p3: 0.2
+    p4: 0.1
+    dung: 1.2
+    sai_tb: 2
+    sai_mot: 0
+    sai_e2: 3.6
+    sai_chia: 0.3
+  - x1: 1
+    x2: 2
+    x3: 4
+    x4: 10
+    p1: 0.2
+    p2: 0.45
+    p3: 0.25
+    p4: 0.1
+    dung: 3.1
+    sai_tb: 4.25
+    sai_mot: 2
+    sai_e2: 16
+    sai_chia: 0.775
+  - x1: -2
+    x2: 0
+    x3: 3
+    x4: 8
+    p1: 0.3
+    p2: 0.2
+    p3: 0.35
+    p4: 0.15
+    dung: 1.65
+    sai_tb: 2.25
+    sai_mot: 3
+    sai_e2: 13.95
+    sai_chia: 0.4125
+  de: 'Cho bảng phân phối của $X$:
+
+
+    | $X$ | {{x1}} | {{x2}} | {{x3}} | {{x4}} |
+
+    |---|---|---|---|---|
+
+    | $P$ | {{p1}} | {{p2}} | {{p3}} | {{p4}} |
+
+
+    Kỳ vọng $E(X)$ bằng'
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_tb}}'
+    loi: khac
+    vi_sao: Lấy trung bình cộng bốn giá trị, bỏ qua xác suất.
+  - chon: '{{sai_mot}}'
+    loi: khac
+    vi_sao: Đó là mốt (giá trị có xác suất lớn nhất), không phải kỳ vọng.
+  - chon: '{{sai_e2}}'
+    loi: khac
+    vi_sao: Đó là $E(X^2)$.
+  - chon: '{{sai_chia}}'
+    loi: khac
+    vi_sao: Đã nhân xác suất rồi lại chia thêm cho 4.
+  giai_thich: $E(X) = \sum x_i p_i = {{dung}}$; mỗi giá trị nặng theo xác suất của nó.
+- id: c2-phuong-sai-bang
+  dang: tinh
+  the: c2-phuong-sai
+  muc: '2.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 130
+  tinh: tinh/phuong_sai.py
+  bien_the:
+  - x1: 1
+    x2: 2
+    x3: 5
+    p1: 0.3
+    p2: 0.5
+    p3: 0.2
+    dung: 2.01
+    sai_e2: 7.3
+    sai_tru_e: 5
+    sai_sd: 1.4177
+    sai_khong_p: 3.0233
+  - x1: 0
+    x2: 3
+    x3: 4
+    p1: 0.2
+    p2: 0.3
+    p3: 0.5
+    dung: 2.29
+    sai_e2: 10.7
+    sai_tru_e: 7.8
+    sai_sd: 1.5133
+    sai_khong_p: 3.21
+  - x1: 2
+    x2: 4
+    x3: 9
+    p1: 0.5
+    p2: 0.3
+    p3: 0.2
+    dung: 7
+    sai_e2: 23
+    sai_tru_e: 19
+    sai_sd: 2.6458
+    sai_khong_p: 9.6667
+  de: 'Cho bảng phân phối của $X$:
+
+
+    | $X$ | {{x1}} | {{x2}} | {{x3}} |
+
+    |---|---|---|---|
+
+    | $P$ | {{p1}} | {{p2}} | {{p3}} |
+
+
+    Phương sai $V(X)$ bằng'
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_e2}}'
+    loi: khac
+    vi_sao: Đó là $E(X^2)$, chưa trừ $[E(X)]^2$.
+  - chon: '{{sai_tru_e}}'
+    loi: khac
+    vi_sao: Trừ $E(X)$ thay vì $[E(X)]^2$.
+  - chon: '{{sai_sd}}'
+    loi: khac
+    vi_sao: Đó là độ lệch chuẩn $\sqrt{V(X)}$.
+  - chon: '{{sai_khong_p}}'
+    loi: khac
+    vi_sao: Lấy trung bình bình phương độ lệch không theo xác suất.
+  giai_thich: $V(X) = E(X^2) - [E(X)]^2 = {{dung}}$.
+- id: c2-bien-doi
+  dang: tinh
+  the: c2-bay-bien-doi
+  muc: '2.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 132
+  tinh: tinh/bien_doi.py
+  bien_the:
+  - V: 4
+    a: 3
+    b: 5
+    dung: 36
+    sai_a: 12
+    sai_cong_b: 41
+    sai_tuyen: 17
+    sai_bb: 61
+  - V: 9
+    a: -2
+    b: 7
+    dung: 36
+    sai_a: 18
+    sai_cong_b: 43
+    sai_tuyen: -11
+    sai_bb: 85
+  - V: 2.5
+    a: 4
+    b: -3
+    dung: 40
+    sai_a: 10
+    sai_cong_b: 37
+    sai_tuyen: 7
+    sai_bb: 49
+  de: Biết $V(X) = {{V}}$. Đặt $Y = aX + b$ với $a = {{a}}$, $b = {{b}}$. Phương sai $V(Y)$ bằng
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_a}}'
+    loi: nham-tham-so
+    vi_sao: Nhân $|a|$ thay vì $a^2$; phương sai có đơn vị bình phương.
+  - chon: '{{sai_cong_b}}'
+    loi: khac
+    vi_sao: Cộng thêm $b$; dịch cả phân phối đi không làm đổi độ phân tán.
+  - chon: '{{sai_tuyen}}'
+    loi: khac
+    vi_sao: Làm như kỳ vọng $aV(X) + b$; chỉ kỳ vọng mới tuyến tính như vậy.
+  - chon: '{{sai_bb}}'
+    loi: khac
+    vi_sao: Cộng $b^2$; hằng số có $V(b) = 0$.
+  giai_thich: '$V(aX + b) = a^2 V(X) = {{dung}}$: hằng số $b$ chỉ dịch phân phối, $a$ co giãn khoảng cách nên phương sai nhân $a^2$.'
+- id: c2-phuong-sai-lien-tuc
+  dang: tinh
+  the: c2-phuong-sai
+  muc: '2.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 130
+  tinh: tinh/lien_tuc_V.py
+  bien_the:
+  - a: 3
+    E: 2
+    dung: 0.5
+    sai_e2: 4.5
+    sai_tru_e: 2.5
+    sai_deu: 0.75
+    sai_sd: 0.7071
+  - a: 6
+    E: 4
+    dung: 2
+    sai_e2: 18
+    sai_tru_e: 14
+    sai_deu: 3
+    sai_sd: 1.4142
+  - a: 9
+    E: 6
+    dung: 4.5
+    sai_e2: 40.5
+    sai_tru_e: 34.5
+    sai_deu: 6.75
+    sai_sd: 2.1213
+  de: Biến ngẫu nhiên $X$ có hàm mật độ $f(x) = \dfrac{2x}{ {{a}}^2 }$ khi $x \in [0; {{a}}]$, bằng 0 khi $x$ khác. Phương sai $V(X)$ bằng
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_e2}}'
+    loi: khac
+    vi_sao: Đó là $E(X^2)$, chưa trừ $[E(X)]^2$.
+  - chon: '{{sai_tru_e}}'
+    loi: khac
+    vi_sao: Trừ $E(X)$ thay vì $[E(X)]^2$.
+  - chon: '{{sai_deu}}'
+    loi: khac
+    vi_sao: Dùng công thức phương sai của phân phối đều $a^2/12$; mật độ ở đây không đều.
+  - chon: '{{sai_sd}}'
+    loi: khac
+    vi_sao: Đó là độ lệch chuẩn.
+  giai_thich: $E(X) = \int_0^{ {{a}} } x \cdot \frac{2x}{ {{a}}^2 }dx = {{E}}$, $E(X^2) = {{a}}^2/2$, nên $V(X) = E(X^2) - E(X)^2 = {{dung}}$.
+- id: c2-trung-vi
+  dang: tinh
+  the: c2-mot-trung-vi
+  muc: '2.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 133
+  tinh: tinh/trung_vi_q.py
+  bien_the:
+  - p1: 0.1
+    p2: 0.35
+    p3: 0.15
+    p4: 0.3
+    p5: 0.1
+    md: 3
+    mod: 2
+    E: 2.95
+    Fmd: 0.6
+  - p1: 0.3
+    p2: 0.1
+    p3: 0.05
+    p4: 0.2
+    p5: 0.35
+    md: 4
+    mod: 5
+    E: 3.2
+    Fmd: 0.65
+  - p1: 0.05
+    p2: 0.4
+    p3: 0.15
+    p4: 0.25
+    p5: 0.15
+    md: 3
+    mod: 2
+    E: 3.05
+    Fmd: 0.6
+  de: 'Cho bảng phân phối của $X$:
+
+
+    | $X$ | 1 | 2 | 3 | 4 | 5 |
+
+    |---|---|---|---|---|---|
+
+    | $P$ | {{p1}} | {{p2}} | {{p3}} | {{p4}} | {{p5}} |
+
+
+    Trung vị $m_d$ là giá trị thỏa $P(X \le m_d) \ge 0.5$ và $P(X \ge m_d) \ge 0.5$. Trung vị của $X$ là'
+  dap_an: '{{md}}'
+  sai:
+  - chon: '{{mod}}'
+    loi: khac
+    vi_sao: Đó là mốt, giá trị có xác suất lớn nhất.
+  - chon: '{{E}}'
+    loi: khac
+    vi_sao: Đó là kỳ vọng $E(X)$.
+  - chon: '{{Fmd}}'
+    loi: khac
+    vi_sao: Đó là giá trị $F$ tại trung vị, một xác suất chứ không phải giá trị của $X$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: 'Cộng dồn từ trái sang: giá trị đầu tiên có $F \ge 0.5$ là trung vị, $m_d = {{md}}$.'
+- id: c2-trung-vi-lien-tuc
+  dang: tinh
+  the: c2-mot-trung-vi
+  muc: '2.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 139
+  tinh: tinh/trung_vi_lt.py
+  bien_the:
+  - a: 4
+    m: 2
+    dung: 2.8284
+    sai_nua: 2
+    sai_F: 0.25
+    sai_kv: 2.6667
+    sai_nguoc: 1
+  - a: 10
+    m: 3
+    dung: 7.937
+    sai_nua: 5
+    sai_F: 0.125
+    sai_kv: 7.5
+    sai_nguoc: 1.25
+  - a: 6
+    m: 4
+    dung: 5.0454
+    sai_nua: 3
+    sai_F: 0.0625
+    sai_kv: 4.8
+    sai_nguoc: 0.375
+  de: Tuổi thọ $X$ (năm) có hàm phân phối $F(x) = (x/{{a}})^{ {{m}} }$ khi $x \in [0; {{a}}]$ (bằng 0 khi $x < 0$, bằng 1 khi $x > {{a}}$). Trung vị $m_d$ là giá trị thỏa $P(X \le m_d) \ge 0.5$ và $P(X \ge m_d) \ge 0.5$. Trung vị của $X$ là
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_nua}}'
+    loi: khac
+    vi_sao: Lấy giữa đoạn ${{a}}/2$; $F$ không tăng đều nên giữa đoạn không chia đôi xác suất.
+  - chon: '{{sai_F}}'
+    loi: khac
+    vi_sao: Tính $F$ tại $x = {{a}}/2$, đó là một xác suất chứ không phải giá trị của $X$.
+  - chon: '{{sai_kv}}'
+    loi: khac
+    vi_sao: Đó là kỳ vọng $E(X)$, không phải trung vị.
+  - chon: '{{sai_nguoc}}'
+    loi: khac
+    vi_sao: Lấy $0.5^{ {{m}} }$ thay cho căn bậc ${{m}}$ của 0.5.
+  giai_thich: 'Trung vị $m_d$ thỏa $F(m_d) = 0.5$: $(m_d/{{a}})^{ {{m}} } = 0.5$, nên $m_d = {{a}} \cdot 0.5^{1/{{m}}} = {{dung}}$.'
+- id: c2-ham-roi-rac
+  dang: tinh
+  the: c2-ham-bnn
+  muc: '2.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 164
+  tinh: tinh/ham_roi_rac.py
+  bien_the:
+  - a: 0.15
+    b: 0.3
+    c: 0.4
+    d: 0.15
+    dung: 0.55
+    sai_mot: 0.4
+    sai_am: 0.15
+    sai_hieu: 0.25
+    sai_bu: 0.45
+  - a: 0.25
+    b: 0.2
+    c: 0.45
+    d: 0.1
+    dung: 0.7
+    sai_mot: 0.45
+    sai_am: 0.25
+    sai_hieu: 0.2
+    sai_bu: 0.3
+  - a: 0.3
+    b: 0.25
+    c: 0.1
+    d: 0.35
+    dung: 0.4
+    sai_mot: 0.1
+    sai_am: 0.3
+    sai_hieu: 0.2
+    sai_bu: 0.6
+  de: 'Cho bảng phân phối của $X$:
+
+
+    | $X$ | −1 | 0 | 1 | 2 |
+
+    |---|---|---|---|---|
+
+    | $P$ | {{a}} | {{b}} | {{c}} | {{d}} |
+
+
+    Đặt $Y = X^2$. Xác suất $P(Y = 1)$ bằng'
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_mot}}'
+    loi: khac
+    vi_sao: Chỉ lấy $X = 1$, quên $X = -1$ cũng cho $Y = 1$.
+  - chon: '{{sai_am}}'
+    loi: khac
+    vi_sao: Chỉ lấy $X = -1$, quên $X = 1$.
+  - chon: '{{sai_hieu}}'
+    loi: khac
+    vi_sao: Trừ hai xác suất thay vì cộng hai trường hợp xung khắc.
+  - chon: '{{sai_bu}}'
+    loi: khac
+    vi_sao: Đó là $P(Y \ne 1)$.
+  giai_thich: $\{Y = 1\} = \{X = -1\} \cup \{X = 1\}$, nên $P = {{a}} + {{c}} = {{dung}}$.
+- id: c2-ham-lien-tuc
+  dang: tinh
+  the: c2-ham-bnn
+  muc: '2.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 147
+  tinh: tinh/ham_lien_tuc.py
+  bien_the:
+  - a: 5
+    y0: 4
+    dung: 0.4
+    sai_thay_y: 0.8
+    sai_binh: 0.16
+    sai_mat_do: 0.05
+    sai_bu: 0.6
+  - a: 5
+    y0: 9
+    dung: 0.6
+    sai_thay_y: 1
+    sai_binh: 0.36
+    sai_mat_do: 0.0333
+    sai_bu: 0.4
+  - a: 10
+    y0: 16
+    dung: 0.4
+    sai_thay_y: 1
+    sai_binh: 0.16
+    sai_mat_do: 0.0125
+    sai_bu: 0.6
+  de: Biến ngẫu nhiên $X$ có mật độ $f(x) = 1/{{a}}$ khi $x \in [0; {{a}}]$ (bằng 0 khi $x$ khác). Đặt $Y = X^2$. Giá trị $F_Y({{y0}})$ bằng
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_thay_y}}'
+    loi: khac
+    vi_sao: Thay thẳng ${{y0}}$ vào $F_X$; phải đổi điều kiện $X^2 \le {{y0}}$ thành $X \le \sqrt{ {{y0}} }$.
+  - chon: '{{sai_binh}}'
+    loi: khac
+    vi_sao: Bình phương hàm phân phối $[F_X(\sqrt y)]^2$.
+  - chon: '{{sai_mat_do}}'
+    loi: khac
+    vi_sao: Đó là mật độ $f_Y({{y0}})$, không phải $F_Y({{y0}})$.
+  - chon: '{{sai_bu}}'
+    loi: khac
+    vi_sao: Đó là $P(Y > {{y0}})$.
+  giai_thich: $F_Y({{y0}}) = P(X^2 \le {{y0}}) = P(X \le \sqrt{ {{y0}} })$ (vì $X \ge 0$) $= \sqrt{ {{y0}} }/{{a}} = {{dung}}$.
+- id: c2-nd-ky-vong-ham
+  dang: nhan-dien
+  the: c2-ham-bnn
+  muc: '2.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 127
+  bien_the:
+  - dung: $E(Y) = \int g(x)\,f(x)\,dx$
+    s1: $E(Y) = g\left(\int x\,f(x)\,dx\right)$
+    s2: $E(Y) = \int x\,f(g(x))\,dx$
+    s3: $E(Y) = \int g(x)\,dx$
+    s4: $E(Y) = \int f(x)\,dx \cdot g(x)$
+    v1: Đó là $g(E(X))$, nói chung khác $E(g(X))$.
+    v2: Đặt $g$ vào trong mật độ là sai.
+    v3: Thiếu mật độ $f(x)$ làm trọng số.
+    v4: Kết quả còn phụ thuộc $x$, không phải một số.
+  - dung: $E(X^2) = \int x^2 f(x)\,dx$
+    s1: $E(X^2) = \left(\int x f(x)\,dx\right)^2$
+    s2: $E(X^2) = \int x f(x^2)\,dx$
+    s3: $E(X^2) = \int x^2\,dx$
+    s4: $E(X^2) = \int x f(x)^2\,dx$
+    v1: Đó là $[E(X)]^2$.
+    v2: Không được đặt $x^2$ vào trong mật độ.
+    v3: Thiếu mật độ làm trọng số.
+    v4: Bình phương mật độ là sai.
+  - dung: $E(\ln X) = \int \ln x\, f(x)\,dx$
+    s1: $E(\ln X) = \ln\left(\int x f(x)\,dx\right)$
+    s2: $E(\ln X) = \int x f(\ln x)\,dx$
+    s3: $E(\ln X) = \int \ln x\,dx$
+    s4: $E(\ln X) = \int \ln(x f(x))\,dx$
+    v1: Đó là $\ln E(X)$.
+    v2: Không được đặt $\ln x$ vào mật độ.
+    v3: Thiếu mật độ làm trọng số.
+    v4: Logarit chỉ áp lên $x$, không áp lên mật độ.
+  de: $X$ có hàm mật độ $f(x)$. Đặt $Y = g(X)$. Công thức nào tính đúng $E(Y)$?
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{s1}}'
+    loi: khac
+    vi_sao: '{{v1}}'
+  - chon: '{{s2}}'
+    loi: khac
+    vi_sao: '{{v2}}'
+  - chon: '{{s3}}'
+    loi: khac
+    vi_sao: '{{v3}}'
+  - chon: '{{s4}}'
+    loi: khac
+    vi_sao: '{{v4}}'
+  giai_thich: 'Theo slide tr. 127, $E(g(X)) = \int g(x)f(x)dx$: thay mỗi giá trị $x$ bằng $g(x)$ còn trọng số vẫn là mật độ của $X$.'
+- id: c2-le
+  dang: tinh
+  the: c2-bang-dong-thoi
+  muc: '2.5'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 151
+  tinh: tinh/dong_thoi.py
+  bien_the:
+  - p00: 0.2
+    p01: 0.1
+    p02: 0.1
+    p10: 0.1
+    p11: 0.4
+    p12: 0.1
+    j: 1
+    qj: 0.5
+    p1: 0.6
+    sai_dong_thoi: 0.4
+    sai_tich: 0.2
+  - p00: 0.15
+    p01: 0.1
+    p02: 0.05
+    p10: 0.1
+    p11: 0.4
+    p12: 0.2
+    j: 1
+    qj: 0.5
+    p1: 0.7
+    sai_dong_thoi: 0.4
+    sai_tich: 0.2
+  - p00: 0.05
+    p01: 0.25
+    p02: 0.2
+    p10: 0.25
+    p11: 0.15
+    p12: 0.1
+    j: 1
+    qj: 0.4
+    p1: 0.5
+    sai_dong_thoi: 0.15
+    sai_tich: 0.06
+  de: 'Cho bảng phân phối đồng thời của $(X, Y)$:
+
+
+    | $X$ \ $Y$ | 0 | 1 | 2 |
+
+    |---|---|---|---|
+
+    | 0 | {{p00}} | {{p01}} | {{p02}} |
+
+    | 1 | {{p10}} | {{p11}} | {{p12}} |
+
+
+    Xác suất $P(Y = 1)$ bằng'
+  dap_an: '{{qj}}'
+  sai:
+  - chon: '{{p1}}'
+    loi: khac
+    vi_sao: Đó là $P(X = 1)$, tổng hàng chứ không phải tổng cột.
+  - chon: '{{sai_dong_thoi}}'
+    loi: khac
+    vi_sao: Đó là $P(X = 1, Y = 1)$, chỉ một ô.
+  - chon: '{{sai_tich}}'
+    loi: khac
+    vi_sao: Nhân hai xác suất thay vì cộng cả cột.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: 'Phân phối lề của $Y$ là tổng theo cột: $P(Y = 1) = {{p01}} + {{p11}} = {{qj}}$.'
+- id: c2-xs-co-dieu-kien
+  dang: tinh
+  the: c2-co-dieu-kien
+  muc: '2.5'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 152
+  tinh: tinh/dong_thoi.py
+  bien_the:
+  - p00: 0.2
+    p01: 0.1
+    p02: 0.1
+    p10: 0.1
+    p11: 0.4
+    p12: 0.1
+    j: 1
+    cond: 0.8
+    sai_dong_thoi: 0.4
+    sai_dao: 0.6667
+    sai_le: 0.6
+    sai_tich: 0.2
+  - p00: 0.15
+    p01: 0.1
+    p02: 0.05
+    p10: 0.1
+    p11: 0.4
+    p12: 0.2
+    j: 1
+    cond: 0.8
+    sai_dong_thoi: 0.4
+    sai_dao: 0.5714
+    sai_le: 0.7
+    sai_tich: 0.2
+  - p00: 0.05
+    p01: 0.25
+    p02: 0.2
+    p10: 0.25
+    p11: 0.15
+    p12: 0.1
+    j: 1
+    cond: 0.375
+    sai_dong_thoi: 0.15
+    sai_dao: 0.3
+    sai_le: 0.5
+    sai_tich: 0.06
+  de: 'Cho bảng phân phối đồng thời của $(X, Y)$:
+
+
+    | $X$ \ $Y$ | 0 | 1 | 2 |
+
+    |---|---|---|---|
+
+    | 0 | {{p00}} | {{p01}} | {{p02}} |
+
+    | 1 | {{p10}} | {{p11}} | {{p12}} |
+
+
+    Xác suất $P(X = 1 \mid Y = 1)$ bằng'
+  dap_an: '{{cond}}'
+  sai:
+  - chon: '{{sai_dong_thoi}}'
+    loi: nham-p-a-b
+    vi_sao: Đó là xác suất đồng thời $P(X = 1, Y = 1)$, chưa chia cho $P(Y = 1)$.
+  - chon: '{{sai_dao}}'
+    loi: nham-p-a-b
+    vi_sao: Chia cho $P(X = 1)$, tức tính $P(Y = 1 \mid X = 1)$.
+  - chon: '{{sai_le}}'
+    loi: doc-lap-thay-phu-thuoc
+    vi_sao: Coi $X$, $Y$ độc lập rồi lấy $P(X = 1)$.
+  - chon: '{{sai_tich}}'
+    loi: khac
+    vi_sao: Nhân ô đó với $P(Y = 1)$ thay vì chia.
+  giai_thich: $P(X = 1 \mid Y = 1) = \dfrac{P(X=1, Y=1)}{P(Y=1)} = \dfrac{ {{p11}} }{ {{p01}} + {{p11}} } = {{cond}}$.
+- id: c2-kl-doc-lap
+  dang: ket-luan
+  the: c2-co-dieu-kien
+  muc: '2.5'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 153
+  bien_the:
+  - dung: Độc lập, vì mỗi ô đều bằng tích hai xác suất lề
+    s1: Phụ thuộc, vì tích hai xác suất lề khác ô (1,1)
+    s2: Độc lập, vì ô (1,1) khác 0 nên không xung khắc
+    s3: Chưa đủ dữ kiện, vì chỉ biết một ô của bảng 2×2
+    s4: Phụ thuộc, vì ô (1,1) nhỏ hơn hai xác suất lề
+    v1: '0.4'
+    v2: '0.5'
+    v3: '0.2'
+  - dung: Phụ thuộc, vì tích hai xác suất lề khác ô (1,1)
+    s1: Độc lập, vì mỗi ô đều bằng tích hai xác suất lề
+    s2: Độc lập, vì ô (1,1) khác 0 nên không xung khắc
+    s3: Chưa đủ dữ kiện, vì chỉ biết một ô của bảng 2×2
+    s4: Phụ thuộc, vì hai xác suất lề khác nhau hẳn
+    v1: '0.6'
+    v2: '0.3'
+    v3: '0.1'
+  - dung: Phụ thuộc, do ô (1,1) khác tích hai xác suất lề
+    s1: Độc lập, do mỗi ô đều bằng tích hai xác suất lề
+    s2: Độc lập, do cả bốn ô của bảng đều dương
+    s3: Chưa đủ dữ kiện, do mới biết một trong bốn ô
+    s4: Phụ thuộc, do hai xác suất lề cộng lại khác 1
+    v1: '0.5'
+    v2: '0.4'
+    v3: '0.3'
+  de: $X$ nhận 0 hoặc 1, $Y$ nhận 0 hoặc 1. Biết $P(X = 1) = {{v1}}$, $P(Y = 1) = {{v2}}$ và $P(X = 1, Y = 1) = {{v3}}$. Kết luận nào đúng?
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{s1}}'
+    loi: khac
+    vi_sao: 'So ô (1,1) với tích hai xác suất lề ${{v1}} \times {{v2}}$: phương án này không khớp phép so đó.'
+  - chon: '{{s2}}'
+    loi: khac
+    vi_sao: 'So ô (1,1) với tích hai xác suất lề ${{v1}} \times {{v2}}$: phương án này không khớp phép so đó.'
+  - chon: '{{s3}}'
+    loi: khac
+    vi_sao: 'So ô (1,1) với tích hai xác suất lề ${{v1}} \times {{v2}}$: phương án này không khớp phép so đó.'
+  - chon: '{{s4}}'
+    loi: khac
+    vi_sao: 'So ô (1,1) với tích hai xác suất lề ${{v1}} \times {{v2}}$: phương án này không khớp phép so đó.'
+  giai_thich: 'Với bảng 2×2, so ô $(1,1)$ với $P(X=1)P(Y=1) = {{v1}} \times {{v2}}$: bằng nhau thì ba ô còn lại cũng bằng tích lề (vì chúng suy ra bằng phép trừ) nên độc lập; khác nhau thì phụ thuộc (slide tr. 153).'
+- id: c2-cov
+  dang: tinh
+  the: c2-cov-tuong-quan
+  muc: '2.6'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 154
+  tinh: tinh/dong_thoi.py
+  bien_the:
+  - p00: 0.2
+    p01: 0.1
+    p02: 0.1
+    p10: 0.1
+    p11: 0.4
+    p12: 0.1
+    EX: 0.6
+    EY: 0.9
+    EXY: 0.6
+    cov: 0.06
+    sai_exy: 0.6
+    sai_cong: 1.14
+    sai_tich_kv: 0.54
+    sai_nguoc: -0.06
+  - p00: 0.15
+    p01: 0.1
+    p02: 0.05
+    p10: 0.1
+    p11: 0.4
+    p12: 0.2
+    EX: 0.7
+    EY: 1
+    EXY: 0.8
+    cov: 0.1
+    sai_exy: 0.8
+    sai_cong: 1.5
+    sai_tich_kv: 0.7
+    sai_nguoc: -0.1
+  - p00: 0.05
+    p01: 0.25
+    p02: 0.2
+    p10: 0.25
+    p11: 0.15
+    p12: 0.1
+    EX: 0.5
+    EY: 1
+    EXY: 0.35
+    cov: -0.15
+    sai_exy: 0.35
+    sai_cong: 0.85
+    sai_tich_kv: 0.5
+    sai_nguoc: 0.15
+  de: 'Cho bảng phân phối đồng thời của $(X, Y)$:
+
+
+    | $X$ \ $Y$ | 0 | 1 | 2 |
+
+    |---|---|---|---|
+
+    | 0 | {{p00}} | {{p01}} | {{p02}} |
+
+    | 1 | {{p10}} | {{p11}} | {{p12}} |
+
+
+    Hiệp phương sai $\operatorname{cov}(X, Y)$ bằng'
+  dap_an: '{{cov}}'
+  sai:
+  - chon: '{{sai_exy}}'
+    loi: khac
+    vi_sao: Đó là $E(XY)$, quên trừ $E(X)E(Y)$.
+  - chon: '{{sai_cong}}'
+    loi: khac
+    vi_sao: Cộng $E(X)E(Y)$ thay vì trừ.
+  - chon: '{{sai_tich_kv}}'
+    loi: doc-lap-thay-phu-thuoc
+    vi_sao: Đó là $E(X)E(Y)$, tức $E(XY)$ chỉ khi độc lập.
+  - chon: '{{sai_nguoc}}'
+    loi: khac
+    vi_sao: Lấy $E(X)E(Y) - E(XY)$, ngược dấu.
+  giai_thich: $E(X) = {{EX}}$, $E(Y) = {{EY}}$, $E(XY) = {{EXY}}$; $\operatorname{cov} = E(XY) - E(X)E(Y) = {{cov}}$.
+- id: c2-tuong-quan
+  dang: tinh
+  the: c2-cov-tuong-quan
+  muc: '2.6'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 161
+  tinh: tinh/tuong_quan.py
+  bien_the:
+  - c: 3
+    vx: 4
+    vy: 9
+    dung: 0.5
+    sai_ps: 0.0833
+    sai_tong: 0.6
+    sai_mot: 0.75
+    sai_nhan: 18
+  - c: -6
+    vx: 16
+    vy: 25
+    dung: -0.3
+    sai_ps: -0.015
+    sai_tong: -0.6667
+    sai_mot: -0.375
+    sai_nhan: -120
+  - c: 2.4
+    vx: 9
+    vy: 16
+    dung: 0.2
+    sai_ps: 0.0167
+    sai_tong: 0.3429
+    sai_mot: 0.2667
+    sai_nhan: 28.8
+  de: Biết $\operatorname{cov}(X, Y) = {{c}}$, $V(X) = {{vx}}$, $V(Y) = {{vy}}$. Hệ số tương quan $R_{XY}$ bằng
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_ps}}'
+    loi: nham-tham-so
+    vi_sao: Chia cho tích phương sai; mẫu số phải là tích hai **độ lệch chuẩn**.
+  - chon: '{{sai_tong}}'
+    loi: khac
+    vi_sao: Chia cho tổng hai độ lệch chuẩn thay vì tích.
+  - chon: '{{sai_mot}}'
+    loi: khac
+    vi_sao: Chia cho $V(X)$, đó là hệ số góc chứ không phải hệ số tương quan.
+  - chon: '{{sai_nhan}}'
+    loi: khac
+    vi_sao: Nhân thay vì chia cho tích độ lệch chuẩn.
+  giai_thich: $R_{XY} = \dfrac{\operatorname{cov}(X,Y)}{\sqrt{V(X)}\sqrt{V(Y)}} = {{dung}}$.
+- id: c2-tong-doc-lap
+  dang: tinh
+  the: c2-cov-tuong-quan
+  muc: '2.6'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 156
+  tinh: tinh/tong_doc_lap.py
+  bien_the:
+  - a: 2
+    b: 3
+    c: 1
+    vx: 4
+    vy: 1
+    dung: 25
+    sai_tru: 7
+    sai_he_so: 11
+    sai_cong_c: 26
+    sai_sd: 49
+  - a: 3
+    b: 2
+    c: 5
+    vx: 1
+    vy: 4
+    dung: 25
+    sai_tru: -7
+    sai_he_so: 11
+    sai_cong_c: 30
+    sai_sd: 49
+  - a: 4
+    b: 2
+    c: 3
+    vx: 2
+    vy: 3
+    dung: 44
+    sai_tru: 20
+    sai_he_so: 14
+    sai_cong_c: 47
+    sai_sd: 83.1918
+  de: $X$ và $Y$ độc lập, $V(X) = {{vx}}$, $V(Y) = {{vy}}$. Đặt $Z = {{a}}X - {{b}}Y + {{c}}$. Phương sai $V(Z)$ bằng
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_tru}}'
+    loi: khac
+    vi_sao: Trừ hai phương sai theo dấu trừ; hệ số $-{{b}}$ được bình phương nên vẫn **cộng**.
+  - chon: '{{sai_he_so}}'
+    loi: nham-tham-so
+    vi_sao: Không bình phương hệ số.
+  - chon: '{{sai_cong_c}}'
+    loi: khac
+    vi_sao: Cộng hằng số ${{c}}$ vào phương sai.
+  - chon: '{{sai_sd}}'
+    loi: khac
+    vi_sao: Cộng độ lệch chuẩn rồi mới bình phương; khi độc lập chỉ phương sai mới cộng được.
+  giai_thich: $V(Z) = {{a}}^2 V(X) + {{b}}^2 V(Y) = {{dung}}$.
+- id: c2-lt-cov
+  dang: ly-thuyet
+  the: c2-bay-khong-tuong-quan
+  muc: '2.6'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 154
+  bien_the:
+  - dung: Nếu $X$, $Y$ độc lập thì $\operatorname{cov}(X,Y)$ bằng 0
+    s1: $\operatorname{cov}(X,Y) = 0$ thì $X$, $Y$ chắc chắn độc lập
+    s2: $\operatorname{cov}(X,Y)$ luôn nằm trong đoạn $[-1; 1]$
+    s3: $\operatorname{cov}(X,Y)$ không bao giờ nhận giá trị âm
+    s4: $\operatorname{cov}(X,X)$ bằng độ lệch chuẩn của $X$
+    v1: Chiều ngược không đúng.
+    v2: Đó là tính chất của hệ số tương quan $R$.
+    v3: Cov âm khi hai biến ngược chiều.
+    v4: $\operatorname{cov}(X,X) = V(X)$.
+  - dung: Với mọi biến $X$ thì $\operatorname{cov}(X,X)$ đúng bằng $V(X)$
+    s1: $\operatorname{cov}(X,Y) = 0$ thì $X$, $Y$ chắc chắn độc lập
+    s2: $\operatorname{cov}(X,Y)$ luôn nằm trong đoạn $[-1; 1]$
+    s3: $\operatorname{cov}(X,Y) = E(X)E(Y)$ với mọi $X$, $Y$
+    s4: $\operatorname{cov}(X,Y)$ không đổi khi đổi đơn vị đo
+    v1: Chiều ngược không đúng.
+    v2: Đó là tính chất của $R$.
+    v3: $\operatorname{cov} = E(XY) - E(X)E(Y)$.
+    v4: Đổi đơn vị làm cov nhân theo hệ số đổi.
+  - dung: $\operatorname{cov}(X,Y) \ne 0$ thì $X$, $Y$ phụ thuộc
+    s1: $\operatorname{cov}(X,Y) = 0$ thì $X$, $Y$ chắc chắn độc lập
+    s2: $\operatorname{cov}(X,Y) > 1$ là điều không thể xảy ra
+    s3: $\operatorname{cov}(X,Y) < 0$ thì $X$, $Y$ độc lập nhau
+    s4: $\operatorname{cov}(X,Y) = E(XY)$ với mọi cặp $X$, $Y$
+    v1: Chiều ngược không đúng.
+    v2: Cov không bị chặn bởi 1.
+    v3: Cov khác 0 thì phụ thuộc.
+    v4: Còn phải trừ $E(X)E(Y)$.
+  de: Khẳng định nào về $\operatorname{cov}(X, Y)$ là **đúng**?
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{s1}}'
+    loi: khac
+    vi_sao: '{{v1}}'
+  - chon: '{{s2}}'
+    loi: khac
+    vi_sao: '{{v2}}'
+  - chon: '{{s3}}'
+    loi: khac
+    vi_sao: '{{v3}}'
+  - chon: '{{s4}}'
+    loi: khac
+    vi_sao: '{{v4}}'
+  giai_thich: Độc lập kéo theo $\operatorname{cov} = 0$, nên $\operatorname{cov} \ne 0$ kéo theo phụ thuộc; $\operatorname{cov} = 0$ thì chưa kết luận được. $\operatorname{cov}(X,X) = V(X)$ (slide tr. 154).
+- id: c2-d-ky-vong
+  loai: dien
+  dang: tinh
+  the: c2-ky-vong
+  muc: '2.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 126
+  tinh: tinh/ky_vong.py
+  bien_the:
+  - x1: 0
+    x2: 2
+    x3: 3
+    x4: 6
+    p1: 0.25
+    p2: 0.35
+    p3: 0.3
+    p4: 0.1
+    dung: 2.2
+    sai_tb: 2.75
+    sai_mot: 2
+    sai_e2: 7.7
+    sai_chia: 0.55
+  - x1: 1
+    x2: 3
+    x3: 5
+    x4: 7
+    p1: 0.1
+    p2: 0.4
+    p3: 0.35
+    p4: 0.15
+    dung: 4.1
+    sai_tb: 4
+    sai_mot: 3
+    sai_e2: 19.8
+    sai_chia: 1.025
+  - x1: -1
+    x2: 1
+    x3: 4
+    x4: 9
+    p1: 0.2
+    p2: 0.5
+    p3: 0.2
+    p4: 0.1
+    dung: 2
+    sai_tb: 3.25
+    sai_mot: 1
+    sai_e2: 12
+    sai_chia: 0.5
+  de: 'Số tiền lãi $X$ (triệu đồng) của một thương vụ có phân phối: {{x1}} (xác suất {{p1}}), {{x2}} (xác suất {{p2}}), {{x3}} (xác suất {{p3}}), {{x4}} (xác suất {{p4}}). Lãi trung bình $E(X)$ bằng bao nhiêu triệu đồng? Làm tròn kết quả cuối cùng đến 4 chữ số thập phân, không làm tròn ở bước trung gian.'
+  dap_an: '{{dung}}'
+  giai_thich: $E(X) = \sum x_i p_i = {{dung}}$.
+- id: c2-d-hang-so
+  loai: dien
+  dang: tinh
+  the: c2-ham-mat-do
+  muc: '2.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 107
+  tinh: tinh/mat_do_k.py
+  bien_the:
+  - m: 2
+    a: 3
+    dung: 0.1111
+    sai_khong_tich: 0.1111
+    sai_quen_he_so: 0.037
+    sai_mu: 0.3333
+    sai_dao: 9
+  - m: 3
+    a: 3
+    dung: 0.0494
+    sai_khong_tich: 0.037
+    sai_quen_he_so: 0.0123
+    sai_mu: 0.1481
+    sai_dao: 20.25
+  - m: 2
+    a: 4
+    dung: 0.0469
+    sai_khong_tich: 0.0625
+    sai_quen_he_so: 0.0156
+    sai_mu: 0.1875
+    sai_dao: 21.3333
+  de: Cho mật độ $f(x) = k\,x^{ {{m}} }$ trên $[0; {{a}}]$ (bằng 0 khi $x$ khác). Tìm $k$. Làm tròn kết quả cuối cùng đến 4 chữ số thập phân, không làm tròn ở bước trung gian.
+  dap_an: '{{dung}}'
+  giai_thich: $k\,{{a}}^{ {{m}}+1}/({{m}}+1) = 1$ nên $k = {{dung}}$.
+- id: c2-d-xs-f
+  loai: dien
+  dang: tinh
+  the: c2-ham-phan-phoi
+  muc: '2.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 109
+  tinh: tinh/F_lien_tuc.py
+  bien_the:
+  - a: 5
+    b: 1
+    c: 3
+    dung: 0.32
+  - a: 10
+    b: 4
+    c: 9
+    dung: 0.65
+  - a: 8
+    b: 2
+    c: 6
+    dung: 0.5
+  de: Cho $F(x) = x^2/{{a}}^2$ khi $x \in [0; {{a}}]$ (bằng 0 khi $x < 0$, bằng 1 khi $x > {{a}}$). Tính $P({{b}} < X < {{c}})$. Làm tròn kết quả cuối cùng đến 4 chữ số thập phân, không làm tròn ở bước trung gian.
+  dap_an: '{{dung}}'
+  giai_thich: $P = F({{c}}) - F({{b}}) = ({{c}}^2 - {{b}}^2)/{{a}}^2 = {{dung}}$.
+- id: c2-d-phuong-sai
+  loai: dien
+  dang: tinh
+  the: c2-phuong-sai
+  muc: '2.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 130
+  tinh: tinh/phuong_sai.py
+  bien_the:
+  - x1: 0
+    x2: 1
+    x3: 4
+    p1: 0.5
+    p2: 0.3
+    p3: 0.2
+    dung: 2.29
+    sai_e2: 3.5
+    sai_tru_e: 2.4
+    sai_sd: 1.5133
+    sai_khong_p: 3.21
+  - x1: 1
+    x2: 3
+    x3: 6
+    p1: 0.4
+    p2: 0.4
+    p3: 0.2
+    dung: 3.36
+    sai_e2: 11.2
+    sai_tru_e: 8.4
+    sai_sd: 1.833
+    sai_khong_p: 4.5067
+  - x1: 2
+    x2: 5
+    x3: 7
+    p1: 0.2
+    p2: 0.6
+    p3: 0.2
+    dung: 2.56
+    sai_e2: 25.6
+    sai_tru_e: 20.8
+    sai_sd: 1.6
+    sai_khong_p: 4.24
+  de: $X$ nhận các giá trị {{x1}}, {{x2}}, {{x3}} với xác suất tương ứng {{p1}}, {{p2}}, {{p3}}. Tính phương sai $V(X)$. Làm tròn kết quả cuối cùng đến 4 chữ số thập phân, không làm tròn ở bước trung gian.
+  dap_an: '{{dung}}'
+  giai_thich: $V(X) = E(X^2) - [E(X)]^2 = {{dung}}$.
+- id: c2-d-co-dieu-kien
+  loai: dien
+  dang: tinh
+  the: c2-co-dieu-kien
+  muc: '2.5'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 163
+  tinh: tinh/dong_thoi.py
+  bien_the:
+  - p00: 0.2
+    p01: 0.1
+    p02: 0.1
+    p10: 0.1
+    p11: 0.4
+    p12: 0.1
+    j: 2
+    cond: 0.5
+  - p00: 0.15
+    p01: 0.1
+    p02: 0.05
+    p10: 0.1
+    p11: 0.4
+    p12: 0.2
+    j: 2
+    cond: 0.8
+  - p00: 0.05
+    p01: 0.25
+    p02: 0.2
+    p10: 0.25
+    p11: 0.15
+    p12: 0.1
+    j: 2
+    cond: 0.3333
+  de: 'Cho bảng phân phối đồng thời của $(X, Y)$:
+
+
+    | $X$ \ $Y$ | 0 | 1 | 2 |
+
+    |---|---|---|---|
+
+    | 0 | {{p00}} | {{p01}} | {{p02}} |
+
+    | 1 | {{p10}} | {{p11}} | {{p12}} |
+
+
+    Tính $P(X = 1 \mid Y = 2)$. Làm tròn kết quả cuối cùng đến 4 chữ số thập phân, không làm tròn ở bước trung gian.'
+  dap_an: '{{cond}}'
+  giai_thich: $P = {{p12}}/({{p02}} + {{p12}}) = {{cond}}$.
+- id: c2-d-r
+  loai: dien
+  dang: tinh
+  the: c2-cov-tuong-quan
+  muc: '2.6'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 161
+  tinh: tinh/dong_thoi.py
+  bien_the:
+  - p00: 0.2
+    p01: 0.1
+    p02: 0.1
+    p10: 0.1
+    p11: 0.4
+    p12: 0.1
+    cov: 0.06
+    VX: 0.24
+    VY: 0.49
+    R: 0.175
+  - p00: 0.15
+    p01: 0.1
+    p02: 0.05
+    p10: 0.1
+    p11: 0.4
+    p12: 0.2
+    cov: 0.1
+    VX: 0.21
+    VY: 0.5
+    R: 0.3086
+  - p00: 0.05
+    p01: 0.25
+    p02: 0.2
+    p10: 0.25
+    p11: 0.15
+    p12: 0.1
+    cov: -0.15
+    VX: 0.25
+    VY: 0.6
+    R: -0.3873
+  de: 'Cho bảng phân phối đồng thời của $(X, Y)$:
+
+
+    | $X$ \ $Y$ | 0 | 1 | 2 |
+
+    |---|---|---|---|
+
+    | 0 | {{p00}} | {{p01}} | {{p02}} |
+
+    | 1 | {{p10}} | {{p11}} | {{p12}} |
+
+
+    Tính hệ số tương quan $R_{XY}$. Làm tròn kết quả cuối cùng đến 4 chữ số thập phân, không làm tròn ở bước trung gian.'
+  dap_an: '{{R}}'
+  giai_thich: $\operatorname{cov} = {{cov}}$, $V(X) = {{VX}}$, $V(Y) = {{VY}}$, $R = \operatorname{cov}/\sqrt{V(X)V(Y)} = {{R}}$.
+- id: c2-tt-mat-do-bernoulli
+  nhom: thi-thu
+  dang: tinh
+  the: c2-noi-mat-do-bernoulli
+  muc: '2.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 124
+  tinh: tinh/mat_do_bernoulli.py
+  bien_the:
+  - m: 3
+    t: 2
+    n: 5
+    p: 0.125
+    m1: 4
+    dung: 0.1207
+    sai_it_nhat_1: 0.4871
+    sai_dung_2: 0.1047
+    sai_p2: 0.0156
+    sai_dao_p: 0.9989
+  - m: 2
+    t: 2
+    n: 6
+    p: 0.25
+    m1: 3
+    dung: 0.4661
+    sai_it_nhat_1: 0.822
+    sai_dung_2: 0.2966
+    sai_p2: 0.0625
+    sai_dao_p: 0.9954
+  - m: 2
+    t: 3
+    n: 8
+    p: 0.1111
+    m1: 3
+    dung: 0.2205
+    sai_it_nhat_1: 0.6103
+    sai_dung_2: 0.1705
+    sai_p2: 0.0123
+    sai_dao_p: 1
+  de: Tuổi thọ $X$ (nghìn giờ) của một linh kiện có mật độ $f(x) = {{m}}/x^{ {{m1}} }$ khi $x \ge 1$, bằng 0 khi $x < 1$. Lắp {{n}} linh kiện hoạt động độc lập. Xác suất có **ít nhất 2** linh kiện sống quá {{t}} nghìn giờ là
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_it_nhat_1}}'
+    loi: khac
+    vi_sao: Đó là xác suất ít nhất 1 linh kiện, quên trừ trường hợp đúng 1.
+  - chon: '{{sai_dung_2}}'
+    loi: khac
+    vi_sao: Đó là xác suất đúng 2 linh kiện.
+  - chon: '{{sai_p2}}'
+    loi: khac
+    vi_sao: Chỉ lấy $p^2$, bỏ việc chọn linh kiện và các linh kiện còn lại.
+  - chon: '{{sai_dao_p}}'
+    loi: nham-tham-so
+    vi_sao: Đổi vai $p$ và $1 - p$.
+  giai_thich: $p = P(X > {{t}}) = \int_{ {{t}} }^{\infty} f = {{t}}^{-{{m}} } = {{p}}$; số linh kiện sống quá là Bernoulli, $P = 1 - P_n(0) - P_n(1) = {{dung}}$.
+- id: c2-tt-bang-khuyet
+  nhom: thi-thu
+  dang: tinh
+  the: c2-cov-tuong-quan
+  muc: '2.6'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 157
+  tinh: tinh/bang_khuyet.py
+  bien_the:
+  - p10: 0.1
+    p11: 0.2
+    p21: 0.15
+    p22: 0.2
+    EY: 1.05
+    a: 0.15
+    dung: 1.6
+    sai_tich: 1.6275
+    sai_khuyet: 1.3
+    sai_hoan: 1.7
+    sai_x: 1.05
+  - p10: 0.05
+    p11: 0.25
+    p21: 0.2
+    p22: 0.1
+    EY: 0.95
+    a: 0.15
+    dung: 1.35
+    sai_tich: 1.4725
+    sai_khuyet: 1.05
+    sai_hoan: 1.55
+    sai_x: 0.95
+  - p10: 0.15
+    p11: 0.1
+    p21: 0.25
+    p22: 0.15
+    EY: 1.15
+    a: 0.25
+    dung: 1.7
+    sai_tich: 1.725
+    sai_khuyet: 1.2
+    sai_hoan: 1.4
+    sai_x: 1.15
+  de: 'Bảng phân phối đồng thời của $(X, Y)$ có hai ô chưa biết $a$, $b$:
+
+
+    | $X$ \ $Y$ | 0 | 1 | 2 |
+
+    |---|---|---|---|
+
+    | 1 | {{p10}} | {{p11}} | $a$ |
+
+    | 2 | $b$ | {{p21}} | {{p22}} |
+
+
+    Biết $E(Y) = {{EY}}$. Giá trị $E(XY)$ bằng'
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_tich}}'
+    loi: doc-lap-thay-phu-thuoc
+    vi_sao: Lấy $E(X)E(Y)$, chỉ đúng khi độc lập.
+  - chon: '{{sai_khuyet}}'
+    loi: khac
+    vi_sao: Bỏ sót ô khuyết $a$ khi tính $E(XY)$.
+  - chon: '{{sai_hoan}}'
+    loi: khac
+    vi_sao: Đặt nhầm $b$ vào chỗ $a$ (ô $Y = 2$).
+  - chon: '{{sai_x}}'
+    loi: khac
+    vi_sao: Quên nhân $x = 2$ ở ô $(2, 1)$.
+  giai_thich: Từ $E(Y) = {{p11}} + {{p21}} + 2(a + {{p22}})$ được $a = {{a}}$; rồi $b$ từ tổng bằng 1. $E(XY) = \sum x y\,p = {{dung}}$.
+- id: c2-tt-chi-phi
+  nhom: thi-thu
+  dang: tinh
+  the: c2-ham-bnn
+  muc: '2.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 2, tr. 142
+  tinh: tinh/phi_tuyen.py
+  bien_the:
+  - a: 6
+    c0: 1.5
+    c1: 2
+    dung: 9.5
+    sai_giua: 7.5
+    sai_quen_c0: 8
+    sai_e2: 37.5
+    sai_gop: 14
+  - a: 9
+    c0: 10
+    c1: 3
+    dung: 28
+    sai_giua: 23.5
+    sai_quen_c0: 18
+    sai_e2: 131.5
+    sai_gop: 78
+  - a: 12
+    c0: 4
+    c1: 0.5
+    dung: 8
+    sai_giua: 7
+    sai_quen_c0: 4
+    sai_e2: 40
+    sai_gop: 36
+  de: Khối lượng $X$ (kg) của một bưu kiện có mật độ $f(x) = 2x/{{a}}^2$ khi $x \in [0; {{a}}]$, bằng 0 khi $x$ khác. Phí gửi gồm {{c0}} đô la phí dịch vụ cộng {{c1}} đô la mỗi kg. Phí trung bình một bưu kiện (đô la) là
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai_giua}}'
+    loi: khac
+    vi_sao: Dùng điểm giữa ${{a}}/2$ làm khối lượng trung bình; mật độ không đều.
+  - chon: '{{sai_quen_c0}}'
+    loi: khac
+    vi_sao: Quên cộng phí dịch vụ cố định.
+  - chon: '{{sai_e2}}'
+    loi: khac
+    vi_sao: Dùng $E(X^2)$ thay cho $E(X)$.
+  - chon: '{{sai_gop}}'
+    loi: khac
+    vi_sao: Nhân cả phí cố định với $E(X)$.
+  giai_thich: $E(X) = 2\cdot{{a}}/3$, phí là hàm bậc nhất nên $E(C) = {{c0}} + {{c1}}E(X) = {{dung}}$.

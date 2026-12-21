@@ -8,11 +8,11 @@ tieu_de: Khối lượng và tỷ lệ gói lỗi của ba xưởng
 nguon: {loai: moi}
 tinh: tinh/bg_ba_xuong.py
 bien_the:
-- {mu0: 500, p0: 0.04, nA: 40, xA: 3, xbA: 501.2, sA: 5.1, nB: 16, xB: 6, xbB: 498.8, sB: 2.8, nC: 250, xC: 11, xbC: 499.0, sC: 4.4, fA: 0.075, fB: 0.375, fC: 0.044, bacA: 39, bacB: 15, ntong: 306, np0B: 0.64, n1p0B: 15.36, nfB: 6.0, tqs: -1.7143, sai_s: -0.4286, sai_var: -0.6122, sai_dau: 1.7143, sai_A: 1.4881, tc: 1.75, zc: 1.64, mtc: -1.75, mzc: -1.64}
-- {mu0: 250, p0: 0.05, nA: 36, xA: 2, xbA: 251.0, sA: 3.9, nB: 25, xB: 6, xbB: 248.0, sB: 6.0, nC: 300, xC: 15, xbC: 249.4, sC: 5.2, fA: 0.0556, fB: 0.24, fC: 0.05, bacA: 35, bacB: 24, ntong: 361, np0B: 1.25, n1p0B: 23.75, nfB: 6.0, tqs: -1.6667, sai_s: -0.3333, sai_var: -0.2778, sai_dau: 1.6667, sai_A: 1.5385, tc: 1.71, zc: 1.64, mtc: -1.71, mzc: -1.64}
-- {mu0: 80, p0: 0.05, nA: 50, xA: 4, xbA: 79.8, sA: 2.9, nB: 20, xB: 5, xbB: 78.5, sB: 4.0, nC: 200, xC: 9, xbC: 80.3, sC: 3.1, fA: 0.08, fB: 0.25, fC: 0.045, bacA: 49, bacB: 19, ntong: 270, np0B: 1.0, n1p0B: 19.0, nfB: 5.0, tqs: -1.6771, sai_s: -0.375, sai_var: -0.4193, sai_dau: 1.6771, sai_A: -0.4877, tc: 1.73, zc: 1.64, mtc: -1.73, mzc: -1.64}
+- {mu0: 500, p0: 0.04, nA: 40, xA: 3, xbA: 501.2, sA: 5.1, nB: 16, xB: 6, xbB: 498.8, sB: 2.8, nC: 250, xC: 11, xbC: 499.0, sC: 4.4, fA: 0.075, fB: 0.375, fC: 0.044, bacA: 39, bacB: 15, ntong: 306, np0B: 0.64, n1p0B: 15.36, nfB: 6.0, tqs: -1.7143, sai_s: -0.4286, sai_var: -0.6122, sai_dau: 1.7143, sai_A: 1.4881, tc: 1.75, zc: 1.64, mtc: -1.75, mzc: -1.64, mtc2: -2.13}
+- {mu0: 250, p0: 0.05, nA: 36, xA: 2, xbA: 251.0, sA: 3.9, nB: 25, xB: 6, xbB: 248.0, sB: 6.0, nC: 300, xC: 15, xbC: 249.4, sC: 5.2, fA: 0.0556, fB: 0.24, fC: 0.05, bacA: 35, bacB: 24, ntong: 361, np0B: 1.25, n1p0B: 23.75, nfB: 6.0, tqs: -1.6667, sai_s: -0.3333, sai_var: -0.2778, sai_dau: 1.6667, sai_A: 1.5385, tc: 1.71, zc: 1.64, mtc: -1.71, mzc: -1.64, mtc2: -2.06}
+- {mu0: 80, p0: 0.05, nA: 50, xA: 4, xbA: 79.8, sA: 2.9, nB: 20, xB: 5, xbB: 78.5, sB: 4.0, nC: 200, xC: 9, xbC: 80.3, sC: 3.1, fA: 0.08, fB: 0.25, fC: 0.045, bacA: 49, bacB: 19, ntong: 270, np0B: 1.0, n1p0B: 19.0, nfB: 5.0, tqs: -1.6771, sai_s: -0.375, sai_var: -0.4193, sai_dau: 1.6771, sai_A: -0.4877, tc: 1.73, zc: 1.64, mtc: -1.73, mzc: -1.64, mtc2: -2.09}
 so_lieu: |
-  Một công ty đóng gói có ba xưởng. Nhãn ghi khối lượng {{mu0}} g mỗi gói. Mỗi xưởng lấy một mẫu ngẫu nhiên; tổng thể khối lượng xem là chuẩn, chưa biết $\sigma$. Gói lỗi là gói không đạt tiêu chuẩn; $f$ là tỷ lệ gói lỗi trong mẫu. Nghi ngờ xưởng B đóng thiếu, nên kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu < {{mu0}}$, mức ý nghĩa $\alpha = 0.05$. Số liệu của ba xưởng như sau.
+  Một công ty đóng gói có ba xưởng A, B, C. Nhãn ghi khối lượng tịnh {{mu0}} g mỗi gói. Mỗi xưởng lấy một mẫu ngẫu nhiên các gói; khối lượng gói của mỗi xưởng xem là có phân phối chuẩn, chưa biết độ lệch chuẩn $\sigma$ của tổng thể. Gói lỗi là gói bị lỗi bao bì (rách, hở mép), không tính chuyện thiếu khối lượng. Trong bảng, $n$ là số gói được lấy, $\bar x$ là khối lượng trung bình mẫu, $s$ là độ lệch chuẩn mẫu đã hiệu chỉnh, $f$ là tỷ lệ gói lỗi trong mẫu.
 
   | Xưởng | $n$ | $\bar x$ (g) | $s$ (g) | số gói lỗi | $f$ |
   |---|---|---|---|---|---|
@@ -23,7 +23,7 @@ cau:
 - buoc: nhan-dien
   chuong: c5
   the: c5-chon-z-hay-t
-  de: Thống kê kiểm định phù hợp cho xưởng B là
+  de: 'Gọi $\mu_B$ là khối lượng trung bình thật của mọi gói xưởng B. Thống kê phù hợp để kiểm định $H_0: \mu_B = {{mu0}}$ với $H_1: \mu_B < {{mu0}}$ là'
   dap_an: $T$ với {{bacB}} bậc tự do
   sai:
   - chon: $Z$ với $s$ thay cho $\sigma$
@@ -43,7 +43,7 @@ cau:
 - buoc: dieu-kien
   chuong: c5
   the: c5-dieu-kien-ty-le
-  de: 'Xưởng B muốn thêm kiểm định tỷ lệ gói lỗi $H_0: p = {{p0}}$ với $H_1: p > {{p0}}$. Phát biểu đúng về điều kiện dùng thống kê $Z$ là'
+  de: 'Gọi $p_B$ là tỷ lệ gói lỗi thật của xưởng B. Muốn kiểm định $H_0: p_B = {{p0}}$ với $H_1: p_B > {{p0}}$, phát biểu đúng về điều kiện dùng xấp xỉ chuẩn là'
   dap_an: Chưa đủ điều kiện, vì $n_B = {{nB}} < 30$ (và $np_0 = {{np0B}} < 5$)
   sai:
   - chon: Đủ điều kiện, vì $nf = {{nfB}} \ge 5$ ở mẫu xưởng B
@@ -63,7 +63,7 @@ cau:
 - buoc: tinh
   chuong: c5
   the: c5-thong-ke-kiem-dinh-tb
-  de: Thống kê kiểm định $t$ cho xưởng B bằng
+  de: 'Gọi $\mu_B$ là khối lượng trung bình thật của mọi gói xưởng B. Giá trị thống kê kiểm định cho $H_0: \mu_B = {{mu0}}$ với $H_1: \mu_B < {{mu0}}$ bằng'
   dap_an: '{{tqs}}'
   sai:
   - chon: '{{sai_s}}'
@@ -83,20 +83,20 @@ cau:
 - buoc: ket-luan
   chuong: c5
   the: c5-bay-z-khi-n-nho
-  de: Kết luận đúng cho xưởng B ở mức $\alpha = 0.05$ là
-  dap_an: Chưa bác bỏ $H_0$, vì ${{tqs}} > -t_{0.05}({{bacB}}) = {{mtc}}$
+  de: 'Gọi $\mu_B$ là khối lượng trung bình thật của mọi gói xưởng B. Kiểm định $H_0: \mu_B = {{mu0}}$ với $H_1: \mu_B < {{mu0}}$ ở mức $\alpha = 0.05$. Giá trị tới hạn và kết luận đúng là'
+  dap_an: Giá trị tới hạn ${{mtc}}$, chưa bác bỏ $H_0$
   sai:
-  - chon: Bác bỏ $H_0$, vì ${{tqs}} < -z_{0.05} = {{mzc}}$
+  - chon: Giá trị tới hạn ${{mzc}}$, bác bỏ $H_0$
     loi: z-khi-n-nho
-    vi_sao: '$n_B$ nhỏ, chưa biết $\sigma$: phải so với $-t_{0.05}({{bacB}}) = {{mtc}}$.'
-  - chon: Chưa bác bỏ $H_0$, nghĩa là chứng minh $\mu = {{mu0}}$
+    vi_sao: '$n_B$ nhỏ, chưa biết $\sigma$: phải tra Student, $-t_{0.05}({{bacB}}) = {{mtc}}$, không tra bảng chuẩn.'
+  - chon: Giá trị tới hạn ${{mtc2}}$, chưa bác bỏ $H_0$
+    loi: alpha-2-mot-phia
+    vi_sao: 'Kiểm định một phía dồn cả $\alpha$ vào một đuôi nên tra $t_{0.05}({{bacB}})$, không tra $t_{0.025}({{bacB}})$.'
+  - chon: Giá trị tới hạn ${{mtc}}$, bác bỏ $H_0$
+    loi: nham-ket-luan
+    vi_sao: 'Phía trái chỉ bác bỏ khi thống kê nhỏ hơn ${{mtc}}$; ở đây ${{tqs}} > {{mtc}}$.'
+  - chon: Giá trị tới hạn ${{mtc}}$, chứng minh được $H_0$ đúng
     loi: khac
     vi_sao: Chưa bác bỏ chỉ là chưa đủ bằng chứng, không chứng minh $H_0$ đúng.
-  - chon: Bác bỏ $H_0$, vì ${{tqs}} > -t_{0.05}({{bacB}}) = {{mtc}}$
-    loi: nham-ket-luan
-    vi_sao: Phía trái chỉ bác bỏ khi $t$ nhỏ hơn $-t_{0.05}({{bacB}}) = {{mtc}}$; ở đây $t$ lớn hơn nên chưa bác bỏ.
-  - chon: Chưa bác bỏ $H_0$, vì $n_B$ nhỏ nên kiểm định không dùng được
-    loi: quen-dieu-kien
-    vi_sao: $T$ với {{bacB}} bậc tự do dùng được cho $n$ nhỏ khi tổng thể chuẩn.
   giai_thich: |
-    Phía trái: bác bỏ khi $t < -t_{0.05}({{bacB}}) = {{mtc}}$. Ở đây ${{tqs}} > {{mtc}}$ nên chưa bác bỏ; riêng $-z_{0.05} = {{mzc}}$ sẽ cho kết luận sai.
+    Phía trái: bác bỏ khi $t < -t_{0.05}({{bacB}}) = {{mtc}}$. Ở đây $t = {{tqs}} > {{mtc}}$ nên chưa bác bỏ; riêng $-z_{0.05} = {{mzc}}$ sẽ cho kết luận sai.

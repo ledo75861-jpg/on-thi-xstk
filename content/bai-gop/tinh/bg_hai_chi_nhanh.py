@@ -26,10 +26,10 @@ def tinh(bt):
         'za': za,
         'ht': lam_tron(xbY + za2 * se),             # cận trên hai phía
         'ht_sai_tam': lam_tron(mu0 + za2 * se),     # tâm ở mu0
-        'ht_sai_za': lam_tron(xbY + za * se),       # tra alpha thay alpha/2
+        'ht_sai_can': lam_tron(xbY + za2 * sY / nY),  # quên căn: chia s cho n
         'ht_sai_s': lam_tron(xbY + za2 * sY),       # dùng s thay s/sqrt n
         'mt': lam_tron(xbY + za * se),              # cận trên một phía
-        'mt_sai_a2': lam_tron(xbY + za2 * se),      # tra alpha/2 cho một phía
+        'mt_sai_can': lam_tron(xbY + za * sY / nY),  # quên căn: chia s cho n
         'mt_sai_duoi': lam_tron(xbY - za * se),     # cận dưới
         'mt_sai_s': lam_tron(xbY + za * sY),
         'mt_sai_tam': lam_tron(mu0 + za * se),

@@ -35,4 +35,5 @@ def tinh(bt):
         'zc': z(0.05),
         'mtc': -t(0.05, nB - 1),
         'mzc': -z(0.05),
+        'mtc2': -t(0.025, nB - 1),                                    # lỗi alpha-2-mot-phia
     }

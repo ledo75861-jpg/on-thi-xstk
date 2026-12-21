@@ -20,5 +20,4 @@ def tinh(bt):
         'zf': lam_tron((f - p0) / sqrt(f * (1 - f) / n)),    # lỗi f-thay-p0
         'z1': z(0.05),
         'z2': z(0.025),
-        'pv': lam_tron(1 - phi(lam2(zq))),
     }

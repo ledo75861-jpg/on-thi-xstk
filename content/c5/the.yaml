@@ -162,26 +162,6 @@
 
         **Không thỏa thì sai ở đâu.** Thống kê không còn theo phân phối đã tra, nên mức bác bỏ nhầm thật sự khác $\alpha$ và kết luận không còn đáng tin.
 
-- id: c5-p-value
-  muc: "5.1"
-  tieu_de: 'p-value'
-  loai: khai-niem
-  ky_hieu_khac: 'Slide chương 5 không dùng p-value; kết luận bằng miền bác bỏ $RR$ (tr. 338, 341). Thẻ này để hiểu bản chất, đề thi theo cách làm của slide.'
-  khoi:
-    - md: |
-        **p-value** là xác suất, tính khi $H_0$ đúng, để thống kê kiểm định lệch về phía $H_1$ ít nhất bằng giá trị mẫu cho.
-
-        Độ lệch của mẫu này về phía $H_1$ có giải thích được bằng may rủi khi lấy mẫu, trong điều kiện $H_0$ đúng, hay không?
-
-        Lấy $z = 2.00$, $H_1$ phía phải. Gọi $\Phi(x)$ là diện tích dưới đường chuẩn tắc bên trái $x$; tra bảng $\Phi(2.00) = 0.9772$. Diện tích đuôi phải (Hình 5.6) là
-        $$p = P(Z > 2.00) = 1 - \Phi(2.00) = 1 - 0.9772 = 0.0228$$
-        - $p > \alpha$: may rủi giải thích được độ lệch, chưa bác bỏ $H_0$.
-        - $p \le \alpha$: may rủi không giải thích nổi, bác bỏ $H_0$. Ở đây $0.0228 \le 0.05$ nên bác bỏ, trùng kết luận $2.00 > 1.64$.
-
-        Phía trái: $p = \Phi(z)$. Hai phía: $p = 2\,(1 - \Phi(|z|))$, vì cả hai đuôi đều là độ lệch lớn như vậy.
-    - hinh: hinh/p-value.svg
-      chu_thich: 'Hình 5.6. $p = 0.0228$ là diện tích đuôi phải sau $z = 2.00$ (vùng vàng); đường nét đứt ở $1.64$ ứng với $\alpha = 0.05$'
-
 - id: c5-kiem-dinh-ty-le
   muc: "5.3"
   tieu_de: 'Thống kê kiểm định cho tỷ lệ'
@@ -195,9 +175,9 @@
 
         Kiểm $n = 250$ sản phẩm thấy $x = 22$ hỏng, nên $f = 22/250 = 0.088$. Đặt $H_0: p = 0.06$, $H_1: p > 0.06$. Trong điều kiện $H_0$ đúng, tỷ lệ thật là $p_0$, nên độ dao động của $f$ cũng tính từ $p_0$:
         $$z = \frac{f - p_0}{\sqrt{p_0(1-p_0)/n}} = \frac{0.088 - 0.06}{0.0150} = 1.8642$$
-        Mẫu số $\sqrt{p_0(1-p_0)/n} = 0.0150$ là **sai số chuẩn** của $f$ trong bài kiểm định, slide ký hiệu $SE(F)$. Với $\alpha = 0.05$: $1.8642 > z_{0.05} = 1.64$ nên bác bỏ $H_0$ (Hình 5.7).
+        Mẫu số $\sqrt{p_0(1-p_0)/n} = 0.0150$ là **sai số chuẩn** của $f$ trong bài kiểm định, slide ký hiệu $SE(F)$. Với $\alpha = 0.05$: $1.8642 > z_{0.05} = 1.64$ nên bác bỏ $H_0$ (Hình 5.6).
     - hinh: hinh/ty-le-mau.svg
-      chu_thich: 'Hình 5.7. $f = 0.088$ cách $p_0 = 0.06$ khoảng $1.86$ sai số chuẩn $0.0150$'
+      chu_thich: 'Hình 5.6. $f = 0.088$ cách $p_0 = 0.06$ khoảng $1.86$ sai số chuẩn $0.0150$'
 
 - id: c5-bay-f-thay-p0
   muc: "5.3"
@@ -253,9 +233,9 @@
         $$\varepsilon = z_{\alpha/2}\,\frac{\sigma}{\sqrt n} = 1.96 \times 1.2 = 2.352 \qquad (50.048;\ 54.752)$$
         Dùng $z_{\alpha/2}$ vì sai số $\alpha$ chia đều cho hai đầu khoảng. Chưa biết $\sigma$ thì thay bằng $s$ và, nếu tổng thể chuẩn, tra $t_{\alpha/2;(n-1)}$ (ch4 tr. 299).
 
-        **Hiểu "95%"**: làm cùng một cách lấy mẫu và ước lượng 50 lần thì khoảng 47 đến 48 khoảng đoán trúng $\mu$. Hình 5.8 mô phỏng 50 lần với $\mu = 50$: 47 khoảng chứa $\mu$, 3 khoảng trật. Mỗi lần được một khoảng khác nhau, còn $\mu$ thì cố định, nên slide (ch4 tr. 305) không viết $P(a < \mu < b) = 95\%$ cho khoảng đã tính.
+        **Hiểu "95%"**: làm cùng một cách lấy mẫu và ước lượng 50 lần thì khoảng 47 đến 48 khoảng đoán trúng $\mu$. Hình 5.7 mô phỏng 50 lần với $\mu = 50$: 47 khoảng chứa $\mu$, 3 khoảng trật. Mỗi lần được một khoảng khác nhau, còn $\mu$ thì cố định, nên slide (ch4 tr. 305) không viết $P(a < \mu < b) = 95\%$ cho khoảng đã tính.
     - hinh: hinh/ktc-50-lan.svg
-      chu_thich: 'Hình 5.8. 50 khoảng tin cậy 95% từ 50 mẫu ($n = 16$, $\sigma = 4.8$), vạch nét đứt là $\mu = 50$; 47 khoảng chứa $\mu$'
+      chu_thich: 'Hình 5.7. 50 khoảng tin cậy 95% từ 50 mẫu ($n = 16$, $\sigma = 4.8$), vạch nét đứt là $\mu = 50$; 47 khoảng chứa $\mu$'
 
 - id: c5-khoang-tin-cay-mot-phia
   muc: "5.4"
@@ -267,7 +247,7 @@
 
         Khi chỉ cần biết "tối đa bao nhiêu" hoặc "tối thiểu bao nhiêu" thì dùng loại nào?
 
-        Cùng số liệu $\sigma = 4.8$, $n = 16$, $\bar x = 52.4$, độ tin cậy 95%: $\varepsilon_1 = z_{0.05} \times 1.2 = 1.64 \times 1.2 = 1.968$. Hình 5.9 đặt ba khoảng cạnh nhau:
+        Cùng số liệu $\sigma = 4.8$, $n = 16$, $\bar x = 52.4$, độ tin cậy 95%: $\varepsilon_1 = z_{0.05} \times 1.2 = 1.64 \times 1.2 = 1.968$. Hình 5.8 đặt ba khoảng cạnh nhau:
 
         - Hai phía: $(50.048;\ 54.752)$, dùng $z_{0.025} = 1.96$.
         - Cận trên (slide gọi là khoảng bên phải): $\mu < 54.368$, dùng $z_{0.05} = 1.64$.
@@ -275,7 +255,7 @@
 
         Một phía dồn cả $\alpha$ vào một đầu nên dùng $z_\alpha$ nhỏ hơn $z_{\alpha/2}$: cận gần $\bar x$ hơn, đổi lại đầu kia bỏ ngỏ.
     - hinh: hinh/ktc-mot-hai-phia.svg
-      chu_thich: 'Hình 5.9. Ba khoảng tin cậy 95% quanh $\bar x = 52.4$: hai phía, cận trên, cận dưới'
+      chu_thich: 'Hình 5.8. Ba khoảng tin cậy 95% quanh $\bar x = 52.4$: hai phía, cận trên, cận dưới'
 
 - id: c5-bay-ktc-ben-trai-phai
   muc: "5.4"
@@ -323,6 +303,5 @@
         |---|---|---|
         | Khoảng tin cậy | $\bar x \pm z_{\alpha/2}\,\sigma/\sqrt n$ | 4 |
         | Kiểm định, miền bác bỏ | so $z$ với $z_\alpha$ hoặc $z_{\alpha/2}$ | 5 |
-        | Kiểm định, p-value | $1 - \Phi(z)$ | 5 |
 
         Ví dụ: $P(Z > 1.64) = 0.05$ chính là lý do ngưỡng phía phải ở mức 5% là $1.64$. Đề thường ghép các phần này, ví dụ cho bảng thống kê theo nhóm rồi hỏi khoảng tin cậy và kiểm định cùng lúc.

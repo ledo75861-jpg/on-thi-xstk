@@ -12,11 +12,8 @@ def lam2(x):
 def tinh(bt):
     n, xb, mu0, sg = bt['n'], bt['xb'], bt['mu0'], bt['sigma']
     zq = (xb - mu0) / (sg / sqrt(n))
-    a = lam2(abs(zq))
     return {
         'zqs': lam_tron(zq),
         'z1': z(0.05),
         'z2': z(0.025),
-        'p1': lam_tron(1 - phi(a)),
-        'p2': lam_tron(2 * (1 - phi(a))),
     }

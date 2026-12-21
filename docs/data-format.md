@@ -46,10 +46,23 @@ Chuỗi YAML có `{{`, `$...: `, dấu phẩy trong `{ }` thì đặt trong nhá
       md: Chỗ dễ nhầm.
 ```
 
+**Cách viết thẻ mới** (góp ý duyệt 22/12/2026; thẻ có khối `nho` được coi là thẻ mới):
+
+- Một thẻ một ý, khoảng 60–90 chữ (không kể công thức và "Vì sao?"). Người đọc gần như chưa biết gì về XSTK.
+- Thứ tự: tình huống đời thường (1–2 câu) → ý chính bằng lời thường (1 câu) → một ví dụ làm tới kết quả, có hình →
+  một câu để nhớ (`- nho: ...`). Thuật ngữ, ký hiệu chỉ xuất hiện sau khi người đọc hiểu nó chỉ cái gì.
+- Chứng minh, lý do sâu, cách làm tròn: `- vi_sao: |` (bấm mới mở). Số trang slide, cách gọi (2a)…: `ky_hieu_khac`.
+- Hình ngay sau đoạn nói về nó, một ý, cao tối đa ~220 px, viewBox rộng tối đa ~460.
+- Ở màn hình 1366 × 768 phải thấy nút "Đã hiểu, tiếp" mà không cuộn: `npm run build && npm run do-the` (thẻ mới
+  vượt là lỗi, thẻ cũ chỉ nhắc).
+- Mỗi chương một ví dụ xuyên suốt.
+
+Thẻ cũ (chưa viết lại):
+
 - `khai-niem`: khối md đầu có câu hỏi (dấu "?") trong 3 dòng đầu. Mỗi thẻ tối đa một bẫy; `bay` có đúng một.
 - `dieu-kien` ghi `phuong_phap` (khoang-tin-cay, kiem-dinh-trung-binh, kiem-dinh-ty-le, anova, hoi-quy);
   `noi-phan` ghi `chuong_lien_quan: [c1, c3]`.
-- Dài khoảng một màn hình: trên 32 dòng ước tính thì cảnh báo, trên 45 dòng là lỗi.
+- Thẻ cũ dài khoảng một màn hình: trên 32 dòng ước tính thì cảnh báo, trên 45 dòng là lỗi.
 - Hình: SVG có `viewBox`, đặt ngay sau khối md nhắc "Hình <số>"; màu dùng `currentColor`, khối
   `@media (prefers-color-scheme: dark)`, hoặc màu trong `BANG_TOI` (`tools/lib/hinh.mjs`).
   Chữ (`<text>` có `x`, `y`) nằm ngoài `viewBox` là lỗi (trang cắt mất chữ); `kiem-tra` ước lượng bề ngang chữ nên chỉ bắt lỗi lộ rõ.

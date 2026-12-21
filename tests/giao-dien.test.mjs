@@ -63,10 +63,20 @@ test('Bài gộp: làm hết từng bài từ câu đầu đến lúc báo kết
     await lamBaiGop(main, { index }, g.id);
     for (let k = 0; k < g.cau.length; k++) {
       const cau = main.querySelectorAll('.cau-thi');
-      assert.equal(cau.length, k + 1, `${g.id}: câu ${k + 1} chưa hiện`);
-      cau[k].querySelector('.pa').click();
-      const tiep = main.querySelectorAll('.day-hanh-dong').at(-1)?.querySelector('button');
-      if (k + 1 < g.cau.length) tiep.click();
+      assert.equal(cau.length, 1, `${g.id}: mỗi lúc chỉ hiện một câu`);
+      assert.ok(cau[0].textContent.includes(`Câu ${k + 1}/${g.cau.length}`), `${g.id}: câu ${k + 1} chưa hiện`);
+      assert.equal(main.querySelectorAll('.so-lieu').length, 1, `${g.id}: số liệu chung phải còn trên trang`);
+      cau[0].querySelector('.pa').click();
+      if (k > 0) {
+        // Xem lại câu trước rồi quay lại: cả hai câu vẫn giữ kết quả đã làm.
+        cau[0].querySelector('.cau-thi-so').querySelector('button').click();
+        assert.ok(main.querySelector('.cau-thi').textContent.includes(`Câu ${k}/${g.cau.length}`));
+        assert.equal(main.querySelectorAll('.ket-qua').length, 1);
+        main.querySelector('.day-hanh-dong').querySelector('button').click();
+        assert.equal(main.querySelector('.cau-thi'), cau[0]);
+        assert.equal(main.querySelectorAll('.ket-qua').length, 1);
+      }
+      if (k + 1 < g.cau.length) main.querySelector('.day-hanh-dong').querySelector('button').click();
     }
     assert.match(main.textContent, /Đúng \d+\/\d+ câu\./);
     khongCoChuRac(main);

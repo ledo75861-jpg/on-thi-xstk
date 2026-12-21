@@ -204,57 +204,69 @@
   de: Xe đưa đón của một nhà máy chạy {{T}} phút một chuyến. Thời gian chờ mỗi ngày của một công nhân phân phối đều trên $[0;\ {{T}}]$ phút, các ngày độc lập. Tính xác suất trong {{n}} ngày có **đúng {{k}}** ngày người đó chờ hơn {{t}} phút. Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
   dap_an: '{{dung}}'
   giai_thich: 'Một ngày: $p = P(X > {{t}}) = ({{T}} - {{t}})/{{T}}$. Số ngày chờ lâu $Y \sim B({{n}};\ p)$, $P(Y = {{k}}) = C_{ {{n}} }^{ {{k}} } p^{ {{k}} } (1-p)^{ {{m}} } = {{dung}}$.'
-- id: c3-tt-nt-diem-am
+- id: c3-tt-diem-xap-xi
   nhom: thi-thu
   dang: tinh
-  muc: '3.1'
+  muc: '3.7'
   nguon:
     loai: moi
-  tinh: tinh/tt_nt_diem_am.py
+  tinh: tinh/tt_diem_xap_xi.py
   bien_the:
-  - n: 8
-    c: 2
-    nguong: 1.6
-    m: 7
-    dung: 0.5033
-    s_2: 0.7969
-    s_0: 0.1678
-    s_1: 0.3355
-    s_bu: 0.4967
-  - n: 7
-    c: 1.75
-    nguong: 1.4
-    m: 6
-    dung: 0.5767
-    s_2: 0.852
-    s_0: 0.2097
-    s_1: 0.367
-    s_bu: 0.4233
-  - n: 9
-    c: 2.25
-    nguong: 1.8
-    m: 8
-    dung: 0.4362
-    s_2: 0.7382
-    s_0: 0.1342
-    s_1: 0.302
-    s_bu: 0.5638
-  de: Đoán mò {{n}} câu, mỗi câu có năm phương án, đúng được 1 điểm, sai bị trừ 0.25 điểm. Xác suất **tổng điểm âm** là
+  - n: 100
+    s: 47
+    c: 25
+    x: 57.6
+    k: 58
+    mu: 50
+    sd: 5
+    zz: 1.5
+    dung: 0.0668
+    s_khong: 0.0548
+    s_nguoc: 0.0446
+    s_xuong: 0.0968
+    s_var: 0.3821
+  - n: 100
+    s: 49
+    c: 25
+    x: 59.2
+    k: 60
+    mu: 50
+    sd: 5
+    zz: 1.9
+    dung: 0.0287
+    s_khong: 0.0228
+    s_nguoc: 0.0179
+    s_xuong: 0.0446
+    s_var: 0.352
+  - n: 400
+    s: 172
+    c: 100
+    x: 217.6
+    k: 218
+    mu: 200
+    sd: 10
+    zz: 1.75
+    dung: 0.0401
+    s_khong: 0.0359
+    s_nguoc: 0.0322
+    s_xuong: 0.0495
+    s_var: 0.4325
+  de: Một bài thi có {{n}} câu, mỗi câu hai phương án, chọn đúng được 1 điểm, chọn sai bị trừ 0.25 điểm. Một thí sinh đoán mò tất cả các câu, độc lập. Dùng phân phối chuẩn **có hiệu chỉnh liên tục**, tính xấp xỉ xác suất tổng điểm **đạt ít nhất {{s}}**.
   dap_an: '{{dung}}'
   sai:
-  - chon: '{{s_2}}'
+  - chon: '{{s_khong}}'
     loi: khac
-    vi_sao: Gồm cả 2 câu đúng, lúc đó tổng điểm đã dương.
-  - chon: '{{s_0}}'
-    loi: khac
-    vi_sao: Chỉ tính trường hợp sai hết, quên trường hợp đúng 1 câu.
-  - chon: '{{s_1}}'
-    loi: khac
-    vi_sao: Chỉ tính trường hợp đúng 1 câu.
-  - chon: '{{s_bu}}'
+    vi_sao: Không hiệu chỉnh 0.5.
+  - chon: '{{s_nguoc}}'
     loi: sai-chieu-h1
-    vi_sao: Lấy nhầm phần bù, tức xác suất điểm không âm.
-  giai_thich: 'Đúng $X$ câu thì điểm là $X - 0.25({{n}} - X) = 1.25X - {{c}}$, âm khi $X < {{nguong}}$, tức $X \le 1$. $X \sim B({{n}};\ 0.2)$: $P = 0.8^{ {{n}} } + {{n}} \cdot 0.2 \cdot 0.8^{ {{m}} } = {{dung}}$.'
+    vi_sao: Hiệu chỉnh ngược chiều.
+  - chon: '{{s_xuong}}'
+    loi: khac
+    vi_sao: Làm tròn số câu đúng cần thiết xuống thay vì lên.
+  - chon: '{{s_var}}'
+    loi: nham-tham-so
+    vi_sao: Chia cho phương sai.
+  giai_thich: Đúng $X$ câu thì điểm là $1.25X - {{c}} \ge {{s}}$, tức $X \ge {{x}}$, nên $X \ge {{k}}$. $X \sim B({{n}};\ 0.5) \approx N({{mu}};\ {{sd}}^2)$, $z = ({{k}} - 0.5 - {{mu}})/{{sd}} = {{zz}}$, $P = 1 - \Phi({{zz}}) = {{dung}}$.
 - id: c3-sb-bayes
   dang: tinh
   muc: '3.2'
@@ -868,48 +880,72 @@
   de: Một thanh thép $AB$ dài {{L}} cm được cắt tại điểm $M$ phân phối đều trên thanh. Hai đoạn $AM$, $MB$ làm hai cạnh của một khung chữ nhật. Tính xác suất diện tích khung lớn hơn {{s}} cm². Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
   dap_an: '{{dung}}'
   giai_thich: $x = AM \sim U(0;\ {{L}})$. $x({{L}} - x) > {{s}}$ khi ${{r1}} < x < {{r2}}$, nên $P = ({{r2}} - {{r1}})/{{L}} = {{dung}}$.
-- id: c3-tt-deu-ky-vong
+- id: c3-tt-deu-chuan-bayes
   nhom: thi-thu
   dang: tinh
-  muc: '3.4'
+  muc: '3.5'
   nguon:
     loai: moi
-  tinh: tinh/tt_deu_ky_vong.py
+  tinh: tinh/tt_deu_chuan_bayes.py
   bien_the:
-  - L: 12
-    dung: 24
-    s_nua: 36
-    s_3: 48
-    s_v: 12
-    s_2: 72
-  - L: 18
-    dung: 54
-    s_nua: 81
-    s_3: 108
-    s_v: 27
-    s_2: 162
-  - L: 30
-    dung: 150
-    s_nua: 225
-    s_3: 300
-    s_v: 75
-    s_2: 450
-  de: Một thanh nhôm dài {{L}} cm được cắt tại một điểm phân phối đều trên thanh, hai đoạn thu được làm hai cạnh của một khung chữ nhật. Tính diện tích trung bình của khung (cm²).
+  - a: 0.5
+    sd: 0.2
+    pa: 40
+    c: 0.3
+    w: 0.4
+    u: 0.6
+    k: 1.5
+    A: 0.4
+    Bx: 0.1336
+    dung: 0.6662
+    s_tien: 0.4
+    s_1: 0.7997
+    s_b: 0.3338
+    s_giao: 0.16
+  - a: 1
+    sd: 0.4
+    pa: 60
+    c: 0.5
+    w: 0.6
+    u: 0.4
+    k: 1.25
+    A: 0.5
+    Bx: 0.2112
+    dung: 0.7803
+    s_tien: 0.6
+    s_1: 0.8766
+    s_b: 0.2197
+    s_giao: 0.3
+  - a: 0.8
+    sd: 0.25
+    pa: 30
+    c: 0.4
+    w: 0.3
+    u: 0.7
+    k: 1.6
+    A: 0.5
+    Bx: 0.1096
+    dung: 0.6616
+    s_tien: 0.3
+    s_1: 0.7963
+    s_b: 0.3384
+    s_giao: 0.15
+  de: Sai lệch kích thước (mm) của chi tiết từ máy A phân phối đều trên $[-{{a}};\ {{a}}]$, từ máy B có phân phối chuẩn kỳ vọng 0, độ lệch chuẩn {{sd}}. Máy A làm {{pa}}% số chi tiết, còn lại của máy B. Chi tiết bị loại khi sai lệch có trị tuyệt đối lớn hơn {{c}} mm. Một chi tiết **bị loại**, tính xác suất nó do máy A làm.
   dap_an: '{{dung}}'
   sai:
-  - chon: '{{s_nua}}'
+  - chon: '{{s_tien}}'
+    loi: nham-p-a-b
+    vi_sao: Bỏ qua thông tin chi tiết bị loại.
+  - chon: '{{s_1}}'
     loi: khac
-    vi_sao: Lấy diện tích tại điểm cắt trung bình, tức $E(X)(L - E(X))$, bỏ qua phương sai.
-  - chon: '{{s_3}}'
+    vi_sao: Chỉ tính một đuôi cho máy B.
+  - chon: '{{s_b}}'
     loi: khac
-    vi_sao: Chỉ tính $E(X^2)$.
-  - chon: '{{s_v}}'
+    vi_sao: Đây là xác suất do máy B làm.
+  - chon: Các câu kia sai
     loi: khac
-    vi_sao: Đây là $V(X)$.
-  - chon: '{{s_2}}'
-    loi: khac
-    vi_sao: Tính $L \cdot E(X)$, quên trừ $E(X^2)$.
-  giai_thich: $X \sim U(0;\ {{L}})$. $E(X(L-X)) = L\,E(X) - E(X^2) = {{s_2}} - {{s_3}} = {{dung}}$.
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
+  giai_thich: '$P(\text{loại} \mid A) = {{A}}$, $P(\text{loại} \mid B) = 2(1 - \Phi({{k}})) = {{Bx}}$. Bayes: $P(A \mid \text{loại}) = \dfrac{ {{w}} \cdot {{A}} }{ {{w}} \cdot {{A}} + {{u}} \cdot {{Bx}} } = {{dung}}$.'
 - id: c3-chuan-nhi-thuc
   dang: tinh
   muc: '3.5'
@@ -1424,51 +1460,63 @@
     sd: 2
     a: 10
     k: 4
+    n: 5
+    m: 2
     tong: 14
     pa: 0.6915
-    dung: 0.0966
-    s_nho: 0.9998
-    s_giao: 0.0668
-    s_nhan: 0.0462
-    s_bu: 0.9034
+    pt: 0.0668
+    p: 0.0966
+    dung: 0.0766
+    s_moi: 1
+    s_giao: 0.039
+    s_dung: 0.0688
+    s_mot: 0.0966
   - mu: 8
     sd: 2
     a: 7
     k: 2
+    n: 6
+    m: 3
     tong: 9
     pa: 0.6915
-    dung: 0.4461
-    s_nho: 0.9987
-    s_giao: 0.3085
-    s_nhan: 0.2133
-    s_bu: 0.5539
+    pt: 0.3085
+    p: 0.4461
+    dung: 0.5506
+    s_moi: 1
+    s_giao: 0.2716
+    s_dung: 0.3017
+    s_mot: 0.4461
   - mu: 12
     sd: 4
     a: 10
     k: 5
+    n: 8
+    m: 3
     tong: 15
     pa: 0.6915
-    dung: 0.3277
-    s_nho: 0.9599
-    s_giao: 0.2266
-    s_nhan: 0.1567
-    s_bu: 0.6723
-  de: Tuổi thọ một loại máy bơm có phân phối chuẩn, trung bình {{mu}} năm, độ lệch chuẩn {{sd}} năm. Một máy đã chạy tốt {{a}} năm. Tính xác suất máy chạy tốt thêm ít nhất {{k}} năm nữa.
+    pt: 0.2266
+    p: 0.3277
+    dung: 0.5179
+    s_moi: 1
+    s_giao: 0.2643
+    s_dung: 0.2707
+    s_mot: 0.3277
+  de: Tuổi thọ máy bơm có phân phối chuẩn, trung bình {{mu}} năm, độ lệch chuẩn {{sd}} năm. Một trạm có {{n}} máy bơm độc lập, tất cả đã chạy tốt {{a}} năm. Tính xác suất **ít nhất {{m}} máy** chạy tốt thêm ít nhất {{k}} năm nữa.
   dap_an: '{{dung}}'
   sai:
-  - chon: '{{s_nho}}'
+  - chon: '{{s_moi}}'
     loi: quen-mat-di-nho
-    vi_sao: Coi như thiết bị mới, $P(X > k)$; phân phối chuẩn không có tính không nhớ.
+    vi_sao: Coi máy như mới; phân phối chuẩn không có tính không nhớ.
   - chon: '{{s_giao}}'
     loi: khac
-    vi_sao: Quên chia cho xác suất của điều kiện.
-  - chon: '{{s_bu}}'
-    loi: sai-chieu-h1
-    vi_sao: Tính xác suất hỏng trong khoảng thêm đó.
-  - chon: Các câu kia sai
+    vi_sao: Quên chia cho xác suất đã chạy tốt.
+  - chon: '{{s_dung}}'
     loi: khac
-    vi_sao: Kết quả đúng có sẵn trong các phương án số.
-  giai_thich: $P(X > {{tong}} \mid X > {{a}}) = \dfrac{P(X > {{tong}})}{P(X > {{a}})} = \dfrac{ {{s_giao}} }{ {{pa}} } = {{dung}}$.
+    vi_sao: Tính "đúng $m$ máy".
+  - chon: '{{s_mot}}'
+    loi: khac
+    vi_sao: Đây mới là xác suất của một máy.
+  giai_thich: 'Một máy: $p = P(X > {{tong}} \mid X > {{a}}) = {{pt}}/{{pa}}$ (khoảng {{p}}). Số máy đạt $Y \sim B({{n}};\ p)$, $P(Y \ge {{m}}) = {{dung}}$ (giữ nguyên phân số ${{pt}}/{{pa}}$ khi bấm máy).'
 - id: c3-lt-chuan
   dang: ly-thuyet
   muc: '3.5'
@@ -1774,52 +1822,58 @@
   - pa: 30
     ma: 5
     mb: 2
-    t: 3
+    t: 5
+    s: 2
     a: 0.3
     b: 0.7
-    dung: 0.5132
-    s_tien: 0.3
-    s_sa: 0.5488
-    s_b: 0.4868
-    s_giao: 0.1646
+    tong: 7
+    dung: 0.5668
+    s_moi: 0.4586
+    s_giao: 0.0951
+    s_tien: 0.5191
+    s_a: 0.6576
   - pa: 40
     ma: 6
     mb: 3
     t: 4
+    s: 3
     a: 0.4
     b: 0.6
-    dung: 0.5649
-    s_tien: 0.4
-    s_sa: 0.5134
-    s_b: 0.4351
-    s_giao: 0.2054
+    tong: 7
+    dung: 0.5027
+    s_moi: 0.4633
+    s_giao: 0.1827
+    s_tien: 0.4872
+    s_a: 0.5649
   - pa: 25
     ma: 8
     mb: 4
     t: 5
+    s: 2
     a: 0.25
     b: 0.75
-    dung: 0.3838
-    s_tien: 0.25
-    s_sa: 0.5353
-    s_b: 0.6162
-    s_giao: 0.1338
-  de: Một kho có {{pa}}% ổ đĩa loại A, còn lại là loại B. Tuổi thọ có phân phối mũ, trung bình {{ma}} năm với loại A và {{mb}} năm với loại B. Một ổ đĩa lấy ngẫu nhiên vẫn chạy sau {{t}} năm. Tính xác suất ổ đó thuộc loại A.
+    tong: 7
+    dung: 0.6726
+    s_moi: 0.6496
+    s_giao: 0.2345
+    s_tien: 0.6927
+    s_a: 0.3838
+  de: Một kho có {{pa}}% ổ đĩa loại A, còn lại là loại B. Tuổi thọ có phân phối mũ, trung bình {{ma}} năm với loại A và {{mb}} năm với loại B. Một ổ lấy ngẫu nhiên đã chạy tốt {{t}} năm, chưa biết loại. Tính xác suất nó chạy tốt thêm hơn {{s}} năm nữa.
   dap_an: '{{dung}}'
   sai:
-  - chon: '{{s_tien}}'
-    loi: nham-p-a-b
-    vi_sao: Lấy tỷ lệ loại A trong kho, bỏ qua thông tin bóng còn sáng.
-  - chon: '{{s_sa}}'
-    loi: nham-p-a-b
-    vi_sao: Đây là $P(X > t \mid A)$.
+  - chon: '{{s_moi}}'
+    loi: quen-mat-di-nho
+    vi_sao: Áp tính không nhớ cho hỗn hợp, coi như ổ mới.
   - chon: '{{s_giao}}'
     loi: khac
-    vi_sao: Quên chia cho xác suất bóng còn sáng.
+    vi_sao: Quên chia cho xác suất đã chạy được $t$ năm.
+  - chon: '{{s_tien}}'
+    loi: khac
+    vi_sao: Coi hai loại đông bằng nhau và ổ như mới.
   - chon: Các câu kia sai
     loi: khac
     vi_sao: Kết quả đúng có sẵn trong các phương án số.
-  giai_thich: $P(A \mid X > t) = \dfrac{ {{a}} e^{-{{t}}/{{ma}}} }{ {{a}} e^{-{{t}}/{{ma}}} + {{b}} e^{-{{t}}/{{mb}}} } = {{dung}}$.
+  giai_thich: $P(X > {{tong}} \mid X > {{t}}) = \dfrac{ {{a}} e^{-{{tong}}/{{ma}}} + {{b}} e^{-{{tong}}/{{mb}}} }{ {{a}} e^{-{{t}}/{{ma}}} + {{b}} e^{-{{t}}/{{mb}}} } = {{dung}}$. Trộn hai phân phối mũ thì không còn tính không nhớ.
 - id: c3-clt-mu
   dang: tinh
   muc: '3.7'

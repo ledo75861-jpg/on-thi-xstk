@@ -26,7 +26,8 @@ def tinh(bt):
     ra = {}
     a = v['pa'] / 100
     b = round(1 - a, 4)
-    sa, sb = exp(-v['t'] / v['ma']), exp(-v['t'] / v['mb'])
-    d = a * sa / (a * sa + b * sb)
-    ra = dict(a=a, b=b, dung=d, s_tien=a, s_sa=sa, s_b=1 - d, s_giao=a * sa)
+    ma, mb, t, s = v['ma'], v['mb'], v['t'], v['s']
+    T = lambda x: a * exp(-x / ma) + b * exp(-x / mb)
+    w = a * exp(-t / ma) / T(t)
+    ra = dict(a=a, b=b, tong=t + s, dung=T(t + s) / T(t), s_moi=T(s), s_giao=T(t + s), s_tien=(exp(-s / ma) + exp(-s / mb)) / 2, s_a=w)
     return {k: (so(x) if isinstance(x, float) else x) for k, x in ra.items() if k in bt}

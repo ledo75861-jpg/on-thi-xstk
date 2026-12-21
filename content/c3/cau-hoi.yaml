@@ -86,7 +86,7 @@
     s_dao: 0.0078
     s_tich_luy: 0.7237
     s_khong_q: 4.0095
-  de: Mỗi sản phẩm độc lập bị lỗi với xác suất {{p}}. Kiểm {{n}} sản phẩm, xác suất có đúng {{k}} sản phẩm lỗi là
+  de: Một dây chuyền hàn mạch cho ra mối hàn lỗi với xác suất {{p}}, các mối hàn độc lập với nhau. Kiểm tra {{n}} mối hàn. Tính xác suất có đúng {{k}} mối hàn lỗi.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_khong_c}}'
@@ -98,9 +98,9 @@
   - chon: '{{s_tich_luy}}'
     loi: khac
     vi_sao: Tính $P(X \le k)$ thay vì $P(X = k)$.
-  - chon: '{{s_khong_q}}'
+  - chon: Các câu kia sai
     loi: khac
-    vi_sao: Quên thừa số $q^{n-k}$ của các sản phẩm không lỗi.
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $X \sim B({{n}};\ {{p}})$. $P(X = {{k}}) = C_{ {{n}} }^{ {{k}} } \cdot {{p}}^{ {{k}} } \cdot {{q}}^{ {{m}} } = {{dung}}$.
 - id: c3-nt-it-nhat
   dang: tinh
@@ -136,8 +136,8 @@
     s_dung2: 0.2835
     s_bu1: 0.9313
     s_nho: 0.2749
-  de: Đoán mò {{n}} câu trắc nghiệm, mỗi câu đúng với xác suất {{p}}, độc lập. Xác suất đúng **ít nhất 2 câu** là
-  dap_an: '{{dung}}'
+  de: Một bộ thử tự động gửi {{n}} gói tin độc lập qua một đường truyền, mỗi gói bị mất với xác suất {{p}}. Tính xác suất có **ít nhất 2 gói** bị mất.
+  dap_an: Các câu kia sai
   sai:
   - chon: '{{s_bu3}}'
     loi: khac
@@ -151,7 +151,8 @@
   - chon: '{{s_nho}}'
     loi: khac
     vi_sao: Tính phần bù $P(X \le 1)$ mà quên lấy 1 trừ đi.
-  giai_thich: '$X \sim B({{n}};\ {{p}})$. Phần bù của $X \ge 2$ là $X = 0$ hoặc $X = 1$: $P = 1 - {{q}}^{ {{n}} } - {{n}} \cdot {{p}} \cdot {{q}}^{ {{m}} } = {{dung}}$.'
+  giai_thich: '$X \sim B({{n}};\ {{p}})$. Phần bù của $X \ge 2$ là $X = 0$ hoặc $X = 1$: $P = 1 - {{q}}^{ {{n}} } - {{n}} \cdot {{p}} \cdot {{q}}^{ {{m}} } = {{dung}}$. Số này không có trong các phương án số nên chọn "Các câu kia sai".'
+  ket_qua: '{{dung}}'
 - id: c3-nt-phuong-sai
   dang: tinh
   muc: '3.1'
@@ -183,7 +184,7 @@
     s_sd: 6
     s_1: 0.24
     s_q: 60
-  de: Số hạt nảy mầm $X$ trong {{n}} hạt gieo độc lập, mỗi hạt nảy mầm với xác suất {{p}}. Phương sai $V(X)$ bằng
+  de: Trong một thử nghiệm vật liệu, {{n}} mẫu được nung độc lập, mỗi mẫu đạt độ cứng yêu cầu với xác suất {{p}}. Gọi $X$ là số mẫu đạt. Tính phương sai của $X$.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_e}}'
@@ -195,9 +196,9 @@
   - chon: '{{s_1}}'
     loi: khac
     vi_sao: Phương sai của một hạt $pq$, quên nhân $n$.
-  - chon: '{{s_q}}'
-    loi: nham-tham-so
-    vi_sao: Tính $nq$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $X \sim B({{n}};\ {{p}})$ nên $V(X) = npq = {{n}} \cdot {{p}} \cdot {{q}} = {{dung}}$.
 - id: c3-nt-mot-xac-suat-lon
   dang: tinh
@@ -233,7 +234,7 @@
     s_lech: 31
     s_xa: 34
     s_truot: 13
-  de: Một cung thủ bắn {{n}} mũi tên độc lập, mỗi mũi trúng với xác suất {{p}}. Số mũi trúng có khả năng xảy ra **cao nhất** là
+  de: Một cảm biến được thử {{n}} lần độc lập, mỗi lần phát hiện đúng vật cản với xác suất {{p}}. Tìm số lần phát hiện đúng có khả năng xảy ra **cao nhất**.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_np}}'
@@ -272,7 +273,7 @@
     q: 0.9
     m: 11
     dung: 0.659
-  de: Mỗi linh kiện độc lập bị lỗi với xác suất {{p}}. Lô {{n}} linh kiện được nhận khi có **không quá 1** cái lỗi. Xác suất lô được nhận là bao nhiêu? Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
+  de: Một nhà máy sản xuất tụ điện, mỗi tụ bị lỗi với xác suất {{p}}, độc lập với nhau. Lô {{n}} tụ được nhận khi có **không quá 1** tụ lỗi. Tính xác suất lô được nhận. Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
   dap_an: '{{dung}}'
   giai_thich: $P(X \le 1) = {{q}}^{ {{n}} } + {{n}} \cdot {{p}} \cdot {{q}}^{ {{m}} } = {{dung}}$.
 - id: c3-dien-nt-xe-buyt
@@ -301,7 +302,7 @@
     k: 3
     m: 4
     dung: 0.173
-  de: Xe buýt {{T}} phút một chuyến. Mỗi ngày An đến trạm vào một thời điểm ngẫu nhiên nên thời gian chờ (phút) phân phối đều trên $[0;\ {{T}}]$, các ngày độc lập. Xác suất trong {{n}} ngày có **đúng {{k}}** ngày An chờ hơn {{t}} phút là bao nhiêu? Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
+  de: Xe đưa đón của một nhà máy chạy {{T}} phút một chuyến. Thời gian chờ mỗi ngày của một công nhân phân phối đều trên $[0;\ {{T}}]$ phút, các ngày độc lập. Tính xác suất trong {{n}} ngày có **đúng {{k}}** ngày người đó chờ hơn {{t}} phút. Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
   dap_an: '{{dung}}'
   giai_thich: 'Một ngày: $p = P(X > {{t}}) = ({{T}} - {{t}})/{{T}}$. Số ngày chờ lâu $Y \sim B({{n}};\ p)$, $P(Y = {{k}}) = C_{ {{n}} }^{ {{k}} } p^{ {{k}} } (1-p)^{ {{m}} } = {{dung}}$.'
 - id: c3-tt-nt-diem-am
@@ -395,7 +396,7 @@
     s_thieu: 0.0003
     s_0: 0.2189
     s_tl: 0.9302
-  de: Hộp có {{N}} bóng đèn, trong đó {{M}} bóng hỏng. Lấy cùng lúc {{n}} bóng. Xác suất có đúng {{k}} bóng hỏng là
+  de: Một thùng có {{N}} cảm biến nhiệt, trong đó {{M}} cái bị lệch chuẩn. Kỹ thuật viên lấy cùng lúc {{n}} cái để kiểm tra. Tính xác suất có đúng {{k}} cái bị lệch chuẩn.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_nt}}'
@@ -407,9 +408,9 @@
   - chon: '{{s_0}}'
     loi: khac
     vi_sao: Đây là xác suất không có bóng hỏng nào.
-  - chon: '{{s_tl}}'
+  - chon: Các câu kia sai
     loi: khac
-    vi_sao: Tính $P(X \le k)$.
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: 'Lấy không hoàn lại: $X \sim H({{N}}, {{M}}, {{n}})$, $P(X = {{k}}) = C_{ {{M}} }^{ {{k}} } C_{ {{t}} }^{ {{m}} } / C_{ {{N}} }^{ {{n}} } = {{dung}}$.'
 - id: c3-sb-phuong-sai
   dang: tinh
@@ -451,21 +452,21 @@
     s_e: 1.8
     s_N: 1.008
     s_sd: 1.0212
-  de: Lô {{N}} sản phẩm có {{M}} phế phẩm. Lấy ngẫu nhiên {{n}} sản phẩm không hoàn lại, $X$ là số phế phẩm lấy được. $V(X)$ bằng
+  de: Một lô {{N}} bo mạch có {{M}} bo mạch lỗi. Lấy ngẫu nhiên {{n}} bo mạch, không hoàn lại, và gọi $X$ là số bo mạch lỗi lấy được. Tính phương sai của $X$.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_nt}}'
     loi: doc-lap-thay-phu-thuoc
     vi_sao: Quên thừa số hiệu chỉnh $(N-n)/(N-1)$.
-  - chon: '{{s_e}}'
-    loi: khac
-    vi_sao: Đây là kỳ vọng $np$.
   - chon: '{{s_N}}'
     loi: khac
     vi_sao: Dùng $(N-n)/N$ thay vì chia cho $N - 1$.
   - chon: '{{s_sd}}'
     loi: khac
     vi_sao: Đây là độ lệch chuẩn.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $p = {{M}}/{{N}}$. $V(X) = npq\,\dfrac{N-n}{N-1} = {{n}} \cdot \dfrac{ {{M}} }{ {{N}} } \cdot \dfrac{ {{t}} }{ {{N}} } \cdot \dfrac{ {{u}} }{ {{w}} } = {{dung}}$.
 - id: c3-nd-sieu-boi
   dang: nhan-dien
@@ -585,7 +586,7 @@
     s_tl: 0.4457
     s_phut: 0.0001
     s_e: 23.8386
-  de: Số cuộc gọi đến tổng đài có phân phối Poisson, trung bình {{a}} cuộc mỗi {{u}} phút. Xác suất trong {{t}} phút có đúng {{k}} cuộc là
+  de: Số yêu cầu gửi đến một máy chủ có phân phối Poisson, trung bình {{a}} yêu cầu mỗi {{u}} phút. Tính xác suất trong {{t}} phút có đúng {{k}} yêu cầu.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_giu}}'
@@ -597,9 +598,9 @@
   - chon: '{{s_phut}}'
     loi: nham-tham-so
     vi_sao: Dùng trung bình của một phút.
-  - chon: '{{s_e}}'
+  - chon: Các câu kia sai
     loi: khac
-    vi_sao: Quên thừa số $e^{-\lambda}$ rồi chia cho $e$ một lần.
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $\lambda = {{a}} \cdot {{t}}/{{u}} = {{lam}}$. $P(X = {{k}}) = e^{-{{lam}}} \cdot {{lam}}^{ {{k}} } / {{k}}! = {{dung}}$.
 - id: c3-ps-khong-qua
   dang: tinh
@@ -626,8 +627,8 @@
     s_2: 0.1438
     s_bu: 0.0474
     s_thieu0: 0.5032
-  de: Số lỗi in trên một trang sách có phân phối Poisson với trung bình {{lam}} lỗi mỗi trang. Xác suất một trang có **không quá 2** lỗi là
-  dap_an: '{{dung}}'
+  de: Số vết xước trên một tấm kính cường lực có phân phối Poisson, trung bình {{lam}} vết mỗi tấm. Tính xác suất một tấm có **không quá 2** vết xước.
+  dap_an: Các câu kia sai
   sai:
   - chon: '{{s_it}}'
     loi: khac
@@ -641,7 +642,8 @@
   - chon: '{{s_thieu0}}'
     loi: khac
     vi_sao: Quên số hạng $k = 0$.
-  giai_thich: $P(X \le 2) = e^{-{{lam}}}\left(1 + {{lam}} + {{lam}}^2/2\right) = {{dung}}$.
+  giai_thich: $P(X \le 2) = e^{-{{lam}}}\left(1 + {{lam}} + {{lam}}^2/2\right) = {{dung}}$. Số này không có trong các phương án số nên chọn "Các câu kia sai".
+  ket_qua: '{{dung}}'
 - id: c3-ps-tong
   dang: tinh
   muc: '3.3'
@@ -673,7 +675,7 @@
     s_11: 0.0821
     s_mot: 0.0758
     s_cong: 0.3465
-  de: Trong một phút, số email công việc $X \sim P({{a}})$ và số email quảng cáo $Y \sim P({{b}})$, độc lập. Xác suất nhận tổng cộng đúng 2 email trong một phút là
+  de: Trong một phút, tổng đài chăm sóc khách hàng nhận $X$ cuộc gọi khiếu nại và $Y$ cuộc gọi tư vấn. $X$, $Y$ độc lập, có phân phối Poisson với trung bình lần lượt {{a}} và {{b}} cuộc. Tính xác suất tổng đài nhận đúng 2 cuộc gọi trong một phút.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_moi}}'
@@ -682,12 +684,12 @@
   - chon: '{{s_11}}'
     loi: khac
     vi_sao: Chỉ tính trường hợp mỗi loại 1 email, bỏ (2, 0) và (0, 2).
-  - chon: '{{s_mot}}'
-    loi: khac
-    vi_sao: Chỉ tính một nguồn.
   - chon: '{{s_cong}}'
     loi: khac
     vi_sao: Cộng $P(X = 2) + P(Y = 2)$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: 'Hai biến Poisson độc lập: $X + Y \sim P({{a}} + {{b}}) = P({{l}})$, nên $P = e^{-{{l}}} \cdot {{l}}^2/2 = {{dung}}$.'
 - id: c3-ps-binh-phuong
   dang: tinh
@@ -714,7 +716,7 @@
     s_l: 2.5
     s_2l: 5
     s_tru: 3.75
-  de: Số sự cố mỗi tuần $X$ có phân phối Poisson, trung bình {{lam}}. Chi phí sửa chữa là $C = X^2$ (triệu đồng). Chi phí trung bình $E(C)$ bằng
+  de: Số sự cố mỗi tuần $X$ của một hệ thống bơm có phân phối Poisson, trung bình {{lam}} sự cố. Chi phí sửa chữa trong tuần là $C = X^2$ (triệu đồng). Tính chi phí trung bình $E(C)$.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_bp}}'
@@ -750,7 +752,7 @@
     t: 3
     lam: 2.4
     dung: 0.4303
-  de: Máy đóng gói kẹt trung bình {{a}} lần mỗi giờ, số lần kẹt có phân phối Poisson. Xác suất trong {{t}} giờ máy kẹt **ít nhất 3 lần** là bao nhiêu? Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
+  de: Một máy đóng gói bị kẹt trung bình {{a}} lần mỗi giờ, số lần kẹt có phân phối Poisson. Tính xác suất trong {{t}} giờ máy kẹt **ít nhất 3 lần**. Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
   dap_an: '{{dung}}'
   giai_thich: $\lambda = {{a}} \cdot {{t}} = {{lam}}$. $P(X \ge 3) = 1 - e^{-{{lam}}}\left(1 + {{lam}} + {{lam}}^2/2\right) = {{dung}}$.
 - id: c3-lt-ps
@@ -864,7 +866,7 @@
     s_2: 112.5
     s_sd: 4.3301
     s_kv: 10.5
-  de: Thời gian xử lý một đơn hàng $X$ (phút) phân phối đều trên đoạn $[{{a}};\ {{b}}]$. Phương sai $V(X)$ bằng
+  de: Thời gian xử lý một đơn hàng tại kho tự động phân phối đều từ {{a}} phút đến {{b}} phút. Tính phương sai của thời gian xử lý (phút²).
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_1}}'
@@ -876,9 +878,9 @@
   - chon: '{{s_sd}}'
     loi: khac
     vi_sao: Đây là độ lệch chuẩn.
-  - chon: '{{s_kv}}'
+  - chon: Các câu kia sai
     loi: khac
-    vi_sao: Đây là kỳ vọng $(a+b)/2$.
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $V(X) = (b-a)^2/12 = {{w}}^2/12 = {{dung}}$.
 - id: c3-dien-deu-dien-tich
   loai: dien
@@ -903,7 +905,7 @@
     r1: 2
     r2: 6
     dung: 0.5
-  de: Điểm $M$ chọn đều trên đoạn $AB$ dài {{L}} cm. Dựng hình chữ nhật hai cạnh $AM$, $MB$. Xác suất diện tích hình chữ nhật lớn hơn {{s}} cm² là bao nhiêu? Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
+  de: Một thanh thép $AB$ dài {{L}} cm được cắt tại điểm $M$ phân phối đều trên thanh. Hai đoạn $AM$, $MB$ làm hai cạnh của một khung chữ nhật. Tính xác suất diện tích khung lớn hơn {{s}} cm². Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
   dap_an: '{{dung}}'
   giai_thich: $x = AM \sim U(0;\ {{L}})$. $x({{L}} - x) > {{s}}$ khi ${{r1}} < x < {{r2}}$, nên $P = ({{r2}} - {{r1}})/{{L}} = {{dung}}$.
 - id: c3-tt-deu-ky-vong
@@ -932,7 +934,7 @@
     s_3: 300
     s_v: 75
     s_2: 450
-  de: Sợi dây dài {{L}} cm bị cắt tại một điểm phân phối đều thành hai đoạn, dùng làm hai cạnh của một hình chữ nhật. Diện tích trung bình của hình chữ nhật (cm²) là
+  de: Một thanh nhôm dài {{L}} cm được cắt tại một điểm phân phối đều trên thanh, hai đoạn thu được làm hai cạnh của một khung chữ nhật. Tính diện tích trung bình của khung (cm²).
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_nua}}'
@@ -991,7 +993,7 @@
     s_tru: 0.0697
     s_b: 0.9641
     s_bu: 0.1415
-  de: Khối lượng gói hàng $X$ (gam) có phân phối chuẩn, trung bình {{mu}}, {{tan}}. Xác suất $P({{a}} < X < {{b}})$ bằng
+  de: Khối lượng viên nén do một máy dập thuốc sản xuất có phân phối chuẩn, trung bình {{mu}} mg, {{tan}} (đơn vị tương ứng là mg hoặc mg²). Tính xác suất một viên nặng trong khoảng từ {{a}} mg đến {{b}} mg.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_var}}'
@@ -1000,12 +1002,12 @@
   - chon: '{{s_tru}}'
     loi: khac
     vi_sao: Bỏ dấu âm của $z_1$ rồi vẫn lấy hiệu.
-  - chon: '{{s_b}}'
-    loi: khac
-    vi_sao: Chỉ lấy $\Phi(z_2)$, quên trừ phần bên trái.
   - chon: '{{s_bu}}'
     loi: sai-chieu-h1
     vi_sao: Tính xác suất nằm ngoài khoảng.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $\sigma = {{sd}}$, $z_1 = {{z1}}$, $z_2 = {{z2}}$. $P = \Phi({{z2}}) - \Phi({{z1}}) = {{dung}}$.
 - id: c3-chuan-duoi
   dang: tinh
@@ -1041,8 +1043,8 @@
     s_hai: 0.0718
     s_giua: 0.4641
     s_var: 0.3594
-  de: Lượng nước máy rót vào cốc có phân phối chuẩn, trung bình {{mu}} ml, độ lệch chuẩn {{sd}} ml. Cốc chứa được {{c}} ml. Xác suất một cốc **bị tràn** là
-  dap_an: '{{dung}}'
+  de: Lượng dung dịch một máy chiết rót vào mỗi chai có phân phối chuẩn, trung bình {{mu}} ml, độ lệch chuẩn {{sd}} ml. Chai chứa được {{c}} ml. Tính xác suất một chai **bị tràn**.
+  dap_an: Các câu kia sai
   sai:
   - chon: '{{s_duoi}}'
     loi: sai-chieu-h1
@@ -1056,7 +1058,8 @@
   - chon: '{{s_var}}'
     loi: nham-tham-so
     vi_sao: Chia cho phương sai khi chuẩn hóa.
-  giai_thich: $z = ({{c}} - {{mu}})/{{sd}} = {{zz}}$, $P(X > {{c}}) = 1 - \Phi({{zz}}) = {{dung}}$.
+  giai_thich: $z = ({{c}} - {{mu}})/{{sd}} = {{zz}}$, $P(X > {{c}}) = 1 - \Phi({{zz}}) = {{dung}}$. Số này không có trong các phương án số nên chọn "Các câu kia sai".
+  ket_qua: '{{dung}}'
 - id: c3-chuan-bao-hanh
   dang: tinh
   muc: '3.5'
@@ -1094,7 +1097,7 @@
     s_var: 1.1875
     s_hai: 8.175
     s_tl: 13.72
-  de: Tuổi thọ sản phẩm phân phối chuẩn, trung bình {{mu}} năm, độ lệch chuẩn {{sd}} năm. Muốn chỉ {{pt}}% sản phẩm hỏng trong thời gian bảo hành thì thời gian bảo hành (năm) là
+  de: Tuổi thọ một loại pin lưu trữ có phân phối chuẩn, trung bình {{mu}} năm, độ lệch chuẩn {{sd}} năm. Nhà sản xuất chỉ chấp nhận {{pt}}% số pin hỏng trong thời gian bảo hành. Tìm thời gian bảo hành (năm).
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_cong}}'
@@ -1106,9 +1109,9 @@
   - chon: '{{s_hai}}'
     loi: alpha-2-mot-phia
     vi_sao: Tra $z_{\alpha/2}$ cho bài một phía.
-  - chon: '{{s_tl}}'
+  - chon: Các câu kia sai
     loi: khac
-    vi_sao: Lấy tỷ lệ phần trăm của tuổi thọ trung bình.
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: Cần $P(X < t) = {{al}}$, nên $t = \mu - z_{ {{al}} }\sigma = {{mu}} - {{za}} \cdot {{sd}} = {{dung}}$.
 - id: c3-chuan-doi-xung
   dang: tinh
@@ -1150,7 +1153,7 @@
     s_var: 0.0656
     s_tl: 0.18
     s_hai: 0.656
-  de: Đường kính trục $X$ (mm) phân phối chuẩn, trung bình {{mu}}, độ lệch chuẩn {{sd}}. Tìm $\varepsilon$ để {{g}}% số trục có $|X - {{mu}}| < \varepsilon$.
+  de: Đường kính một loại trục thép có phân phối chuẩn, trung bình {{mu}} mm, độ lệch chuẩn {{sd}} mm. Tìm $\varepsilon$ (mm) sao cho {{g}}% số trục có đường kính lệch khỏi {{mu}} mm ít hơn $\varepsilon$.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_mot}}'
@@ -1159,12 +1162,12 @@
   - chon: '{{s_var}}'
     loi: nham-tham-so
     vi_sao: Nhân với phương sai.
-  - chon: '{{s_tl}}'
-    loi: khac
-    vi_sao: Nhân tỷ lệ với độ lệch chuẩn thay vì tra bảng.
   - chon: '{{s_hai}}'
     loi: khac
     vi_sao: Đây là bề rộng cả khoảng $2\varepsilon$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: 'Hai đuôi cộng lại {{al}}, mỗi đuôi {{nua}}: $\varepsilon = z_{ {{nua}} }\sigma = {{za}} \cdot {{sd}} = {{dung}}$.'
 - id: c3-chuan-hieu
   dang: tinh
@@ -1209,7 +1212,7 @@
     s_tru: 0.7257
     s_var: 0.516
     s_bu: 0.3085
-  de: Điểm kiểm tra của lớp A là $X \sim N({{m1}};\ {{v1}})$, lớp B là $Y \sim N({{m2}};\ {{v2}})$, độc lập (số thứ hai là phương sai). Chọn mỗi lớp một người, xác suất người lớp A điểm cao hơn là
+  de: Độ bền nén (MPa) của mẫu bê tông trộn theo công thức A có phân phối $N({{m1}};\ {{v1}})$, theo công thức B là $N({{m2}};\ {{v2}})$, số thứ hai là phương sai. Lấy độc lập mỗi loại một mẫu. Tính xác suất mẫu A bền hơn mẫu B.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_cong}}'
@@ -1221,9 +1224,9 @@
   - chon: '{{s_var}}'
     loi: nham-tham-so
     vi_sao: Chia hiệu trung bình cho phương sai của hiệu.
-  - chon: '{{s_bu}}'
-    loi: sai-chieu-h1
-    vi_sao: Tính $P(X < Y)$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $X - Y \sim N({{d}};\ {{v}})$, độ lệch chuẩn {{sd}}. $P(X - Y > 0) = \Phi({{d}}/{{sd}}) = {{dung}}$.
 - id: c3-chuan-chon-nha-cung-cap
   dang: ket-luan
@@ -1328,7 +1331,7 @@
     sd: 0.3
     k: 1.2
     dung: 0.7698
-  de: Trọng lượng bao xi măng phân phối chuẩn, trung bình {{mu}} kg, phương sai {{vv}} kg². Tỷ lệ bao lệch khỏi trung bình **không quá** {{e}} kg là bao nhiêu? Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
+  de: Khối lượng bao xi măng của một dây chuyền có phân phối chuẩn, trung bình {{mu}} kg, phương sai {{vv}} kg². Tính tỷ lệ bao có khối lượng lệch khỏi trung bình **không quá** {{e}} kg. Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
   dap_an: '{{dung}}'
   giai_thich: $\sigma = {{sd}}$. $P(|X - \mu| \le {{e}}) = 2\Phi({{e}}/{{sd}}) - 1 = 2\Phi({{k}}) - 1 = {{dung}}$.
 - id: c3-dien-chuan-day-du
@@ -1366,7 +1369,7 @@
     pb: 0.8413
     t: 4
     dung: 0.8039
-  de: 'Kho có bao từ dây chuyền A và B theo tỷ lệ {{a}} : {{b}}. Trọng lượng (kg) bao của A là $N(50;\ 0.04)$, của B là $N(50;\ 0.01)$ (số thứ hai là phương sai). Lấy ngẫu nhiên một bao trong kho, xác suất bao nặng từ {{c}} kg trở lên là bao nhiêu? Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.'
+  de: 'Một kho chứa bao từ dây chuyền A và B theo tỷ lệ {{a}} : {{b}}. Khối lượng (kg) bao của A có phân phối $N(50;\ 0.04)$, của B là $N(50;\ 0.01)$, số thứ hai là phương sai. Lấy ngẫu nhiên một bao trong kho. Tính xác suất bao nặng từ {{c}} kg trở lên. Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.'
   dap_an: '{{dung}}'
   giai_thich: '$P(X_A \ge {{c}}) = 1 - \Phi({{za}}) = {{pa}}$, $P(X_B \ge {{c}}) = 1 - \Phi({{zb}}) = {{pb}}$. Xác suất đầy đủ: $\dfrac{ {{a}} \cdot {{pa}} + {{b}} \cdot {{pb}} }{ {{t}} } = {{dung}}$.'
 - id: c3-tt-chuan-co-dieu-kien
@@ -1410,7 +1413,7 @@
     s_giao: 0.2266
     s_nhan: 0.1567
     s_bu: 0.6723
-  de: Tuổi thọ (năm) của thiết bị phân phối chuẩn, trung bình {{mu}}, độ lệch chuẩn {{sd}}. Một thiết bị đã chạy tốt {{a}} năm. Xác suất nó chạy tốt thêm ít nhất {{k}} năm nữa là
+  de: Tuổi thọ một loại máy bơm có phân phối chuẩn, trung bình {{mu}} năm, độ lệch chuẩn {{sd}} năm. Một máy đã chạy tốt {{a}} năm. Tính xác suất máy chạy tốt thêm ít nhất {{k}} năm nữa.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_nho}}'
@@ -1419,12 +1422,12 @@
   - chon: '{{s_giao}}'
     loi: khac
     vi_sao: Quên chia cho xác suất của điều kiện.
-  - chon: '{{s_nhan}}'
-    loi: doc-lap-thay-phu-thuoc
-    vi_sao: Nhân hai xác suất như hai biến cố độc lập.
   - chon: '{{s_bu}}'
     loi: sai-chieu-h1
     vi_sao: Tính xác suất hỏng trong khoảng thêm đó.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $P(X > {{tong}} \mid X > {{a}}) = \dfrac{P(X > {{tong}})}{P(X > {{a}})} = \dfrac{ {{s_giao}} }{ {{pa}} } = {{dung}}$.
 - id: c3-lt-chuan
   dang: ly-thuyet
@@ -1483,7 +1486,7 @@
     s_bu: 0.5276
     s_mat: 0.059
     s_nguoc: 0.2636
-  de: Tuổi thọ linh kiện có phân phối mũ, trung bình {{m}} năm. Xác suất một linh kiện dùng được hơn {{t}} năm là
+  de: Thời gian hoạt động đến khi hỏng của một bộ nguồn có phân phối mũ, trung bình {{m}} năm. Tính xác suất bộ nguồn dùng được hơn {{t}} năm.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_lam}}'
@@ -1495,9 +1498,9 @@
   - chon: '{{s_mat}}'
     loi: khac
     vi_sao: Đây là giá trị mật độ $f(t)$, không phải xác suất.
-  - chon: '{{s_nguoc}}'
-    loi: nham-tham-so
-    vi_sao: Đảo tỷ số thành $e^{-m/t}$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $\lambda = 1/{{m}}$. $P(X > {{t}}) = e^{-{{t}}/{{m}}} = {{dung}}$.
 - id: c3-mu-khoang
   dang: tinh
@@ -1530,8 +1533,8 @@
     s_hieu: 0.7769
     s_duoi: 0.5288
     s_md: 0.2356
-  de: Thời gian chờ $X$ (phút) có mật độ $f(x) = {{l}} e^{-{{l}} x}$ khi $x \ge 0$, bằng 0 khi $x < 0$. $P({{a}} < X < {{b}})$ bằng
-  dap_an: '{{dung}}'
+  de: Thời gian phản hồi $X$ (giây) của một dịch vụ trực tuyến có hàm mật độ $f(x) = {{l}} e^{-{{l}} x}$ khi $x \ge 0$, bằng 0 khi $x < 0$. Tính $P({{a}} < X < {{b}})$.
+  dap_an: Các câu kia sai
   sai:
   - chon: '{{s_fb}}'
     loi: khac
@@ -1545,7 +1548,8 @@
   - chon: '{{s_md}}'
     loi: khac
     vi_sao: Lấy hiệu giá trị mật độ, không phải tích phân.
-  giai_thich: $P = e^{-{{l}} \cdot {{a}}} - e^{-{{l}} \cdot {{b}}} = {{dung}}$.
+  giai_thich: $P = e^{-{{l}} \cdot {{a}}} - e^{-{{l}} \cdot {{b}}} = {{dung}}$. Số này không có trong các phương án số nên chọn "Các câu kia sai".
+  ket_qua: '{{dung}}'
 - id: c3-mu-khong-nho
   dang: tinh
   muc: '3.6'
@@ -1577,21 +1581,21 @@
     s_a: 0.5488
     s_bu: 0.3935
     s_nhan: 0.1827
-  de: Thời gian hoạt động của bóng đèn có phân phối mũ, trung bình {{m}} nghìn giờ. Bóng đã sáng {{a}} nghìn giờ. Xác suất nó sáng thêm hơn {{k}} nghìn giờ nữa là
+  de: Thời gian hoạt động của một đèn LED công nghiệp có phân phối mũ, trung bình {{m}} nghìn giờ. Đèn đã sáng {{a}} nghìn giờ. Tính xác suất đèn sáng thêm hơn {{k}} nghìn giờ nữa.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_tong}}'
     loi: quen-mat-di-nho
     vi_sao: Tính $P(X > a + k)$, quên chia cho $P(X > a)$.
-  - chon: '{{s_a}}'
-    loi: khac
-    vi_sao: Đây là $P(X > a)$.
   - chon: '{{s_bu}}'
     loi: sai-chieu-h1
     vi_sao: Tính xác suất hỏng trong khoảng thêm.
   - chon: '{{s_nhan}}'
     loi: quen-mat-di-nho
     vi_sao: Nhân $P(X > a + k)$ với $P(X > a)$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: 'Tính không nhớ: $P(X > a + k \mid X > a) = P(X > k) = e^{-{{k}}/{{m}}} = {{dung}}$.'
 - id: c3-mu-poisson
   dang: tinh
@@ -1624,7 +1628,7 @@
     s_nguoc: 0.0558
     s_bu: 0.7769
     s_mot: 0.3347
-  de: Số khách đến quầy có phân phối Poisson, trung bình {{a}} khách mỗi {{u}} phút. Vừa có một khách đến. Xác suất phải hơn {{t}} phút nữa mới có khách tiếp theo là
+  de: Số khách đến một quầy giao dịch có phân phối Poisson, trung bình {{a}} khách mỗi {{u}} phút. Vừa có một khách đến. Tính xác suất phải hơn {{t}} phút nữa mới có khách tiếp theo.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_lam}}'
@@ -1636,9 +1640,9 @@
   - chon: '{{s_bu}}'
     loi: sai-chieu-h1
     vi_sao: Tính xác suất khách tiếp theo đến trong $t$ phút.
-  - chon: '{{s_mot}}'
+  - chon: Các câu kia sai
     loi: khac
-    vi_sao: Tính xác suất có đúng một khách trong $t$ phút.
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: 'Thời gian giữa hai khách là mũ với $\lambda = {{a}}/{{u}}$ khách mỗi phút: $P(T > {{t}}) = e^{-{{a}} \cdot {{t}}/{{u}}} = {{dung}}$.'
 - id: c3-dien-mu-bao-hanh
   loai: dien
@@ -1660,7 +1664,7 @@
     pt: 20
     al: 0.2
     dung: 2.6777
-  de: Tuổi thọ sản phẩm có phân phối mũ, trung bình {{m}} năm. Muốn chỉ {{pt}}% sản phẩm hỏng trong thời gian bảo hành thì thời gian bảo hành (năm) là bao nhiêu? Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
+  de: Tuổi thọ một loại bộ sạc có phân phối mũ, trung bình {{m}} năm. Nhà sản xuất chỉ chấp nhận {{pt}}% số bộ sạc hỏng trong thời gian bảo hành. Tìm thời gian bảo hành (năm). Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
   dap_an: '{{dung}}'
   giai_thich: $P(X \le t) = 1 - e^{-t/{{m}}} = {{al}}$, nên $t = -{{m}} \ln(1 - {{al}}) = {{dung}}$.
 - id: c3-dien-mu-nhi-thuc
@@ -1686,7 +1690,7 @@
     n: 6
     k: 5
     dung: 0.2436
-  de: Tuổi thọ linh kiện có phân phối mũ, trung bình {{m}} năm, các linh kiện độc lập. Máy có {{n}} linh kiện. Xác suất **ít nhất {{k}}** linh kiện còn chạy sau {{t}} năm là bao nhiêu? Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
+  de: Một tủ điều khiển có {{n}} rơ-le hoạt động độc lập, tuổi thọ mỗi rơ-le có phân phối mũ, trung bình {{m}} năm. Tính xác suất **ít nhất {{k}}** rơ-le còn chạy sau {{t}} năm. Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
   dap_an: '{{dung}}'
   giai_thich: 'Một linh kiện: $p = e^{-{{t}}/{{m}}}$. Số còn chạy $Y \sim B({{n}};\ p)$, $P(Y \ge {{k}}) = {{dung}}$.'
 - id: c3-tt-mu-bayes
@@ -1730,7 +1734,7 @@
     s_sa: 0.5353
     s_b: 0.6162
     s_giao: 0.1338
-  de: Kho có {{pa}}% bóng loại A, còn lại loại B. Tuổi thọ (năm) phân phối mũ, trung bình {{ma}} năm với loại A và {{mb}} năm với loại B. Một bóng lấy ngẫu nhiên vẫn sáng sau {{t}} năm. Xác suất nó thuộc loại A là
+  de: Một kho có {{pa}}% ổ đĩa loại A, còn lại là loại B. Tuổi thọ có phân phối mũ, trung bình {{ma}} năm với loại A và {{mb}} năm với loại B. Một ổ đĩa lấy ngẫu nhiên vẫn chạy sau {{t}} năm. Tính xác suất ổ đó thuộc loại A.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_tien}}'
@@ -1739,12 +1743,12 @@
   - chon: '{{s_sa}}'
     loi: nham-p-a-b
     vi_sao: Đây là $P(X > t \mid A)$.
-  - chon: '{{s_b}}'
-    loi: khac
-    vi_sao: Đây là xác suất bóng thuộc loại B.
   - chon: '{{s_giao}}'
     loi: khac
     vi_sao: Quên chia cho xác suất bóng còn sáng.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $P(A \mid X > t) = \dfrac{ {{a}} e^{-{{t}}/{{ma}}} }{ {{a}} e^{-{{t}}/{{ma}}} + {{b}} e^{-{{t}}/{{mb}}} } = {{dung}}$.
 - id: c3-clt-trung-binh
   dang: tinh
@@ -1786,7 +1790,7 @@
     s_n: 0.4052
     s_bu: 0.8849
     s_hai: 0.2302
-  de: Khối lượng một gói có kỳ vọng {{mu}} g, độ lệch chuẩn {{sd}} g (chưa biết phân phối). Lấy ngẫu nhiên {{n}} gói độc lập. Xác suất **trung bình** khối lượng lớn hơn {{c}} g xấp xỉ
+  de: Khối lượng một bao phân bón có kỳ vọng {{mu}} g, độ lệch chuẩn {{sd}} g, chưa biết phân phối. Lấy ngẫu nhiên {{n}} bao, độc lập. Tính xấp xỉ xác suất khối lượng **trung bình** của {{n}} bao lớn hơn {{c}} g.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_mot}}'
@@ -1798,9 +1802,9 @@
   - chon: '{{s_bu}}'
     loi: sai-chieu-h1
     vi_sao: Tính xác suất nhỏ hơn mốc.
-  - chon: '{{s_hai}}'
-    loi: alpha-2-mot-phia
-    vi_sao: Lấy cả hai đuôi cho câu hỏi một phía.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $n \ge 30$ nên $\bar X \approx N({{mu}};\ ({{sd}}/\sqrt{ {{n}} })^2)$. $z = ({{c}} - {{mu}})/{{se}} = {{k}}$, $P = 1 - \Phi({{k}}) = {{dung}}$.
 - id: c3-clt-tong
   dang: tinh
@@ -1845,7 +1849,7 @@
     s_mot: 0.496
     s_bu: 0.8944
     s_hai: 0.2112
-  de: Khối lượng mỗi hành khách có kỳ vọng {{mu}} kg, độ lệch chuẩn {{sd}} kg, độc lập. Thang máy chở {{n}} người, tải tối đa {{c}} kg. Xác suất **quá tải** xấp xỉ
+  de: Khối lượng mỗi kiện hàng có kỳ vọng {{mu}} kg, độ lệch chuẩn {{sd}} kg, các kiện độc lập. Một thang nâng chở {{n}} kiện, tải tối đa {{c}} kg. Tính xấp xỉ xác suất **quá tải**.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_n}}'
@@ -1857,9 +1861,9 @@
   - chon: '{{s_bu}}'
     loi: sai-chieu-h1
     vi_sao: Tính xác suất không quá tải.
-  - chon: '{{s_hai}}'
-    loi: alpha-2-mot-phia
-    vi_sao: Lấy cả hai đuôi.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: Tổng $S \approx N({{tmu}};\ {{tsd}}^2)$ vì $\sigma\sqrt{n} = {{tsd}}$. $z = ({{c}} - {{tmu}})/{{tsd}} = {{k}}$, $P = 1 - \Phi({{k}}) = {{dung}}$.
 - id: c3-xx-chuan
   dang: tinh
@@ -1901,7 +1905,7 @@
     s_nguoc: 0.0606
     s_bu: 0.9265
     s_var: 0.4443
-  de: Tỷ lệ sản phẩm loại I là {{p}}. Kiểm {{n}} sản phẩm độc lập. Dùng phân phối chuẩn **có hiệu chỉnh liên tục**, xác suất có ít nhất {{k}} sản phẩm loại I xấp xỉ
+  de: Một quy trình ép nhựa cho sản phẩm loại I với xác suất {{p}}. Kiểm tra {{n}} sản phẩm độc lập. Dùng phân phối chuẩn **có hiệu chỉnh liên tục**, tính xấp xỉ xác suất có ít nhất {{k}} sản phẩm loại I.
   dap_an: '{{dung}}'
   sai:
   - chon: '{{s_khong}}'
@@ -1913,9 +1917,9 @@
   - chon: '{{s_bu}}'
     loi: sai-chieu-h1
     vi_sao: Tính phần bên trái mốc.
-  - chon: '{{s_var}}'
-    loi: nham-tham-so
-    vi_sao: Chia cho phương sai $npq$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Kết quả đúng có sẵn trong các phương án số.
   giai_thich: $\mu = np = {{mu}}$, $\sigma = \sqrt{npq} = {{sd}}$. $z = ({{k}} - 0.5 - {{mu}})/{{sd}} = {{zz}}$, $P = 1 - \Phi({{zz}}) = {{dung}}$.
 - id: c3-dk-xap-xi-poisson
   dang: dieu-kien
@@ -1990,6 +1994,6 @@
     z1: -2
     z2: 1.6
     dung: 0.9224
-  de: Chọn độc lập {{n}} số, mỗi số phân phối đều trên $[0;\ {{b}}]$. Dùng định lý giới hạn trung tâm, xác suất trung bình cộng của chúng nằm trong khoảng $({{lo}};\ {{hi}})$ là bao nhiêu? Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
+  de: Một thiết bị sinh độc lập {{n}} số, mỗi số phân phối đều trên $[0;\ {{b}}]$. Dùng định lý giới hạn trung tâm, tính xác suất trung bình cộng của các số nằm trong khoảng $({{lo}};\ {{hi}})$. Làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa.
   dap_an: '{{dung}}'
   giai_thich: 'Một số: $\mu = {{mu}}$, $\sigma^2 = {{b}}^2/12$. Trung bình: độ lệch chuẩn $\sqrt{\sigma^2/{{n}}} = {{se}}$. $P = \Phi({{z2}}) - \Phi({{z1}}) = {{dung}}$.'

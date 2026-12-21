@@ -184,13 +184,20 @@ kbd { font: 500 12px var(--font-mono); border: 1px solid var(--line); border-bot
 .the-nhan { display: inline-flex; gap: 8px; align-items: center; font: 500 13px var(--font-text); color: var(--muted); text-transform: none; }
 .the-nhan b { color: var(--ink); background: var(--accent); color: var(--accent-ink); padding: 2px 8px; border-radius: 99px; font-weight: 600; }
 .khoi { margin: 0 0 18px; }
-figure { margin: 0 0 18px; }
-figure img { max-width: 100%; height: auto; display: block; border-radius: var(--r-m); background: var(--surface); padding: 12px; color: var(--ink); }
+/* Hình ở đúng cỡ gốc (rộng tối đa khoảng 460 px + đệm) để chữ trong hình bằng chữ bài; điện thoại thì rộng hết khung. */
+figure { margin: 0 auto 18px; max-width: 484px; }
+figure img { width: 100%; height: auto; display: block; border-radius: var(--r-m); background: var(--surface); padding: 12px; color: var(--ink); }
 /* Mỗi hình SVG có hai bản; chỉ hiện bản khớp giao diện (nút đổi giao diện đặt data-theme). */
 figure img.hinh-toi { display: none; }
 :root[data-theme='dark'] figure img.hinh-sang { display: none; }
 :root[data-theme='dark'] figure img.hinh-toi { display: block; }
 figcaption { font-size: 15px; color: var(--muted); margin-top: 6px; }
+/* Thẻ kiểu mới: câu để nhớ và mục "Vì sao?" bấm mới mở. */
+.nho { border-left: 4px solid var(--hl-line); padding: 6px 12px; margin: 0 0 14px; font-weight: 600; }
+.vi-sao-the { margin: 0 0 14px; border: 1px solid var(--line); border-radius: var(--r-m); padding: 8px 14px; }
+.vi-sao-the summary { cursor: pointer; font-weight: 600; }
+.vi-sao-the[open] summary { margin-bottom: 10px; }
+.vi-sao-the > div > :last-child { margin-bottom: 0; }
 
 .bay {
   border: 1px solid var(--line); border-left: 4px solid var(--warn); background: var(--warn-bg);

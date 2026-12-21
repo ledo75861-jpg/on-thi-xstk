@@ -3,6 +3,7 @@
 //
 //   npm run giai-doc-lap -- xuat --chuong c5 [--noi-dung content] > /tmp/de-c5.md
 //       In đề (biến thể đầu), phương án A–E theo thứ tự cố định, không có đáp án, lời giải, lỗi của phương án.
+//       --id mã1,mã2: chỉ xuất (và khi so chỉ tính) các câu này.
 //       --chuong bai-gop: xuất các bài gộp. Đáp án ghi vào .cache/giai-doc-lap/<chuong>.json (đừng đưa cho agent).
 //   npm run giai-doc-lap -- so --chuong c5 <file trả lời>
 //       File trả lời (JSON) của agent: [{ "id": "c5-...", "dap_an": "C", "dang": "kiểm định tỷ lệ một mẫu, z" }].
@@ -15,6 +16,7 @@ import * as yaml from 'js-yaml';
 import { docNoiDung } from './lib/noi-dung.mjs';
 import { xuatCau, xuatBaiGop } from './lib/xuat.mjs';
 import { CHU } from '../src/core/luot-thi.js';
+import { khopSo, NHAC_LAM_TRON } from '../src/core/so-sanh.js';
 
 const args = process.argv.slice(2);
 const lenh = args[0];
@@ -30,6 +32,9 @@ if (!['xuat', 'so'].includes(lenh) || !chuong) {
 const cfg = yaml.load(readFileSync('config/kiem-tra.yaml', 'utf8'));
 const ctx = { cfg };
 const nd = docNoiDung(lay('--noi-dung') ?? 'content', ctx);
+const saiSo = yaml.load(readFileSync('config/site.yaml', 'utf8')).luyen_tap.sai_so_dien;
+// --id a,b,c: chỉ xuất và so các câu này (vd chỉ giải lại câu vừa sửa đề).
+const chiId = lay('--id')?.split(',');
 
 // Thứ tự phương án cố định theo mã câu ("Các câu kia sai" cuối).
 const bam = (s) => createHash('sha1').update(s).digest('hex');
@@ -39,11 +44,12 @@ function thuTu(id, pa) {
 }
 
 const dapAn = {};
-const dong = ['# Đề giải độc lập: ' + chuong, '', 'Giải từng câu. Trả về JSON: [{ "id": mã câu, "dap_an": chữ cái A–E (câu điền số: con số), "dang": dạng bài và công thức đã chọn }].', 'Quy ước: phân vị tra bảng làm tròn 2 chữ số theo chữ số thứ ba (t = 2.131 → 2.13; z_0.05 = 1.64). Câu toàn số chọn số gần kết quả nhất; có "Các câu kia sai" thì số lệch quá 0.0005 là sai.', ''];
+const dong = ['# Đề giải độc lập: ' + chuong, '', 'Giải từng câu. Trả về JSON: [{ "id": mã câu, "dap_an": chữ cái A–E (câu điền số: con số), "dang": dạng bài và công thức đã chọn, "doan": chỗ phải đoán ý đề (chuỗi rỗng nếu không phải đoán) }].', 'Quy ước: phân vị tra bảng làm tròn 2 chữ số theo chữ số thứ ba (t = 2.131 → 2.13; z_0.05 = 1.64). Câu toàn số chọn số gần kết quả nhất; có "Các câu kia sai" thì số lệch quá 0.0005 là sai.', ''];
 function inCau(c, bt) {
+  if (chiId && !chiId.includes(c.id)) return;
   dong.push(`## ${c.id}`, '', bt.de, '');
   if (c.loai === 'dien') {
-    dong.push('(Điền số)', '');
+    dong.push(`(Điền số. ${NHAC_LAM_TRON})`, '');
     dapAn[c.id] = bt.dap_an;
     return;
   }
@@ -55,6 +61,7 @@ function inCau(c, bt) {
 if (chuong === 'bai-gop') {
   for (const g of nd.baiGop) {
     const x = xuatBaiGop(g, cfg);
+    if (chiId && !x.cau.some((c) => chiId.includes(c.id))) continue;
     dong.push(`# Bài ${x.id}`, '', 'Số liệu chung:', '', x.so_lieu[0], '');
     for (const c of x.cau) inCau(c, c.bt[0]);
   }
@@ -78,7 +85,8 @@ if (lenh === 'xuat') {
   let khac = 0;
   for (const [id, d] of Object.entries(dapAn)) {
     const x = theoId.get(id);
-    const ok = x && (String(x.dap_an).trim().toUpperCase() === String(d).toUpperCase() || (Number.isFinite(+x.dap_an) && Math.abs(+x.dap_an - +d) <= 0.01 * Math.abs(+d)));
+    const ok = x && (String(x.dap_an).trim().toUpperCase() === String(d).toUpperCase() || khopSo(String(x.dap_an), String(d), saiSo));
+    if (x?.doan) console.log(`? ${id}: agent phải đoán: ${x.doan}`);
     if (!ok) {
       khac++;
       console.log(`✗ ${id}: đáp án ${d}, agent ${x ? `chọn ${x.dap_an} (${x.dang ?? 'không ghi dạng'})` : 'bỏ qua'}`);

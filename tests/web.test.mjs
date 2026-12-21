@@ -86,10 +86,11 @@ test('tinhDiem: sai trừ 25%, âm tính 0, làm tròn mức 0.5', () => {
   assert.equal(lam(7.8), 8);
 });
 
-test('khopSo: sai số 1% tương đối, nhận dấu phẩy', () => {
+test('khopSo: lệch tối đa 0.0005 tuyệt đối, nhận dấu phẩy', () => {
   assert.ok(khopSo('0,1234', '0.1234'));
-  assert.ok(khopSo('0.1240', '0.1234'));
-  assert.ok(!khopSo('0.126', '0.1234'));
+  assert.ok(khopSo('0.1239', '0.1234'));
+  assert.ok(!khopSo('0.1240', '0.1234'));
+  assert.ok(!khopSo('245.8', '246')); // không còn chấm theo tỷ lệ
   assert.equal(docSo('abc'), null);
 });
 

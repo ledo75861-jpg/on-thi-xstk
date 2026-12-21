@@ -38,7 +38,7 @@ loi:
   alpha-mot-phia-hai-phia: { ten: "Tra α (một phía) cho khoảng hoặc kiểm định hai phía" }
   sai-bac-tu-do: { ten: "Sai bậc tự do (n thay n − 1, n₁ + n₂ thay n₁ + n₂ − 2, ...)" }
   sai-chieu-h1: { ten: "Đặt sai chiều H₁ hoặc sai miền bác bỏ" }
-  nham-ket-luan: { ten: "Kết luận ngược (p > α mà bác bỏ H₀, ...)" }
+  nham-ket-luan: { ten: "Kết luận ngược (thống kê ngoài miền bác bỏ mà vẫn bác bỏ H₀, ...)" }
   quen-dieu-kien: { ten: "Bỏ qua điều kiện (vd áp xấp xỉ chuẩn khi np < 5)" }
   doc-lap-thay-phu-thuoc: { ten: "Coi hai biến cố phụ thuộc là độc lập (nhân thẳng xác suất)" }
   nham-p-a-b: { ten: "Nhầm P(A|B) với P(B|A)" }

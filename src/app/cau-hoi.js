@@ -2,7 +2,7 @@
 import { h, them } from './ui.js';
 import { md, mdDong } from './md.js';
 import { thuTuPhuongAn, CHU } from '../core/luot-thi.js';
-import { khopSo } from '../core/so-sanh.js';
+import { khopSo, NHAC_LAM_TRON } from '../core/so-sanh.js';
 
 export { CHU };
 
@@ -70,7 +70,7 @@ export function oDien(bt, saiSo, onTraLoi) {
       nop();
     }
   });
-  return { el: h('div.o-dien', input, nut), nop, input };
+  return { el: h('div', h('p.phu', NHAC_LAM_TRON), h('div.o-dien', input, nut)), nop, input };
 }
 
 export function hopKetQua(dung, bt, { traLoi, loai, chuaTraLoi } = {}) {
@@ -78,7 +78,7 @@ export function hopKetQua(dung, bt, { traLoi, loai, chuaTraLoi } = {}) {
     'div.ket-qua',
     { class: dung ? 'dung' : 'sai', role: 'status' },
     h('div.ket-qua-dau', h('span', { 'aria-hidden': 'true' }, dung ? '✓' : '✗'), dung ? 'Đúng' : chuaTraLoi ? 'Bỏ trống' : 'Chưa đúng'),
-    loai === 'dien' ? h('p', 'Bạn trả lời: ', h('code', traLoi), '. Đáp số: ', h('code', bt.dap_an), ' (chấp nhận lệch 1% do làm tròn).') : null,
+    loai === 'dien' ? h('p', 'Bạn trả lời: ', h('code', traLoi), '. Đáp số: ', h('code', bt.dap_an), ' (chấp nhận lệch tối đa 0.0005).') : null,
     h('div', { html: md(bt.giai_thich) }),
   );
 }

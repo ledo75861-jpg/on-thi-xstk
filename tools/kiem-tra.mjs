@@ -25,6 +25,7 @@ import { docNoiDung } from './lib/noi-dung.mjs';
 import { doKho } from './lib/can-phuong-an.mjs';
 import { xuatCau, xuatBaiGop } from './lib/xuat.mjs';
 import { ghepDe } from './lib/ghep-de.mjs';
+import { loiSoTrungGian } from './lib/so-trung-gian.mjs';
 
 const args = process.argv.slice(2);
 const lay = (ten) => {
@@ -124,6 +125,18 @@ const xuatGop = [];
     const yc = cfg.so_bai_gop?.[k];
     if (yc && (l < yc.luyen_tap || t < yc.thi_thu)) loi.canh('bai-gop', `${k}: mới có ${l}/${yc.luyen_tap} bài luyện, ${t}/${yc.thi_thu} bài để riêng`);
   }
+}
+
+// Số trung gian trong thẻ và lời giải phải bấm máy ra đúng kết quả đã ghi (mọi biến thể). Chỉ nhắc.
+{
+  const xem = (noi, vans) => {
+    const sai = [...new Set(vans.flatMap((v) => loiSoTrungGian(v ?? '')))];
+    if (sai.length) loi.canh(noi, `số trung gian không khớp: ${sai.join('; ')}`);
+  };
+  const vanCau = (c) => c.bt.flatMap((b) => [b.de, b.giai_thich, ...(b.pa ?? []).map((p) => p.vi_sao)]);
+  for (const c of chuong) for (const t of c.the) xem(`${c.ma}/the.yaml > ${t.id}`, (t.khoi ?? []).flatMap((k) => [k.bay, k.md, k.vi_sao, k.nho].filter((x) => typeof x === 'string')));
+  for (const [ma, ds] of Object.entries(xuatChuong)) for (const q of ds) xem(`${ma}/cau-hoi.yaml > ${q.id}`, vanCau(q));
+  for (const g of xuatGop) for (const c of g.cau) xem(`bai-gop/${c.id}`, vanCau(c));
 }
 
 // Lỗi bắt buộc phải có câu dùng; phương pháp phải có thẻ điều kiện (chỉ nhắc khi đã có chương liên quan).

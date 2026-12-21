@@ -20,6 +20,8 @@ export function veThe(t, { tenMuc } = {}) {
           h('img.hinh-toi', { src: k.hinh_toi, alt: k.chu_thich, loading: 'lazy' }),
           h('figcaption', { html: mdDong(k.chu_thich) }),
         );
+      if (k.vi_sao !== undefined) return h('details.vi-sao-the', h('summary', 'Vì sao?'), h('div', { html: md(k.vi_sao) }));
+      if (k.nho !== undefined) return h('p.nho', 'Để nhớ: ', h('span', { html: mdDong(k.nho) }));
       return h('div.khoi', { html: md(k.md) });
     }),
     t.ky_hieu_khac ? h('p.so-cu', '📘 ', h('span', { html: mdDong(t.ky_hieu_khac) })) : null,

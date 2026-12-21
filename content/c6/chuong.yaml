@@ -1,0 +1,12 @@
+ma: c6
+so: 6
+ten: So sánh hai mẫu
+gioi_thieu: Có hai mẫu, quyết định xem hai tổng thể có khác nhau về trung bình hoặc tỷ lệ hay không, và khác nhau trong khoảng nào.
+khoi: kiem-dinh
+doi_chieu_slide: true
+muc:
+  "6.1": Nhận diện bài toán hai mẫu
+  "6.2": So sánh hai trung bình, hai mẫu độc lập
+  "6.3": So sánh hai trung bình, hai mẫu theo cặp
+  "6.4": So sánh hai tỷ lệ
+  "6.5": Khoảng tin cậy cho hiệu

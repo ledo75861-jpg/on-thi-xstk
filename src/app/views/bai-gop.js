@@ -53,8 +53,22 @@ export async function lamBaiGop(main, { index }, id) {
   if (!g) throw new Error('Không có bài gộp này.');
   const iBt = chonBienThe(g.id, g.so_lieu.length);
   const vung = h('div');
+  const soLieu = khoiSoLieu(g, iBt);
   const kq = [];
-  them(main, h('div.doc', h('div.hang-nut', { style: { justifyContent: 'space-between' } }, h('a.phu.nho', { href: '#/bai-gop' }, '← Bài gộp'), h('span', nutCongCu(index))), khoiSoLieu(g, iBt), vung));
+  const daVe = []; // câu đã mở, giữ nguyên phần tử để quay lại vẫn thấy đáp án và lời giải
+  them(main, h('div.doc', h('div.hang-nut', { style: { justifyContent: 'space-between' } }, h('a.phu.nho', { href: '#/bai-gop' }, '← Bài gộp'), h('span', nutCongCu(index))), soLieu, vung));
+
+  // Mỗi lúc chỉ hiện một câu: câu mới thay đúng chỗ câu cũ, số liệu chung vẫn ở trên.
+  function hien(k) {
+    const el = (daVe[k] ??= veCau(k));
+    xoaVa(vung, el);
+    // Số liệu và câu vừa một màn hình thì cuộn để thấy cả hai, không thì đưa câu lên đầu màn hình.
+    const caoDau = document.querySelector('.dau')?.offsetHeight ?? 0;
+    const vua = soLieu.offsetHeight + el.offsetHeight + caoDau + 24 <= window.innerHeight;
+    (vua ? soLieu : el).scrollIntoView({ block: 'start' });
+    el.focus({ preventScroll: true });
+  }
+
   function veCau(k) {
     const c = g.cau[k];
     const bt = c.bt[iBt];
@@ -68,15 +82,26 @@ export async function lamBaiGop(main, { index }, id) {
         h('div.hang-nut', c.the ? h('button.nut', { type: 'button', onclick: () => moTheTrongHop(c.the) }, 'Xem lại thẻ') : null, nutBaoLoi(index.bao_loi, c, { de: bt.de, chon: p.chon })),
         dongNguon(c, g.nguon),
       );
-      if (k + 1 < g.cau.length) them(vungKq, h('div.day-hanh-dong', h('button.nut.nut-chinh', { type: 'button', onclick: (e) => (e.target.remove(), veCau(k + 1)) }, 'Câu tiếp')));
-      else xong();
+      if (k + 1 < g.cau.length) them(vungKq, h('div.day-hanh-dong', h('button.nut.nut-chinh', { type: 'button', onclick: () => hien(k + 1) }, 'Câu tiếp')));
+      else xong(vungKq);
     });
-    them(vung, h('div.cau-thi', h('div.cau-thi-so', `Câu ${k + 1}/${g.cau.length} · ${TEN_BUOC[c.buoc] ?? c.buoc}`), deCau(bt), tl.el, vungKq));
+    return h(
+      'div.cau-thi.cau-gop',
+      { tabindex: '-1' },
+      h(
+        'div.cau-thi-so',
+        `Câu ${k + 1}/${g.cau.length} · ${TEN_BUOC[c.buoc] ?? c.buoc}`,
+        k > 0 ? h('button.nut.nut-nhat', { type: 'button', onclick: () => hien(k - 1) }, '← Xem lại câu trước') : null,
+      ),
+      deCau(bt),
+      tl.el,
+      vungKq,
+    );
   }
-  function xong() {
+  function xong(vungKq) {
     const dung = kq.every(Boolean);
     ghiCau(g.id, dung, { bienThe: iBt });
-    them(vung,
+    them(vungKq,
       h(
         'div.thong-bao',
         h('p', h('strong', `Đúng ${kq.filter(Boolean).length}/${kq.length} câu.`), dung ? '' : ' Bài này sẽ quay lại ở lần sau.'),
@@ -84,5 +109,5 @@ export async function lamBaiGop(main, { index }, id) {
       ),
     );
   }
-  veCau(0);
+  xoaVa(vung, (daVe[0] = veCau(0)));
 }

@@ -17,6 +17,7 @@ def tinh(bt):
     se = sqrt(f * (1 - f) / n)
     return {
         'f': lam_tron(f),
+        'za': za,
         'za2': za2,
         'eps': lam_tron(za2 * se),
         'can_duoi': lam_tron(f - za2 * se),

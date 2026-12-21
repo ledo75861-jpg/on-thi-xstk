@@ -26,6 +26,7 @@ test('bộ dữ liệu lỗi: báo từng lỗi', () => {
     [/c5-thieu-phuong-an[\s\S]*?số trang/, 'câu lý thuyết thiếu số trang'],
     [/c5-dien-thi-thu[\s\S]*?điền số chỉ dùng ở phần luyện/, 'điền số trong thi thử'],
     [/c5-the-loi-hinh[\s\S]*?màu viết cứng/, 'màu hình'],
+    [/c5-the-chu-ngoai-hinh[\s\S]*?chữ "μ₀ = 500" nằm ngoài viewBox: dưới đáy/, 'chữ ngoài viewBox'],
     [/c5-the-katex-loi[\s\S]*?công thức lỗi/, 'KaTeX'],
     [/bg-thieu-nhan[\s\S]*?thiếu nhãn chương liên quan: c6/, 'nhãn chương bài gộp'],
     [/bg-thieu-nhan[\s\S]*?các câu đi theo thứ tự/, 'thứ tự bước bài gộp'],

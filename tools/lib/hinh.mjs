@@ -112,3 +112,57 @@ export function loiXml(svg) {
 
 // Tên file bản tối: hinh/for.svg -> hinh/for.toi.svg
 export const tenBanToi = (duongDan) => duongDan.replace(/\.svg$/i, '.toi.svg');
+
+// Chữ nằm ngoài viewBox thì trang cắt mất (ví dụ nhãn ở y = 208 trong hình cao 195 không hiện).
+// Ước lượng: chiều ngang mỗi ký tự khoảng 0.45 cỡ chữ (hơi thấp để không báo oan; chỉ bắt lỗi lộ rõ), phần nhô lên trên đường chân chữ 0.8, xuống dưới 0.2.
+// Bỏ qua chữ có transform (chính nó hoặc <g> bao ngoài) vì không tính được vị trí thật.
+const THAM_SO_CHU = { ngang: 0.45, tren: 0.8, duoi: 0.2, du: 1 };
+const GIAI_MA = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'" };
+
+function thuocTinh(chuoi, ten) {
+  const m = new RegExp(`(?:^|\\s)${ten}\\s*=\\s*"([^"]*)"`).exec(chuoi);
+  return m ? m[1] : undefined;
+}
+
+export function chuNgoaiViewBox(svg) {
+  const vb = /viewBox\s*=\s*"([^"]+)"/.exec(svg)?.[1]?.trim().split(/[\s,]+/).map(Number);
+  if (!vb || vb.length !== 4 || vb.some((x) => !Number.isFinite(x))) return [];
+  const [x0, y0, w, h] = vb;
+  const [x1, y1] = [x0 + w, y0 + h];
+  const goc = /<svg\b([^>]*)>/.exec(svg)?.[1] ?? '';
+  const coChuGoc = parseFloat(thuocTinh(goc, 'font-size')) || 16;
+  const loi = [];
+  const ngan = [];
+  const bo = svg.replace(/<!--[\s\S]*?-->/g, '');
+  const re = /<(\/?)([a-zA-Z][\w:-]*)([^>]*?)(\/?)>/g;
+  let m;
+  while ((m = re.exec(bo))) {
+    const [all, dong, ten, thuoc, tuDong] = m;
+    if (ten === 'g') {
+      if (dong) ngan.pop();
+      else if (!tuDong) ngan.push(/\btransform\s*=/.test(thuoc));
+      continue;
+    }
+    if (ten !== 'text' || dong) continue;
+    const hetText = bo.indexOf('</text>', re.lastIndex);
+    if (hetText < 0) continue;
+    const noiDung = bo.slice(re.lastIndex, hetText).replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, (e) => GIAI_MA[e] ?? 'x').trim();
+    if (!noiDung || ngan.includes(true) || /\btransform\s*=/.test(thuoc)) continue;
+    const x = parseFloat(thuocTinh(thuoc, 'x'));
+    const y = parseFloat(thuocTinh(thuoc, 'y'));
+    if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+    const co = parseFloat(thuocTinh(thuoc, 'font-size')) || coChuGoc;
+    const rong = [...noiDung].length * co * THAM_SO_CHU.ngang;
+    const neo = thuocTinh(thuoc, 'text-anchor') ?? 'start';
+    const [trai, phai] = neo === 'middle' ? [x - rong / 2, x + rong / 2] : neo === 'end' ? [x - rong, x] : [x, x + rong];
+    const du = THAM_SO_CHU.du;
+    const ra = [];
+    if (y + THAM_SO_CHU.duoi * co > y1 + du) ra.push(`dưới đáy (y = ${y}, đáy viewBox ${y1})`);
+    if (y - THAM_SO_CHU.tren * co < y0 - du) ra.push(`trên đỉnh (y = ${y}, đỉnh viewBox ${y0})`);
+    if (trai < x0 - du) ra.push(`bên trái (x = ${+trai.toFixed(1)}, mép viewBox ${x0})`);
+    if (phai > x1 + du) ra.push(`bên phải (ước lượng tới x = ${+phai.toFixed(1)}, mép viewBox ${x1})`);
+    if (ra.length) loi.push(`chữ "${noiDung.slice(0, 40)}" nằm ngoài viewBox: ${ra.join('; ')}`);
+  }
+  return loi;
+}
+

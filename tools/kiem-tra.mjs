@@ -13,7 +13,7 @@
 //     tối đa 4 chữ số thập phân, phương án sai cách kết quả đúng đủ xa.
 //  3. Bảng tra: bang-tra/bang-tra.json khớp config/bang-tra.yaml và các giá trị chép từ bảng gốc (doi_chieu).
 //  4. Công thức KaTeX hiển thị không lỗi.
-//  5. Hình SVG: cú pháp, viewBox, màu có bản tối.
+//  5. Hình SVG: cú pháp, viewBox, màu có bản tối, chữ không nằm ngoài viewBox.
 //  6. Mỗi chương và kho bài gộp: "luôn chọn phương án dài nhất" trúng không quá 30%.
 // Cảnh báo (xem bằng --canh-bao): độ dài phương án lệch, số câu chưa đủ, lỗi bắt buộc chưa có câu nào dùng,
 // phương pháp chưa có thẻ điều kiện, phần để riêng chưa đủ số đề thi thử.

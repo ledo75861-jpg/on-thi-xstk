@@ -200,8 +200,8 @@
         Lô hàng có thật sự hỏng nhiều hơn 6% không?
 
         Kiểm $n = 250$ sản phẩm thấy $x = 22$ hỏng, nên $f = 22/250 = 0.088$. Đặt $H_0: p = 0.06$, $H_1: p > 0.06$. Trong điều kiện $H_0$ đúng, tỷ lệ thật là $p_0$, nên độ dao động của $f$ cũng tính từ $p_0$:
-        $$z = \frac{f - p_0}{\sqrt{p_0(1-p_0)/n}} = \frac{0.088 - 0.06}{0.0150} = 1.8642$$
-        Mẫu số $\sqrt{p_0(1-p_0)/n} = 0.0150$ là **sai số chuẩn** của $f$ trong bài kiểm định, slide ký hiệu $SE(F)$. Với $\alpha = 0.05$: $1.8642 > z_{0.05} = 1.64$ nên bác bỏ $H_0$ (Hình 5.6).
+        $$z = \frac{f - p_0}{\sqrt{p_0(1-p_0)/n}} = \frac{0.088 - 0.06}{\sqrt{0.06 \times 0.94/250}} = 1.8642$$
+        Mẫu số $\sqrt{p_0(1-p_0)/n} \approx 0.0150$ là **sai số chuẩn** của $f$ trong bài kiểm định, slide ký hiệu $SE(F)$. Với $\alpha = 0.05$: $1.8642 > z_{0.05} = 1.64$ nên bác bỏ $H_0$ (Hình 5.6).
     - hinh: hinh/ty-le-mau.svg
       chu_thich: 'Hình 5.6. $f = 0.088$ cách $p_0 = 0.06$ khoảng $1.86$ sai số chuẩn $0.0150$'
 
@@ -213,7 +213,7 @@
     - md: |
         Cùng số liệu $n = 250$, $f = 0.088$, $p_0 = 0.06$, $H_1: p > 0.06$, $\alpha = 0.05$:
 
-        Đúng là lấy mẫu số $\sqrt{p_0(1-p_0)/n} = 0.0150$, được $z = 1.8642 > 1.64$ nên bác bỏ $H_0$. Lấy nhầm $\sqrt{f(1-f)/n} = 0.0179$ thì $z = 1.5627$, chưa bác bỏ.
+        Đúng là lấy mẫu số $\sqrt{p_0(1-p_0)/n} \approx 0.0150$, được $z = 1.8642 > 1.64$ nên bác bỏ $H_0$. Lấy nhầm $\sqrt{f(1-f)/n} \approx 0.0179$ thì $z = 1.5627$, chưa bác bỏ.
     - bay: Mẫu số tính bằng $f$
       md: |
         Kiểm định giả sử $H_0$ đúng, tức tỷ lệ thật là $p_0$, nên mức dao động phải tính từ $p_0$. Dùng $f$ làm sai số chuẩn lớn lên (vì $f$ gần 0.5 hơn $p_0$) và đổi kết luận, như ví dụ trên.

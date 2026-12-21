@@ -157,8 +157,8 @@ def h57():
         if k == 2:
             c = f
         b.append(f'<rect x="{X(a):.1f}" y="66" width="{X(c) - X(a):.1f}" height="16" fill="{YEL}" stroke="{INK}" stroke-width="1"/>')
-    b.append(text((X(p0) + X(f)) / 2, 44, f'z = (0.088 − 0.06)/{se:.4f} = {(f - p0) / se:.2f}', fill=BLUE, weight='bold', size=16))
-    b.append(text(x0, 168, f'ô vàng: sai số chuẩn dưới H₀ = √(p₀(1−p₀)/n) = {se:.4f}', 'start', size=16))
+    b.append(text((X(p0) + X(f)) / 2, 44, f'z = (0.088 − 0.06)/√(0.06·0.94/250) ≈ {(f - p0) / se:.2f}', fill=BLUE, weight='bold', size=16))
+    b.append(text(x0, 168, f'ô vàng: sai số chuẩn dưới H₀ = √(p₀(1−p₀)/n) ≈ {se:.4f}', 'start', size=16))
     svg(480, 182, ''.join(b), 'ty-le-mau.svg')
 
 

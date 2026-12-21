@@ -262,7 +262,7 @@
     loi: khac
     vi_sao: Mới lấy hiệu $f - p_0$, chưa chia sai số chuẩn.
   giai_thich: |
-    $f = {{x}}/{{n}} = {{f}}$; sai số chuẩn dưới $H_0$ là $\sqrt{p_0(1-p_0)/n} = {{se0}}$; $z = ({{f}} - {{p0}})/{{se0}} = {{zqs}}$ (tính với sai số chuẩn chưa làm tròn).
+    $f = {{x}}/{{n}} = {{f}}$; sai số chuẩn dưới $H_0$ là $\sqrt{p_0(1-p_0)/n} = {{se0}}$; $z = ({{f}} - {{p0}})/\sqrt{ {{p0}}(1-{{p0}})/{{n}} } = {{zqs}}$.
 - id: c5-z-ty-le-trai
   dang: tinh
   the: c5-kiem-dinh-ty-le
@@ -289,7 +289,7 @@
     loi: khac
     vi_sao: Mới lấy hiệu $f - p_0$, chưa chia sai số chuẩn.
   giai_thich: |
-    $f = {{f}}$ thấp hơn $p_0$ nên $z$ âm: $z = ({{f}} - {{p0}})/{{se0}} = {{zqs}}$ (tính với sai số chuẩn chưa làm tròn).
+    $f = {{f}}$ thấp hơn $p_0$ nên $z$ âm: $z = ({{f}} - {{p0}})/\sqrt{ {{p0}}(1-{{p0}})/{{n}} } = {{zqs}}$.
 - id: c5-z-ty-le-ccks
   dang: tinh
   the: c5-kiem-dinh-ty-le
@@ -344,7 +344,7 @@
     loi: sai-chieu-h1
     vi_sao: Lấy $\mu_0 - \bar x$ thay vì $\bar x - \mu_0$.
   giai_thich: |
-    Sai số chuẩn $\sigma/\sqrt n = {{se}}$, nên $z = ({{xb}} - {{mu0}})/{{se}} = {{zqs}}$.
+    Sai số chuẩn $\sigma/\sqrt n = {{se}}$, nên $z = ({{xb}} - {{mu0}})/({{sigma}}/\sqrt{ {{n}} }) = {{zqs}}$.
 - id: c5-t-tb
   dang: tinh
   the: c5-thong-ke-kiem-dinh-tb
@@ -371,7 +371,7 @@
     loi: sai-chieu-h1
     vi_sao: Lấy $\mu_0 - \bar x$ thay vì $\bar x - \mu_0$.
   giai_thich: |
-    Sai số chuẩn $s/\sqrt n = {{se}}$, nên $t = ({{xb}} - {{mu0}})/{{se}} = {{tqs}}$ với {{bac}} bậc tự do.
+    Sai số chuẩn $s/\sqrt n = {{se}}$, nên $t = ({{xb}} - {{mu0}})/({{s}}/\sqrt{ {{n}} }) = {{tqs}}$ với {{bac}} bậc tự do.
 - id: c5-z-tb-n-lon
   dang: tinh
   the: c5-chon-z-hay-t
@@ -631,7 +631,7 @@
   de: 'Kiểm định $H_0: p = {{p0}}$ với $H_1: p > {{p0}}$. Kiểm {{n}} phần tử thấy {{x}} phần tử có tính chất đang xét. Thống kê kiểm định $z$ bằng bao nhiêu?'
   dap_an: '{{zqs}}'
   giai_thich: |
-    $f = {{f}}$, $z = ({{f}} - {{p0}})/{{se0}} = {{zqs}}$ (tính với sai số chuẩn chưa làm tròn).
+    $f = {{f}}$, $z = ({{f}} - {{p0}})/\sqrt{ {{p0}}(1-{{p0}})/{{n}} } = {{zqs}}$.
 - id: c5-dien-t-toi-han
   loai: dien
   dang: tinh
@@ -924,7 +924,7 @@
     loi: sai-chieu-h1
     vi_sao: Lấy $\mu_0 - \bar x$ thay vì $\bar x - \mu_0$.
   giai_thich: |
-    Đổi sang $s$: $s^2 = \dfrac{n}{n-1}\hat s^2 = \dfrac{{{n}}}{{{bac}}} \times {{sh}}^2 = {{s2}}$, $s = {{s}}$. Sai số chuẩn $s/\sqrt n = {{se}}$; $t = ({{xb}} - {{mu0}})/{{se}} = {{tqs}}$.
+    Đổi sang $s$: $s^2 = \dfrac{n}{n-1}\hat s^2 = \dfrac{{{n}}}{{{bac}}} \times {{sh}}^2 = {{s2}}$, $s = {{s}}$. Sai số chuẩn $s/\sqrt n = {{se}}$; Vì $s/\sqrt n = \hat s/\sqrt{n-1}$ nên $t = ({{xb}} - {{mu0}})/({{sh}}/\sqrt{ {{bac}} }) = {{tqs}}$.
 - id: c5-t-bang-tan-so
   dang: tinh
   the: c5-thong-ke-kiem-dinh-tb
@@ -1043,7 +1043,7 @@
     loi: khac
     vi_sao: Có phương án đúng.
   giai_thich: |
-    Sai số chuẩn $s/\sqrt n = {{se}}$; $t = ({{xb}} - {{mu0}})/{{se}} = {{tqs}}$, âm vì $\bar x < \mu_0$.
+    Sai số chuẩn $s/\sqrt n = {{se}}$; $t = ({{xb}} - {{mu0}})/({{s}}/\sqrt{ {{n}} }) = {{tqs}}$, âm vì $\bar x < \mu_0$.
 - id: c5-tt-kl-hai-phia-ty-le
   nhom: thi-thu
   dang: ket-luan

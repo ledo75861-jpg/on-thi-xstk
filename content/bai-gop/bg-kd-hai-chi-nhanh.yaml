@@ -9,24 +9,22 @@ tieu_de: Thời gian phục vụ tại các chi nhánh
 nguon: {loai: moi}
 tinh: tinh/bg_hai_chi_nhanh.py
 bien_the:
-- {mu0: 30, conf: 0.95, nX: 20, xX: 2, xbX: 29.0, sX: 7.5, nY: 36, xY: 5, xbY: 31.2, sY: 9.0, nZ: 64, xZ: 7, xbZ: 28.6, sZ: 6.4, fX: 0.1, fY: 0.1389, fZ: 0.1094, se: 1.5, za2: 1.96, za: 1.64, ht: 34.14, ht_sai_tam: 32.94, ht_sai_za: 33.66, ht_sai_s: 48.84, mt: 33.66, mt_sai_a2: 34.14, mt_sai_duoi: 28.74, mt_sai_s: 45.96, mt_sai_tam: 32.46}
-- {mu0: 60, conf: 0.9, nX: 25, xX: 3, xbX: 58.0, sX: 15.0, nY: 49, xY: 9, xbY: 62.5, sY: 14.0, nZ: 100, xZ: 14, xbZ: 59.3, sZ: 12.0, fX: 0.12, fY: 0.1837, fZ: 0.14, se: 2.0, za2: 1.64, za: 1.28, ht: 65.78, ht_sai_tam: 63.28, ht_sai_za: 65.06, ht_sai_s: 85.46, mt: 65.06, mt_sai_a2: 65.78, mt_sai_duoi: 59.94, mt_sai_s: 80.42, mt_sai_tam: 62.56}
-- {mu0: 20, conf: 0.99, nX: 16, xX: 1, xbX: 19.0, sX: 5.0, nY: 49, xY: 10, xbY: 22.4, sY: 10.5, nZ: 40, xZ: 4, xbZ: 20.8, sZ: 5.5, fX: 0.0625, fY: 0.2041, fZ: 0.1, se: 1.5, za2: 2.58, za: 2.33, ht: 26.27, ht_sai_tam: 23.87, ht_sai_za: 25.895, ht_sai_s: 49.49, mt: 25.895, mt_sai_a2: 26.27, mt_sai_duoi: 18.905, mt_sai_s: 46.865, mt_sai_tam: 23.495}
+- {mu0: 30, conf: 0.95, nX: 20, xX: 2, xbX: 29.0, sX: 7.5, nY: 36, xY: 5, xbY: 31.2, sY: 9.0, nZ: 64, xZ: 7, xbZ: 28.6, sZ: 6.4, fX: 0.1, fY: 0.1389, fZ: 0.1094, se: 1.5, za2: 1.96, za: 1.64, ht: 34.14, ht_sai_tam: 32.94, ht_sai_can: 31.69, ht_sai_s: 48.84, mt: 33.66, mt_sai_can: 31.61, mt_sai_duoi: 28.74, mt_sai_s: 45.96, mt_sai_tam: 32.46}
+- {mu0: 60, conf: 0.9, nX: 25, xX: 3, xbX: 58.0, sX: 15.0, nY: 49, xY: 9, xbY: 62.5, sY: 14.0, nZ: 100, xZ: 14, xbZ: 59.3, sZ: 12.0, fX: 0.12, fY: 0.1837, fZ: 0.14, se: 2.0, za2: 1.64, za: 1.28, ht: 65.78, ht_sai_tam: 63.28, ht_sai_can: 62.9686, ht_sai_s: 85.46, mt: 65.06, mt_sai_can: 62.8657, mt_sai_duoi: 59.94, mt_sai_s: 80.42, mt_sai_tam: 62.56}
+- {mu0: 20, conf: 0.99, nX: 16, xX: 1, xbX: 19.0, sX: 5.0, nY: 49, xY: 10, xbY: 22.4, sY: 10.5, nZ: 40, xZ: 4, xbZ: 20.8, sZ: 5.5, fX: 0.0625, fY: 0.2041, fZ: 0.1, se: 1.5, za2: 2.58, za: 2.33, ht: 26.27, ht_sai_tam: 23.87, ht_sai_can: 22.9529, ht_sai_s: 49.49, mt: 25.895, mt_sai_can: 22.8993, mt_sai_duoi: 18.905, mt_sai_s: 46.865, mt_sai_tam: 23.495}
 so_lieu: |
-  Một chuỗi dịch vụ đo thời gian phục vụ (phút) tại ba chi nhánh; mức cam kết chung là {{mu0}} phút. Mỗi chi nhánh lấy một mẫu ngẫu nhiên; $f$ là tỷ lệ khách phải chờ quá lâu trong mẫu. Chưa biết $\sigma$ của mọi chi nhánh.
+  Một chuỗi dịch vụ đo thời gian phục vụ (phút) tại ba chi nhánh X, Y, Z; mức cam kết chung là {{mu0}} phút. Mỗi chi nhánh lấy một mẫu ngẫu nhiên các lượt khách, chưa biết độ lệch chuẩn $\sigma$ của tổng thể ở mọi chi nhánh. Trong bảng, $n$ là số lượt khách được đo, $\bar x$ là thời gian phục vụ trung bình mẫu, $s$ là độ lệch chuẩn mẫu đã hiệu chỉnh, $f$ là tỷ lệ khách phản ánh phải chờ lâu trong mẫu.
 
-  | Chi nhánh | $n$ | $\bar x$ (phút) | $s$ (phút) | số khách chờ lâu | $f$ |
+  | Chi nhánh | $n$ | $\bar x$ (phút) | $s$ (phút) | số khách phản ánh chờ lâu | $f$ |
   |---|---|---|---|---|---|
   | X | {{nX}} | {{xbX}} | {{sX}} | {{xX}} | {{fX}} |
   | Y | {{nY}} | {{xbY}} | {{sY}} | {{xY}} | {{fY}} |
   | Z | {{nZ}} | {{xbZ}} | {{sZ}} | {{xZ}} | {{fZ}} |
-
-  Ta ước lượng thời gian phục vụ trung bình $\mu$ của chi nhánh Y với độ tin cậy {{conf}}.
 cau:
 - buoc: nhan-dien
   chuong: c5
   the: c4-khoang-tin-cay-hai-phia
-  de: Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía cho $\mu$ của chi nhánh Y được tính theo
+  de: 'Gọi $\mu_Y$ là thời gian phục vụ trung bình thật của chi nhánh Y. Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía cho $\mu_Y$ với độ tin cậy {{conf}} được tính theo'
   dap_an: $\varepsilon = z_{\alpha/2}\, s/\sqrt n$, tra bảng chuẩn
   sai:
   - chon: $\varepsilon = z_{\alpha/2}\, s$, tra bảng chuẩn
@@ -46,7 +44,7 @@ cau:
 - buoc: dieu-kien
   chuong: c5
   the: c5-dieu-kien-trung-binh
-  de: Thời gian phục vụ ở chi nhánh Y có phân phối lệch phải. Phát biểu đúng về điều kiện dùng thống kê $Z$ là
+  de: 'Thời gian phục vụ ở chi nhánh Y có phân phối lệch phải. Phát biểu đúng về điều kiện lập khoảng tin cậy cho $\mu_Y$ (trung bình thật của chi nhánh Y) bằng bảng chuẩn là'
   dap_an: Đủ điều kiện, vì $n_Y = {{nY}}$ lớn nên $\bar x$ xấp xỉ chuẩn
   sai:
   - chon: Không đủ điều kiện, vì phân phối thời gian phục vụ không chuẩn
@@ -66,15 +64,15 @@ cau:
 - buoc: tinh
   chuong: c5
   the: c4-khoang-tin-cay-hai-phia
-  de: Cận trên của khoảng tin cậy hai phía cho $\mu$ của chi nhánh Y là
+  de: 'Gọi $\mu_Y$ là thời gian phục vụ trung bình thật của chi nhánh Y. Cận trên của khoảng tin cậy hai phía cho $\mu_Y$ với độ tin cậy {{conf}} là'
   dap_an: '{{ht}}'
   sai:
   - chon: '{{ht_sai_tam}}'
     loi: tam-p0
     vi_sao: Đặt tâm ở mức cam kết $\mu_0 = {{mu0}}$; khoảng dựng quanh $\bar x$.
-  - chon: '{{ht_sai_za}}'
-    loi: alpha-mot-phia-hai-phia
-    vi_sao: Tra $z_\alpha$ ({{za}}) thay cho $z_{\alpha/2}$ ({{za2}}).
+  - chon: '{{ht_sai_can}}'
+    loi: khac
+    vi_sao: Quên căn, chia $s$ cho $n$ thay vì cho $\sqrt n$.
   - chon: '{{ht_sai_s}}'
     loi: s-thay-se
     vi_sao: Dùng $s$ thay cho $s/\sqrt n$ trong độ chính xác.
@@ -86,12 +84,12 @@ cau:
 - buoc: tinh
   chuong: c5
   the: c4-khoang-tin-cay-mot-phia
-  de: Cận trên của khoảng tin cậy một phía "$\mu <$ cận trên" cho chi nhánh Y, cùng độ tin cậy, là
+  de: 'Gọi $\mu_Y$ là thời gian phục vụ trung bình thật của chi nhánh Y. Cận trên của khoảng tin cậy một phía "$\mu_Y <$ cận trên" với độ tin cậy {{conf}} là'
   dap_an: '{{mt}}'
   sai:
-  - chon: '{{mt_sai_a2}}'
-    loi: alpha-2-mot-phia
-    vi_sao: Tra $z_{\alpha/2}$ ({{za2}}) cho khoảng một phía; một phía dùng $z_\alpha$ ({{za}}).
+  - chon: '{{mt_sai_can}}'
+    loi: khac
+    vi_sao: Quên căn, chia $s$ cho $n$ thay vì cho $\sqrt n$.
   - chon: '{{mt_sai_duoi}}'
     loi: khac
     vi_sao: Đây là cận dưới $\bar x - \varepsilon_1$, không phải cận trên.

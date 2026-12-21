@@ -1,0 +1,878 @@
+# Câu hỏi chương 4. Sinh bằng script (số của biến thể do content/c4/tinh/*.py tính ra); sửa đề thì sửa file này.
+- id: c4-nd-uoc-luong-diem
+  dang: nhan-dien
+  the: c4-uoc-luong-diem
+  muc: '4.2'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 290 và 277'}
+  bien_the:
+  - {mo_ta: Bấm giờ 40 khách ngẫu nhiên tại một quầy để biết thời gian chờ trung bình của mọi khách., tham_so: thời gian chờ trung bình $\mu$ của mọi khách, dung: '$\bar x$, trung bình cộng của mẫu', s1: '$f$, tỷ lệ mẫu', w1: 'Tỷ lệ mẫu ước lượng tỷ lệ $p$ của tổng thể, không ước lượng trung bình.', s2: '$s^2$, phương sai mẫu chia $n-1$', w2: '$s^2$ ước lượng phương sai $\sigma^2$, đo độ phân tán chứ không đo vị trí trung bình.', s3: '$\hat s^2$, phương sai mẫu chia $n$', w3: '$\hat s^2$ đo độ phân tán (và còn chệch), không ước lượng $\mu$.', s4: '$s$, độ lệch chuẩn của mẫu', w4: '$s$ ước lượng độ lệch chuẩn $\sigma$, không ước lượng $\mu$.'}
+  - {mo_ta: 'Hỏi 300 cử tri ngẫu nhiên, có 168 người ủng hộ một chính sách, để biết tỷ lệ ủng hộ của cả khu vực.', tham_so: tỷ lệ ủng hộ $p$ của cả khu vực, dung: '$f$, tỷ lệ mẫu', s1: '$\bar x$, trung bình cộng của mẫu', w1: 'Trung bình mẫu ước lượng $\mu$; kết quả "có hay không" chỉ có hai giá trị, thứ cần ước lượng là tỷ lệ $p$.', s2: '$s^2$, phương sai mẫu chia $n-1$', w2: '$s^2$ ước lượng phương sai, không ước lượng tỷ lệ.', s3: '$\hat s^2$, phương sai mẫu chia $n$', w3: '$\hat s^2$ ước lượng độ phân tán, không ước lượng tỷ lệ.', s4: '$s$, độ lệch chuẩn của mẫu', w4: '$s$ ước lượng độ lệch chuẩn $\sigma$, không ước lượng $p$.'}
+  - {mo_ta: Đo đường kính 25 trục máy ngẫu nhiên để biết độ phân tán (phương sai) của đường kính mọi trục., tham_so: phương sai $\sigma^2$ của đường kính, dung: '$s^2$, phương sai mẫu chia $n-1$', s1: '$\bar x$, trung bình cộng của mẫu', w1: 'Trung bình mẫu ước lượng $\mu$, không đo độ phân tán.', s2: '$f$, tỷ lệ mẫu', w2: 'Tỷ lệ mẫu ước lượng $p$, không đo độ phân tán của số đo.', s3: '$\hat s^2$, phương sai mẫu chia $n$', w3: '$\hat s^2$ chia $n$ nên trung bình chỉ bằng $\frac{n-1}{n}\sigma^2$, thấp hơn $\sigma^2$ (chệch).', s4: '$s$, độ lệch chuẩn của mẫu', w4: '$s$ ước lượng $\sigma$ (độ lệch chuẩn), không phải phương sai $\sigma^2$.'}
+  de: '{{mo_ta}} Ước lượng điểm thích hợp cho {{tham_so}} là'
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{s1}}'
+    loi: nham-tham-so
+    vi_sao: '{{w1}}'
+  - chon: '{{s2}}'
+    loi: nham-tham-so
+    vi_sao: '{{w2}}'
+  - chon: '{{s3}}'
+    loi: nham-tham-so
+    vi_sao: '{{w3}}'
+  - chon: '{{s4}}'
+    loi: nham-tham-so
+    vi_sao: '{{w4}}'
+  giai_thich: 'Ước lượng điểm của {{tham_so}} là {{dung}}: mỗi tham số của tổng thể có thống kê mẫu tương ứng ($\mu \to \bar x$, $p \to f$, $\sigma^2 \to s^2$).
+
+    '
+- id: c4-nd-chon-t
+  dang: nhan-dien
+  the: c4-phan-phoi-student
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299 (dạng 2b)'}
+  bien_the:
+  - {boi_canh: Đo hàm lượng chất béo của một loại sữa., n: 10, bac: 9}
+  - {boi_canh: Đo thời gian khởi động của một loại máy., n: 14, bac: 13}
+  - {boi_canh: Đo độ bền kéo của một loại dây., n: 20, bac: 19}
+  de: '{{boi_canh}} Tổng thể chuẩn, chưa biết $\sigma$, mẫu $n = {{n}}$. Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía cho $\mu$ tính theo công thức'
+  dap_an: $\varepsilon = t_{\alpha/2;({{bac}})}\,s/\sqrt{ {{n}} }$
+  sai:
+  - chon: $\varepsilon = z_{\alpha/2}\,s/\sqrt{ {{n}} }$
+    loi: z-khi-n-nho
+    vi_sao: Chưa biết $\sigma$ và $n = {{n}}$ nhỏ nên phải dùng Student, không dùng $z$.
+  - chon: $\varepsilon = t_{\alpha/2;({{bac}})}\,s$
+    loi: s-thay-se
+    vi_sao: 'Thiếu $\sqrt n$: sai số của $\bar x$ là $s/\sqrt n$, không phải $s$.'
+  - chon: $\varepsilon = t_{\alpha;({{bac}})}\,s/\sqrt{ {{n}} }$
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Khoảng hai phía tra $\alpha/2$; $t_\alpha$ là của khoảng một phía.
+  - chon: $\varepsilon = t_{\alpha/2;({{n}})}\,s/\sqrt{ {{n}} }$
+    loi: sai-bac-tu-do
+    vi_sao: Bậc tự do là $n - 1 = {{bac}}$, không phải $n$.
+  giai_thich: 'Chuẩn, chưa biết $\sigma$ (dạng 2b): $\varepsilon = t_{\alpha/2;(n-1)}\,s/\sqrt n$ với $n - 1 = {{bac}}$ bậc tự do.
+
+    '
+- id: c4-nd-chon-z-s
+  dang: nhan-dien
+  the: c4-ktc-tb-chua-biet-sigma
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299 (dạng 2c)'}
+  bien_the:
+  - {boi_canh: Khảo sát thời gian chờ của khách tại một ngân hàng., n: 50}
+  - {boi_canh: Khảo sát số tiền khách chi trong một lần mua sắm., n: 64}
+  - {boi_canh: Khảo sát điện năng tiêu thụ hằng tháng của các hộ dân., n: 100}
+  de: '{{boi_canh}} Đề không nói phân phối của tổng thể, chưa biết $\sigma$, mẫu $n = {{n}}$. Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía cho $\mu$ tính theo công thức'
+  dap_an: $\varepsilon = z_{\alpha/2}\,s/\sqrt{ {{n}} }$
+  sai:
+  - chon: $\varepsilon = z_{\alpha/2}\,s$
+    loi: s-thay-se
+    vi_sao: Thiếu $\sqrt n$ trong sai số chuẩn $s/\sqrt n$.
+  - chon: $\varepsilon = z_{\alpha}\,s/\sqrt{ {{n}} }$
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Khoảng hai phía tra $z_{\alpha/2}$, không phải $z_\alpha$.
+  - chon: $\varepsilon = z_{\alpha/2}\,\sigma/\sqrt{ {{n}} }$
+    loi: nham-tham-so
+    vi_sao: Đề chưa biết $\sigma$ nên phải thay bằng $s$.
+  - chon: $\varepsilon = z_{\alpha/2}\sqrt{f(1-f)/{{n}}}$
+    loi: khac
+    vi_sao: Đây là công thức của khoảng tin cậy cho tỷ lệ, không phải cho trung bình.
+  giai_thich: 'Không nói chuẩn, $n = {{n}} \ge 30$ (dạng 2c): dùng $z_{\alpha/2}$ với $s$ thay $\sigma$, nên $\varepsilon = z_{\alpha/2}\,s/\sqrt n$.
+
+    '
+- id: c4-nd-ben-trai-phai
+  dang: nhan-dien
+  the: c4-bay-ktc-ben-trai-phai
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299 (Bảng 3)'}
+  bien_the:
+  - {mo_ta: Công ty muốn kết luận tỷ lệ khách hài lòng ít nhất là bao nhiêu., dung: $(f - \varepsilon_1;\ 1)$, s1: $(0;\ f + \varepsilon_1)$, s2: $(f - \varepsilon;\ f + \varepsilon)$, s3: $(f - \varepsilon_1;\ f + \varepsilon_1)$, s4: $(\bar x - \varepsilon_1;\ +\infty)$, ly_do: '"Ít nhất" chỉ cần chặn dưới: $(f - \varepsilon_1;\ 1)$, với $z_\alpha$.'}
+  - {mo_ta: Cơ quan muốn kết luận tỷ lệ sản phẩm lỗi nhiều nhất là bao nhiêu., dung: $(0;\ f + \varepsilon_1)$, s1: $(f - \varepsilon_1;\ 1)$, s2: $(f - \varepsilon;\ f + \varepsilon)$, s3: $(f - \varepsilon_1;\ f + \varepsilon_1)$, s4: $(-\infty;\ \bar x + \varepsilon_1)$, ly_do: '"Nhiều nhất" chỉ cần chặn trên: $(0;\ f + \varepsilon_1)$, với $z_\alpha$.'}
+  - {mo_ta: Nhà sản xuất muốn kết luận tuổi thọ trung bình của pin ít nhất là bao nhiêu., dung: $(\bar x - \varepsilon_1;\ +\infty)$, s1: $(-\infty;\ \bar x + \varepsilon_1)$, s2: $(\bar x - \varepsilon;\ \bar x + \varepsilon)$, s3: $(\bar x - \varepsilon_1;\ \bar x + \varepsilon_1)$, s4: $(f - \varepsilon_1;\ 1)$, ly_do: '"Ít nhất" chỉ cần chặn dưới: $(\bar x - \varepsilon_1;\ +\infty)$, với $z_\alpha$ hoặc $t_{\alpha;(n-1)}$.'}
+  de: '{{mo_ta}} Khoảng tin cậy một phía phù hợp là'
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{s1}}'
+    loi: sai-chieu-h1
+    vi_sao: Đây là khoảng chặn về phía ngược lại với điều đề cần.
+  - chon: '{{s2}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Khoảng hai phía chặn cả hai đầu, không trả lời "ít nhất" hay "nhiều nhất".
+  - chon: '{{s3}}'
+    loi: khac
+    vi_sao: Dùng $\varepsilon_1$ ở cả hai đầu thì thành khoảng hai phía với độ tin cậy sai, vì một phía chỉ cần chặn một đầu.
+  - chon: '{{s4}}'
+    loi: nham-tham-so
+    vi_sao: Khoảng này thuộc tham số khác (trung bình thay cho tỷ lệ, hoặc ngược lại).
+  giai_thich: '{{ly_do}}
+
+    '
+- id: c4-nd-so-khoang-dung
+  dang: nhan-dien
+  the: c4-khoang-tin-cay-hai-phia
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 305'}
+  bien_the:
+  - {pc: 90, so: 45, ngc: 5}
+  - {pc: 80, so: 40, ngc: 10}
+  - {pc: 96, so: 48, ngc: 2}
+  de: Một cách lấy mẫu và ước lượng được lặp lại 50 lần, mỗi lần dựng khoảng tin cậy {{pc}}% cho cùng một tham số. Theo cách hiểu độ tin cậy, số khoảng chứa giá trị thật khoảng
+  dap_an: '{{so}} khoảng'
+  sai:
+  - chon: '{{ngc}} khoảng'
+    loi: nham-ket-luan
+    vi_sao: Đó là số khoảng đoán trật ($(1-\gamma) \times 50$), không phải số khoảng đoán trúng.
+  - chon: 50 khoảng
+    loi: khac
+    vi_sao: Độ tin cậy dưới 100% nên một số khoảng sẽ trật.
+  - chon: 25 khoảng
+    loi: khac
+    vi_sao: Tỷ lệ đoán trúng là độ tin cậy {{pc}}%, không phải một nửa.
+  - chon: Không thể nói được gì
+    loi: khac
+    vi_sao: Chính vì lặp lại nhiều lần mà tỷ lệ khoảng đoán trúng ổn định gần độ tin cậy.
+  giai_thich: 'Độ tin cậy {{pc}}% nghĩa là khoảng {{pc}}% số khoảng đoán trúng: {{pc}}% của 50 là {{so}}.
+
+    '
+- id: c4-dk-t
+  dang: dieu-kien
+  the: c4-dieu-kien-ktc
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299 (dạng 2b)'}
+  tinh: tinh/dk_t.py
+  bien_the:
+  - {n: 10, bac: 9, tq: 2.26, tq_n: 2.23, tq_a: 1.83}
+  - {n: 13, bac: 12, tq: 2.18, tq_n: 2.16, tq_a: 1.78}
+  - {n: 18, bac: 17, tq: 2.11, tq_n: 2.1, tq_a: 1.74}
+  de: Tổng thể có phân phối chuẩn, chưa biết $\sigma$. Mẫu ngẫu nhiên $n = {{n}}$. Để dựng khoảng tin cậy hai phía 95% cho $\mu$, cách đúng là
+  dap_an: Dùng $t_{0.025;{{bac}}} = {{tq}}$ với {{bac}} bậc tự do
+  sai:
+  - chon: Dùng $z_{0.025} = 1.96$, thay $\sigma$ bằng $s$
+    loi: z-khi-n-nho
+    vi_sao: $n = {{n}}$ nhỏ và chưa biết $\sigma$ nên $z$ làm khoảng quá hẹp; phải dùng Student.
+  - chon: Dùng $t_{0.025;{{n}}} = {{tq_n}}$ với {{n}} bậc tự do
+    loi: sai-bac-tu-do
+    vi_sao: Bậc tự do là $n - 1 = {{bac}}$, vì $s$ chỉ còn $n - 1$ độ lệch tự do.
+  - chon: Dùng $t_{0.05;{{bac}}} = {{tq_a}}$ với {{bac}} bậc tự do
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Khoảng hai phía tra $\alpha/2 = 0.025$, không phải $\alpha = 0.05$.
+  - chon: Không dựng được khoảng vì chưa biết $\sigma$
+    loi: quen-dieu-kien
+    vi_sao: Tổng thể chuẩn thì thay $\sigma$ bằng $s$ và dùng Student; không cần biết $\sigma$.
+  giai_thich: 'Chuẩn, chưa biết $\sigma$ (dạng 2b): $t_{\alpha/2;(n-1)} = t_{0.025;{{bac}}} = {{tq}}$.
+
+    '
+- id: c4-dk-khong-du
+  dang: dieu-kien
+  the: c4-dieu-kien-ktc
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
+  bien_the:
+  - {boi_canh: Đo thời gian tải trang của một website., n: 18}
+  - {boi_canh: Đo lượng nước tiêu thụ hằng ngày của một hộ., n: 22}
+  - {boi_canh: Đo tuổi thọ của một loại bóng đèn., n: 26}
+  de: '{{boi_canh}} Mẫu ngẫu nhiên $n = {{n}}$, đề không nói tổng thể chuẩn, chưa biết $\sigma$. Phát biểu đúng về việc dựng khoảng tin cậy cho $\mu$ là'
+  dap_an: Chưa đủ, vì $n = {{n}} < 30$ và không biết tổng thể chuẩn
+  sai:
+  - chon: Đủ điều kiện, dùng $z_{\alpha/2}$ với $s$ thay cho $\sigma$ chưa biết
+    loi: quen-dieu-kien
+    vi_sao: Cách này cần $n \ge 30$; ở đây $n = {{n}}$ chưa đạt.
+  - chon: Đủ điều kiện, dùng $t_{\alpha/2;(n-1)}$ với $n - 1$ bậc tự do
+    loi: quen-dieu-kien
+    vi_sao: Student chỉ đúng khi tổng thể chuẩn; đề không nói vậy.
+  - chon: Đủ điều kiện, vì chỉ cần mẫu ngẫu nhiên và độ tin cậy cho trước
+    loi: quen-dieu-kien
+    vi_sao: 'Mẫu ngẫu nhiên chưa đủ: còn cần tổng thể chuẩn hoặc $n \ge 30$.'
+  - chon: Chưa đủ điều kiện, vì đề phải cho biết trước giá trị của $\sigma$
+    loi: khac
+    vi_sao: 'Không cần biết $\sigma$: có thể thay bằng $s$ khi tổng thể chuẩn hoặc $n \ge 30$.'
+  giai_thich: 'Phải có tổng thể chuẩn hoặc $n \ge 30$ để $\bar x$ gần chuẩn; ở đây không có điều kiện nào ($n = {{n}}$), nên công thức không áp dụng được.
+
+    '
+- id: c4-dk-ty-le
+  dang: dieu-kien
+  the: c4-dieu-kien-ktc
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
+  bien_the:
+  - {n: 18, x: 3, f: 0.1667}
+  - {n: 24, x: 22, f: 0.9167}
+  - {n: 27, x: 4, f: 0.1481}
+  de: Khảo sát {{n}} khách ngẫu nhiên, {{x}} người thích một sản phẩm (tỷ lệ mẫu $f = {{f}}$). Phát biểu đúng về khoảng tin cậy cho tỷ lệ $p$ là
+  dap_an: Chưa đủ điều kiện, vì $n = {{n}} < 30$ nên $f$ chưa gần chuẩn
+  sai:
+  - chon: Đủ điều kiện, vì $f = {{f}}$ nằm giữa 0 và 1
+    loi: quen-dieu-kien
+    vi_sao: 'Giá trị của $f$ không thay cho cỡ mẫu: điều kiện của tỷ lệ là $n \ge 30$, ở đây $n = {{n}}$ chưa đạt.'
+  - chon: Đủ điều kiện, vì mỗi khách chỉ có hai kết quả
+    loi: quen-dieu-kien
+    vi_sao: Hai kết quả chỉ cho phép dùng mô hình Không-một; còn cần $n \ge 30$.
+  - chon: Chưa đủ điều kiện, vì tổng thể phải có phân phối chuẩn
+    loi: khac
+    vi_sao: Tổng thể Không-một không chuẩn; ta dùng bảng chuẩn nhờ $n$ lớn nên điều kiện nằm ở cỡ mẫu.
+  - chon: Chưa đủ điều kiện, vì phải biết trước $p$
+    loi: khac
+    vi_sao: 'Không cần biết $p$: ta thay bằng $f$ trong sai số chuẩn.'
+  giai_thich: 'Tỷ lệ cần $n \ge 30$ để $f$ gần chuẩn; ở đây $n = {{n}}$ chưa đạt, nên không dùng được công thức.
+
+    '
+- id: c4-dk-mau-ngau-nhien
+  dang: dieu-kien
+  the: c4-dieu-kien-ktc
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 271–273'}
+  bien_the:
+  - {mo_ta: 'Để biết chiều cao trung bình của học sinh toàn trường, người ta đo các thành viên đội bóng rổ của trường.', n: 40, muc_tieu: chiều cao trung bình của học sinh toàn trường, ly_do: đội bóng rổ cao hơn mặt bằng chung.}
+  - {mo_ta: 'Để biết tỷ lệ cư dân hài lòng với một dịch vụ, nhân viên chỉ hỏi những người tự đến phòng góp ý.', n: 120, muc_tieu: tỷ lệ hài lòng của mọi cư dân, ly_do: người tự đến góp ý có ý kiến mạnh.}
+  - {mo_ta: 'Để biết thu nhập trung bình của người dân quận, người ta chỉ khảo sát người đi ngang một trung tâm thương mại.', n: 60, muc_tieu: thu nhập trung bình của người dân quận, ly_do: khách trung tâm thương mại không đại diện.}
+  de: '{{mo_ta}} Với $n = {{n}}$, phát biểu đúng về khoảng tin cậy dựng từ mẫu này cho {{muc_tieu}} là'
+  dap_an: 'Không đáp ứng điều kiện: {{ly_do}}'
+  sai:
+  - chon: Đáp ứng điều kiện, vì $n = {{n}} \ge 30$ là cỡ mẫu khá lớn
+    loi: quen-dieu-kien
+    vi_sao: Cỡ mẫu lớn không sửa được mẫu lệch; điều kiện đầu tiên là mẫu ngẫu nhiên.
+  - chon: Đáp ứng điều kiện, vì đã dùng đúng công thức $t$ hoặc $z$ cho dữ liệu
+    loi: quen-dieu-kien
+    vi_sao: 'Chọn đúng công thức chưa đủ: công thức giả định mẫu ngẫu nhiên.'
+  - chon: Không đáp ứng, vì cỡ mẫu $n$ phải lớn hơn 100 mới đủ
+    loi: khac
+    vi_sao: Điều kiện về cỡ mẫu không có ngưỡng 100; vấn đề ở đây là cách chọn mẫu.
+  - chon: Không đáp ứng, vì phải biết độ lệch chuẩn $\sigma$ của tổng thể
+    loi: khac
+    vi_sao: Không cần biết $\sigma$; lỗi nằm ở cách chọn mẫu.
+  giai_thich: 'Mẫu thuận tiện (không ngẫu nhiên) không đại diện cho tổng thể: {{ly_do}} Khoảng tin cậy chỉ có ý nghĩa với mẫu ngẫu nhiên (slide ch4 tr. 271–273).
+
+    '
+- id: c4-tinh-s-tho
+  dang: tinh
+  the: c4-dac-trung-mau
+  muc: '4.1'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 277'}
+  tinh: tinh/dac_trung_tho.py
+  bien_the:
+  - {xs: [12, 15, 11, 18, 14, 16], du_lieu: 12; 15; 11; 18; 14; 16, n: 6, xb: 14.3333, sxx: 33.3333, s2: 6.6667, s: 2.582, sh: 2.357, sai_se: 1.0541}
+  - {xs: [40, 44, 38, 47, 41, 45, 43], du_lieu: 40; 44; 38; 47; 41; 45; 43, n: 7, xb: 42.5714, sxx: 57.7143, s2: 9.619, s: 3.1015, sh: 2.8714, sai_se: 1.1722}
+  - {xs: [6.2, 7.1, 5.8, 6.9, 7.4, 6.5, 5.9, 7.0], du_lieu: 6.2; 7.1; 5.8; 6.9; 7.4; 6.5; 5.9; 7.0, n: 8, xb: 6.6, sxx: 2.44, s2: 0.3486, s: 0.5904, sh: 0.5523, sai_se: 0.2087}
+  de: 'Mẫu gồm {{n}} quan sát: {{du_lieu}}. Độ lệch chuẩn mẫu $s$ (chia $n - 1$) là'
+  dap_an: '{{s}}'
+  sai:
+  - chon: '{{sh}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia $n$ thay vì $n - 1$ cho độ lệch chuẩn chưa hiệu chỉnh $\hat s$.
+  - chon: '{{s2}}'
+    loi: nham-tham-so
+    vi_sao: Đây là phương sai $s^2$; độ lệch chuẩn là căn của nó.
+  - chon: '{{sai_se}}'
+    loi: khac
+    vi_sao: Đây là sai số chuẩn $s/\sqrt n$, không phải $s$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: '$\bar x = {{xb}}$, $S_{xx} = {{sxx}}$, $s^2 = S_{xx}/(n-1) = {{s2}}$, $s = {{s}}$.
+
+    '
+- id: c4-dien-xb-tan-so
+  loai: dien
+  dang: tinh
+  the: c4-bang-tan-so
+  muc: '4.1'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 276'}
+  tinh: tinh/bang_tan_so.py
+  bien_the:
+  - {xs: [1, 2, 3, 4, 5], ns: [4, 7, 10, 5, 4], xt: '1, 2, 3, 4, 5', nt: '4, 7, 10, 5, 4', n: 30, xb: 2.9333}
+  - {xs: [0, 1, 2, 3], ns: [12, 15, 8, 5], xt: '0, 1, 2, 3', nt: '12, 15, 8, 5', n: 40, xb: 1.15}
+  - {xs: [10, 20, 30, 40], ns: [5, 9, 4, 2], xt: '10, 20, 30, 40', nt: '5, 9, 4, 2', n: 20, xb: 21.5}
+  de: 'Bảng tần số: giá trị $x_i$ = {{xt}} có tần số $n_i$ = {{nt}} (tổng $n = {{n}}$). Trung bình mẫu $\bar x$ bằng bao nhiêu (làm tròn 4 chữ số thập phân)?'
+  dap_an: '{{xb}}'
+  giai_thich: 'Mỗi $x_i$ góp $n_i$ lần: $\bar x = \sum n_i x_i / n = {{xb}}$.
+
+    '
+- id: c4-tinh-ktc-t-hai-phia
+  dang: tinh
+  the: c4-ktc-tb-chua-biet-sigma
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
+  tinh: tinh/ktc_t.py
+  bien_the:
+  - {n: 9, xb: 10, s: 6, mu0: 8, conf: 0.95, bac: 8, tq: 2.31, ta: 1.86, za2: 1.96, za: 1.64, se: 2.0, eps: 4.62, can_duoi: 5.38, can_tren: 14.62, sai_z_duoi: 6.08, sai_z_tren: 13.92, sai_tam_duoi: 3.38, sai_tam_tren: 12.62, sai_s_duoi: -3.86, sai_s_tren: 23.86, sai_ta_duoi: 6.28, sai_ta_tren: 13.72, mot_tren: 13.72, mot_duoi: 6.28, sai_mot_a2: 14.62, sai_mot_z: 13.28, sai_mot_s: 21.16}
+  - {n: 16, xb: 12, s: 5, mu0: 9, conf: 0.9, bac: 15, tq: 1.75, ta: 1.34, za2: 1.64, za: 1.28, se: 1.25, eps: 2.1875, can_duoi: 9.8125, can_tren: 14.1875, sai_z_duoi: 9.95, sai_z_tren: 14.05, sai_tam_duoi: 6.8125, sai_tam_tren: 11.1875, sai_s_duoi: 3.25, sai_s_tren: 20.75, sai_ta_duoi: 10.325, sai_ta_tren: 13.675, mot_tren: 13.675, mot_duoi: 10.325, sai_mot_a2: 14.1875, sai_mot_z: 13.6, sai_mot_s: 18.7}
+  - {n: 25, xb: 15, s: 8, mu0: 11, conf: 0.99, bac: 24, tq: 2.8, ta: 2.49, za2: 2.58, za: 2.33, se: 1.6, eps: 4.48, can_duoi: 10.52, can_tren: 19.48, sai_z_duoi: 10.872, sai_z_tren: 19.128, sai_tam_duoi: 6.52, sai_tam_tren: 15.48, sai_s_duoi: -7.4, sai_s_tren: 37.4, sai_ta_duoi: 11.016, sai_ta_tren: 18.984, mot_tren: 18.984, mot_duoi: 11.016, sai_mot_a2: 19.48, sai_mot_z: 18.728, sai_mot_s: 34.92}
+  de: Tổng thể chuẩn, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, $s = {{s}}$; giá trị công bố là {{mu0}}. Cận dưới của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho $\mu$ là
+  dap_an: '{{can_duoi}}'
+  sai:
+  - chon: '{{sai_z_duoi}}'
+    loi: z-khi-n-nho
+    vi_sao: Dùng $z_{\alpha/2} = {{za2}}$ thay cho $t_{\alpha/2;{{bac}}} = {{tq}}$ khi $n$ nhỏ, chưa biết $\sigma$.
+  - chon: '{{sai_tam_duoi}}'
+    loi: tam-p0
+    vi_sao: Đặt tâm ở giá trị công bố {{mu0}}; khoảng tin cậy dựng quanh $\bar x$.
+  - chon: '{{sai_s_duoi}}'
+    loi: s-thay-se
+    vi_sao: Dùng $s$ thay cho $s/\sqrt n$ trong độ chính xác.
+  - chon: '{{sai_ta_duoi}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Dùng $t_{\alpha;{{bac}}} = {{ta}}$ (một phía) thay cho $t_{\alpha/2;{{bac}}} = {{tq}}$.
+  giai_thich: '$s/\sqrt n = {{se}}$, $\varepsilon = t_{\alpha/2;{{bac}}} \times s/\sqrt n = {{tq}} \times {{se}} = {{eps}}$; cận dưới $= \bar x - \varepsilon = {{can_duoi}}$.
+
+    '
+- id: c4-dien-ktc-t-eps
+  loai: dien
+  dang: tinh
+  the: c4-ktc-tb-chua-biet-sigma
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299, 313'}
+  tinh: tinh/ktc_t.py
+  bien_the:
+  - {n: 12, xb: 8.5, s: 3.2, mu0: 7, conf: 0.95, bac: 11, tq: 2.2, ta: 1.8, za2: 1.96, za: 1.64, se: 0.9238, eps: 2.0323, can_duoi: 6.4677, can_tren: 10.5323, sai_z_duoi: 6.6894, sai_z_tren: 10.3106, sai_tam_duoi: 4.9677, sai_tam_tren: 9.0323, sai_s_duoi: 1.46, sai_s_tren: 15.54, sai_ta_duoi: 6.8372, sai_ta_tren: 10.1628, mot_tren: 10.1628, mot_duoi: 6.8372, sai_mot_a2: 10.5323, sai_mot_z: 10.015, sai_mot_s: 14.26}
+  - {n: 20, xb: 31, s: 9, mu0: 28, conf: 0.99, bac: 19, tq: 2.86, ta: 2.54, za2: 2.58, za: 2.33, se: 2.0125, eps: 5.7556, can_duoi: 25.2444, can_tren: 36.7556, sai_z_duoi: 25.8079, sai_z_tren: 36.1921, sai_tam_duoi: 22.2444, sai_tam_tren: 33.7556, sai_s_duoi: 5.26, sai_s_tren: 56.74, sai_ta_duoi: 25.8883, sai_ta_tren: 36.1117, mot_tren: 36.1117, mot_duoi: 25.8883, sai_mot_a2: 36.7556, sai_mot_z: 35.689, sai_mot_s: 53.86}
+  - {n: 8, xb: 14.2, s: 4.6, mu0: 12, conf: 0.9, bac: 7, tq: 1.9, ta: 1.42, za2: 1.64, za: 1.28, se: 1.6263, eps: 3.0901, can_duoi: 11.1099, can_tren: 17.2901, sai_z_duoi: 11.5328, sai_z_tren: 16.8672, sai_tam_duoi: 8.9099, sai_tam_tren: 15.0901, sai_s_duoi: 5.46, sai_s_tren: 22.94, sai_ta_duoi: 11.8906, sai_ta_tren: 16.5094, mot_tren: 16.5094, mot_duoi: 11.8906, sai_mot_a2: 17.2901, sai_mot_z: 16.2817, sai_mot_s: 20.732}
+  de: Tổng thể chuẩn, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, $s = {{s}}$; giá trị công bố là {{mu0}}. Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía với độ tin cậy {{conf}} bằng bao nhiêu (làm tròn 4 chữ số thập phân)?
+  dap_an: '{{eps}}'
+  giai_thich: '$\varepsilon = t_{\alpha/2;{{bac}}} \times s/\sqrt n = {{tq}} \times {{se}} = {{eps}}$.
+
+    '
+- id: c4-tinh-ktc-t-mot-phia
+  dang: tinh
+  the: c4-ktc-tb-chua-biet-sigma
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
+  tinh: tinh/ktc_t.py
+  bien_the:
+  - {n: 10, xb: 6, s: 4, mu0: 5, conf: 0.95, bac: 9, tq: 2.26, ta: 1.83, za2: 1.96, za: 1.64, se: 1.2649, eps: 2.8587, can_duoi: 3.1413, can_tren: 8.8587, sai_z_duoi: 3.5208, sai_z_tren: 8.4792, sai_tam_duoi: 2.1413, sai_tam_tren: 7.8587, sai_s_duoi: -3.04, sai_s_tren: 15.04, sai_ta_duoi: 3.6852, sai_ta_tren: 8.3148, mot_tren: 8.3148, mot_duoi: 3.6852, sai_mot_a2: 8.8587, sai_mot_z: 8.0745, sai_mot_s: 13.32}
+  - {n: 8, xb: 20, s: 7, mu0: 16, conf: 0.95, bac: 7, tq: 2.37, ta: 1.9, za2: 1.96, za: 1.64, se: 2.4749, eps: 5.8655, can_duoi: 14.1345, can_tren: 25.8655, sai_z_duoi: 15.1492, sai_z_tren: 24.8508, sai_tam_duoi: 10.1345, sai_tam_tren: 21.8655, sai_s_duoi: 3.41, sai_s_tren: 36.59, sai_ta_duoi: 15.2977, sai_ta_tren: 24.7023, mot_tren: 24.7023, mot_duoi: 15.2977, sai_mot_a2: 25.8655, sai_mot_z: 24.0588, sai_mot_s: 33.3}
+  - {n: 6, xb: 9, s: 5, mu0: 7, conf: 0.9, bac: 5, tq: 2.02, ta: 1.48, za2: 1.64, za: 1.28, se: 2.0412, eps: 4.1233, can_duoi: 4.8767, can_tren: 13.1233, sai_z_duoi: 5.6524, sai_z_tren: 12.3476, sai_tam_duoi: 2.8767, sai_tam_tren: 11.1233, sai_s_duoi: -1.1, sai_s_tren: 19.1, sai_ta_duoi: 5.979, sai_ta_tren: 12.021, mot_tren: 12.021, mot_duoi: 5.979, sai_mot_a2: 13.1233, sai_mot_z: 11.6128, sai_mot_s: 16.4}
+  de: Tổng thể chuẩn, chưa biết $\sigma$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$, $s = {{s}}$; giá trị công bố là {{mu0}}. Cận trên của khoảng tin cậy một phía "$\mu <$ cận trên" với độ tin cậy {{conf}} là
+  dap_an: '{{mot_tren}}'
+  sai:
+  - chon: '{{sai_mot_a2}}'
+    loi: alpha-2-mot-phia
+    vi_sao: Tra $t_{\alpha/2;{{bac}}} = {{tq}}$ cho khoảng một phía; một phía dùng $t_{\alpha;{{bac}}} = {{ta}}$.
+  - chon: '{{sai_mot_z}}'
+    loi: z-khi-n-nho
+    vi_sao: Dùng $z_\alpha = {{za}}$ thay cho $t_{\alpha;{{bac}}} = {{ta}}$ khi $n$ nhỏ, chưa biết $\sigma$.
+  - chon: '{{sai_mot_s}}'
+    loi: s-thay-se
+    vi_sao: Dùng $s$ thay cho $s/\sqrt n$ trong độ chính xác.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: '$\varepsilon_1 = t_{\alpha;{{bac}}} \times s/\sqrt n = {{ta}} \times {{se}}$; cận trên $= \bar x + \varepsilon_1 = {{mot_tren}}$.
+
+    '
+- id: c4-tinh-ktc-tho-t
+  dang: tinh
+  the: c4-ktc-tb-chua-biet-sigma
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299, 312'}
+  tinh: tinh/ktc_tho_t.py
+  bien_the:
+  - {xs: [2.1, 5.8, 3.4, 8.2, 4.7, 6.1], du_lieu: 2.1; 5.8; 3.4; 8.2; 4.7; 6.1, conf: 0.95, n: 6, bac: 5, xb: 5.05, s: 2.151, sh: 1.9636, tq: 2.57, za2: 1.96, eps: 2.2569, can_tren: 7.3069, sai_sh: 7.1102, sai_z: 6.7712, sai_s: 10.5782}
+  - {xs: [3, 9, 5, 12, 7, 4], du_lieu: 3; 9; 5; 12; 7; 4, conf: 0.9, n: 6, bac: 5, xb: 6.6667, s: 3.3862, sh: 3.0912, tq: 2.02, za2: 1.64, eps: 2.7925, can_tren: 9.4592, sai_sh: 9.2159, sai_z: 8.9339, sai_s: 13.5069}
+  - {xs: [14, 22, 9, 18, 26, 11, 20], du_lieu: 14; 22; 9; 18; 26; 11; 20, conf: 0.99, n: 7, bac: 6, xb: 17.1429, s: 6.1218, sh: 5.6677, tq: 3.71, za2: 2.58, eps: 8.5843, can_tren: 25.7271, sai_sh: 25.0903, sai_z: 23.1125, sai_s: 39.8547}
+  de: 'Tổng thể chuẩn, chưa biết $\sigma$. Mẫu {{n}} quan sát: {{du_lieu}}. Cận trên của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho $\mu$ là'
+  dap_an: '{{can_tren}}'
+  sai:
+  - chon: '{{sai_sh}}'
+    loi: khac
+    vi_sao: Dùng độ lệch chuẩn chưa hiệu chỉnh $\hat s = {{sh}}$ (chia $n$) thay cho $s = {{s}}$ (chia $n-1$).
+  - chon: '{{sai_z}}'
+    loi: z-khi-n-nho
+    vi_sao: Dùng $z_{\alpha/2} = {{za2}}$ thay cho $t_{\alpha/2;{{bac}}} = {{tq}}$ khi $n$ nhỏ, chưa biết $\sigma$.
+  - chon: '{{sai_s}}'
+    loi: s-thay-se
+    vi_sao: Dùng $s$ thay cho $s/\sqrt n$ trong độ chính xác.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: '$\bar x = {{xb}}$, $s = {{s}}$, $\varepsilon = t_{\alpha/2;{{bac}}}\,s/\sqrt n = {{tq}} \times {{s}}/\sqrt{ {{n}} } = {{eps}}$; cận trên $= {{can_tren}}$.
+
+    '
+- id: c4-tinh-ktc-ty-le-hai-phia
+  dang: tinh
+  the: c4-ktc-ty-le
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
+  tinh: tinh/ktc_ty_le.py
+  bien_the:
+  - {n: 250, x: 40, conf: 0.95, f: 0.16, za2: 1.96, za: 1.64, se: 0.0232, eps: 0.0454, eps1: 0.038, can_duoi: 0.1146, can_tren: 0.2054, mot_trai: 0.122, mot_phai: 0.198, sai_za: 0.198, sai_a2: 0.1146, sai_se: 0.8785, sai_var: 0.1611, sai_tu: 0.1081, sai_tu_phai: 0.2119}
+  - {n: 500, x: 135, conf: 0.9, f: 0.27, za2: 1.64, za: 1.28, se: 0.0199, eps: 0.0326, eps1: 0.0254, can_duoi: 0.2374, can_tren: 0.3026, mot_trai: 0.2446, mot_phai: 0.2954, sai_za: 0.2954, sai_a2: 0.2374, sai_se: 0.9981, sai_var: 0.2706, sai_tu: 0.2414, sai_tu_phai: 0.2986}
+  - {n: 320, x: 64, conf: 0.99, f: 0.2, za2: 2.58, za: 2.33, se: 0.0224, eps: 0.0577, eps1: 0.0521, can_duoi: 0.1423, can_tren: 0.2577, mot_trai: 0.1479, mot_phai: 0.2521, sai_za: 0.2521, sai_a2: 0.1423, sai_se: 1.232, sai_var: 0.2013, sai_tu: 0.1349, sai_tu_phai: 0.2651}
+  de: Khảo sát {{n}} khách ngẫu nhiên, {{x}} người chọn một dịch vụ (tỷ lệ mẫu $f = {{f}}$). Cận trên của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho tỷ lệ $p$ của mọi khách là
+  dap_an: '{{can_tren}}'
+  sai:
+  - chon: '{{sai_za}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Dùng $z_\alpha = {{za}}$ (một phía) thay cho $z_{\alpha/2} = {{za2}}$.
+  - chon: '{{sai_se}}'
+    loi: s-thay-se
+    vi_sao: 'Quên chia $n$ trong căn: sai số chuẩn là $\sqrt{f(1-f)/n}$.'
+  - chon: '{{sai_var}}'
+    loi: nham-tham-so
+    vi_sao: 'Quên căn: sai số chuẩn là căn của $f(1-f)/n$.'
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: '$f = {{f}}$, sai số chuẩn $\sqrt{f(1-f)/n} = {{se}}$, $\varepsilon = z_{\alpha/2} \times {{se}} = {{eps}}$; cận trên $= f + \varepsilon = {{can_tren}}$.
+
+    '
+- id: c4-dien-ktc-ty-le-eps
+  loai: dien
+  dang: tinh
+  the: c4-ktc-ty-le
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299, 303'}
+  tinh: tinh/ktc_ty_le.py
+  bien_the:
+  - {n: 280, x: 91, conf: 0.95, f: 0.325, za2: 1.96, za: 1.64, se: 0.028, eps: 0.0549, eps1: 0.0459, can_duoi: 0.2701, can_tren: 0.3799, mot_trai: 0.2791, mot_phai: 0.3709, sai_za: 0.3709, sai_a2: 0.2701, sai_se: 1.243, sai_var: 0.3265, sai_tu: 0.276, sai_tu_phai: 0.374}
+  - {n: 150, x: 66, conf: 0.9, f: 0.44, za2: 1.64, za: 1.28, se: 0.0405, eps: 0.0665, eps1: 0.0519, can_duoi: 0.3735, can_tren: 0.5065, mot_trai: 0.3881, mot_phai: 0.4919, sai_za: 0.4919, sai_a2: 0.3735, sai_se: 1.2541, sai_var: 0.4427, sai_tu: 0.3877, sai_tu_phai: 0.4923}
+  - {n: 400, x: 96, conf: 0.99, f: 0.24, za2: 2.58, za: 2.33, se: 0.0214, eps: 0.0551, eps1: 0.0498, can_duoi: 0.1849, can_tren: 0.2951, mot_trai: 0.1902, mot_phai: 0.2898, sai_za: 0.2898, sai_a2: 0.1849, sai_se: 1.3419, sai_var: 0.2412, sai_tu: 0.1818, sai_tu_phai: 0.2983}
+  de: Khảo sát {{n}} khách ngẫu nhiên, {{x}} người chọn một dịch vụ (tỷ lệ mẫu $f = {{f}}$). Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho tỷ lệ $p$ bằng bao nhiêu (làm tròn 4 chữ số thập phân)?
+  dap_an: '{{eps}}'
+  giai_thich: '$\varepsilon = z_{\alpha/2}\sqrt{f(1-f)/n} = {{za2}} \times {{se}} = {{eps}}$.
+
+    '
+- id: c4-tinh-ktc-ty-le-mot-phia
+  dang: tinh
+  the: c4-ktc-ty-le
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299, 304'}
+  tinh: tinh/ktc_ty_le.py
+  bien_the:
+  - {n: 300, x: 60, conf: 0.95, f: 0.2, za2: 1.96, za: 1.64, se: 0.0231, eps: 0.0453, eps1: 0.0379, can_duoi: 0.1547, can_tren: 0.2453, mot_trai: 0.1621, mot_phai: 0.2379, sai_za: 0.2379, sai_a2: 0.1547, sai_se: 0.984, sai_var: 0.201, sai_tu: 0.1527, sai_tu_phai: 0.2473}
+  - {n: 400, x: 72, conf: 0.9, f: 0.18, za2: 1.64, za: 1.28, se: 0.0192, eps: 0.0315, eps1: 0.0246, can_duoi: 0.1485, can_tren: 0.2115, mot_trai: 0.1554, mot_phai: 0.2046, sai_za: 0.2046, sai_a2: 0.1485, sai_se: 0.8101, sai_var: 0.1806, sai_tu: 0.148, sai_tu_phai: 0.212}
+  - {n: 250, x: 45, conf: 0.99, f: 0.18, za2: 2.58, za: 2.33, se: 0.0243, eps: 0.0627, eps1: 0.0566, can_duoi: 0.1173, can_tren: 0.2427, mot_trai: 0.1234, mot_phai: 0.2366, sai_za: 0.2366, sai_a2: 0.1173, sai_se: 1.1712, sai_var: 0.1815, sai_tu: 0.1063, sai_tu_phai: 0.2537}
+  de: Khảo sát {{n}} khách ngẫu nhiên, {{x}} người chọn một dịch vụ (tỷ lệ mẫu $f = {{f}}$). Khoảng tin cậy một phía "$p >$ cận dưới" (dạng $(f - \varepsilon_1;\ 1)$) với độ tin cậy {{conf}} có cận dưới là
+  dap_an: '{{mot_trai}}'
+  sai:
+  - chon: '{{sai_a2}}'
+    loi: alpha-2-mot-phia
+    vi_sao: Tra $z_{\alpha/2} = {{za2}}$ cho khoảng một phía; một phía dùng $z_\alpha = {{za}}$.
+  - chon: '{{mot_phai}}'
+    loi: khac
+    vi_sao: Đây là cận trên $f + \varepsilon_1$ của khoảng bên phải $(0;\ f + \varepsilon_1)$.
+  - chon: '{{sai_tu}}'
+    loi: khac
+    vi_sao: Dùng $1/4$ thay cho $f(1-f)$; mức $1/4$ chỉ dùng khi chưa có thông tin về $p$ để tính cỡ mẫu.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: '$f = {{f}}$, $\varepsilon_1 = z_\alpha \times \sqrt{f(1-f)/n} = {{za}} \times {{se}} = {{eps1}}$; cận dưới $= f - \varepsilon_1 = {{mot_trai}}$.
+
+    '
+- id: c4-tinh-co-mau-tb
+  dang: tinh
+  the: c4-co-mau-toi-thieu
+  muc: '4.4'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 300, 318'}
+  tinh: tinh/co_mau_tb.py
+  bien_the:
+  - {sigma: 3, eps: 0.6, conf: 0.95, za2: 1.96, za: 1.64, n_ct: 96.04, n_min: 97, sai_xuong: 96, sai_khong_bp: 10, sai_za: 68, sai_nua: 25}
+  - {sigma: 4, eps: 1.5, conf: 0.99, za2: 2.58, za: 2.33, n_ct: 47.3344, n_min: 48, sai_xuong: 47, sai_khong_bp: 7, sai_za: 39, sai_nua: 12}
+  - {sigma: 5, eps: 1.5, conf: 0.9, za2: 1.64, za: 1.28, n_ct: 29.8844, n_min: 30, sai_xuong: 29, sai_khong_bp: 6, sai_za: 19, sai_nua: 8}
+  de: Độ lệch chuẩn $\sigma = {{sigma}}$ đã biết. Để khoảng tin cậy hai phía với độ tin cậy {{conf}} cho $\mu$ có độ chính xác $\varepsilon \le {{eps}}$, cỡ mẫu tối thiểu là
+  dap_an: '{{n_min}}'
+  sai:
+  - chon: '{{sai_xuong}}'
+    loi: khac
+    vi_sao: 'Cỡ mẫu phải làm tròn lên: $n = {{sai_xuong}}$ vẫn cho $\varepsilon$ lớn hơn {{eps}}.'
+  - chon: '{{sai_khong_bp}}'
+    loi: khac
+    vi_sao: 'Quên bình phương: $n \ge (z_{\alpha/2}\sigma/\varepsilon)^2$, không phải $z_{\alpha/2}\sigma/\varepsilon$.'
+  - chon: '{{sai_za}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Dùng $z_\alpha$ thay cho $z_{\alpha/2}$ cho khoảng hai phía.
+  - chon: '{{sai_nua}}'
+    loi: khac
+    vi_sao: 'Chia thêm 2 ở mẫu: đề cho $\varepsilon$ (nửa độ dài) nên không cần chia đôi.'
+  giai_thich: '$n \ge (z_{\alpha/2}\sigma/\varepsilon)^2 = ({{za2}} \times {{sigma}}/{{eps}})^2 = {{n_ct}}$, làm tròn lên: $n = {{n_min}}$.
+
+    '
+- id: c4-dien-co-mau-tb
+  loai: dien
+  dang: tinh
+  the: c4-co-mau-toi-thieu
+  muc: '4.4'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 300, 318'}
+  tinh: tinh/co_mau_tb.py
+  bien_the:
+  - {sigma: 2, eps: 0.25, conf: 0.95, za2: 1.96, za: 1.64, n_ct: 245.8624, n_min: 246, sai_xuong: 245, sai_khong_bp: 16, sai_za: 173, sai_nua: 62}
+  - {sigma: 10, eps: 2, conf: 0.9, za2: 1.64, za: 1.28, n_ct: 67.24, n_min: 68, sai_xuong: 67, sai_khong_bp: 9, sai_za: 41, sai_nua: 17}
+  - {sigma: 1.2, eps: 0.2, conf: 0.99, za2: 2.58, za: 2.33, n_ct: 239.6304, n_min: 240, sai_xuong: 239, sai_khong_bp: 16, sai_za: 196, sai_nua: 60}
+  de: Độ lệch chuẩn $\sigma = {{sigma}}$ đã biết. Để khoảng tin cậy hai phía với độ tin cậy {{conf}} cho $\mu$ có độ chính xác $\varepsilon \le {{eps}}$, cỡ mẫu tối thiểu (số nguyên) là bao nhiêu?
+  dap_an: '{{n_min}}'
+  giai_thich: '$n \ge ({{za2}} \times {{sigma}}/{{eps}})^2 = {{n_ct}}$, làm tròn lên: {{n_min}}.
+
+    '
+- id: c4-tinh-co-mau-ty-le
+  dang: tinh
+  the: c4-co-mau-toi-thieu
+  muc: '4.4'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 300, 309–310'}
+  tinh: tinh/co_mau_ty_le.py
+  bien_the:
+  - {eps: 0.04, eps2: 0.08, conf: 0.95, za2: 1.96, za: 1.64, n_ct: 600.25, n_min: 601, sai_khong_2: 2401, sai_za: 421, sai_khong_bp: 25}
+  - {eps: 0.03, eps2: 0.06, conf: 0.9, za2: 1.64, za: 1.28, n_ct: 747.1111, n_min: 748, sai_khong_2: 2989, sai_za: 456, sai_khong_bp: 28}
+  - {eps: 0.05, eps2: 0.1, conf: 0.99, za2: 2.58, za: 2.33, n_ct: 665.64, n_min: 666, sai_khong_2: 2663, sai_za: 543, sai_khong_bp: 26}
+  de: Chưa có thông tin gì về tỷ lệ $p$ (quy ước dùng $f(1-f) \le 1/4$). Để khoảng tin cậy hai phía với độ tin cậy {{conf}} cho $p$ có độ chính xác $\varepsilon \le {{eps}}$, cỡ mẫu tối thiểu (theo công thức quy ước của slide) là
+  dap_an: '{{n_min}}'
+  sai:
+  - chon: '{{sai_khong_2}}'
+    loi: khac
+    vi_sao: 'Quên hệ số 2: công thức là $n \ge (z_{\alpha/2}/(2\varepsilon))^2$, từ $\sqrt{f(1-f)} \le 1/2$.'
+  - chon: '{{sai_za}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Dùng $z_\alpha = {{za}}$ thay cho $z_{\alpha/2} = {{za2}}$ cho khoảng hai phía.
+  - chon: '{{sai_khong_bp}}'
+    loi: khac
+    vi_sao: Quên bình phương nên ra con số quá nhỏ.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: '$n \ge (z_{\alpha/2}/(2\varepsilon))^2 = ({{za2}}/{{eps2}})^2 = {{n_ct}}$, làm tròn lên: $n = {{n_min}}$.
+
+    '
+- id: c4-tinh-so-luong
+  dang: tinh
+  the: c4-uoc-luong-so-luong
+  muc: '4.4'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 308, 320'}
+  tinh: tinh/so_luong.py
+  bien_the:
+  - {n: 200, x: 124, N: 3000, conf: 0.95, f: 0.62, eps: 0.0673, p_duoi: 0.5527, p_tren: 0.6873, so_duoi: 1658, so_tren: 2062, sai_khong_nhan: 0.5527, sai_nhan_eps: 1860, sai_za: 1691, sai_tren: 2062}
+  - {n: 500, x: 95, N: 8000, conf: 0.9, f: 0.19, eps: 0.0288, p_duoi: 0.1612, p_tren: 0.2188, so_duoi: 1290, so_tren: 1750, sai_khong_nhan: 0.1612, sai_nhan_eps: 1520, sai_za: 1340, sai_tren: 1750}
+  - {n: 300, x: 84, N: 1200, conf: 0.99, f: 0.28, eps: 0.0669, p_duoi: 0.2131, p_tren: 0.3469, so_duoi: 256, so_tren: 416, sai_khong_nhan: 0.2131, sai_nhan_eps: 336, sai_za: 264, sai_tren: 416}
+  de: Một khu có $N = {{N}}$ hộ. Khảo sát {{n}} hộ ngẫu nhiên thấy {{x}} hộ dùng một dịch vụ. Với độ tin cậy {{conf}}, cận dưới của khoảng hai phía cho số hộ dùng dịch vụ trong cả khu (làm tròn thành số nguyên) là
+  dap_an: '{{so_duoi}}'
+  sai:
+  - chon: '{{sai_khong_nhan}}'
+    loi: khac
+    vi_sao: Đây là cận dưới của tỷ lệ; còn phải nhân với $N$ để ra số hộ.
+  - chon: '{{sai_nhan_eps}}'
+    loi: khac
+    vi_sao: 'Chỉ nhân $N$ vào $f$ mà quên nhân vào $\varepsilon$: cả hai cận phải nhân với $N$.'
+  - chon: '{{sai_za}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Dùng $z_\alpha$ thay cho $z_{\alpha/2}$ cho khoảng hai phía.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: '$f = {{f}}$, khoảng của $p$ là $({{p_duoi}};\ {{p_tren}})$; nhân với $N = {{N}}$ được cận dưới {{so_duoi}}.
+
+    '
+- id: c4-tinh-ca-nghich-dao
+  dang: tinh
+  the: c4-bay-nghich-dao-so-ca
+  muc: '4.4'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 311'}
+  tinh: tinh/ca.py
+  bien_the:
+  - {d: 200, n: 500, x: 80, conf: 0.95, f: 0.16, eps: 0.0321, p_duoi: 0.1279, p_tren: 0.1921, n_duoi: 1041, n_tren: 1564, sai_ghep: 1564, sai_diem: 1250, sai_nhan: 26, sai_za: 1070}
+  - {d: 150, n: 300, x: 45, conf: 0.9, f: 0.15, eps: 0.0338, p_duoi: 0.1162, p_tren: 0.1838, n_duoi: 816, n_tren: 1291, sai_ghep: 1291, sai_diem: 1000, sai_nhan: 17, sai_za: 850}
+  - {d: 500, n: 800, x: 100, conf: 0.95, f: 0.125, eps: 0.0229, p_duoi: 0.1021, p_tren: 0.1479, n_duoi: 3380, n_tren: 4898, sai_ghep: 4898, sai_diem: 4000, sai_nhan: 51, sai_za: 3468}
+  de: Đánh dấu {{d}} con cá rồi thả xuống hồ. Lần sau bắt {{n}} con thấy {{x}} con có dấu. Với độ tin cậy {{conf}}, cận dưới của khoảng hai phía cho số cá trong hồ (làm tròn thành số nguyên) là
+  dap_an: '{{n_duoi}}'
+  sai:
+  - chon: '{{sai_ghep}}'
+    loi: khac
+    vi_sao: 'Ghép cận dưới của $p$ với cận dưới của $N$: vì $N = d/p$ giảm theo $p$, cận dưới của $N$ ứng với cận trên của $p$.'
+  - chon: '{{sai_diem}}'
+    loi: khac
+    vi_sao: Đây là ước lượng điểm $d/f$, không phải cận dưới của khoảng.
+  - chon: '{{sai_nhan}}'
+    loi: khac
+    vi_sao: 'Nhân $d$ với $p$ thay vì chia: $p = d/N$ nên $N = d/p$.'
+  - chon: '{{sai_za}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Dùng $z_\alpha$ thay cho $z_{\alpha/2}$ cho khoảng hai phía.
+  giai_thich: '$f = {{f}}$, $p \in ({{p_duoi}};\ {{p_tren}})$; $N = {{d}}/p$ nên cận dưới của $N$ là {{d}}/{{p_tren}} = {{n_duoi}}.
+
+    '
+- id: c4-tinh-do-dai-co-mau
+  dang: tinh
+  the: c4-bay-do-dai-eps
+  muc: '4.4'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 318'}
+  tinh: tinh/do_dai.py
+  bien_the:
+  - {sigma: 3, dai: 1.2, conf: 0.95, eps: 0.6, za2: 1.96, n_ct: 96.04, n_min: 97, sai_dai: 25, sai_khong_bp: 10, sai_za: 68}
+  - {sigma: 2.5, dai: 1, conf: 0.9, eps: 0.5, za2: 1.64, n_ct: 67.24, n_min: 68, sai_dai: 17, sai_khong_bp: 9, sai_za: 41}
+  - {sigma: 6, dai: 2.4, conf: 0.99, eps: 1.2, za2: 2.58, n_ct: 166.41, n_min: 167, sai_dai: 42, sai_khong_bp: 13, sai_za: 136}
+  de: Độ lệch chuẩn $\sigma = {{sigma}}$ đã biết. Để khoảng tin cậy hai phía với độ tin cậy {{conf}} cho $\mu$ có độ dài không vượt {{dai}}, cỡ mẫu tối thiểu là
+  dap_an: '{{n_min}}'
+  sai:
+  - chon: '{{sai_dai}}'
+    loi: khac
+    vi_sao: Lấy cả độ dài {{dai}} làm $\varepsilon$; độ dài là $2\varepsilon$ nên $\varepsilon = {{eps}}$.
+  - chon: '{{sai_khong_bp}}'
+    loi: khac
+    vi_sao: Quên bình phương trong $n \ge (z_{\alpha/2}\sigma/\varepsilon)^2$.
+  - chon: '{{sai_za}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Dùng $z_\alpha$ thay cho $z_{\alpha/2}$ cho khoảng hai phía.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: 'Độ dài $2\varepsilon \le {{dai}}$ nên $\varepsilon = {{eps}}$; $n \ge ({{za2}} \times {{sigma}}/{{eps}})^2 = {{n_ct}}$, làm tròn lên: {{n_min}}.
+
+    '
+- id: c4-dien-do-tin-cay
+  loai: dien
+  dang: tinh
+  the: c4-khoang-tin-cay-hai-phia
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 318, 321'}
+  tinh: tinh/do_tin_cay.py
+  bien_the:
+  - {sigma: 2.5, n: 16, eps: 1, zq: 1.6, phi: 0.9452, conf: 0.8904, sai_phi: 0.9452, sai_nua: 0.4452, sai_sg: 0.3108}
+  - {sigma: 3, n: 36, eps: 1, zq: 2.0, phi: 0.9772, conf: 0.9544, sai_phi: 0.9772, sai_nua: 0.4772, sai_sg: 0.2586}
+  - {sigma: 4, n: 64, eps: 0.5, zq: 1.0, phi: 0.8413, conf: 0.6826, sai_phi: 0.8413, sai_nua: 0.3413, sai_sg: 0.0956}
+  de: Tổng thể chuẩn, $\sigma = {{sigma}}$ đã biết. Với mẫu $n = {{n}}$, khoảng tin cậy hai phía có độ chính xác $\varepsilon = {{eps}}$. Độ tin cậy $1 - \alpha$ của khoảng bằng bao nhiêu (tra bảng chuẩn, làm tròn 4 chữ số thập phân)?
+  dap_an: '{{conf}}'
+  giai_thich: '$z_{\alpha/2} = \varepsilon\sqrt n/\sigma = {{zq}}$, $\Phi({{zq}}) = {{phi}}$ nên độ tin cậy $= 2\Phi({{zq}}) - 1 = {{conf}}$.
+
+    '
+- id: c4-kl-khoang-ben-trai
+  dang: ket-luan
+  the: c4-bay-ktc-ben-trai-phai
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299, 305'}
+  bien_the:
+  - {tham_so: tuổi thọ trung bình $\mu$ của pin (giờ), a: 412.6}
+  - {tham_so: thời gian phản hồi trung bình $\mu$ (ms), a: 86.4}
+  - {tham_so: khối lượng trung bình $\mu$ của gói hàng (g), a: 497.8}
+  de: Khoảng tin cậy một phía "bên trái" (theo slide, dạng $(\bar x - \varepsilon_1;\ +\infty)$) với độ tin cậy 95% cho {{tham_so}} là $({{a}};\ +\infty)$. Kết luận phù hợp nhất là
+  dap_an: Với độ tin cậy 95%, {{tham_so}} lớn hơn {{a}}
+  sai:
+  - chon: '{{tham_so}} nhỏ hơn {{a}} với độ tin cậy 95%'
+    loi: sai-chieu-h1
+    vi_sao: 'Khoảng $({{a}};\ +\infty)$ chặn dưới: $\mu$ lớn hơn {{a}}, không nhỏ hơn.'
+  - chon: Xác suất để {{tham_so}} lớn hơn {{a}} bằng 95%
+    loi: nham-ket-luan
+    vi_sao: Giá trị thật là một số cố định nên không nói xác suất; 95% là tỷ lệ khoảng đoán trúng khi lặp lại cách lấy mẫu.
+  - chon: Mọi quan sát trong tổng thể đều lớn hơn {{a}}
+    loi: khac
+    vi_sao: Khoảng tin cậy nói về giá trị trung bình, không nói về từng quan sát.
+  - chon: Trung bình của mẫu kế tiếp sẽ lớn hơn {{a}} với xác suất 95%
+    loi: khac
+    vi_sao: Khoảng nói về tham số của tổng thể, không dự đoán trung bình của mẫu kế tiếp.
+  giai_thich: 'Khoảng $({{a}};\ +\infty)$ chỉ chặn dưới: với độ tin cậy 95%, {{tham_so}} lớn hơn {{a}}.
+
+    '
+- id: c4-kl-tang-n
+  dang: ket-luan
+  the: c4-co-mau-toi-thieu
+  muc: '4.4'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 297'}
+  tinh: tinh/tang_n.py
+  bien_the:
+  - {L: 2.4, k: 4, r: 2.0, L_moi: 1.2, sai_k: 0.6, sai_nhan: 4.8, sai_kdoi: 0.8}
+  - {L: 3.6, k: 9, r: 3.0, L_moi: 1.2, sai_k: 0.4, sai_nhan: 10.8, sai_kdoi: 0.45}
+  - {L: 4.8, k: 16, r: 4.0, L_moi: 1.2, sai_k: 0.3, sai_nhan: 19.2, sai_kdoi: 0.32}
+  de: Giữ nguyên $\sigma$ và độ tin cậy, một khoảng tin cậy hai phía từ mẫu cỡ $n$ có độ dài {{L}}. Nếu tăng cỡ mẫu lên {{k}} lần thì khoảng mới có độ dài
+  dap_an: '{{L_moi}}'
+  sai:
+  - chon: '{{sai_k}}'
+    loi: khac
+    vi_sao: Độ dài tỷ lệ với $1/\sqrt n$ nên giảm $\sqrt{ {{k}} } = {{r}}$ lần, không phải {{k}} lần.
+  - chon: '{{sai_nhan}}'
+    loi: khac
+    vi_sao: Tăng cỡ mẫu làm khoảng hẹp lại, không dài ra.
+  - chon: '{{sai_kdoi}}'
+    loi: khac
+    vi_sao: Không có quy tắc chia cho $k - 1$; độ dài giảm đúng $\sqrt k$ lần.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: 'Độ chính xác $\varepsilon = z_{\alpha/2}\sigma/\sqrt n$ nên $n$ tăng {{k}} lần thì $\varepsilon$ và độ dài giảm $\sqrt{ {{k}} } = {{r}}$ lần: {{L}}/{{r}} = {{L_moi}}.
+
+    '
+- id: c4-kl-tin-cay-tang
+  dang: ket-luan
+  the: c4-khoang-tin-cay-hai-phia
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 297'}
+  tinh: tinh/tin_cay_tang.py
+  bien_the:
+  - {c1: 0.9, c2: 0.95, z1: 1.64, z2: 1.96, ti_so: 1.1951, sai_nguoc: 0.8367, sai_bp: 1.4283, sai_conf: 1.0556}
+  - {c1: 0.95, c2: 0.99, z1: 1.96, z2: 2.58, ti_so: 1.3163, sai_nguoc: 0.7597, sai_bp: 1.7327, sai_conf: 1.0421}
+  - {c1: 0.9, c2: 0.99, z1: 1.64, z2: 2.58, ti_so: 1.5732, sai_nguoc: 0.6357, sai_bp: 2.4749, sai_conf: 1.1}
+  de: Với cùng một mẫu ($\sigma$ và $n$ không đổi), nâng độ tin cậy của khoảng tin cậy hai phía từ {{c1}} lên {{c2}}. Độ dài khoảng mới gấp độ dài khoảng cũ bao nhiêu lần?
+  dap_an: '{{ti_so}}'
+  sai:
+  - chon: '{{sai_nguoc}}'
+    loi: khac
+    vi_sao: 'Nghịch đảo: độ tin cậy cao hơn thì khoảng rộng ra, không hẹp lại.'
+  - chon: '{{sai_bp}}'
+    loi: khac
+    vi_sao: Độ dài tỷ lệ với $z_{\alpha/2}$, không phải $z_{\alpha/2}^2$.
+  - chon: '{{sai_conf}}'
+    loi: khac
+    vi_sao: Độ dài tỷ lệ với $z_{\alpha/2}$, không tỷ lệ với bản thân độ tin cậy.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: 'Độ dài $= 2z_{\alpha/2}\sigma/\sqrt n$ tỷ lệ với $z_{\alpha/2}$: tỷ số $= {{z2}}/{{z1}} = {{ti_so}}$.
+
+    '
+- id: c4-lt-doi-xung-ngan-nhat
+  dang: ly-thuyet
+  the: c4-khoang-tin-cay-hai-phia
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 297'}
+  de: Với cùng mẫu và cùng độ tin cậy $1 - \alpha$, khoảng tin cậy đối xứng (chia $\alpha$ đều, $\alpha/2$ cho mỗi đầu) cho trung bình hoặc tỷ lệ có tính chất
+  dap_an: Có độ dài ngắn nhất trong các khoảng cùng độ tin cậy
+  sai:
+  - chon: Luôn chứa giá trị thật của tham số được ước lượng
+    loi: nham-ket-luan
+    vi_sao: Khoảng đối xứng vẫn trật với xác suất $\alpha$.
+  - chon: Có độ tin cậy cao hơn mọi khoảng không đối xứng khác
+    loi: nham-ket-luan
+    vi_sao: Các khoảng này cùng độ tin cậy $1 - \alpha$ theo giả thiết.
+  - chon: Chỉ dùng được khi đã biết độ lệch chuẩn $\sigma$ của tổng thể
+    loi: quen-dieu-kien
+    vi_sao: Khoảng đối xứng dựng được cả khi dùng $s$ (Student hoặc $z$).
+  - chon: Có độ dài bằng đúng $z_\alpha\sigma/\sqrt n$ với mọi mẫu cỡ $n$
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Độ dài khoảng đối xứng là $2z_{\alpha/2}\sigma/\sqrt n$.
+  giai_thich: 'Slide ch4 tr. 297: chọn $\alpha_1 = \alpha_2 = \alpha/2$ cho khoảng ước lượng đối xứng có độ dài ngắn nhất.
+
+    '
+- id: c4-lt-uoc-luong-diem
+  dang: ly-thuyet
+  the: c4-uoc-luong-diem
+  muc: '4.2'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 290–291'}
+  de: So với ước lượng bằng khoảng tin cậy, nhược điểm cơ bản của ước lượng điểm là
+  dap_an: Không đánh giá được khả năng mắc sai lầm của ước lượng
+  sai:
+  - chon: Luôn cho giá trị chệch so với tham số của tổng thể
+    loi: khac
+    vi_sao: Nhiều ước lượng điểm không chệch, chẳng hạn $\bar x$ cho $\mu$.
+  - chon: Chỉ dùng được khi cỡ mẫu nhỏ hơn 30 quan sát
+    loi: quen-dieu-kien
+    vi_sao: Cỡ mẫu không giới hạn việc dùng ước lượng điểm.
+  - chon: Không thể ước lượng được tỷ lệ $p$ của tổng thể
+    loi: khac
+    vi_sao: Tỷ lệ mẫu $f$ là ước lượng điểm của $p$.
+  - chon: Bắt buộc phải biết trước độ lệch chuẩn $\sigma$ của tổng thể
+    loi: khac
+    vi_sao: Ước lượng điểm $\bar x$ hay $f$ không cần biết $\sigma$.
+  giai_thich: 'Slide ch4 tr. 290: ước lượng điểm có thể sai nhiều khi mẫu chưa đủ lớn và không đánh giá được khả năng sai; khoảng tin cậy cho cả độ chính xác lẫn độ tin cậy.
+
+    '
+- id: c4-tt-ktc-t-hai-phia
+  nhom: thi-thu
+  dang: tinh
+  the: c4-bay-z-ktc-n-nho
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
+  tinh: tinh/ktc_t.py
+  bien_the:
+  - {n: 16, xb: 14, s: 6, mu0: 11, conf: 0.95, bac: 15, tq: 2.13, ta: 1.75, za2: 1.96, za: 1.64, se: 1.5, eps: 3.195, can_duoi: 10.805, can_tren: 17.195, sai_z_duoi: 11.06, sai_z_tren: 16.94, sai_tam_duoi: 7.805, sai_tam_tren: 14.195, sai_s_duoi: 1.22, sai_s_tren: 26.78, sai_ta_duoi: 11.375, sai_ta_tren: 16.625, mot_tren: 16.625, mot_duoi: 11.375, sai_mot_a2: 17.195, sai_mot_z: 16.46, sai_mot_s: 24.5}
+  - {n: 11, xb: 9.5, s: 4, mu0: 7, conf: 0.9, bac: 10, tq: 1.81, ta: 1.37, za2: 1.64, za: 1.28, se: 1.206, eps: 2.1829, can_duoi: 7.3171, can_tren: 11.6829, sai_z_duoi: 7.5221, sai_z_tren: 11.4779, sai_tam_duoi: 4.8171, sai_tam_tren: 9.1829, sai_s_duoi: 2.26, sai_s_tren: 16.74, sai_ta_duoi: 7.8477, sai_ta_tren: 11.1523, mot_tren: 11.1523, mot_duoi: 7.8477, sai_mot_a2: 11.6829, sai_mot_z: 11.0437, sai_mot_s: 14.98}
+  - {n: 21, xb: 22, s: 7, mu0: 18, conf: 0.99, bac: 20, tq: 2.85, ta: 2.53, za2: 2.58, za: 2.33, se: 1.5275, eps: 4.3534, can_duoi: 17.6466, can_tren: 26.3534, sai_z_duoi: 18.059, sai_z_tren: 25.941, sai_tam_duoi: 13.6466, sai_tam_tren: 22.3534, sai_s_duoi: 2.05, sai_s_tren: 41.95, sai_ta_duoi: 18.1354, sai_ta_tren: 25.8646, mot_tren: 25.8646, mot_duoi: 18.1354, sai_mot_a2: 26.3534, sai_mot_z: 25.5591, sai_mot_s: 39.71}
+  de: Tổng thể chuẩn, chưa biết $\sigma$. Đo thời gian xử lý của $n = {{n}}$ yêu cầu ngẫu nhiên, được $\bar x = {{xb}}$ giây, $s = {{s}}$ giây; hệ thống công bố {{mu0}} giây. Cận trên của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho thời gian xử lý trung bình $\mu$ là
+  dap_an: '{{can_tren}}'
+  sai:
+  - chon: '{{sai_z_tren}}'
+    loi: z-khi-n-nho
+    vi_sao: Dùng $z_{\alpha/2} = {{za2}}$ thay cho $t_{\alpha/2;{{bac}}} = {{tq}}$ khi $n$ nhỏ, chưa biết $\sigma$.
+  - chon: '{{sai_tam_tren}}'
+    loi: tam-p0
+    vi_sao: Đặt tâm ở giá trị công bố {{mu0}}; khoảng dựng quanh $\bar x$.
+  - chon: '{{sai_s_tren}}'
+    loi: s-thay-se
+    vi_sao: Dùng $s$ thay cho $s/\sqrt n$ trong độ chính xác.
+  - chon: '{{sai_ta_tren}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Dùng $t_{\alpha;{{bac}}} = {{ta}}$ (một phía) thay cho $t_{\alpha/2;{{bac}}} = {{tq}}$.
+  giai_thich: '$s/\sqrt n = {{se}}$, $\varepsilon = {{tq}} \times {{se}} = {{eps}}$; cận trên $= \bar x + \varepsilon = {{can_tren}}$.
+
+    '
+- id: c4-tt-ktc-ty-le-mot-phia
+  nhom: thi-thu
+  dang: tinh
+  the: c4-ktc-ty-le
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299, 304'}
+  tinh: tinh/ktc_ty_le.py
+  bien_the:
+  - {n: 350, x: 63, conf: 0.95, f: 0.18, za2: 1.96, za: 1.64, se: 0.0205, eps: 0.0402, eps1: 0.0337, can_duoi: 0.1398, can_tren: 0.2202, mot_trai: 0.1463, mot_phai: 0.2137, sai_za: 0.2137, sai_a2: 0.1398, sai_se: 0.933, sai_var: 0.1808, sai_tu: 0.1362, sai_tu_phai: 0.2238}
+  - {n: 280, x: 56, conf: 0.9, f: 0.2, za2: 1.64, za: 1.28, se: 0.0239, eps: 0.0392, eps1: 0.0306, can_duoi: 0.1608, can_tren: 0.2392, mot_trai: 0.1694, mot_phai: 0.2306, sai_za: 0.2306, sai_a2: 0.1608, sai_se: 0.856, sai_var: 0.2009, sai_tu: 0.1618, sai_tu_phai: 0.2382}
+  - {n: 450, x: 108, conf: 0.99, f: 0.24, za2: 2.58, za: 2.33, se: 0.0201, eps: 0.0519, eps1: 0.0469, can_duoi: 0.1881, can_tren: 0.2919, mot_trai: 0.1931, mot_phai: 0.2869, sai_za: 0.2869, sai_a2: 0.1881, sai_se: 1.3419, sai_var: 0.241, sai_tu: 0.1851, sai_tu_phai: 0.2949}
+  de: Kiểm tra {{n}} sản phẩm ngẫu nhiên, {{x}} sản phẩm lỗi (tỷ lệ mẫu $f = {{f}}$). Khoảng tin cậy một phía "$p <$ cận trên" (dạng $(0;\ f + \varepsilon_1)$) với độ tin cậy {{conf}} có cận trên là
+  dap_an: '{{mot_phai}}'
+  sai:
+  - chon: '{{can_tren}}'
+    loi: alpha-2-mot-phia
+    vi_sao: Tra $z_{\alpha/2} = {{za2}}$ cho khoảng một phía; một phía dùng $z_\alpha = {{za}}$.
+  - chon: '{{mot_trai}}'
+    loi: khac
+    vi_sao: Đây là cận dưới $f - \varepsilon_1$ của khoảng bên trái.
+  - chon: '{{sai_tu_phai}}'
+    loi: khac
+    vi_sao: Dùng $1/4$ thay cho $f(1-f)$; mức $1/4$ chỉ dùng khi chưa có thông tin về $p$ để tính cỡ mẫu.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: '$f = {{f}}$, $\varepsilon_1 = {{za}} \times {{se}} = {{eps1}}$; cận trên $= f + \varepsilon_1 = {{mot_phai}}$.
+
+    '
+- id: c4-tt-co-mau-tb
+  nhom: thi-thu
+  dang: tinh
+  the: c4-co-mau-toi-thieu
+  muc: '4.4'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 300, 318'}
+  tinh: tinh/co_mau_tb.py
+  bien_the:
+  - {sigma: 5, eps: 1.2, conf: 0.95, za2: 1.96, za: 1.64, n_ct: 66.6944, n_min: 67, sai_xuong: 66, sai_khong_bp: 9, sai_za: 47, sai_nua: 17}
+  - {sigma: 7, eps: 2, conf: 0.9, za2: 1.64, za: 1.28, n_ct: 32.9476, n_min: 33, sai_xuong: 32, sai_khong_bp: 6, sai_za: 21, sai_nua: 9}
+  - {sigma: 2, eps: 0.5, conf: 0.9, za2: 1.64, za: 1.28, n_ct: 43.0336, n_min: 44, sai_xuong: 43, sai_khong_bp: 7, sai_za: 27, sai_nua: 11}
+  de: Thời gian chờ có độ lệch chuẩn $\sigma = {{sigma}}$ phút đã biết. Muốn khoảng tin cậy hai phía với độ tin cậy {{conf}} cho thời gian chờ trung bình có độ chính xác $\varepsilon \le {{eps}}$ phút, cỡ mẫu tối thiểu là
+  dap_an: '{{n_min}}'
+  sai:
+  - chon: '{{sai_xuong}}'
+    loi: khac
+    vi_sao: Cỡ mẫu phải làm tròn lên, vì $n$ nhỏ hơn một đơn vị cho $\varepsilon$ lớn hơn {{eps}}.
+  - chon: '{{sai_khong_bp}}'
+    loi: khac
+    vi_sao: 'Quên bình phương: $n \ge (z_{\alpha/2}\sigma/\varepsilon)^2$.'
+  - chon: '{{sai_za}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Dùng $z_\alpha$ thay cho $z_{\alpha/2}$ cho khoảng hai phía.
+  - chon: '{{sai_nua}}'
+    loi: khac
+    vi_sao: 'Chia thêm 2 ở mẫu: đề cho $\varepsilon$ nên không cần chia đôi.'
+  giai_thich: '$n \ge ({{za2}} \times {{sigma}}/{{eps}})^2 = {{n_ct}}$, làm tròn lên: {{n_min}}.
+
+    '
+- id: c4-tt-dk-t
+  nhom: thi-thu
+  dang: dieu-kien
+  the: c4-dieu-kien-ktc
+  muc: '4.3'
+  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299 (dạng 2b)'}
+  tinh: tinh/dk_t.py
+  bien_the:
+  - {n: 8, bac: 7, tq: 2.37, tq_n: 2.31, tq_a: 1.9}
+  - {n: 12, bac: 11, tq: 2.2, tq_n: 2.18, tq_a: 1.8}
+  - {n: 22, bac: 21, tq: 2.08, tq_n: 2.07, tq_a: 1.72}
+  de: Tổng thể có phân phối chuẩn, chưa biết $\sigma$. Mẫu ngẫu nhiên $n = {{n}}$. Để dựng khoảng tin cậy hai phía 95% cho $\mu$, cách đúng là
+  dap_an: Dùng $t_{0.025;{{bac}}} = {{tq}}$ với {{bac}} bậc tự do
+  sai:
+  - chon: Dùng $z_{0.025} = 1.96$, thay $\sigma$ bằng $s$
+    loi: z-khi-n-nho
+    vi_sao: $n = {{n}}$ nhỏ và chưa biết $\sigma$ nên $z$ làm khoảng quá hẹp; phải dùng Student.
+  - chon: Dùng $t_{0.025;{{n}}} = {{tq_n}}$ với {{n}} bậc tự do
+    loi: sai-bac-tu-do
+    vi_sao: Bậc tự do là $n - 1 = {{bac}}$.
+  - chon: Dùng $t_{0.05;{{bac}}} = {{tq_a}}$ với {{bac}} bậc tự do
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Khoảng hai phía tra $\alpha/2 = 0.025$.
+  - chon: Không dựng được khoảng vì chưa biết $\sigma$
+    loi: quen-dieu-kien
+    vi_sao: Tổng thể chuẩn thì dùng $s$ và Student; không cần biết $\sigma$.
+  giai_thich: 'Chuẩn, chưa biết $\sigma$ (dạng 2b): $t_{0.025;{{bac}}} = {{tq}}$.
+
+    '

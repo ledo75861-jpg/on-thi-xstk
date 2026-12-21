@@ -1,0 +1,11 @@
+ma: c4
+so: 4
+ten: Lý thuyết ước lượng
+gioi_thieu: Từ một mẫu, ước lượng tham số của tổng thể bằng một con số (ước lượng điểm) hoặc bằng một khoảng kèm độ tin cậy (khoảng tin cậy cho trung bình và tỷ lệ).
+khoi: kiem-dinh
+doi_chieu_slide: true
+muc:
+  "4.1": Mẫu và các đặc trưng mẫu
+  "4.2": Ước lượng điểm
+  "4.3": Khoảng tin cậy cho trung bình và tỷ lệ
+  "4.4": Cỡ mẫu và ước lượng số lượng

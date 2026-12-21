@@ -79,7 +79,7 @@
     Mỗi phần tử chỉ có hai kết quả, ta so tỷ lệ mẫu $f$ với mức $p_0$; dùng $Z$ với mẫu số $\sqrt{p_0(1-p_0)/n}$.
 - id: c5-ktc-y-nghia
   dang: nhan-dien
-  the: c5-khoang-tin-cay-hai-phia
+  the: c4-khoang-tin-cay-hai-phia
   muc: '5.4'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 305'}
   bien_the:
@@ -401,7 +401,7 @@
     $n = {{n}}$ lớn nên thay $\sigma$ bằng $s$: $z = ({{xb}} - {{mu0}})/({{s}}/\sqrt{ {{n}} }) = {{zqs}}$.
 - id: c5-ktc-hai-phia-tb
   dang: tinh
-  the: c5-khoang-tin-cay-hai-phia
+  the: c4-khoang-tin-cay-hai-phia
   muc: '5.4'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
   tinh: tinh/ktc_hai_tb.py
@@ -428,7 +428,7 @@
     $\varepsilon = z_{\alpha/2}\sigma/\sqrt n = {{za2}} \times {{sigma}}/\sqrt{ {{n}} } = {{eps}}$; cận trên $= \bar x + \varepsilon = {{can_tren}}$.
 - id: c5-ktc-mot-phia-tb
   dang: tinh
-  the: c5-khoang-tin-cay-mot-phia
+  the: c4-khoang-tin-cay-mot-phia
   muc: '5.4'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
   tinh: tinh/ktc_mot_tb.py
@@ -455,7 +455,7 @@
     $\varepsilon_1 = z_\alpha\sigma/\sqrt n = {{za}} \times {{sigma}}/\sqrt{ {{n}} }$; cận trên $= \bar x + \varepsilon_1 = {{can_tren}}$.
 - id: c5-ktc-ty-le
   dang: tinh
-  the: c5-bay-tam-ktc
+  the: c4-bay-tam-ktc
   muc: '5.4'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
   tinh: tinh/ktc_ty_le.py
@@ -650,7 +650,7 @@
 - id: c5-dien-eps-tb
   loai: dien
   dang: tinh
-  the: c5-khoang-tin-cay-hai-phia
+  the: c4-khoang-tin-cay-hai-phia
   muc: '5.4'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
   tinh: tinh/ktc_hai_tb.py
@@ -717,7 +717,7 @@
     Sai lầm loại I là bác bỏ $H_0$ khi $H_0$ đúng, xác suất $\alpha$; sai lầm loại II là chưa bác bỏ $H_0$ khi $H_0$ sai, xác suất $\beta$ (slide tr. 339).
 - id: c5-ktc-ben-phai
   dang: nhan-dien
-  the: c5-bay-ktc-ben-trai-phai
+  the: c4-bay-ktc-ben-trai-phai
   muc: '5.4'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
   bien_the:

@@ -99,16 +99,20 @@ def cay(ten, goc, nhanh, ten_file, w=460, h=None):
     b = []
     n2 = sum(len(c[2]) for c in nhanh)
     h = h or 40 + n2 * 34
-    y1s, ycur = [], 24
+    hang, ycur = [], 24
     for lab, p, con in nhanh:
         ys = [ycur + 34 * i for i in range(len(con))]
         ycur += 34 * len(con)
-        y1 = sum(ys) / len(ys)
-        y1s.append(y1)
-        b += [ln(60, h / 2, 190, y1), tx(125, (h / 2 + y1) / 2 - 6, p, size=14), rc(190, y1 - 14, 66, 28, YEL if False else 'none'), tx(223, y1 + 5, lab, size=15)]
+        hang.append((sum(ys) / len(ys), ys))
+    goc_y = sum(y1 for y1, _ in hang) / len(hang)   # gốc nằm giữa các nhánh
+    for (lab, p, con), (y1, ys) in zip(nhanh, hang):
+        # Số ghi phía ngoài đường nhánh (nhánh đi lên: phía trên; đi xuống: phía dưới) để không bị gạch ngang.
+        yl = goc_y + (y1 - goc_y) * (150 - 60) / 130
+        b += [ln(60, goc_y, 190, y1), tx(150, yl - 7 if y1 <= goc_y else yl + 17, p, size=14), rc(190, y1 - 14, 66, 28, 'none'), tx(223, y1 + 5, lab, size=15)]
         for (l2, p2, kq), y in zip(con, ys):
-            b += [ln(256, y1, 300, y), tx(278, (y1 + y) / 2 - 4, p2, size=13), tx(306, y + 5, f'{l2}: {kq}', 'start', size=14)]
-    b.append(tx(10, h / 2 + 5, goc, 'start', size=15))
+            giua = (y1 + y) / 2
+            b += [ln(256, y1, 300, y), tx(278, giua - 6 if y <= y1 else giua + 15, p2, size=13), tx(306, y + 5, f'{l2}: {kq}', 'start', size=14)]
+    b.append(tx(10, goc_y + 5, goc, 'start', size=15))
     svg(w, h, ''.join(b), ten_file)
 
 
@@ -137,7 +141,7 @@ def h17():
 def h18():
     """Hình 1.8: cây toàn phần, ba phân xưởng 45% / 35% / 20%, phế phẩm 1% / 2% / 4%."""
     cay('', 'Kho', [('H₁', '0.45', [('F', '0.01', '0.0045')]), ('H₂', '0.35', [('F', '0.02', '0.007')]),
-                    ('H₃', '0.20', [('F', '0.04', '0.008')])], 'cay-toan-phan.svg', w=470, h=190)
+                    ('H₃', '0.20', [('F', '0.04', '0.008')])], 'cay-toan-phan.svg', w=470)
 
 
 def h19():

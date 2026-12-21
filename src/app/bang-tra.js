@@ -70,7 +70,6 @@ export async function veBangTra() {
       Object.entries(b.z.phan_vi).map(([a, v]) => `z_${a} = ${v}`).join(', '),
       '.',
     ),
-    b.da_doi_chieu ? null : h('p.thong-bao.canh', 'Bảng chuẩn chưa đối chiếu với bảng (1a), (1b) của môn.'),
     vung,
   );
 }

@@ -4,9 +4,8 @@
 #
 # Student và Fisher: theo file "Phân vị Student và Fisher 0.05" người dùng gửi 21/12/2026 (Table V, VI của
 # Montgomery & Runger: t 3 chữ số thập phân, số từ 100 trở lên 2 chữ số; F 2 chữ số, từ 100 trở lên 1 chữ số).
-# Bảng chuẩn (1a), (1b): CHƯA có bản gốc; tạm dùng Φ(x) 4 chữ số.
-da_doi_chieu: false   # true khi cả bảng chuẩn đã đối chiếu
-nguon: "Phân vị Student và Fisher 0.05 (Table V, VI, Montgomery & Runger); bảng chuẩn chưa đối chiếu"
+# Bảng chuẩn (1a), (1b): tính bằng scipy, Φ(x) 4 chữ số (người dùng 21/12/2026: không cần bản gốc).
+nguon: "Phân vị Student và Fisher 0.05 (Table V, VI, Montgomery & Runger); bảng chuẩn tính bằng scipy"
 
 # Quy ước làm tròn khi tính (người dùng 21/12/2026 và quy định thi):
 #  - phân vị t, F tra bảng làm tròn 2 chữ số thập phân theo quy tắc thông thường rồi mới tính (3.566 -> 3.57,

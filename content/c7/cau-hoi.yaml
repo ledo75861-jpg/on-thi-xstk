@@ -1,0 +1,3247 @@
+# Câu hỏi chương 7. Số và bảng số liệu của các biến thể do content/c7/tinh/*.py tính ra.
+- id: c7-nd-phuong-phap
+  dang: nhan-dien
+  muc: '7.1'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 392-394
+  bien_the:
+  - boi: Một phòng thí nghiệm đo cường độ nén của bê tông trộn theo 4 công thức, mỗi công thức đúc một lô mẫu riêng
+      với số mẫu khác nhau.
+    k: 4
+  - boi: Một kỹ sư so sánh thời gian phản hồi của 3 máy chủ, mỗi máy được đo trên một tập yêu cầu riêng, số yêu
+      cầu khác nhau.
+    k: 3
+  - boi: Một cửa hàng so sánh tuổi thọ pin của 5 hãng, mỗi hãng lấy ngẫu nhiên một số viên pin, không viên nào thuộc
+      hai hãng.
+    k: 5
+  de: '{{boi}} Giả sử các tổng thể có phân phối chuẩn, phương sai bằng nhau. Cần kiểm định xem {{k}} trung bình
+    có bằng nhau cả không. Xác định phương pháp kiểm định phù hợp.'
+  dap_an: 'ANOVA một nhân tố: một kiểm định $F$ chung cho cả {{k}} nhóm'
+  sai:
+  - chon: Kiểm định $t$ từng cặp nhóm, mỗi lần đều dùng mức $\alpha$
+    loi: khac
+    vi_sao: Làm nhiều kiểm định thì xác suất bác bỏ nhầm ít nhất một lần lớn hơn $\alpha$; bài này chỉ cần một kiểm
+      định chung.
+  - chon: Kiểm định $t$ theo cặp, ghép các số đo cùng thứ tự
+    loi: khac
+    vi_sao: Các nhóm độc lập và khác cỡ, số đo cùng thứ tự không thuộc cùng một đối tượng.
+  - chon: Hồi quy tuyến tính đơn, lấy số thứ tự nhóm làm biến $x$
+    loi: khac
+    vi_sao: Số thứ tự nhóm chỉ là tên gọi, không phải một đại lượng đo được.
+  - chon: Kiểm định $Z$ so sánh hai tỷ lệ, lần lượt từng cặp
+    loi: khac
+    vi_sao: Số liệu là đại lượng đo được, cần so trung bình chứ không so tỷ lệ.
+  giai_thich: 'Một yếu tố định tính chia số liệu thành {{k}} nhóm độc lập và cần so trung bình của cả {{k}} nhóm
+    cùng lúc: đó là bài ANOVA một nhân tố, dùng một thống kê $F$.'
+
+- id: c7-gia-thuyet
+  dang: nhan-dien
+  muc: '7.1'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 394
+  bien_the:
+  - boi: Người ta so sánh lượng nitơ trung bình trong nước của ba con sông.
+  - boi: Người ta so sánh năng suất trung bình của một giống lúa dưới ba chế độ tưới.
+  - boi: Người ta so sánh thời gian hoàn thành trung bình của ba thuật toán sắp xếp.
+  de: '{{boi}} Gọi $\mu_1$, $\mu_2$, $\mu_3$ là trung bình thật của ba nhóm. Xác định giả thuyết không và giả thuyết
+    đối của bài toán ANOVA.'
+  dap_an: '$H_0: \mu_1 = \mu_2 = \mu_3$; $H_1$: có ít nhất hai trung bình khác nhau'
+  sai:
+  - chon: '$H_0: \mu_1 = \mu_2 = \mu_3$; $H_1: \mu_1 \ne \mu_2$, $\mu_2 \ne \mu_3$, $\mu_1 \ne \mu_3$'
+    loi: sai-chieu-h1
+    vi_sao: $H_1$ không đòi cả ba đôi một khác nhau, chỉ cần một cặp khác nhau.
+  - chon: '$H_0$: có ít nhất hai trung bình khác nhau; $H_1: \mu_1 = \mu_2 = \mu_3$'
+    loi: sai-chieu-h1
+    vi_sao: 'Đảo $H_0$ với $H_1$: $H_0$ luôn là phát biểu "bằng nhau".'
+  - chon: '$H_0: \bar x_1 = \bar x_2 = \bar x_3$; $H_1$: có ít nhất hai $\bar x$ khác nhau'
+    loi: khac
+    vi_sao: Giả thuyết nói về tham số tổng thể $\mu$; các $\bar x$ đã tính được, không cần kiểm định.
+  - chon: '$H_0: \sigma_1^2 = \sigma_2^2 = \sigma_3^2$; $H_1$: có ít nhất hai phương sai khác nhau'
+    loi: khac
+    vi_sao: Tên là phân tích phương sai nhưng bài toán kiểm định trung bình; phương sai bằng nhau là giả thiết của
+      mô hình.
+  giai_thich: $H_0$ nói cả ba trung bình bằng nhau. Phủ định của nó chỉ cần một cặp khác nhau, không cần cả ba đôi
+    một khác nhau.
+
+- id: c7-gia-thiet-mo-hinh
+  dang: ly-thuyet
+  muc: '7.1'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 393
+  de: Mô hình ANOVA một nhân tố cần những giả thiết nào về các tổng thể và các mẫu?
+  dap_an: Các tổng thể chuẩn, phương sai bằng nhau, các mẫu lấy độc lập
+  sai:
+  - chon: Các tổng thể chuẩn, phương sai đã biết, các mẫu cùng cỡ
+    loi: khac
+    vi_sao: Phương sai chưa biết, được ước lượng bằng MSW; cỡ mẫu được phép khác nhau.
+  - chon: Các tổng thể chuẩn, trung bình bằng nhau, các mẫu độc lập
+    loi: khac
+    vi_sao: Trung bình bằng nhau là $H_0$ cần kiểm định, không phải giả thiết của mô hình.
+  - chon: Mỗi mẫu từ 30 quan sát, phương sai tùy ý, các mẫu độc lập
+    loi: quen-dieu-kien
+    vi_sao: Phương sai phải bằng nhau; mô hình không đòi mẫu từ 30.
+  - chon: Các tổng thể chuẩn, phương sai bằng nhau, các mẫu theo cặp
+    loi: khac
+    vi_sao: Các mẫu phải độc lập, không ghép cặp.
+  giai_thich: 'Ba giả thiết: mỗi tổng thể có phân phối chuẩn, phương sai các tổng thể bằng nhau (dù chưa biết),
+    các mẫu quan sát lấy độc lập. Cỡ mẫu các nhóm không cần bằng nhau.'
+
+- id: c7-dk-vi-pham
+  dang: dieu-kien
+  muc: '7.1'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 393
+  bien_the:
+  - th: Cùng 8 người lần lượt gõ thử cả ba loại bàn phím; tốc độ gõ có phân phối chuẩn, mức dao động ở ba bàn phím
+      như nhau. Người phân tích coi đó là ba mẫu riêng.
+    dung: Các mẫu không được lấy độc lập với nhau
+    s1: Tổng thể không có phân phối chuẩn
+    s2: Phương sai các tổng thể không bằng nhau
+    gt: Cùng một người cho cả ba số đo nên ba mẫu phụ thuộc nhau.
+  - th: Ba mẫu thời gian chờ lấy độc lập, mỗi mẫu 6 lượt, độ dao động gần như nhau; số liệu trước đây cho thấy thời
+      gian chờ ở cả ba quầy lệch phải rất mạnh, như phân phối mũ.
+    dung: Tổng thể không có phân phối chuẩn
+    s1: Các mẫu không được lấy độc lập với nhau
+    s2: Phương sai các tổng thể không bằng nhau
+    gt: Phân phối lệch mạnh như phân phối mũ không phải phân phối chuẩn, mà mẫu chỉ có 6 lượt.
+  - th: Ba mẫu lấy độc lập từ ba tổng thể chuẩn, mỗi mẫu 20 quan sát, có độ lệch chuẩn mẫu lần lượt 1.2; 1.4 và
+      15.8.
+    dung: Phương sai các tổng thể không bằng nhau
+    s1: Các mẫu không được lấy độc lập với nhau
+    s2: Tổng thể không có phân phối chuẩn
+    gt: Một độ lệch chuẩn mẫu lớn hơn hai cái kia hơn mười lần nên khó coi ba phương sai bằng nhau.
+  de: '{{th}} Giả thiết nào của mô hình ANOVA một nhân tố bị vi phạm rõ nhất?'
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{s1}}'
+    loi: quen-dieu-kien
+    vi_sao: Tình huống đã cho không có dấu hiệu vi phạm điều này.
+  - chon: '{{s2}}'
+    loi: quen-dieu-kien
+    vi_sao: Tình huống đã cho không có dấu hiệu vi phạm điều này.
+  - chon: Cỡ mẫu của các nhóm bắt buộc phải bằng nhau
+    loi: khac
+    vi_sao: Mô hình một nhân tố không đòi các nhóm cùng cỡ.
+  - chon: Số nhóm đem so sánh phải từ bốn nhóm trở lên
+    loi: khac
+    vi_sao: Ba nhóm vẫn làm ANOVA được.
+  giai_thich: '{{gt}}'
+
+- id: c7-ssb
+  dang: tinh
+  muc: '7.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 395-396
+  tinh: tinh/ssb.py
+  bien_the:
+  - ten:
+    - Phương pháp 1
+    - Phương pháp 2
+    - Phương pháp 3
+    n:
+    - 5
+    - 8
+    - 12
+    xb:
+    - 32.4
+    - 35.1
+    - 38.2
+    s:
+    - 2.1
+    - 2.6
+    - 2.3
+    cot: Nhóm
+    bang: |-
+      | Nhóm | Phương pháp 1 | Phương pháp 2 | Phương pháp 3 |
+      |---|---|---|---|
+      | Số quan sát | 5 | 8 | 12 |
+      | Trung bình mẫu | 32.4 | 35.1 | 38.2 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 2.1 | 2.6 | 2.3 |
+    ssb: 129.3024
+    tb: 36.048
+    sai_kts: 18.8377
+    sai_tb0: 145.8944
+    sai_msb: 64.6512
+  - ten:
+    - Phương pháp 1
+    - Phương pháp 2
+    - Phương pháp 3
+    n:
+    - 4
+    - 7
+    - 13
+    xb:
+    - 41.0
+    - 44.5
+    - 39.2
+    s:
+    - 3.0
+    - 2.4
+    - 2.8
+    cot: Nhóm
+    bang: |-
+      | Nhóm | Phương pháp 1 | Phương pháp 2 | Phương pháp 3 |
+      |---|---|---|---|
+      | Số quan sát | 4 | 7 | 13 |
+      | Trung bình mẫu | 41 | 44.5 | 39.2 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 3 | 2.4 | 2.8 |
+    ssb: 127.8196
+    tb: 41.0458
+    sai_kts: 15.3405
+    sai_tb0: 134.33
+    sai_msb: 63.9098
+  - ten:
+    - Phương pháp 1
+    - Phương pháp 2
+    - Phương pháp 3
+    n:
+    - 6
+    - 9
+    - 15
+    xb:
+    - 27.5
+    - 30.1
+    - 33.4
+    s:
+    - 1.8
+    - 2.2
+    - 2.0
+    cot: Nhóm
+    bang: |-
+      | Nhóm | Phương pháp 1 | Phương pháp 2 | Phương pháp 3 |
+      |---|---|---|---|
+      | Số quan sát | 6 | 9 | 15 |
+      | Trung bình mẫu | 27.5 | 30.1 | 33.4 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 1.8 | 2.2 | 2 |
+    ssb: 165.603
+    tb: 31.23
+    sai_kts: 19.8987
+    sai_tb0: 189.7233
+    sai_msb: 82.8015
+  de: |-
+    Ba nhóm mẫu bê tông được bảo dưỡng theo ba phương pháp; cường độ nén (MPa) tóm tắt như sau.
+
+    {{bang}}
+
+    Tính tổng bình phương giữa các nhóm SSB.
+  dap_an: '{{ssb}}'
+  sai:
+  - chon: '{{sai_kts}}'
+    loi: khac
+    vi_sao: Quên nhân mỗi bình phương độ lệch với cỡ mẫu $n_j$ của nhóm.
+  - chon: '{{sai_tb0}}'
+    loi: khac
+    vi_sao: Lấy trung bình cộng của ba trung bình làm trung bình chung, trong khi cỡ mẫu khác nhau.
+  - chon: '{{sai_msb}}'
+    loi: nham-ss-ms
+    vi_sao: Đây là MSB, đã chia cho $k - 1$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: 'Trung bình chung tính theo cỡ mẫu: $\bar{\bar x} \approx {{tb}}$; $SSB = \sum n_j(\bar x_j - \bar{\bar
+    x})^2 \approx {{ssb}}$. Độ lệch chuẩn không dùng cho SSB. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy
+    giữ đủ chữ số.'
+
+- id: c7-ssw
+  dang: tinh
+  muc: '7.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 395-396
+  tinh: tinh/ssw.py
+  bien_the:
+  - ten:
+    - Hãng 1
+    - Hãng 2
+    - Hãng 3
+    n:
+    - 7
+    - 5
+    - 9
+    xb:
+    - 52.1
+    - 48.3
+    - 55.0
+    s:
+    - 3.2
+    - 4.1
+    - 2.7
+    cot: Nhóm
+    bang: |-
+      | Nhóm | Hãng 1 | Hãng 2 | Hãng 3 |
+      |---|---|---|---|
+      | Số quan sát | 7 | 5 | 9 |
+      | Trung bình mẫu | 52.1 | 48.3 | 55 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 3.2 | 4.1 | 2.7 |
+    ssw: 187.0
+    sai_n: 221.34
+    sai_s: 57.2
+    sai_ssb: 145.4895
+    sai_msw: 10.3889
+  - ten:
+    - Hãng 1
+    - Hãng 2
+    - Hãng 3
+    n:
+    - 8
+    - 6
+    - 11
+    xb:
+    - 61.4
+    - 58.0
+    - 66.2
+    s:
+    - 2.5
+    - 3.6
+    - 3.1
+    cot: Nhóm
+    bang: |-
+      | Nhóm | Hãng 1 | Hãng 2 | Hãng 3 |
+      |---|---|---|---|
+      | Số quan sát | 8 | 6 | 11 |
+      | Trung bình mẫu | 61.4 | 58 | 66.2 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 2.5 | 3.6 | 3.1 |
+    ssw: 204.65
+    sai_n: 233.47
+    sai_s: 66.5
+    sai_ssb: 280.8096
+    sai_msw: 9.3023
+  - ten:
+    - Hãng 1
+    - Hãng 2
+    - Hãng 3
+    n:
+    - 10
+    - 7
+    - 6
+    xb:
+    - 44.0
+    - 47.5
+    - 41.3
+    s:
+    - 4.4
+    - 3.8
+    - 5.2
+    cot: Nhóm
+    bang: |-
+      | Nhóm | Hãng 1 | Hãng 2 | Hãng 3 |
+      |---|---|---|---|
+      | Số quan sát | 10 | 7 | 6 |
+      | Trung bình mẫu | 44 | 47.5 | 41.3 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 4.4 | 3.8 | 5.2 |
+    ssw: 396.08
+    sai_n: 456.92
+    sai_s: 88.4
+    sai_ssb: 126.4948
+    sai_msw: 19.804
+  de: |-
+    Một kỹ sư đo tuổi thọ (giờ) của mũi khoan do ba hãng sản xuất, số mũi thử ở mỗi hãng khác nhau.
+
+    {{bang}}
+
+    Tính tổng bình phương trong nội bộ các nhóm SSW (còn viết là SSE).
+  dap_an: '{{ssw}}'
+  sai:
+  - chon: '{{sai_n}}'
+    loi: sai-bac-tu-do
+    vi_sao: Dùng $n_j s_j^2$, trong khi $s_j$ đã hiệu chỉnh thì phải nhân $n_j - 1$.
+  - chon: '{{sai_s}}'
+    loi: khac
+    vi_sao: Quên bình phương độ lệch chuẩn.
+  - chon: '{{sai_msw}}'
+    loi: nham-ss-ms
+    vi_sao: Đây là MSW, đã chia cho $N - k$.
+  - chon: '{{sai_ssb}}'
+    loi: khac
+    vi_sao: Đây là SSB, biến thiên giữa các nhóm.
+  giai_thich: 'Mỗi nhóm góp $(n_j - 1)s_j^2$, vì $s_j^2$ là tổng bình phương độ lệch của nhóm chia cho $n_j - 1$:
+    $SSW = \sum (n_j - 1)s_j^2 \approx {{ssw}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ
+    số.'
+
+- id: c7-dien-msw
+  loai: dien
+  dang: tinh
+  muc: '7.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 397
+  tinh: tinh/msw.py
+  bien_the:
+  - ten:
+    - Hệ 1
+    - Hệ 2
+    - Hệ 3
+    n:
+    - 6
+    - 9
+    - 8
+    xb:
+    - 120.5
+    - 131.2
+    - 126.0
+    sh:
+    - 6.2
+    - 5.4
+    - 7.1
+    cot: Nhóm
+    bang: |-
+      | Nhóm | Hệ 1 | Hệ 2 | Hệ 3 |
+      |---|---|---|---|
+      | Số quan sát | 6 | 9 | 8 |
+      | Trung bình mẫu | 120.5 | 131.2 | 126 |
+      | Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia số quan sát) | 6.2 | 5.4 | 7.1 |
+    ssw: 896.36
+    d2: 20
+    msw: 44.818
+  - ten:
+    - Hệ 1
+    - Hệ 2
+    - Hệ 3
+    n:
+    - 10
+    - 7
+    - 5
+    xb:
+    - 85.3
+    - 92.0
+    - 88.4
+    sh:
+    - 4.5
+    - 3.9
+    - 5.5
+    cot: Nhóm
+    bang: |-
+      | Nhóm | Hệ 1 | Hệ 2 | Hệ 3 |
+      |---|---|---|---|
+      | Số quan sát | 10 | 7 | 5 |
+      | Trung bình mẫu | 85.3 | 92 | 88.4 |
+      | Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia số quan sát) | 4.5 | 3.9 | 5.5 |
+    ssw: 460.22
+    d2: 19
+    msw: 24.2221
+  - ten:
+    - Hệ 1
+    - Hệ 2
+    - Hệ 3
+    n:
+    - 8
+    - 12
+    - 9
+    xb:
+    - 210.0
+    - 198.5
+    - 204.2
+    sh:
+    - 11.0
+    - 9.5
+    - 10.4
+    cot: Nhóm
+    bang: |-
+      | Nhóm | Hệ 1 | Hệ 2 | Hệ 3 |
+      |---|---|---|---|
+      | Số quan sát | 8 | 12 | 9 |
+      | Trung bình mẫu | 210 | 198.5 | 204.2 |
+      | Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia số quan sát) | 11 | 9.5 | 10.4 |
+    ssw: 3024.44
+    d2: 26
+    msw: 116.3246
+  de: |-
+    Thời gian xử lý (ms) một loại truy vấn trên ba hệ quản trị cơ sở dữ liệu được tóm tắt như sau.
+
+    {{bang}}
+
+    Tính trung bình bình phương trong nội bộ các nhóm MSW. Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{msw}}'
+  giai_thich: Độ lệch chuẩn chưa hiệu chỉnh đã chia cho $n_j$ nên $SSW = \sum n_j \hat s_j^2 \approx {{ssw}}$; $MSW
+    = SSW/(N - k)$ với $N - k = {{d2}}$, được $\approx {{msw}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm
+    máy giữ đủ chữ số.
+
+- id: c7-f-tom-tat
+  dang: tinh
+  muc: '7.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 396-397
+  tinh: tinh/f.py
+  bien_the:
+  - ten:
+    - Loại 1
+    - Loại 2
+    - Loại 3
+    - Loại 4
+    n:
+    - 6
+    - 8
+    - 5
+    - 7
+    xb:
+    - 24.3
+    - 27.1
+    - 22.8
+    - 25.9
+    s:
+    - 2.4
+    - 2.9
+    - 2.2
+    - 3.1
+    cot: Nhóm
+    bang: |-
+      | Nhóm | Loại 1 | Loại 2 | Loại 3 | Loại 4 |
+      |---|---|---|---|---|
+      | Số quan sát | 6 | 8 | 5 | 7 |
+      | Trung bình mẫu | 24.3 | 27.1 | 22.8 | 25.9 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 2.4 | 2.9 | 2.2 | 3.1 |
+    ssb: 65.6896
+    ssw: 164.69
+    d1: 3
+    d2: 22
+    f: 2.925
+    sai_ss: 0.3989
+    sai_nghich: 0.3419
+    sai_df: 2.5926
+    sai_kts: 0.4835
+    sai_sst: 2.091
+  - ten:
+    - Loại 1
+    - Loại 2
+    - Loại 3
+    - Loại 4
+    n:
+    - 7
+    - 5
+    - 9
+    - 6
+    xb:
+    - 31.2
+    - 28.4
+    - 33.0
+    - 29.5
+    sh:
+    - 3.4
+    - 2.8
+    - 3.9
+    - 3.2
+    cot: Nhóm
+    bang: |-
+      | Nhóm | Loại 1 | Loại 2 | Loại 3 | Loại 4 |
+      |---|---|---|---|---|
+      | Số quan sát | 7 | 5 | 9 | 6 |
+      | Trung bình mẫu | 31.2 | 28.4 | 33 | 29.5 |
+      | Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia số quan sát) | 3.4 | 2.8 | 3.9 | 3.2 |
+    ssb: 83.3296
+    ssw: 318.45
+    d1: 3
+    d2: 23
+    f: 2.0062
+    sai_ss: 0.2617
+    sai_nghich: 0.4985
+    sai_df: 1.7663
+    sai_kts: 0.3063
+    sai_sst: 1.5901
+  - ten:
+    - Loại 1
+    - Loại 2
+    - Loại 3
+    - Loại 4
+    n:
+    - 5
+    - 10
+    - 8
+    - 9
+    xb:
+    - 18.6
+    - 21.4
+    - 19.2
+    - 22.0
+    s:
+    - 2.0
+    - 2.6
+    - 2.3
+    - 1.9
+    cot: Nhóm
+    bang: |-
+      | Nhóm | Loại 1 | Loại 2 | Loại 3 | Loại 4 |
+      |---|---|---|---|---|
+      | Số quan sát | 5 | 10 | 8 | 9 |
+      | Trung bình mẫu | 18.6 | 21.4 | 19.2 | 22 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 2 | 2.6 | 2.3 | 1.9 |
+    ssb: 59.7087
+    ssw: 142.75
+    d1: 3
+    d2: 28
+    f: 3.9039
+    sai_ss: 0.4183
+    sai_nghich: 0.2562
+    sai_df: 3.3462
+    sai_kts: 0.5568
+    sai_sst: 2.7526
+  de: |-
+    Bốn loại sơn chống gỉ được phủ lên các tấm thép, số tấm mỗi loại khác nhau; thời gian (tuần) đến khi xuất hiện gỉ như sau.
+
+    {{bang}}
+
+    Tính giá trị thống kê kiểm định $F$ để kiểm định $H_0$: các trung bình tổng thể bằng nhau, với $H_1$: có ít nhất hai trung bình khác nhau.
+  dap_an: '{{f}}'
+  sai:
+  - chon: '{{sai_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Lấy SSB chia SSW, quên chia mỗi tổng cho bậc tự do của nó.
+  - chon: '{{sai_df}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do $k$ và $N$ thay cho $k - 1$ và $N - k$.
+  - chon: '{{sai_nghich}}'
+    loi: khac
+    vi_sao: Lấy MSW chia MSB, ngược tử với mẫu.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: $SSB \approx {{ssb}}$, $SSW \approx {{ssw}}$, bậc tự do {{d1}} và {{d2}}; $F = \dfrac{SSB/{{d1}}}{SSW/{{d2}}}
+    \approx {{f}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-f-tho
+  dang: tinh
+  muc: '7.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 396-397
+  tinh: tinh/f.py
+  bien_the:
+  - ten:
+    - Xúc tác 1
+    - Xúc tác 2
+    - Xúc tác 3
+    cot: Chất xúc tác
+    d:
+    - 72; 75; 71; 74
+    - 78; 80; 77; 82; 79; 78
+    - 74; 73; 77; 75; 76
+    bang: |-
+      | Chất xúc tác | Số đo |
+      |---|---|
+      | Xúc tác 1 | 72; 75; 71; 74 |
+      | Xúc tác 2 | 78; 80; 77; 82; 79; 78 |
+      | Xúc tác 3 | 74; 73; 77; 75; 76 |
+    ssb: 94.9333
+    ssw: 36.0
+    d1: 2
+    d2: 12
+    f: 15.8222
+    sai_ss: 2.637
+    sai_nghich: 0.0632
+    sai_df: 13.1852
+    sai_kts: 3.1911
+    sai_sst: 4.3503
+  - ten:
+    - Xúc tác 1
+    - Xúc tác 2
+    - Xúc tác 3
+    cot: Chất xúc tác
+    d:
+    - 61; 66; 63; 65; 60
+    - 68; 70; 65; 69
+    - 62; 64; 67; 63; 66; 62
+    bang: |-
+      | Chất xúc tác | Số đo |
+      |---|---|
+      | Xúc tác 1 | 61; 66; 63; 65; 60 |
+      | Xúc tác 2 | 68; 70; 65; 69 |
+      | Xúc tác 3 | 62; 64; 67; 63; 66; 62 |
+    ssb: 60.9333
+    ssw: 62.0
+    d1: 2
+    d2: 12
+    f: 5.8968
+    sai_ss: 0.9828
+    sai_nghich: 0.1696
+    sai_df: 4.914
+    sai_kts: 1.3755
+    sai_sst: 2.974
+  - ten:
+    - Xúc tác 1
+    - Xúc tác 2
+    - Xúc tác 3
+    cot: Chất xúc tác
+    d:
+    - 85; 88; 84
+    - 90; 93; 89; 92; 91
+    - 86; 87; 91; 89
+    bang: |-
+      | Chất xúc tác | Số đo |
+      |---|---|
+      | Xúc tác 1 | 85; 88; 84 |
+      | Xúc tác 2 | 90; 93; 89; 92; 91 |
+      | Xúc tác 3 | 86; 87; 91; 89 |
+    ssb: 54.8333
+    ssw: 33.4167
+    d1: 2
+    d2: 9
+    f: 7.384
+    sai_ss: 1.6409
+    sai_nghich: 0.1354
+    sai_df: 6.5636
+    sai_kts: 1.9956
+    sai_sst: 2.796
+  de: |-
+    Sinh viên đo hiệu suất (%) của một phản ứng với ba chất xúc tác, số lần chạy mỗi chất khác nhau.
+
+    {{bang}}
+
+    Tính giá trị thống kê kiểm định $F$ để kiểm định $H_0$: các trung bình tổng thể bằng nhau, với $H_1$: có ít nhất hai trung bình khác nhau.
+  dap_an: '{{f}}'
+  sai:
+  - chon: '{{sai_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Lấy SSB chia SSW, quên chia mỗi tổng cho bậc tự do của nó.
+  - chon: '{{sai_nghich}}'
+    loi: khac
+    vi_sao: Lấy MSW chia MSB, ngược tử với mẫu.
+  - chon: '{{sai_kts}}'
+    loi: khac
+    vi_sao: Tính SSB mà quên nhân cỡ mẫu $n_j$ của từng nhóm.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: $SSB \approx {{ssb}}$, $SSW \approx {{ssw}}$, bậc tự do {{d1}} và {{d2}}; $F = \dfrac{SSB/{{d1}}}{SSW/{{d2}}}
+    \approx {{f}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-f-tong
+  dang: tinh
+  muc: '7.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 416-417
+  tinh: tinh/f.py
+  bien_the:
+  - ten:
+    - Nhóm 1
+    - Nhóm 2
+    - Nhóm 3
+    n:
+    - 6
+    - 8
+    - 5
+    sx:
+    - 84
+    - 136
+    - 65
+    sx2:
+    - 1210
+    - 2360
+    - 871
+    bang: |-
+      | Nhóm | Nhóm 1 | Nhóm 2 | Nhóm 3 |
+      |---|---|---|---|
+      | Số quan sát | 6 | 8 | 5 |
+      | Tổng các giá trị | 84 | 136 | 65 |
+      | Tổng bình phương các giá trị | 1210 | 2360 | 871 |
+    ssb: 58.0
+    ssw: 108.0
+    d1: 2
+    d2: 16
+    f: 4.2963
+    sai_ss: 0.537
+    sai_nghich: 0.2328
+    sai_df: 3.4012
+    sai_kts: 0.6667
+    sai_sst: 2.7952
+  - ten:
+    - Nhóm 1
+    - Nhóm 2
+    - Nhóm 3
+    n:
+    - 5
+    - 7
+    - 9
+    sx:
+    - 60
+    - 105
+    - 99
+    sx2:
+    - 742
+    - 1609
+    - 1125
+    bang: |-
+      | Nhóm | Nhóm 1 | Nhóm 2 | Nhóm 3 |
+      |---|---|---|---|
+      | Số quan sát | 5 | 7 | 9 |
+      | Tổng các giá trị | 60 | 105 | 99 |
+      | Tổng bình phương các giá trị | 742 | 1609 | 1125 |
+    ssb: 65.1429
+    ssw: 92.0
+    d1: 2
+    d2: 18
+    f: 6.3727
+    sai_ss: 0.7081
+    sai_nghich: 0.1569
+    sai_df: 4.9565
+    sai_kts: 0.8505
+    sai_sst: 3.7309
+  - ten:
+    - Nhóm 1
+    - Nhóm 2
+    - Nhóm 3
+    n:
+    - 8
+    - 6
+    - 10
+    sx:
+    - 176
+    - 108
+    - 200
+    sx2:
+    - 3910
+    - 1975
+    - 4060
+    bang: |-
+      | Nhóm | Nhóm 1 | Nhóm 2 | Nhóm 3 |
+      |---|---|---|---|
+      | Số quan sát | 8 | 6 | 10 |
+      | Tổng các giá trị | 176 | 108 | 200 |
+      | Tổng bình phương các giá trị | 3910 | 1975 | 4060 |
+    ssb: 55.3333
+    ssw: 129.0
+    d1: 2
+    d2: 21
+    f: 4.5039
+    sai_ss: 0.4289
+    sai_nghich: 0.222
+    sai_df: 3.4315
+    sai_kts: 0.6579
+    sai_sst: 3.1519
+  de: |-
+    Số lỗi phần mềm phát hiện mỗi tuần ở ba nhóm lập trình được tổng hợp như sau.
+
+    {{bang}}
+
+    Tính giá trị thống kê kiểm định $F$ để kiểm định $H_0$: các trung bình tổng thể bằng nhau, với $H_1$: có ít nhất hai trung bình khác nhau.
+  dap_an: Các câu kia sai
+  sai:
+  - chon: '{{sai_sst}}'
+    loi: khac
+    vi_sao: Lấy SST làm SSW ở mẫu số; SST còn chứa cả SSB.
+  - chon: '{{sai_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Lấy SSB chia SSW, quên chia bậc tự do.
+  - chon: '{{sai_df}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do $k$ và $N$ thay cho $k - 1$ và $N - k$.
+  - chon: '{{sai_nghich}}'
+    loi: khac
+    vi_sao: Lấy MSW chia MSB, ngược tử với mẫu.
+  ket_qua: '{{f}}'
+  giai_thich: Với mỗi nhóm $SSW_j = \sum x^2 - (\sum x)^2/n_j$, còn $SSB = \sum (\sum x)^2/n_j - (\text{tổng chung})^2/N$.
+    Được $SSB \approx {{ssb}}$, $SSW \approx {{ssw}}$, $F \approx {{f}}$, không trùng số nào đã cho. Số có dấu $\approx$
+    đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-bang-khuyet
+  dang: tinh
+  muc: '7.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 397
+  tinh: tinh/bang_f.py
+  bien_the:
+  - k: 3
+    gi: con sông
+    msb: 43.44
+    ssw: 62.5
+    dft: 14
+    d1: 2
+    d2: 12
+    msw: 5.2083
+    f: 8.3405
+    sai_tong: 9.7306
+    sai_ss: 1.3901
+    sai_ms: 0.695
+    sai_k: 7.6454
+  - k: 4
+    gi: loại phân bón
+    msb: 58.2
+    ssw: 210.4
+    dft: 23
+    d1: 3
+    d2: 20
+    msw: 10.52
+    f: 5.5323
+    sai_tong: 6.3622
+    sai_ss: 0.8298
+    sai_ms: 0.2766
+    sai_k: 5.2557
+  - k: 5
+    gi: dây chuyền
+    msb: 17.6
+    ssw: 96.0
+    dft: 29
+    d1: 4
+    d2: 25
+    msw: 3.84
+    f: 4.5833
+    sai_tong: 5.3167
+    sai_ss: 0.7333
+    sai_ms: 0.1833
+    sai_k: 4.4
+  de: |-
+    Một nghiên cứu so sánh {{k}} {{gi}} bằng ANOVA một nhân tố và thu được bảng ANOVA còn khuyết.
+
+    | Nguồn biến thiên | Bậc tự do | Tổng bình phương | Trung bình bình phương |
+    |---|---|---|---|
+    | Giữa các nhóm | | | {{msb}} |
+    | Trong nhóm (sai số) | | {{ssw}} | |
+    | Tổng | {{dft}} | | |
+
+    Tính giá trị thống kê kiểm định $F$.
+  dap_an: '{{f}}'
+  sai:
+  - chon: '{{sai_tong}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Chia SSW cho bậc tự do tổng thay cho bậc tự do sai số.
+  - chon: '{{sai_k}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Lấy bậc tự do tổng trừ $k$ thay vì trừ $k - 1$.
+  - chon: '{{sai_ms}}'
+    loi: nham-ss-ms
+    vi_sao: Chia MSB thẳng cho SSW, quên đổi SSW thành MSW.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: Bậc tự do giữa nhóm là $k - 1 = {{d1}}$, nên bậc tự do sai số là ${{dft}} - {{d1}} = {{d2}}$; $MSW
+    = {{ssw}}/{{d2}}$; $F = MSB/MSW \approx {{f}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ
+    số.
+
+- id: c7-bang-sst
+  dang: tinh
+  muc: '7.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 396-397
+  tinh: tinh/bang_sst.py
+  bien_the:
+  - k: 4
+    N: 24
+    f: 5.2
+    msw: 6.4
+    ssb: 99.84
+    ssw: 128.0
+    sst: 227.84
+    sai_bac: 286.72
+    sai_ms: 39.68
+    sai_N: 247.04
+    sai_f: 143.6
+  - k: 3
+    N: 19
+    f: 4.5
+    msw: 12.5
+    ssb: 112.5
+    ssw: 200.0
+    sst: 312.5
+    sai_bac: 406.25
+    sai_ms: 68.75
+    sai_N: 337.5
+    sai_f: 209.0
+  - k: 5
+    N: 35
+    f: 3.1
+    msw: 8.2
+    ssb: 101.68
+    ssw: 246.0
+    sst: 347.68
+    sai_bac: 414.1
+    sai_ms: 33.62
+    sai_N: 380.48
+    sai_f: 258.4
+  de: Một bài ANOVA một nhân tố so sánh {{k}} nhóm với tổng cộng {{N}} quan sát. Báo cáo chỉ còn ghi $F = {{f}}$
+    và trung bình bình phương trong nhóm $MSW = {{msw}}$. Tính tổng bình phương toàn phần SST.
+  dap_an: '{{sst}}'
+  sai:
+  - chon: '{{sai_bac}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do $k$ và $N$ khi đổi MS ra SS.
+  - chon: '{{sai_ms}}'
+    loi: nham-ss-ms
+    vi_sao: Cộng MSB với MSW; SST là tổng của hai SS, không phải hai MS.
+  - chon: '{{sai_N}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Tính SSW bằng $MSW(N - 1)$; bậc tự do của SSW là $N - k$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: $MSB = F \cdot MSW$, nên $SSB = MSB(k - 1) \approx {{ssb}}$; $SSW = MSW(N - k) \approx {{ssw}}$; $SST
+    = SSB + SSW \approx {{sst}}$.
+
+- id: c7-dich-chuyen
+  dang: ly-thuyet
+  muc: '7.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 395
+  de: Trong một bài ANOVA một nhân tố, người ta cộng thêm cùng một số dương vào mọi quan sát của riêng nhóm đang
+    có trung bình mẫu lớn nhất. Phát biểu nào đúng?
+  dap_an: SSW giữ nguyên, SSB tăng lên, nên thống kê $F$ tăng
+  sai:
+  - chon: SSW tăng lên, SSB giữ nguyên, nên thống kê $F$ giảm
+    loi: khac
+    vi_sao: Độ lệch trong nhóm không đổi khi cả nhóm cùng dịch.
+  - chon: SSW và SSB cùng tăng một tỷ lệ, nên $F$ giữ nguyên
+    loi: khac
+    vi_sao: Chỉ SSB đổi; SSW không đổi.
+  - chon: SSW giữ nguyên, SSB giữ nguyên, nên $F$ không đổi
+    loi: khac
+    vi_sao: Trung bình một nhóm đổi làm khoảng cách giữa các nhóm đổi.
+  - chon: SSW giữ nguyên, SSB giảm xuống, nên thống kê $F$ giảm
+    loi: khac
+    vi_sao: Nhóm lớn nhất dịch lên là ra xa các nhóm còn lại, không lại gần.
+  giai_thich: Cộng cùng một số vào cả nhóm không đổi độ lệch của từng quan sát so với trung bình nhóm, nên SSW giữ
+    nguyên. Trung bình nhóm lớn nhất càng xa trung bình chung, nên SSB và do đó $F$ tăng.
+
+- id: c7-phat-bieu
+  dang: ly-thuyet
+  muc: '7.1'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 392, 399
+  de: |-
+    Dùng ANOVA một nhân tố cho điểm thi của ba mã đề. Xét bốn việc sau:
+
+    (I) Kiểm tra ba điểm trung bình có bằng nhau cả không.
+    (II) Chỉ ra ngay mã đề có điểm trung bình cao nhất là khác biệt.
+    (III) Đánh giá xem mã đề có ảnh hưởng đến điểm thi không.
+    (IV) Kiểm tra ba phương sai của điểm có bằng nhau không.
+
+    Kiểm định $F$ của ANOVA trả lời được những việc nào?
+  dap_an: Chỉ (I) và (III)
+  sai:
+  - chon: Chỉ (I) và (II)
+    loi: khac
+    vi_sao: $F$ không chỉ ra nhóm nào khác; phải làm so sánh bội.
+  - chon: Chỉ (III) và (IV)
+    loi: khac
+    vi_sao: Phương sai bằng nhau là giả thiết của mô hình.
+  - chon: Chỉ (I), (II), (III)
+    loi: khac
+    vi_sao: $F$ không chỉ ra nhóm nào khác; phải làm so sánh bội.
+  - chon: Chỉ (I), (III), (IV)
+    loi: khac
+    vi_sao: $F$ không kiểm định sự bằng nhau của các phương sai.
+  giai_thich: '(I) và (III) là cùng một câu hỏi: yếu tố "mã đề" có làm trung bình khác nhau không. Muốn biết nhóm
+    nào khác phải so sánh bội; phương sai bằng nhau là giả thiết, không phải điều được kiểm.'
+
+- id: c7-mien-bac-bo
+  dang: tinh
+  muc: '7.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 397
+  tinh: tinh/mien.py
+  bien_the:
+  - boi: Một kỹ sư so sánh độ cứng của thép sau các quy trình nhiệt luyện.
+    k: 4
+    N: 24
+    d1: 3
+    d2: 20
+    c: 3.1
+    sai_k: 2.87
+    sai_N: 3.03
+    sai_dao: 8.66
+  - boi: Một nhà nông so sánh năng suất cà chua dưới các loại giá thể.
+    k: 3
+    N: 27
+    d1: 2
+    d2: 24
+    c: 3.4
+    sai_k: 3.01
+    sai_N: 3.37
+    sai_dao: 19.45
+  - boi: Một trung tâm so sánh điểm thi của học viên học theo các hình thức khác nhau.
+    k: 5
+    N: 25
+    d1: 4
+    d2: 20
+    c: 2.87
+    sai_k: 2.71
+    sai_N: 2.78
+    sai_dao: 5.8
+  de: '{{boi}} Tổng cộng có {{N}} quan sát chia thành {{k}} nhóm độc lập. Kiểm định $H_0$: các trung bình tổng thể
+    bằng nhau, với $H_1$: có ít nhất hai trung bình khác nhau, mức ý nghĩa $\alpha = 0.05$. Tìm miền bác bỏ của
+    thống kê $F$.'
+  dap_an: $({{c}}; +\infty)$
+  sai:
+  - chon: $({{sai_k}}; +\infty)$
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do tử là $k$ thay vì $k - 1$.
+  - chon: $({{sai_N}}; +\infty)$
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do mẫu là $N - 1$ thay vì $N - k$.
+  - chon: $({{sai_dao}}; +\infty)$
+    loi: sai-bac-tu-do-anova
+    vi_sao: Đảo bậc tự do tử với bậc tự do mẫu khi tra bảng.
+  - chon: $(-\infty; {{c}})$
+    loi: sai-chieu-h1
+    vi_sao: 'Đó là phía chưa bác bỏ: $F$ lớn mới là bằng chứng các trung bình khác nhau.'
+  giai_thich: 'Bậc tự do tử là $k - 1 = {{d1}}$, bậc tự do mẫu là $N - k = {{d2}}$; miền bác bỏ nằm ở đuôi phải:
+    $F > f_{0.05}({{d1}}; {{d2}}) = {{c}}$.'
+
+- id: c7-kl-sat
+  dang: ket-luan
+  muc: '7.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 397, 399
+  tinh: tinh/ket_luan.py
+  bien_the:
+  - ten:
+    - Máy 1
+    - Máy 2
+    - Máy 3
+    n:
+    - 6
+    - 8
+    - 7
+    xb:
+    - 20.4
+    - 23.1
+    - 21.0
+    s:
+    - 2.0
+    - 2.3
+    - 1.9
+    cot: Máy
+    bang: |-
+      | Máy | Máy 1 | Máy 2 | Máy 3 |
+      |---|---|---|---|
+      | Số quan sát | 6 | 8 | 7 |
+      | Trung bình mẫu | 20.4 | 23.1 | 21 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 2 | 2.3 | 1.9 |
+    k: 3
+    d1: 2
+    d2: 18
+    ssb: 29.1429
+    ssw: 78.69
+    f: 3.3332
+    c: 3.55
+    kl: Chưa bác bỏ $H_0$, vì $F \approx 3.3332 < 3.55$
+    nguoc: Bác bỏ $H_0$, vì $F \approx 3.3332 < 3.55$
+    qua: Chấp nhận chắc chắn 3 trung bình bằng nhau, vì $F < 3.55$
+    sai_ss: Chưa bác bỏ $H_0$, vì $F \approx 0.3704 < 3.55$
+    sai_bac: Bác bỏ $H_0$, vì $F \approx 3.3332 > 3.16$
+  - ten:
+    - Máy 1
+    - Máy 2
+    - Máy 3
+    n:
+    - 7
+    - 9
+    - 5
+    xb:
+    - 35.2
+    - 38.1
+    - 34.0
+    s:
+    - 2.8
+    - 3.1
+    - 2.6
+    cot: Máy
+    bang: |-
+      | Máy | Máy 1 | Máy 2 | Máy 3 |
+      |---|---|---|---|
+      | Số quan sát | 7 | 9 | 5 |
+      | Trung bình mẫu | 35.2 | 38.1 | 34 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 2.8 | 3.1 | 2.6 |
+    k: 3
+    d1: 2
+    d2: 18
+    ssb: 63.6514
+    ssw: 150.96
+    f: 3.7948
+    c: 3.55
+    kl: Bác bỏ $H_0$, vì $F \approx 3.7948 > 3.55$
+    nguoc: Chưa bác bỏ $H_0$, vì $F \approx 3.7948 > 3.55$
+    qua: 'Bác bỏ $H_0$: 3 trung bình đôi một khác nhau, vì $F > 3.55$'
+    sai_ss: Chưa bác bỏ $H_0$, vì $F \approx 0.4216 < 3.55$
+    sai_bac: Bác bỏ $H_0$, vì $F \approx 3.7948 > 3.16$
+  - ten:
+    - Máy 1
+    - Máy 2
+    - Máy 3
+    n:
+    - 8
+    - 6
+    - 10
+    xb:
+    - 50.3
+    - 47.6
+    - 51.0
+    s:
+    - 2.7
+    - 3.0
+    - 2.5
+    cot: Máy
+    bang: |-
+      | Máy | Máy 1 | Máy 2 | Máy 3 |
+      |---|---|---|---|
+      | Số quan sát | 8 | 6 | 10 |
+      | Trung bình mẫu | 50.3 | 47.6 | 51 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 2.7 | 3 | 2.5 |
+    k: 3
+    d1: 2
+    d2: 21
+    ssb: 45.1133
+    ssw: 152.28
+    f: 3.1107
+    c: 3.47
+    kl: Chưa bác bỏ $H_0$, vì $F \approx 3.1107 < 3.47$
+    nguoc: Bác bỏ $H_0$, vì $F \approx 3.1107 < 3.47$
+    qua: Chấp nhận chắc chắn 3 trung bình bằng nhau, vì $F < 3.47$
+    sai_ss: Chưa bác bỏ $H_0$, vì $F \approx 0.2963 < 3.47$
+    sai_bac: Bác bỏ $H_0$, vì $F \approx 3.1107 > 3.07$
+  de: |-
+    Độ dày (µm) lớp mạ do ba máy tạo ra được đo trên các chi tiết chọn ngẫu nhiên.
+
+    {{bang}}
+
+    Kiểm định $H_0$: các trung bình tổng thể bằng nhau, với $H_1$: có ít nhất hai trung bình khác nhau, mức ý nghĩa $\alpha = 0.05$. Kết luận đúng là
+  dap_an: '{{kl}}'
+  sai:
+  - chon: '{{nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: 'Kết luận ngược với bất đẳng thức: $F$ lớn hơn ngưỡng mới bác bỏ.'
+  - chon: '{{sai_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Thống kê đem so là SSB chia SSW, quên chia bậc tự do.
+  - chon: '{{sai_bac}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Tra ngưỡng với bậc tự do tử $k$ thay vì $k - 1$.
+  - chon: '{{qua}}'
+    loi: nham-ket-luan
+    vi_sao: ANOVA không cho biết mọi cặp đều khác, và chưa bác bỏ $H_0$ không phải là chứng minh $H_0$ đúng.
+  giai_thich: $F = MSB/MSW \approx {{f}}$, ngưỡng $f_{0.05}({{d1}}; {{d2}}) = {{c}}$. Số có dấu $\approx$ đã làm
+    tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-kl-ro
+  dang: ket-luan
+  muc: '7.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 397, 399
+  tinh: tinh/ket_luan.py
+  bien_the:
+  - ten:
+    - Ca sáng
+    - Ca chiều
+    - Ca tối
+    n:
+    - 9
+    - 7
+    - 8
+    xb:
+    - 48.2
+    - 49.0
+    - 47.6
+    s:
+    - 4.1
+    - 3.8
+    - 4.4
+    cot: Ca
+    bang: |-
+      | Ca | Ca sáng | Ca chiều | Ca tối |
+      |---|---|---|---|
+      | Số quan sát | 9 | 7 | 8 |
+      | Trung bình mẫu | 48.2 | 49 | 47.6 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 4.1 | 3.8 | 4.4 |
+    k: 3
+    d1: 2
+    d2: 21
+    ssb: 7.3333
+    ssw: 356.64
+    f: 0.2159
+    c: 3.47
+    kl: Chưa bác bỏ $H_0$, vì $F \approx 0.2159 < 3.47$
+    nguoc: Bác bỏ $H_0$, vì $F \approx 0.2159 < 3.47$
+    qua: Chấp nhận chắc chắn 3 trung bình bằng nhau, vì $F < 3.47$
+    sai_ss: Chưa bác bỏ $H_0$, vì $F \approx 0.0206 < 3.47$
+    sai_bac: Chưa bác bỏ $H_0$, vì $F \approx 0.2159 < 3.07$
+  - ten:
+    - Ca sáng
+    - Ca chiều
+    - Ca tối
+    n:
+    - 6
+    - 10
+    - 8
+    xb:
+    - 52.0
+    - 60.5
+    - 55.3
+    s:
+    - 3.5
+    - 3.2
+    - 3.9
+    cot: Ca
+    bang: |-
+      | Ca | Ca sáng | Ca chiều | Ca tối |
+      |---|---|---|---|
+      | Số quan sát | 6 | 10 | 8 |
+      | Trung bình mẫu | 52 | 60.5 | 55.3 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 3.5 | 3.2 | 3.9 |
+    k: 3
+    d1: 2
+    d2: 21
+    ssb: 292.5383
+    ssw: 259.88
+    f: 11.8195
+    c: 3.47
+    kl: Bác bỏ $H_0$, vì $F \approx 11.8195 > 3.47$
+    nguoc: Chưa bác bỏ $H_0$, vì $F \approx 11.8195 > 3.47$
+    qua: 'Bác bỏ $H_0$: 3 trung bình đôi một khác nhau, vì $F > 3.47$'
+    sai_ss: Chưa bác bỏ $H_0$, vì $F \approx 1.1257 < 3.47$
+    sai_bac: Bác bỏ $H_0$, vì $F \approx 11.8195 > 3.07$
+  - ten:
+    - Ca sáng
+    - Ca chiều
+    - Ca tối
+    n:
+    - 8
+    - 5
+    - 11
+    xb:
+    - 33.1
+    - 34.0
+    - 33.5
+    s:
+    - 2.9
+    - 3.3
+    - 2.7
+    cot: Ca
+    bang: |-
+      | Ca | Ca sáng | Ca chiều | Ca tối |
+      |---|---|---|---|
+      | Số quan sát | 8 | 5 | 11 |
+      | Trung bình mẫu | 33.1 | 34 | 33.5 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 2.9 | 3.3 | 2.7 |
+    k: 3
+    d1: 2
+    d2: 21
+    ssb: 2.5096
+    ssw: 175.33
+    f: 0.1503
+    c: 3.47
+    kl: Chưa bác bỏ $H_0$, vì $F \approx 0.1503 < 3.47$
+    nguoc: Bác bỏ $H_0$, vì $F \approx 0.1503 < 3.47$
+    qua: Chấp nhận chắc chắn 3 trung bình bằng nhau, vì $F < 3.47$
+    sai_ss: Chưa bác bỏ $H_0$, vì $F \approx 0.0143 < 3.47$
+    sai_bac: Chưa bác bỏ $H_0$, vì $F \approx 0.1503 < 3.07$
+  de: |-
+    Năng suất (sản phẩm mỗi giờ) của công nhân ở ba ca làm việc được ghi nhận như sau.
+
+    {{bang}}
+
+    Kiểm định $H_0$: các trung bình tổng thể bằng nhau, với $H_1$: có ít nhất hai trung bình khác nhau, mức ý nghĩa $\alpha = 0.05$. Kết luận đúng là
+  dap_an: '{{kl}}'
+  sai:
+  - chon: '{{nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: 'Kết luận ngược với bất đẳng thức: $F$ lớn hơn ngưỡng mới bác bỏ.'
+  - chon: '{{sai_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Thống kê đem so là SSB chia SSW, quên chia bậc tự do.
+  - chon: '{{sai_bac}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Tra ngưỡng với bậc tự do tử $k$ thay vì $k - 1$.
+  - chon: '{{qua}}'
+    loi: nham-ket-luan
+    vi_sao: ANOVA không cho biết mọi cặp đều khác, và chưa bác bỏ $H_0$ không phải là chứng minh $H_0$ đúng.
+  giai_thich: $F = MSB/MSW \approx {{f}}$, ngưỡng $f_{0.05}({{d1}}; {{d2}}) = {{c}}$. Số có dấu $\approx$ đã làm
+    tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-kl-tho
+  dang: ket-luan
+  muc: '7.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 397, 399
+  tinh: tinh/ket_luan.py
+  bien_the:
+  - ten:
+    - Sông 1
+    - Sông 2
+    - Sông 3
+    cot: Sông
+    d:
+    - 2.1; 2.6; 2.3; 2.8
+    - 3.0; 3.4; 2.7; 3.3; 3.1
+    - 2.4; 2.9; 2.2; 2.6; 2.5; 2.7
+    bang: |-
+      | Sông | Số đo |
+      |---|---|
+      | Sông 1 | 2.1; 2.6; 2.3; 2.8 |
+      | Sông 2 | 3.0; 3.4; 2.7; 3.3; 3.1 |
+      | Sông 3 | 2.4; 2.9; 2.2; 2.6; 2.5; 2.7 |
+    k: 3
+    d1: 2
+    d2: 12
+    ssb: 1.1843
+    ssw: 0.885
+    f: 8.0294
+    c: 3.89
+    kl: Bác bỏ $H_0$, vì $F \approx 8.0294 > 3.89$
+    nguoc: Chưa bác bỏ $H_0$, vì $F \approx 8.0294 > 3.89$
+    qua: 'Bác bỏ $H_0$: 3 trung bình đôi một khác nhau, vì $F > 3.89$'
+    sai_ss: Chưa bác bỏ $H_0$, vì $F \approx 1.3382 < 3.89$
+    sai_bac: Bác bỏ $H_0$, vì $F \approx 8.0294 > 3.49$
+  - ten:
+    - Sông 1
+    - Sông 2
+    - Sông 3
+    cot: Sông
+    d:
+    - 4.2; 5.1; 3.8; 4.6; 4.9
+    - 4.4; 5.0; 4.1; 4.7
+    - 4.0; 4.8; 5.2; 4.3; 4.5; 3.9
+    bang: |-
+      | Sông | Số đo |
+      |---|---|
+      | Sông 1 | 4.2; 5.1; 3.8; 4.6; 4.9 |
+      | Sông 2 | 4.4; 5.0; 4.1; 4.7 |
+      | Sông 3 | 4.0; 4.8; 5.2; 4.3; 4.5; 3.9 |
+    k: 3
+    d1: 2
+    d2: 12
+    ssb: 0.027
+    ssw: 2.773
+    f: 0.0584
+    c: 3.89
+    kl: Chưa bác bỏ $H_0$, vì $F \approx 0.0584 < 3.89$
+    nguoc: Bác bỏ $H_0$, vì $F \approx 0.0584 < 3.89$
+    qua: Chấp nhận chắc chắn 3 trung bình bằng nhau, vì $F < 3.89$
+    sai_ss: Chưa bác bỏ $H_0$, vì $F \approx 0.0097 < 3.89$
+    sai_bac: Chưa bác bỏ $H_0$, vì $F \approx 0.0584 < 3.49$
+  - ten:
+    - Sông 1
+    - Sông 2
+    - Sông 3
+    cot: Sông
+    d:
+    - 1.5; 1.9; 1.6
+    - 2.2; 2.6; 2.4; 2.1; 2.5
+    - 1.7; 2.0; 1.8; 2.1
+    bang: |-
+      | Sông | Số đo |
+      |---|---|
+      | Sông 1 | 1.5; 1.9; 1.6 |
+      | Sông 2 | 2.2; 2.6; 2.4; 2.1; 2.5 |
+      | Sông 3 | 1.7; 2.0; 1.8; 2.1 |
+    k: 3
+    d1: 2
+    d2: 9
+    ssb: 1.008
+    ssw: 0.3587
+    f: 12.6468
+    c: 4.26
+    kl: Bác bỏ $H_0$, vì $F \approx 12.6468 > 4.26$
+    nguoc: Chưa bác bỏ $H_0$, vì $F \approx 12.6468 > 4.26$
+    qua: 'Bác bỏ $H_0$: 3 trung bình đôi một khác nhau, vì $F > 4.26$'
+    sai_ss: Chưa bác bỏ $H_0$, vì $F \approx 2.8104 < 4.26$
+    sai_bac: Bác bỏ $H_0$, vì $F \approx 12.6468 > 3.86$
+  de: |-
+    Hàm lượng nitơ (mg/L) trong nước mặt của ba con sông được đo ở các điểm lấy mẫu độc lập.
+
+    {{bang}}
+
+    Kiểm định $H_0$: các trung bình tổng thể bằng nhau, với $H_1$: có ít nhất hai trung bình khác nhau, mức ý nghĩa $\alpha = 0.05$. Kết luận đúng là
+  dap_an: '{{kl}}'
+  sai:
+  - chon: '{{nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: 'Kết luận ngược với bất đẳng thức: $F$ lớn hơn ngưỡng mới bác bỏ.'
+  - chon: '{{sai_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Thống kê đem so là SSB chia SSW, quên chia bậc tự do.
+  - chon: '{{sai_bac}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Tra ngưỡng với bậc tự do tử $k$ thay vì $k - 1$.
+  - chon: '{{qua}}'
+    loi: nham-ket-luan
+    vi_sao: ANOVA không cho biết mọi cặp đều khác, và chưa bác bỏ $H_0$ không phải là chứng minh $H_0$ đúng.
+  giai_thich: $F = MSB/MSW \approx {{f}}$, ngưỡng $f_{0.05}({{d1}}; {{d2}}) = {{c}}$. Số có dấu $\approx$ đã làm
+    tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-r2
+  dang: tinh
+  muc: '7.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 398
+  tinh: tinh/r2.py
+  bien_the:
+  - ten:
+    - Dòng 1
+    - Dòng 2
+    - Dòng 3
+    n:
+    - 6
+    - 9
+    - 8
+    xb:
+    - 7.4
+    - 8.6
+    - 8.1
+    s:
+    - 0.7
+    - 0.9
+    - 0.8
+    cot: Dòng máy
+    bang: |-
+      | Dòng máy | Dòng 1 | Dòng 2 | Dòng 3 |
+      |---|---|---|---|
+      | Số quan sát | 6 | 9 | 8 |
+      | Trung bình mẫu | 7.4 | 8.6 | 8.1 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 0.7 | 0.9 | 0.8 |
+    ssb: 5.1861
+    sst: 18.5961
+    r2: 0.2789
+    sai_ssw: 0.7211
+    sai_ti: 0.3867
+    sai_ms: 0.7945
+  - ten:
+    - Dòng 1
+    - Dòng 2
+    - Dòng 3
+    n:
+    - 10
+    - 7
+    - 5
+    xb:
+    - 11.2
+    - 12.5
+    - 10.6
+    s:
+    - 1.1
+    - 1.4
+    - 1.2
+    cot: Dòng máy
+    bang: |-
+      | Dòng máy | Dòng 1 | Dòng 2 | Dòng 3 |
+      |---|---|---|---|
+      | Số quan sát | 10 | 7 | 5 |
+      | Trung bình mẫu | 11.2 | 12.5 | 10.6 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 1.1 | 1.4 | 1.2 |
+    ssb: 11.9386
+    sst: 40.3486
+    r2: 0.2959
+    sai_ssw: 0.7041
+    sai_ti: 0.4202
+    sai_ms: 0.7997
+  - ten:
+    - Dòng 1
+    - Dòng 2
+    - Dòng 3
+    n:
+    - 5
+    - 8
+    - 11
+    xb:
+    - 9.0
+    - 9.8
+    - 10.9
+    s:
+    - 1.0
+    - 1.3
+    - 1.1
+    cot: Dòng máy
+    bang: |-
+      | Dòng máy | Dòng 1 | Dòng 2 | Dòng 3 |
+      |---|---|---|---|
+      | Số quan sát | 5 | 8 | 11 |
+      | Trung bình mẫu | 9 | 9.8 | 10.9 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 1 | 1.3 | 1.1 |
+    ssb: 13.7763
+    sst: 41.7063
+    r2: 0.3303
+    sai_ssw: 0.6697
+    sai_ti: 0.4932
+    sai_ms: 0.8382
+  de: |-
+    Điện năng tiêu thụ (kWh/ngày) của ba dòng máy lạnh được đo trên các máy chọn ngẫu nhiên.
+
+    {{bang}}
+
+    Tính hệ số xác định $R^2$ của mô hình ANOVA (viết dạng số thập phân).
+  dap_an: '{{r2}}'
+  sai:
+  - chon: '{{sai_ssw}}'
+    loi: khac
+    vi_sao: Đây là $SSW/SST$, phần biến thiên yếu tố không giải thích được.
+  - chon: '{{sai_ti}}'
+    loi: khac
+    vi_sao: Lấy SSB chia SSW thay vì chia SST.
+  - chon: '{{sai_ms}}'
+    loi: nham-ss-ms
+    vi_sao: Dùng MS thay cho SS; $R^2$ là tỷ số của hai tổng bình phương.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: $SST = SSB + SSW \approx {{sst}}$ và $SSB \approx {{ssb}}$; $R^2 = SSB/SST \approx {{r2}}$. Số có
+    dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-dien-r2-tu-f
+  loai: dien
+  dang: tinh
+  muc: '7.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 397-398
+  tinh: tinh/r2_f.py
+  bien_the:
+  - k: 4
+    N: 28
+    f: 4.6
+    d1: 3
+    d2: 24
+    r2: 0.3651
+  - k: 3
+    N: 21
+    f: 6.3
+    d1: 2
+    d2: 18
+    r2: 0.4118
+  - k: 5
+    N: 40
+    f: 2.9
+    d1: 4
+    d2: 35
+    r2: 0.2489
+  de: Một bài ANOVA một nhân tố so sánh {{k}} nhóm với tổng cộng {{N}} quan sát cho $F = {{f}}$. Tính hệ số xác
+    định $R^2$ (viết dạng số thập phân). Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{r2}}'
+  giai_thich: $F = \dfrac{SSB/{{d1}}}{SSW/{{d2}}}$ nên $SSB/SSW = F \cdot {{d1}}/{{d2}}$; $R^2 = \dfrac{SSB}{SSB
+    + SSW} = \dfrac{ {{d1}} F}{ {{d1}} F + {{d2}}} \approx {{r2}}$.
+
+- id: c7-nguong-ssb
+  dang: tinh
+  muc: '7.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 397
+  tinh: tinh/nguong_ssb.py
+  bien_the:
+  - k: 4
+    N: 24
+    ssw: 150
+    d1: 3
+    d2: 20
+    c: 3.1
+    msw: 7.5
+    nguong: 69.75
+    sai_ms: 23.25
+    sai_ss: 465.0
+    sai_bac: 77.5
+    sai_dao: 194.85
+  - k: 3
+    N: 27
+    ssw: 96
+    d1: 2
+    d2: 24
+    c: 3.4
+    msw: 4.0
+    nguong: 27.2
+    sai_ms: 13.6
+    sai_ss: 326.4
+    sai_bac: 36.2667
+    sai_dao: 155.6
+  - k: 5
+    N: 35
+    ssw: 420
+    d1: 4
+    d2: 30
+    c: 2.69
+    msw: 14.0
+    nguong: 150.64
+    sai_ms: 37.66
+    sai_ss: 1129.8
+    sai_bac: 161.4
+    sai_dao: 322.0
+  de: 'Một thí nghiệm có {{k}} nhóm độc lập, tổng cộng {{N}} quan sát, tổng bình phương trong nhóm $SSW = {{ssw}}$.
+    Kiểm định $H_0$: các trung bình tổng thể bằng nhau, với $H_1$: có ít nhất hai trung bình khác nhau, mức ý nghĩa
+    $\alpha = 0.05$. SSB phải lớn hơn giá trị nào thì bác bỏ $H_0$?'
+  dap_an: Các câu kia sai
+  sai:
+  - chon: '{{sai_ms}}'
+    loi: nham-ss-ms
+    vi_sao: Đó là ngưỡng cho MSB; còn phải nhân $k - 1$ để ra SSB.
+  - chon: '{{sai_ss}}'
+    loi: nham-ss-ms
+    vi_sao: So thẳng SSB với SSW, quên cả hai bậc tự do.
+  - chon: '{{sai_bac}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do $k$ và $N$ thay cho $k - 1$ và $N - k$.
+  - chon: '{{sai_dao}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Đảo bậc tự do tử với bậc tự do mẫu khi tra bảng.
+  ket_qua: '{{nguong}}'
+  giai_thich: Bác bỏ khi $\dfrac{SSB/{{d1}}}{SSW/{{d2}}} > {{c}}$, tức $SSB > {{c}} \cdot {{d1}} \cdot {{ssw}}/{{d2}}
+    \approx {{nguong}}$, không trùng số nào đã cho.
+
+- id: c7-lsd
+  dang: tinh
+  muc: '7.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 400
+  tinh: tinh/lsd.py
+  bien_the:
+  - ten:
+    - Vật liệu 1
+    - Vật liệu 2
+    - Vật liệu 3
+    n:
+    - 5
+    - 10
+    - 8
+    xb:
+    - 14.2
+    - 17.0
+    - 15.1
+    s:
+    - 1.2
+    - 2.4
+    - 1.6
+    cot: Vật liệu
+    i: 1
+    j: 3
+    ten_i: vật liệu 1
+    ten_j: vật liệu 3
+    bang: |-
+      | Vật liệu | Vật liệu 1 | Vật liệu 2 | Vật liệu 3 |
+      |---|---|---|---|
+      | Số quan sát | 5 | 10 | 8 |
+      | Trung bình mẫu | 14.2 | 17 | 15.1 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 1.2 | 2.4 | 1.6 |
+    msw: 3.776
+    d2: 20
+    t: 2.09
+    lsd: 2.3153
+    sai_z: 2.1713
+    sai_mot: 1.9165
+    sai_sp: 1.8402
+    sai_can: 2.5648
+  - ten:
+    - Vật liệu 1
+    - Vật liệu 2
+    - Vật liệu 3
+    n:
+    - 9
+    - 6
+    - 7
+    xb:
+    - 22.0
+    - 25.9
+    - 23.3
+    s:
+    - 1.5
+    - 3.1
+    - 2.8
+    cot: Vật liệu
+    i: 1
+    j: 2
+    ten_i: vật liệu 1
+    ten_j: vật liệu 2
+    bang: |-
+      | Vật liệu | Vật liệu 1 | Vật liệu 2 | Vật liệu 3 |
+      |---|---|---|---|
+      | Số quan sát | 9 | 6 | 7 |
+      | Trung bình mẫu | 22 | 25.9 | 23.3 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 1.5 | 3.1 | 2.8 |
+    msw: 5.9521
+    d2: 19
+    t: 2.09
+    lsd: 2.6874
+    sai_z: 2.5202
+    sai_mot: 2.2245
+    sai_sp: 2.5661
+    sai_can: 3.4555
+  - ten:
+    - Vật liệu 1
+    - Vật liệu 2
+    - Vật liệu 3
+    n:
+    - 7
+    - 12
+    - 6
+    xb:
+    - 31.5
+    - 29.0
+    - 33.2
+    s:
+    - 3.0
+    - 1.7
+    - 3.4
+    cot: Vật liệu
+    i: 2
+    j: 3
+    ten_i: vật liệu 2
+    ten_j: vật liệu 3
+    bang: |-
+      | Vật liệu | Vật liệu 1 | Vật liệu 2 | Vật liệu 3 |
+      |---|---|---|---|
+      | Số quan sát | 7 | 12 | 6 |
+      | Trung bình mẫu | 31.5 | 29 | 33.2 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 3 | 1.7 | 3.4 |
+    msw: 6.5268
+    d2: 22
+    t: 2.07
+    lsd: 2.6442
+    sai_z: 2.5037
+    sai_mot: 2.1971
+    sai_sp: 2.5083
+    sai_can: 3.3776
+  de: |-
+    Ba loại vật liệu cách nhiệt được thử trên các mẫu độc lập; độ truyền nhiệt đo được tóm tắt như sau.
+
+    {{bang}}
+
+    Tính giá trị LSD của Fisher để so sánh {{ten_i}} với {{ten_j}}, mức ý nghĩa $\alpha = 0.05$.
+  dap_an: '{{lsd}}'
+  sai:
+  - chon: '{{sai_z}}'
+    loi: z-khi-n-nho
+    vi_sao: Tra bảng chuẩn; MSW là ước lượng từ mẫu nên dùng Student với $N - k$ bậc.
+  - chon: '{{sai_mot}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{\alpha}$; so sánh từng cặp là hai phía nên tra $t_{\alpha/2}$.
+  - chon: '{{sai_sp}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Chỉ gộp phương sai của hai nhóm đang so; LSD dùng MSW và $N - k$ bậc tự do của cả bài.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: $MSW \approx {{msw}}$ tính từ cả ba nhóm, $t_{0.025}({{d2}}) = {{t}}$; $LSD = t_{\alpha/2}\sqrt{MSW(1/n_i
+    + 1/n_j)} \approx {{lsd}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-lsd-cap
+  dang: ket-luan
+  muc: '7.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 400, 408
+  tinh: tinh/lsd_cap.py
+  bien_the:
+  - ten:
+    - Thuật toán 1
+    - Thuật toán 2
+    - Thuật toán 3
+    n:
+    - 12
+    - 5
+    - 9
+    xb:
+    - 20.0
+    - 23.4
+    - 24.0
+    s:
+    - 2.6
+    - 3.0
+    - 2.8
+    cot: Thuật toán
+    bang: |-
+      | Thuật toán | Thuật toán 1 | Thuật toán 2 | Thuật toán 3 |
+      |---|---|---|---|
+      | Số quan sát | 12 | 5 | 9 |
+      | Trung bình mẫu | 20 | 23.4 | 24 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 2.6 | 3 | 2.8 |
+    msw: 7.5252
+    d2: 23
+    t: 2.07
+    dung: Hai cặp (1; 2) và (1; 3)
+    sai1: Chỉ một cặp là cặp (1; 3)
+    sai2: Cả ba cặp đều khác nhau
+    sai3: Chỉ một cặp là cặp (1; 2)
+    sai4: Không có cặp nào khác nhau
+    h12: 3.4
+    l12: 3.0226
+    h13: 4.0
+    l13: 2.504
+    h23: 0.6
+    l23: 3.1673
+  - ten:
+    - Thuật toán 1
+    - Thuật toán 2
+    - Thuật toán 3
+    n:
+    - 5
+    - 11
+    - 10
+    xb:
+    - 41.0
+    - 44.2
+    - 45.6
+    s:
+    - 3.1
+    - 2.9
+    - 3.4
+    cot: Thuật toán
+    bang: |-
+      | Thuật toán | Thuật toán 1 | Thuật toán 2 | Thuật toán 3 |
+      |---|---|---|---|
+      | Số quan sát | 5 | 11 | 10 |
+      | Trung bình mẫu | 41 | 44.2 | 45.6 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 3.1 | 2.9 | 3.4 |
+    msw: 9.8513
+    d2: 23
+    t: 2.07
+    dung: Chỉ một cặp là cặp (1; 3)
+    sai1: Không có cặp nào khác nhau
+    sai2: Hai cặp (1; 2) và (1; 3)
+    sai3: Hai cặp (1; 3) và (2; 3)
+    sai4: Cả ba cặp đều khác nhau
+    h12: 3.2
+    l12: 3.5043
+    h13: 4.6
+    l13: 3.5586
+    h23: 1.4
+    l23: 2.8388
+  - ten:
+    - Thuật toán 1
+    - Thuật toán 2
+    - Thuật toán 3
+    n:
+    - 10
+    - 8
+    - 6
+    xb:
+    - 15.0
+    - 15.9
+    - 19.4
+    s:
+    - 1.8
+    - 1.5
+    - 2.1
+    cot: Thuật toán
+    bang: |-
+      | Thuật toán | Thuật toán 1 | Thuật toán 2 | Thuật toán 3 |
+      |---|---|---|---|
+      | Số quan sát | 10 | 8 | 6 |
+      | Trung bình mẫu | 15 | 15.9 | 19.4 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 1.8 | 1.5 | 2.1 |
+    msw: 3.1886
+    d2: 21
+    t: 2.08
+    dung: Hai cặp (1; 3) và (2; 3)
+    sai1: Cả ba cặp đều khác nhau
+    sai2: Chỉ một cặp là cặp (1; 3)
+    sai3: Chỉ một cặp là cặp (2; 3)
+    sai4: Không có cặp nào khác nhau
+    h12: 0.9
+    l12: 1.7618
+    h13: 4.4
+    l13: 1.918
+    h23: 3.5
+    l23: 2.0059
+  de: |-
+    Thời gian chạy (giây) của ba thuật toán trên các bộ dữ liệu độc lập được tóm tắt như sau, ba nhóm đánh số 1, 2, 3.
+
+    {{bang}}
+
+    Kiểm định $F$ đã bác bỏ giả thuyết ba trung bình bằng nhau. Dùng LSD của Fisher với $\alpha = 0.05$, những cặp nhóm nào có trung bình khác nhau?
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai1}}'
+    loi: khac
+    vi_sao: So từng hiệu $|\bar x_i - \bar x_j|$ với LSD riêng của cặp đó; cỡ mẫu khác nhau nên ba LSD khác nhau.
+  - chon: '{{sai2}}'
+    loi: khac
+    vi_sao: So từng hiệu $|\bar x_i - \bar x_j|$ với LSD riêng của cặp đó; cỡ mẫu khác nhau nên ba LSD khác nhau.
+  - chon: '{{sai3}}'
+    loi: khac
+    vi_sao: So từng hiệu $|\bar x_i - \bar x_j|$ với LSD riêng của cặp đó; cỡ mẫu khác nhau nên ba LSD khác nhau.
+  - chon: '{{sai4}}'
+    loi: khac
+    vi_sao: So từng hiệu $|\bar x_i - \bar x_j|$ với LSD riêng của cặp đó; cỡ mẫu khác nhau nên ba LSD khác nhau.
+  giai_thich: '$MSW \approx {{msw}}$, $t_{0.025}({{d2}}) = {{t}}$. Hiệu và LSD: cặp (1; 2) là {{h12}} và {{l12}};
+    cặp (1; 3) là {{h13}} và {{l13}}; cặp (2; 3) là {{h23}} và {{l23}}. Cặp khác nhau khi hiệu lớn hơn LSD. Số có
+    dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.'
+
+- id: c7-ktc-hieu
+  dang: tinh
+  muc: '7.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 401
+  tinh: tinh/ktc_hieu.py
+  bien_the:
+  - ten:
+    - Đất 1
+    - Đất 2
+    - Đất 3
+    n:
+    - 6
+    - 9
+    - 11
+    xb:
+    - 34.5
+    - 29.2
+    - 31.0
+    s:
+    - 2.2
+    - 4.6
+    - 3.8
+    cot: Loại đất
+    i: 1
+    j: 2
+    conf: 0.95
+    tc: 95%
+    bang: |-
+      | Loại đất | Đất 1 | Đất 2 | Đất 3 |
+      |---|---|---|---|
+      | Số quan sát | 6 | 9 | 11 |
+      | Trung bình mẫu | 34.5 | 29.2 | 31 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 2.2 | 4.6 | 3.8 |
+    msw: 14.6904
+    d2: 23
+    t: 2.07
+    dxb: 5.3
+    eps: 4.1815
+    kq: '[1.1185; 9.4815]'
+    sai_sp: '[0.9081; 9.6919]'
+    sai_z: '[1.3407; 9.2593]'
+    sai_mot: '[1.8457; 8.7543]'
+    sai_can: '[-3.147; 13.747]'
+    sai_dau: '[-9.4815; -1.1185]'
+    duoi: 1.1185
+  - ten:
+    - Đất 1
+    - Đất 2
+    - Đất 3
+    n:
+    - 10
+    - 5
+    - 8
+    xb:
+    - 18.4
+    - 22.9
+    - 25.0
+    s:
+    - 3.9
+    - 1.8
+    - 2.9
+    cot: Loại đất
+    i: 1
+    j: 2
+    conf: 0.95
+    tc: 95%
+    bang: |-
+      | Loại đất | Đất 1 | Đất 2 | Đất 3 |
+      |---|---|---|---|
+      | Số quan sát | 10 | 5 | 8 |
+      | Trung bình mẫu | 18.4 | 22.9 | 25 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 3.9 | 1.8 | 2.9 |
+    msw: 10.436
+    d2: 20
+    t: 2.09
+    dxb: -4.5
+    eps: 3.6981
+    kq: '[-8.1981; -0.8019]'
+    sai_sp: '[-8.5167; -0.4833]'
+    sai_z: '[-7.968; -1.032]'
+    sai_mot: '[-7.5611; -1.4389]'
+    sai_can: '[-11.0434; 2.0434]'
+    sai_dau: '[0.8019; 8.1981]'
+    duoi: -8.1981
+  - ten:
+    - Đất 1
+    - Đất 2
+    - Đất 3
+    n:
+    - 7
+    - 8
+    - 7
+    xb:
+    - 45.0
+    - 49.5
+    - 52.8
+    s:
+    - 5.5
+    - 2.6
+    - 4.9
+    cot: Loại đất
+    i: 1
+    j: 3
+    conf: 0.99
+    tc: 99%
+    bang: |-
+      | Loại đất | Đất 1 | Đất 2 | Đất 3 |
+      |---|---|---|---|
+      | Số quan sát | 7 | 8 | 7 |
+      | Trung bình mẫu | 45 | 49.5 | 52.8 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 5.5 | 2.6 | 4.9 |
+    msw: 19.6253
+    d2: 19
+    t: 2.86
+    dxb: -7.8
+    eps: 6.7724
+    kq: '[-14.5724; -1.0276]'
+    sai_sp: '[-16.3195; 0.7195]'
+    sai_z: '[-13.9093; -1.6907]'
+    sai_mot: '[-13.8146; -1.7854]'
+    sai_can: '[-23.8366; 8.2366]'
+    sai_dau: '[1.0276; 14.5724]'
+    duoi: -14.5724
+  de: |-
+    Lượng hạt nảy mầm trên mỗi khay được đếm ở ba loại đất.
+
+    {{bang}}
+
+    Theo phương pháp LSD của Fisher, tìm khoảng tin cậy {{tc}} cho $\mu_{ {{i}} } - \mu_{ {{j}} }$, chênh lệch trung bình thật giữa đất {{i}} và đất {{j}}.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_sp}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Chỉ gộp phương sai của hai nhóm đang so; phải dùng MSW và $N - k$ bậc tự do.
+  - chon: '{{sai_z}}'
+    loi: z-khi-n-nho
+    vi_sao: Tra bảng chuẩn thay vì Student $N - k$ bậc.
+  - chon: '{{sai_mot}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{\alpha}$ cho khoảng hai phía.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: $MSW \approx {{msw}}$, $t_{\alpha/2}({{d2}}) = {{t}}$, $\bar x_{ {{i}} } - \bar x_{ {{j}} } \approx
+    {{dxb}}$, $\varepsilon = t\sqrt{MSW(1/n_{ {{i}} } + 1/n_{ {{j}} })} \approx {{eps}}$; khoảng là hiệu $\pm\,
+    \varepsilon$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-ktc-mot-nhom
+  dang: tinh
+  muc: '7.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 418
+  tinh: tinh/ktc_mot.py
+  bien_the:
+  - ten:
+    - Phương pháp 1
+    - Phương pháp 2
+    - Phương pháp 3
+    n:
+    - 6
+    - 9
+    - 8
+    xb:
+    - 6.8
+    - 7.5
+    - 7.1
+    s:
+    - 1.4
+    - 0.8
+    - 0.9
+    cot: Phương pháp
+    i: 1
+    conf: 0.95
+    tc: 95%
+    bang: |-
+      | Phương pháp | Phương pháp 1 | Phương pháp 2 | Phương pháp 3 |
+      |---|---|---|---|
+      | Số quan sát | 6 | 9 | 8 |
+      | Trung bình mẫu | 6.8 | 7.5 | 7.1 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 1.4 | 0.8 | 0.9 |
+    msw: 1.0295
+    d2: 20
+    t: 2.09
+    eps: 0.8657
+    kq: '[5.9343; 7.6657]'
+    sai_rieng: '[5.3311; 8.2689]'
+    sai_z: '[5.9881; 7.6119]'
+    sai_N: '[6.3578; 7.2422]'
+    sai_se: '[4.6794; 8.9206]'
+  - ten:
+    - Phương pháp 1
+    - Phương pháp 2
+    - Phương pháp 3
+    n:
+    - 10
+    - 5
+    - 9
+    xb:
+    - 6.2
+    - 8.1
+    - 7.0
+    s:
+    - 0.9
+    - 1.6
+    - 1.1
+    cot: Phương pháp
+    i: 2
+    conf: 0.95
+    tc: 95%
+    bang: |-
+      | Phương pháp | Phương pháp 1 | Phương pháp 2 | Phương pháp 3 |
+      |---|---|---|---|
+      | Số quan sát | 10 | 5 | 9 |
+      | Trung bình mẫu | 6.2 | 8.1 | 7 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 0.9 | 1.6 | 1.1 |
+    msw: 1.2957
+    d2: 21
+    t: 2.08
+    eps: 1.0588
+    kq: '[7.0412; 9.1588]'
+    sai_rieng: '[6.1108; 10.0892]'
+    sai_z: '[7.1022; 9.0978]'
+    sai_N: '[7.6167; 8.5833]'
+    sai_se: '[5.7323; 10.4677]'
+  - ten:
+    - Phương pháp 1
+    - Phương pháp 2
+    - Phương pháp 3
+    n:
+    - 8
+    - 7
+    - 10
+    xb:
+    - 5.9
+    - 6.4
+    - 7.8
+    s:
+    - 0.7
+    - 1.5
+    - 0.8
+    cot: Phương pháp
+    i: 2
+    conf: 0.99
+    tc: 99%
+    bang: |-
+      | Phương pháp | Phương pháp 1 | Phương pháp 2 | Phương pháp 3 |
+      |---|---|---|---|
+      | Số quan sát | 8 | 7 | 10 |
+      | Trung bình mẫu | 5.9 | 6.4 | 7.8 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 0.7 | 1.5 | 0.8 |
+    msw: 1.0314
+    d2: 22
+    t: 2.82
+    eps: 1.0824
+    kq: '[5.3176; 7.4824]'
+    sai_rieng: '[4.2966; 8.5034]'
+    sai_z: '[5.4097; 7.3903]'
+    sai_N: '[5.8272; 6.9728]'
+    sai_se: '[3.5361; 9.2639]'
+  de: |-
+    Ba nhóm sinh viên học theo ba phương pháp làm cùng một bài kiểm tra; điểm được tóm tắt như sau.
+
+    {{bang}}
+
+    Giả sử mô hình ANOVA phù hợp. Tìm khoảng tin cậy {{tc}} cho điểm trung bình thật $\mu_{ {{i}} }$ của phương pháp {{i}}, dùng phương sai gộp của cả ba nhóm.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_rieng}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Chỉ dùng $s$ và $n - 1$ của riêng nhóm đó, không dùng MSW của cả bài.
+  - chon: '{{sai_z}}'
+    loi: z-khi-n-nho
+    vi_sao: Tra bảng chuẩn thay vì Student $N - k$ bậc.
+  - chon: '{{sai_N}}'
+    loi: khac
+    vi_sao: Chia MSW cho tổng số quan sát $N$ thay vì cỡ mẫu của nhóm đang xét.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: $\varepsilon = t_{\alpha/2}(N - k)\sqrt{MSW/n_{ {{i}} }}$ với $MSW \approx {{msw}}$, $t = {{t}}$ ({{d2}}
+    bậc tự do), $\varepsilon \approx {{eps}}$; khoảng là $\bar x_{ {{i}} } \pm \varepsilon$. Số có dấu $\approx$
+    đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-msw-tu-ktc
+  dang: tinh
+  muc: '7.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 401
+  tinh: tinh/msw_ktc.py
+  bien_the:
+  - ni: 6
+    nj: 8
+    k: 3
+    N: 21
+    lo: 1.4
+    hi: 7.8
+    d2: 18
+    t: 2.1
+    eps: 3.2
+    msw: 7.9611
+    sai_dai: 31.8445
+    sai_z: 9.139
+    sai_mot: 11.7306
+    sai_can: 2.8215
+  - ni: 5
+    nj: 9
+    k: 4
+    N: 26
+    lo: -6.3
+    hi: -1.1
+    d2: 22
+    t: 2.07
+    eps: 2.6
+    msw: 5.071
+    sai_dai: 20.2839
+    sai_z: 5.6561
+    sai_mot: 7.3447
+    sai_can: 2.2519
+  - ni: 10
+    nj: 7
+    k: 3
+    N: 27
+    lo: -0.9
+    hi: 4.7
+    d2: 24
+    t: 2.06
+    eps: 2.8
+    msw: 7.6073
+    sai_dai: 30.4292
+    sai_z: 8.4034
+    sai_mot: 11.0401
+    sai_can: 2.7581
+  de: Một bài ANOVA một nhân tố có {{k}} nhóm, tổng cộng {{N}} quan sát. Khoảng tin cậy 95% theo LSD cho $\mu_1
+    - \mu_2$ là $[{{lo}}; {{hi}}]$, hai nhóm này có {{ni}} và {{nj}} quan sát. Tính MSW của bài toán.
+  dap_an: Các câu kia sai
+  sai:
+  - chon: '{{sai_dai}}'
+    loi: khac
+    vi_sao: Lấy cả chiều dài khoảng làm $\varepsilon$.
+  - chon: '{{sai_z}}'
+    loi: z-khi-n-nho
+    vi_sao: Tra bảng chuẩn thay vì Student $N - k$ bậc.
+  - chon: '{{sai_mot}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.05}$ cho khoảng hai phía.
+  - chon: '{{sai_can}}'
+    loi: khac
+    vi_sao: Quên bình phương khi giải ra MSW.
+  ket_qua: '{{msw}}'
+  giai_thich: $\varepsilon$ bằng nửa chiều dài khoảng, $\varepsilon \approx {{eps}}$; $t_{0.025}({{d2}}) = {{t}}$;
+    từ $\varepsilon = t\sqrt{MSW(1/{{ni}} + 1/{{nj}})}$ suy ra $MSW = (\varepsilon/t)^2 / (1/{{ni}} + 1/{{nj}})
+    \approx {{msw}}$, không trùng số nào đã cho.
+
+- id: c7-dien-lsd
+  loai: dien
+  dang: tinh
+  muc: '7.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 400
+  tinh: tinh/lsd.py
+  bien_the:
+  - ten:
+    - Dao 1
+    - Dao 2
+    - Dao 3
+    cot: Loại dao
+    d:
+    - 3.2; 3.6; 3.1; 3.5
+    - 2.6; 2.9; 2.4; 2.8; 2.7
+    - 3.0; 3.3; 2.8; 3.4; 3.1; 2.9
+    i: 1
+    j: 2
+    ten_i: dao 1
+    ten_j: dao 2
+    bang: |-
+      | Loại dao | Số đo |
+      |---|---|
+      | Dao 1 | 3.2; 3.6; 3.1; 3.5 |
+      | Dao 2 | 2.6; 2.9; 2.4; 2.8; 2.7 |
+      | Dao 3 | 3.0; 3.3; 2.8; 3.4; 3.1; 2.9 |
+    msw: 0.0489
+    d2: 12
+    t: 2.18
+    lsd: 0.3233
+    sai_z: 0.2906
+    sai_mot: 0.2639
+    sai_sp: 0.3389
+    sai_can: 0.0479
+  - ten:
+    - Dao 1
+    - Dao 2
+    - Dao 3
+    cot: Loại dao
+    d:
+    - 4.1; 4.5; 3.9; 4.4; 4.2
+    - 5.0; 4.6; 5.2; 4.8
+    - 4.3; 4.0; 4.7; 4.4
+    i: 2
+    j: 3
+    ten_i: dao 2
+    ten_j: dao 3
+    bang: |-
+      | Loại dao | Số đo |
+      |---|---|
+      | Dao 1 | 4.1; 4.5; 3.9; 4.4; 4.2 |
+      | Dao 2 | 5.0; 4.6; 5.2; 4.8 |
+      | Dao 3 | 4.3; 4.0; 4.7; 4.4 |
+    msw: 0.0678
+    d2: 10
+    t: 2.23
+    lsd: 0.4106
+    sai_z: 0.3609
+    sai_mot: 0.3333
+    sai_sp: 0.4744
+    sai_can: 0.0756
+  - ten:
+    - Dao 1
+    - Dao 2
+    - Dao 3
+    cot: Loại dao
+    d:
+    - 1.8; 2.2; 2.0
+    - 2.5; 2.9; 2.6; 2.8; 2.4; 2.7
+    - 2.1; 2.3; 1.9; 2.4; 2.2; 2.0
+    i: 1
+    j: 3
+    ten_i: dao 1
+    ten_j: dao 3
+    bang: |-
+      | Loại dao | Số đo |
+      |---|---|
+      | Dao 1 | 1.8; 2.2; 2.0 |
+      | Dao 2 | 2.5; 2.9; 2.6; 2.8; 2.4; 2.7 |
+      | Dao 3 | 2.1; 2.3; 1.9; 2.4; 2.2; 2.0 |
+    msw: 0.0358
+    d2: 12
+    t: 2.18
+    lsd: 0.2918
+    sai_z: 0.2624
+    sai_mot: 0.2383
+    sai_sp: 0.3199
+    sai_can: 0.0391
+  de: |-
+    Độ nhám bề mặt (µm) sau khi gia công bằng ba loại dao được đo như sau.
+
+    {{bang}}
+
+    Tính giá trị LSD của Fisher để so sánh {{ten_i}} với {{ten_j}}, mức ý nghĩa $\alpha = 0.05$. Phân vị tra bảng lấy 2 chữ số thập phân theo quy ước của đề; các bước tính khác giữ đủ chữ số. Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{lsd}}'
+  giai_thich: $MSW \approx {{msw}}$, $t_{0.025}({{d2}}) = {{t}}$, $LSD = t\sqrt{MSW(1/n_i + 1/n_j)} \approx {{lsd}}$.
+    Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-dien-f
+  loai: dien
+  dang: tinh
+  muc: '7.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 396-397
+  tinh: tinh/f.py
+  bien_the:
+  - ten:
+    - Lô 1
+    - Lô 2
+    - Lô 3
+    cot: Lô
+    d:
+    - 52; 55; 53; 56
+    - 58; 61; 57; 60; 59
+    - 54; 53; 57; 55; 56; 55
+    bang: |-
+      | Lô | Số đo |
+      |---|---|
+      | Lô 1 | 52; 55; 53; 56 |
+      | Lô 2 | 58; 61; 57; 60; 59 |
+      | Lô 3 | 54; 53; 57; 55; 56; 55 |
+    ssb: 66.9333
+    ssw: 30.0
+    d1: 2
+    d2: 12
+    f: 13.3867
+    sai_ss: 2.2311
+    sai_nghich: 0.0747
+    sai_df: 11.1556
+    sai_kts: 2.8027
+    sai_sst: 4.1431
+  - ten:
+    - Lô 1
+    - Lô 2
+    - Lô 3
+    cot: Lô
+    d:
+    - 41; 44; 40; 43; 42
+    - 45; 47; 44; 48
+    - 42; 46; 43; 45; 44
+    bang: |-
+      | Lô | Số đo |
+      |---|---|
+      | Lô 1 | 41; 44; 40; 43; 42 |
+      | Lô 2 | 45; 47; 44; 48 |
+      | Lô 3 | 42; 46; 43; 45; 44 |
+    ssb: 35.7143
+    ssw: 30.0
+    d1: 2
+    d2: 11
+    f: 6.5476
+    sai_ss: 1.1905
+    sai_nghich: 0.1527
+    sai_df: 5.5556
+    sai_kts: 1.4779
+    sai_sst: 2.9891
+  - ten:
+    - Lô 1
+    - Lô 2
+    - Lô 3
+    cot: Lô
+    d:
+    - 66; 70; 68
+    - 64; 63; 67; 65; 66
+    - 71; 69; 73; 70; 72; 71
+    bang: |-
+      | Lô | Số đo |
+      |---|---|
+      | Lô 1 | 66; 70; 68 |
+      | Lô 2 | 64; 63; 67; 65; 66 |
+      | Lô 3 | 71; 69; 73; 70; 72; 71 |
+    ssb: 98.3571
+    ssw: 28.0
+    d1: 2
+    d2: 11
+    f: 19.3202
+    sai_ss: 3.5128
+    sai_nghich: 0.0518
+    sai_df: 16.3929
+    sai_kts: 3.5628
+    sai_sst: 4.2812
+  de: |-
+    Thời gian sạc đầy (phút) của pin thuộc ba lô sản xuất được đo như sau.
+
+    {{bang}}
+
+    Tính giá trị thống kê kiểm định $F$ để kiểm định $H_0$: các trung bình tổng thể bằng nhau, với $H_1$: có ít nhất hai trung bình khác nhau. Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{f}}'
+  giai_thich: $SSB \approx {{ssb}}$, $SSW \approx {{ssw}}$, bậc tự do {{d1}} và {{d2}}; $F = \dfrac{SSB/{{d1}}}{SSW/{{d2}}}
+    \approx {{f}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-dien-ktc-duoi
+  loai: dien
+  dang: tinh
+  muc: '7.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 401
+  tinh: tinh/ktc_hieu.py
+  bien_the:
+  - ten:
+    - Nhà 1
+    - Nhà 2
+    - Nhà 3
+    n:
+    - 7
+    - 9
+    - 6
+    xb:
+    - 84.6
+    - 79.3
+    - 81.0
+    s:
+    - 3.4
+    - 2.9
+    - 4.0
+    cot: Nhà cung cấp
+    i: 1
+    j: 2
+    conf: 0.95
+    tc: 95%
+    bang: |-
+      | Nhà cung cấp | Nhà 1 | Nhà 2 | Nhà 3 |
+      |---|---|---|---|
+      | Số quan sát | 7 | 9 | 6 |
+      | Trung bình mẫu | 84.6 | 79.3 | 81 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 3.4 | 2.9 | 4 |
+    msw: 11.4021
+    d2: 19
+    t: 2.09
+    dxb: 5.3
+    eps: 3.5565
+    kq: '[1.7435; 8.8565]'
+    sai_sp: '[1.915; 8.685]'
+    sai_z: '[1.9647; 8.6353]'
+    sai_mot: '[2.3561; 8.2439]'
+    sai_can: '[-0.7522; 11.3522]'
+    sai_dau: '[-8.8565; -1.7435]'
+    duoi: 1.7435
+  - ten:
+    - Nhà 1
+    - Nhà 2
+    - Nhà 3
+    n:
+    - 8
+    - 5
+    - 9
+    xb:
+    - 66.2
+    - 70.8
+    - 72.4
+    s:
+    - 2.5
+    - 3.3
+    - 2.8
+    cot: Nhà cung cấp
+    i: 3
+    j: 1
+    conf: 0.95
+    tc: 95%
+    bang: |-
+      | Nhà cung cấp | Nhà 1 | Nhà 2 | Nhà 3 |
+      |---|---|---|---|
+      | Số quan sát | 8 | 5 | 9 |
+      | Trung bình mẫu | 66.2 | 70.8 | 72.4 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 2.5 | 3.3 | 2.8 |
+    msw: 7.8963
+    d2: 19
+    t: 2.09
+    dxb: 6.2
+    eps: 2.8538
+    kq: '[3.3462; 9.0538]'
+    sai_sp: '[3.4426; 8.9574]'
+    sai_z: '[3.5238; 8.8762]'
+    sai_mot: '[3.8378; 8.5622]'
+    sai_can: '[2.3034; 10.0966]'
+    sai_dau: '[-9.0538; -3.3462]'
+    duoi: 3.3462
+  - ten:
+    - Nhà 1
+    - Nhà 2
+    - Nhà 3
+    n:
+    - 10
+    - 6
+    - 8
+    xb:
+    - 95.0
+    - 91.4
+    - 93.7
+    s:
+    - 4.2
+    - 3.7
+    - 4.5
+    cot: Nhà cung cấp
+    i: 1
+    j: 2
+    conf: 0.99
+    tc: 99%
+    bang: |-
+      | Nhà cung cấp | Nhà 1 | Nhà 2 | Nhà 3 |
+      |---|---|---|---|
+      | Số quan sát | 10 | 6 | 8 |
+      | Trung bình mẫu | 95 | 91.4 | 93.7 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 4.2 | 3.7 | 4.5 |
+    msw: 17.5695
+    d2: 21
+    t: 2.83
+    dxb: 3.6
+    eps: 6.1256
+    kq: '[-2.5256; 9.7256]'
+    sai_sp: '[-2.5994; 9.7994]'
+    sai_z: '[-1.9845; 9.1845]'
+    sai_mot: '[-1.8546; 9.0546]'
+    sai_can: '[-9.6591; 16.8591]'
+    sai_dau: '[-9.7256; 2.5256]'
+    duoi: -2.5256
+  de: |-
+    Lực kéo đứt (kN) của cáp do ba nhà cung cấp được tóm tắt như sau.
+
+    {{bang}}
+
+    Theo phương pháp LSD của Fisher, tìm cận dưới của khoảng tin cậy {{tc}} cho $\mu_{ {{i}} } - \mu_{ {{j}} }$, chênh lệch trung bình thật giữa nhà cung cấp {{i}} và {{j}}. Phân vị tra bảng lấy 2 chữ số thập phân theo quy ước của đề; các bước tính khác giữ đủ chữ số. Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{duoi}}'
+  giai_thich: $MSW \approx {{msw}}$, $t = {{t}}$ ({{d2}} bậc tự do), cận dưới $= (\bar x_{ {{i}} } - \bar x_{ {{j}}
+    }) - t\sqrt{MSW(1/n_{ {{i}} } + 1/n_{ {{j}} })} \approx {{duoi}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi
+    bấm máy giữ đủ chữ số.
+
+- id: c7-tt-f
+  nhom: thi-thu
+  dang: tinh
+  muc: '7.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 396-397
+  tinh: tinh/f.py
+  bien_the:
+  - ten:
+    - Gói 1
+    - Gói 2
+    - Gói 3
+    - Gói 4
+    n:
+    - 8
+    - 6
+    - 9
+    - 5
+    xb:
+    - 93.0
+    - 98.4
+    - 95.1
+    - 101.2
+    sh:
+    - 4.8
+    - 5.3
+    - 4.4
+    - 5.9
+    cot: Gói
+    bang: |-
+      | Gói | Gói 1 | Gói 2 | Gói 3 | Gói 4 |
+      |---|---|---|---|---|
+      | Số quan sát | 8 | 6 | 9 | 5 |
+      | Trung bình mẫu | 93 | 98.4 | 95.1 | 101.2 |
+      | Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia số quan sát) | 4.8 | 5.3 | 4.4 | 5.9 |
+    ssb: 246.5896
+    ssw: 701.15
+    d1: 3
+    d2: 24
+    f: 2.8135
+    sai_ss: 0.3517
+    sai_nghich: 0.3554
+    sai_df: 2.4619
+    sai_kts: 0.4652
+    sai_sst: 2.0815
+  - ten:
+    - Gói 1
+    - Gói 2
+    - Gói 3
+    - Gói 4
+    n:
+    - 5
+    - 7
+    - 6
+    - 10
+    xb:
+    - 72.5
+    - 68.0
+    - 75.4
+    - 70.1
+    sh:
+    - 3.9
+    - 4.6
+    - 4.2
+    - 3.5
+    cot: Gói
+    bang: |-
+      | Gói | Gói 1 | Gói 2 | Gói 3 | Gói 4 |
+      |---|---|---|---|---|
+      | Số quan sát | 5 | 7 | 6 | 10 |
+      | Trung bình mẫu | 72.5 | 68 | 75.4 | 70.1 |
+      | Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia số quan sát) | 3.9 | 4.6 | 4.2 | 3.5 |
+    ssb: 197.9668
+    ssw: 452.51
+    d1: 3
+    d2: 24
+    f: 3.4999
+    sai_ss: 0.4375
+    sai_nghich: 0.2857
+    sai_df: 3.0624
+    sai_kts: 0.547
+    sai_sst: 2.4347
+  - ten:
+    - Gói 1
+    - Gói 2
+    - Gói 3
+    - Gói 4
+    n:
+    - 9
+    - 8
+    - 5
+    - 6
+    xb:
+    - 150.0
+    - 158.5
+    - 147.2
+    - 154.8
+    sh:
+    - 8.2
+    - 7.4
+    - 9.1
+    - 8.6
+    cot: Gói
+    bang: |-
+      | Gói | Gói 1 | Gói 2 | Gói 3 | Gói 4 |
+      |---|---|---|---|---|
+      | Số quan sát | 9 | 8 | 5 | 6 |
+      | Trung bình mẫu | 150 | 158.5 | 147.2 | 154.8 |
+      | Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia số quan sát) | 8.2 | 7.4 | 9.1 | 8.6 |
+    ssb: 510.5886
+    ssw: 1901.05
+    d1: 3
+    d2: 24
+    f: 2.1487
+    sai_ss: 0.2686
+    sai_nghich: 0.4654
+    sai_df: 1.8801
+    sai_kts: 0.3199
+    sai_sst: 1.6937
+  de: |-
+    Tốc độ tải (Mbps) của bốn gói mạng được đo ở các hộ chọn ngẫu nhiên.
+
+    {{bang}}
+
+    Tính giá trị thống kê kiểm định $F$ để kiểm định $H_0$: các trung bình tổng thể bằng nhau, với $H_1$: có ít nhất hai trung bình khác nhau.
+  dap_an: '{{f}}'
+  sai:
+  - chon: '{{sai_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Lấy SSB chia SSW, quên chia mỗi tổng cho bậc tự do của nó.
+  - chon: '{{sai_df}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do $k$ và $N$ thay cho $k - 1$ và $N - k$.
+  - chon: '{{sai_nghich}}'
+    loi: khac
+    vi_sao: Lấy MSW chia MSB, ngược tử với mẫu.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: $SSB \approx {{ssb}}$, $SSW \approx {{ssw}}$, bậc tự do {{d1}} và {{d2}}; $F = \dfrac{SSB/{{d1}}}{SSW/{{d2}}}
+    \approx {{f}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-tt-sst
+  nhom: thi-thu
+  dang: tinh
+  muc: '7.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 396
+  tinh: tinh/sst_tho.py
+  bien_the:
+  - ten:
+    - Trắng
+    - Đỏ
+    - Xanh
+    cot: Ánh sáng
+    d:
+    - 12; 15; 13; 14
+    - 18; 21; 19; 17; 20
+    - 15; 14; 17; 16; 13; 15
+    bang: |-
+      | Ánh sáng | Số đo |
+      |---|---|
+      | Trắng | 12; 15; 13; 14 |
+      | Đỏ | 18; 21; 19; 17; 20 |
+      | Xanh | 15; 14; 17; 16; 13; 15 |
+    sst: 100.9333
+    ssb: 75.9333
+    ssw: 25.0
+    sai_var: 7.2095
+    sai_tong: 3909.0
+  - ten:
+    - Trắng
+    - Đỏ
+    - Xanh
+    cot: Ánh sáng
+    d:
+    - 22; 25; 21; 24; 23
+    - 27; 29; 26; 28
+    - 24; 20; 23; 22; 21
+    bang: |-
+      | Ánh sáng | Số đo |
+      |---|---|
+      | Trắng | 22; 25; 21; 24; 23 |
+      | Đỏ | 27; 29; 26; 28 |
+      | Xanh | 24; 20; 23; 22; 21 |
+    sst: 98.9286
+    ssb: 73.9286
+    ssw: 25.0
+    sai_var: 7.6099
+    sai_tong: 8115.0
+  - ten:
+    - Trắng
+    - Đỏ
+    - Xanh
+    cot: Ánh sáng
+    d:
+    - 8; 11; 9
+    - 14; 12; 15; 13; 16
+    - 10; 13; 11; 12
+    bang: |-
+      | Ánh sáng | Số đo |
+      |---|---|
+      | Trắng | 8; 11; 9 |
+      | Đỏ | 14; 12; 15; 13; 16 |
+      | Xanh | 10; 13; 11; 12 |
+    sst: 62.0
+    ssb: 42.3333
+    ssw: 19.6667
+    sai_var: 5.6364
+    sai_tong: 1790.0
+  de: |-
+    Chiều cao (cm) cây con trồng trong ba loại ánh sáng được đo như sau.
+
+    {{bang}}
+
+    Tính tổng bình phương toàn phần SST.
+  dap_an: '{{sst}}'
+  sai:
+  - chon: '{{ssw}}'
+    loi: khac
+    vi_sao: Đây mới là SSW, còn thiếu SSB.
+  - chon: '{{ssb}}'
+    loi: khac
+    vi_sao: Đây mới là SSB, còn thiếu SSW.
+  - chon: '{{sai_var}}'
+    loi: nham-ss-ms
+    vi_sao: Đây là phương sai của mẫu gộp, đã chia $N - 1$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: SST là tổng bình phương độ lệch của mọi quan sát so với trung bình chung, bằng $SSB + SSW \approx
+    {{ssb}} + {{ssw}}$, tức $\approx {{sst}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-tt-kl
+  nhom: thi-thu
+  dang: ket-luan
+  muc: '7.3'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 397, 399
+  tinh: tinh/ket_luan.py
+  bien_the:
+  - ten:
+    - Quầy 1
+    - Quầy 2
+    - Quầy 3
+    n:
+    - 7
+    - 10
+    - 8
+    xb:
+    - 6.4
+    - 7.9
+    - 7.0
+    s:
+    - 1.2
+    - 1.4
+    - 1.1
+    cot: Quầy
+    bang: |-
+      | Quầy | Quầy 1 | Quầy 2 | Quầy 3 |
+      |---|---|---|---|
+      | Số quan sát | 7 | 10 | 8 |
+      | Trung bình mẫu | 6.4 | 7.9 | 7 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 1.2 | 1.4 | 1.1 |
+    k: 3
+    d1: 2
+    d2: 22
+    ssb: 9.6984
+    ssw: 34.75
+    f: 3.07
+    c: 3.44
+    kl: Chưa bác bỏ $H_0$, vì $F \approx 3.07 < 3.44$
+    nguoc: Bác bỏ $H_0$, vì $F \approx 3.07 < 3.44$
+    qua: Chấp nhận chắc chắn 3 trung bình bằng nhau, vì $F < 3.44$
+    sai_ss: Chưa bác bỏ $H_0$, vì $F \approx 0.2791 < 3.44$
+    sai_bac: Bác bỏ $H_0$, vì $F \approx 3.07 > 3.05$
+  - ten:
+    - Quầy 1
+    - Quầy 2
+    - Quầy 3
+    n:
+    - 9
+    - 6
+    - 9
+    xb:
+    - 5.1
+    - 6.5
+    - 5.3
+    s:
+    - 0.9
+    - 1.1
+    - 1.0
+    cot: Quầy
+    bang: |-
+      | Quầy | Quầy 1 | Quầy 2 | Quầy 3 |
+      |---|---|---|---|
+      | Số quan sát | 9 | 6 | 9 |
+      | Trung bình mẫu | 5.1 | 6.5 | 5.3 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 0.9 | 1.1 | 1 |
+    k: 3
+    d1: 2
+    d2: 21
+    ssb: 7.785
+    ssw: 20.53
+    f: 3.9816
+    c: 3.47
+    kl: Bác bỏ $H_0$, vì $F \approx 3.9816 > 3.47$
+    nguoc: Chưa bác bỏ $H_0$, vì $F \approx 3.9816 > 3.47$
+    qua: 'Bác bỏ $H_0$: 3 trung bình đôi một khác nhau, vì $F > 3.47$'
+    sai_ss: Chưa bác bỏ $H_0$, vì $F \approx 0.3792 < 3.47$
+    sai_bac: Bác bỏ $H_0$, vì $F \approx 3.9816 > 3.07$
+  - ten:
+    - Quầy 1
+    - Quầy 2
+    - Quầy 3
+    n:
+    - 8
+    - 9
+    - 5
+    xb:
+    - 10.2
+    - 8.6
+    - 11.0
+    s:
+    - 1.6
+    - 1.5
+    - 1.8
+    cot: Quầy
+    bang: |-
+      | Quầy | Quầy 1 | Quầy 2 | Quầy 3 |
+      |---|---|---|---|
+      | Số quan sát | 8 | 9 | 5 |
+      | Trung bình mẫu | 10.2 | 8.6 | 11 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 1.6 | 1.5 | 1.8 |
+    k: 3
+    d1: 2
+    d2: 19
+    ssb: 21.3236
+    ssw: 48.88
+    f: 4.1443
+    c: 3.52
+    kl: Bác bỏ $H_0$, vì $F \approx 4.1443 > 3.52$
+    nguoc: Chưa bác bỏ $H_0$, vì $F \approx 4.1443 > 3.52$
+    qua: 'Bác bỏ $H_0$: 3 trung bình đôi một khác nhau, vì $F > 3.52$'
+    sai_ss: Chưa bác bỏ $H_0$, vì $F \approx 0.4362 < 3.52$
+    sai_bac: Bác bỏ $H_0$, vì $F \approx 4.1443 > 3.13$
+  de: |-
+    Thời gian phục vụ (phút) tại ba quầy của một ngân hàng được ghi nhận trên các khách chọn ngẫu nhiên.
+
+    {{bang}}
+
+    Kiểm định $H_0$: các trung bình tổng thể bằng nhau, với $H_1$: có ít nhất hai trung bình khác nhau, mức ý nghĩa $\alpha = 0.05$. Kết luận đúng là
+  dap_an: '{{kl}}'
+  sai:
+  - chon: '{{nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: 'Kết luận ngược với bất đẳng thức: $F$ lớn hơn ngưỡng mới bác bỏ.'
+  - chon: '{{sai_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Thống kê đem so là SSB chia SSW, quên chia bậc tự do.
+  - chon: '{{sai_bac}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Tra ngưỡng với bậc tự do tử $k$ thay vì $k - 1$.
+  - chon: '{{qua}}'
+    loi: nham-ket-luan
+    vi_sao: ANOVA không cho biết mọi cặp đều khác, và chưa bác bỏ $H_0$ không phải là chứng minh $H_0$ đúng.
+  giai_thich: $F = MSB/MSW \approx {{f}}$, ngưỡng $f_{0.05}({{d1}}; {{d2}}) = {{c}}$. Số có dấu $\approx$ đã làm
+    tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c7-tt-lsd-cap
+  nhom: thi-thu
+  dang: ket-luan
+  muc: '7.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 400, 408
+  tinh: tinh/lsd_cap.py
+  bien_the:
+  - ten:
+    - Phân 1
+    - Phân 2
+    - Phân 3
+    n:
+    - 6
+    - 12
+    - 9
+    xb:
+    - 48.0
+    - 52.6
+    - 53.1
+    s:
+    - 3.2
+    - 3.0
+    - 3.5
+    cot: Loại phân
+    bang: |-
+      | Loại phân | Phân 1 | Phân 2 | Phân 3 |
+      |---|---|---|---|
+      | Số quan sát | 6 | 12 | 9 |
+      | Trung bình mẫu | 48 | 52.6 | 53.1 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 3.2 | 3 | 3.5 |
+    msw: 10.3417
+    d2: 24
+    t: 2.06
+    dung: Hai cặp (1; 2) và (1; 3)
+    sai1: Không có cặp nào khác nhau
+    sai2: Cả ba cặp đều khác nhau
+    sai3: Chỉ một cặp là cặp (1; 2)
+    sai4: Chỉ một cặp là cặp (1; 3)
+    h12: 4.6
+    l12: 3.3123
+    h13: 5.1
+    l13: 3.4915
+    h23: 0.5
+    l23: 2.9212
+  - ten:
+    - Phân 1
+    - Phân 2
+    - Phân 3
+    n:
+    - 11
+    - 9
+    - 5
+    xb:
+    - 60.0
+    - 61.2
+    - 65.5
+    s:
+    - 2.4
+    - 2.2
+    - 2.9
+    cot: Loại phân
+    bang: |-
+      | Loại phân | Phân 1 | Phân 2 | Phân 3 |
+      |---|---|---|---|
+      | Số quan sát | 11 | 9 | 5 |
+      | Trung bình mẫu | 60 | 61.2 | 65.5 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 2.4 | 2.2 | 2.9 |
+    msw: 5.9073
+    d2: 22
+    t: 2.07
+    dung: Hai cặp (1; 3) và (2; 3)
+    sai1: Cả ba cặp đều khác nhau
+    sai2: Chỉ một cặp là cặp (1; 3)
+    sai3: Chỉ một cặp là cặp (2; 3)
+    sai4: Không có cặp nào khác nhau
+    h12: 1.2
+    l12: 2.2613
+    h13: 5.5
+    l13: 2.7136
+    h23: 4.3
+    l23: 2.8062
+  - ten:
+    - Phân 1
+    - Phân 2
+    - Phân 3
+    n:
+    - 8
+    - 5
+    - 12
+    xb:
+    - 39.0
+    - 44.7
+    - 41.6
+    s:
+    - 3.3
+    - 2.7
+    - 3.1
+    cot: Loại phân
+    bang: |-
+      | Loại phân | Phân 1 | Phân 2 | Phân 3 |
+      |---|---|---|---|
+      | Số quan sát | 8 | 5 | 12 |
+      | Trung bình mẫu | 39 | 44.7 | 41.6 |
+      | Độ lệch chuẩn mẫu đã hiệu chỉnh | 3.3 | 2.7 | 3.1 |
+    msw: 9.5955
+    d2: 22
+    t: 2.07
+    dung: Chỉ một cặp là cặp (1; 2)
+    sai1: Không có cặp nào khác nhau
+    sai2: Hai cặp (1; 2) và (1; 3)
+    sai3: Hai cặp (1; 2) và (2; 3)
+    sai4: Cả ba cặp đều khác nhau
+    h12: 5.7
+    l12: 3.6555
+    h13: 2.6
+    l13: 2.9267
+    h23: 3.1
+    l23: 3.4131
+  de: |-
+    Năng suất (tạ/ha) của ba loại phân bón, đánh số 1, 2, 3, trên các thửa ruộng độc lập như sau.
+
+    {{bang}}
+
+    Kiểm định $F$ đã bác bỏ giả thuyết ba trung bình bằng nhau. Dùng LSD của Fisher với $\alpha = 0.05$, những cặp nhóm nào có trung bình khác nhau?
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{sai1}}'
+    loi: khac
+    vi_sao: So từng hiệu $|\bar x_i - \bar x_j|$ với LSD riêng của cặp đó; cỡ mẫu khác nhau nên ba LSD khác nhau.
+  - chon: '{{sai2}}'
+    loi: khac
+    vi_sao: So từng hiệu $|\bar x_i - \bar x_j|$ với LSD riêng của cặp đó; cỡ mẫu khác nhau nên ba LSD khác nhau.
+  - chon: '{{sai3}}'
+    loi: khac
+    vi_sao: So từng hiệu $|\bar x_i - \bar x_j|$ với LSD riêng của cặp đó; cỡ mẫu khác nhau nên ba LSD khác nhau.
+  - chon: '{{sai4}}'
+    loi: khac
+    vi_sao: So từng hiệu $|\bar x_i - \bar x_j|$ với LSD riêng của cặp đó; cỡ mẫu khác nhau nên ba LSD khác nhau.
+  giai_thich: '$MSW \approx {{msw}}$, $t_{0.025}({{d2}}) = {{t}}$. Hiệu và LSD: cặp (1; 2) là {{h12}} và {{l12}};
+    cặp (1; 3) là {{h13}} và {{l13}}; cặp (2; 3) là {{h23}} và {{l23}}. Cặp khác nhau khi hiệu lớn hơn LSD. Số có
+    dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.'
+
+- id: c7-tt-ktc
+  nhom: thi-thu
+  dang: tinh
+  muc: '7.4'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 6, tr. 397, 401
+  tinh: tinh/bang_ktc.py
+  bien_the:
+  - k: 3
+    N: 21
+    ssw: 126.4
+    ni: 6
+    nj: 8
+    xi: 54.2
+    xj: 49.5
+    msw: 7.0222
+    d2: 18
+    t: 2.1
+    eps: 3.0054
+    kq: '[1.6946; 7.7054]'
+    sai_ssw: '[-8.0508; 17.4508]'
+    sai_bac: '[0.8789; 8.5211]'
+    sai_z: '[1.895; 7.505]'
+    sai_mot: '[2.2241; 7.1759]'
+  - k: 4
+    N: 26
+    ssw: 310.0
+    ni: 5
+    nj: 9
+    xi: 41.0
+    xj: 47.6
+    msw: 14.0909
+    d2: 22
+    t: 2.07
+    eps: 4.3341
+    kq: '[-10.9341; -2.2659]'
+    sai_ssw: '[-26.9287; 13.7287]'
+    sai_bac: '[-12.7802; -0.4198]'
+    sai_z: '[-10.7038; -2.4962]'
+    sai_mot: '[-10.2013; -2.9987]'
+  - k: 3
+    N: 27
+    ssw: 205.5
+    ni: 10
+    nj: 7
+    xi: 33.8
+    xj: 30.1
+    msw: 8.5625
+    d2: 24
+    t: 2.06
+    eps: 2.9706
+    kq: '[0.7294; 6.6706]'
+    sai_ssw: '[-10.8529; 18.2529]'
+    sai_bac: '[-0.1852; 7.5852]'
+    sai_z: '[0.8736; 6.5264]'
+    sai_mot: '[1.2341; 6.1659]'
+  de: Một nghiên cứu so sánh nồng độ bụi trung bình ở {{k}} khu vực bằng ANOVA một nhân tố, tổng cộng {{N}} lần
+    đo, tổng bình phương sai số $SSE = {{ssw}}$. Khu vực 1 đo {{ni}} lần, trung bình {{xi}}; khu vực 2 đo {{nj}}
+    lần, trung bình {{xj}}. Tìm khoảng tin cậy 95% cho $\mu_1 - \mu_2$.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_ssw}}'
+    loi: nham-ss-ms
+    vi_sao: Đặt SSE vào chỗ của MSW, quên chia $N - k$.
+  - chon: '{{sai_z}}'
+    loi: z-khi-n-nho
+    vi_sao: Tra bảng chuẩn thay vì Student $N - k$ bậc.
+  - chon: '{{sai_mot}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.05}$ cho khoảng hai phía.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án đúng.
+  giai_thich: $MSW = SSE/(N - k) \approx {{msw}}$, $t_{0.025}({{d2}}) = {{t}}$, $\varepsilon = t\sqrt{MSW(1/{{ni}}
+    + 1/{{nj}})} \approx {{eps}}$; khoảng là $({{xi}} - {{xj}}) \pm \varepsilon$. Số có dấu $\approx$ đã làm tròn
+    để ghi; khi bấm máy giữ đủ chữ số.

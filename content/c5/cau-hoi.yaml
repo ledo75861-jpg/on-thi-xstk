@@ -102,33 +102,7 @@
     loi: khac
     vi_sao: Khoảng tin cậy không đo độ phân tán của từng quan sát trong mẫu.
   giai_thich: |
-    Độ tin cậy là tỷ lệ khoảng đoán trúng khi lặp lại cùng một cách làm nhiều lần: làm 50 lần thì khoảng 47 đến 48 khoảng chứa giá trị thật (Hình 5.8).
-- id: c5-p-value-y-nghia
-  dang: ket-luan
-  the: c5-p-value
-  muc: '5.1'
-  nguon: {loai: moi}
-  bien_the:
-  - {p: 0.031, alpha: 0.05, qd: Bác bỏ $H_0$, qd_nguoc: Chưa bác bỏ $H_0$, ss: $\le$, ss_nguoc: $>$, y: 'Độ lệch của mẫu không giải thích nổi bằng may rủi khi $H_0$ đúng ($p \le \alpha$), nên bác bỏ $H_0$.'}
-  - {p: 0.12, alpha: 0.05, qd: Chưa bác bỏ $H_0$, qd_nguoc: Bác bỏ $H_0$, ss: $>$, ss_nguoc: $\le$, y: 'Độ lệch của mẫu còn giải thích được bằng may rủi khi $H_0$ đúng ($p > \alpha$), nên chưa bác bỏ $H_0$.'}
-  - {p: 0.008, alpha: 0.01, qd: Bác bỏ $H_0$, qd_nguoc: Chưa bác bỏ $H_0$, ss: $\le$, ss_nguoc: $>$, y: 'Độ lệch của mẫu không giải thích nổi bằng may rủi khi $H_0$ đúng ($p \le \alpha$), nên bác bỏ $H_0$.'}
-  de: Một kiểm định cho p-value $= {{p}}$ ở mức ý nghĩa $\alpha = {{alpha}}$. Kết luận hợp lý nhất là
-  dap_an: '{{qd}}, vì $p = {{p}}$ {{ss}} $\alpha = {{alpha}}$'
-  sai:
-  - chon: '{{qd_nguoc}}, vì $p = {{p}}$ {{ss}} $\alpha = {{alpha}}$'
-    loi: nham-ket-luan
-    vi_sao: 'Quy tắc: $p \le \alpha$ thì bác bỏ $H_0$, $p > \alpha$ thì chưa bác bỏ.'
-  - chon: '{{qd}}, và $p$ là xác suất để $H_0$ đúng'
-    loi: khac
-    vi_sao: $p$ được tính khi giả sử $H_0$ đúng, không phải xác suất của $H_0$.
-  - chon: '{{qd_nguoc}}, vì $p = {{p}}$ {{ss_nguoc}} $\alpha = {{alpha}}$'
-    loi: nham-ket-luan
-    vi_sao: So sánh $p$ với $\alpha$ sai chiều nên kết luận ngược.
-  - chon: Chưa kết luận được, vì phải so $p$ với $1 - \alpha$
-    loi: khac
-    vi_sao: So $p$ với $\alpha$, không phải với $1 - \alpha$.
-  giai_thich: |
-    {{y}}
+    Độ tin cậy là tỷ lệ khoảng đoán trúng khi lặp lại cùng một cách làm nhiều lần: làm 50 lần thì khoảng 47 đến 48 khoảng chứa giá trị thật (Hình 5.7).
 - id: c5-dk-ty-le
   dang: dieu-kien
   the: c5-dieu-kien-ty-le
@@ -506,33 +480,6 @@
     vi_sao: Có phương án đúng.
   giai_thich: |
     $\varepsilon = z_{\alpha/2}\sqrt{f(1-f)/n} = {{eps}}$; cận dưới $= f - \varepsilon = {{can_duoi}}$.
-- id: c5-p-value-hai-phia
-  dang: tinh
-  the: c5-p-value
-  muc: '5.1'
-  nguon: {loai: moi}
-  tinh: tinh/p_value.py
-  bien_the:
-  - {z: 2.6, phi_z: 0.9953, p_mot: 0.0047, p_hai: 0.0094, sai_phi: 0.9953, sai_nua: 0.0024}
-  - {z: 1.5, phi_z: 0.9332, p_mot: 0.0668, p_hai: 0.1336, sai_phi: 0.9332, sai_nua: 0.0334}
-  - {z: 1.8, phi_z: 0.9641, p_mot: 0.0359, p_hai: 0.0718, sai_phi: 0.9641, sai_nua: 0.018}
-  de: 'Kiểm định hai phía $H_1: \mu \ne \mu_0$ cho thống kê $z = {{z}}$. Tra bảng chuẩn, p-value bằng'
-  dap_an: '{{p_hai}}'
-  sai:
-  - chon: '{{p_mot}}'
-    loi: khac
-    vi_sao: Chỉ lấy một đuôi; kiểm định hai phía tính cả hai đuôi nên nhân đôi.
-  - chon: '{{sai_phi}}'
-    loi: khac
-    vi_sao: Đó là $\Phi(z)$, diện tích bên trái $z$, chưa phải diện tích đuôi.
-  - chon: '{{sai_nua}}'
-    loi: khac
-    vi_sao: Chia đôi thay vì nhân đôi diện tích một đuôi.
-  - chon: Các câu kia sai
-    loi: khac
-    vi_sao: Có phương án đúng.
-  giai_thich: |
-    $\Phi({{z}}) = {{phi_z}}$; diện tích một đuôi $= 1 - {{phi_z}} = {{p_mot}}$; hai phía nhân đôi: $p = {{p_hai}}$.
 - id: c5-kl-t-nho
   dang: ket-luan
   the: c5-bay-z-khi-n-nho
@@ -582,11 +529,11 @@
   - chon: Bác bỏ $H_0$, kết luận tỷ lệ thật nhỏ hơn {{p0}}
     loi: sai-chieu-h1
     vi_sao: $H_1$ là $p > {{p0}}$ và $f > p_0$, nên tỷ lệ thật lớn hơn.
-  - chon: Chưa bác bỏ $H_0$, vì p-value ${{pv}}$ nhỏ hơn $\alpha$
+  - chon: Chưa bác bỏ $H_0$, vì $z$ nằm ngoài miền bác bỏ
     loi: nham-ket-luan
-    vi_sao: p-value nhỏ hơn $\alpha$ thì bác bỏ $H_0$.
+    vi_sao: $z$ vượt $z_{0.05}$ tức là rơi vào miền bác bỏ $(z_{0.05};\ +\infty)$, nên phải bác bỏ.
   giai_thich: |
-    $z = {{zqs}} > z_{0.05} = {{z1}}$ nên bác bỏ $H_0$ (p-value ${{pv}} \le 0.05$). Chọn nhầm $z_{0.025} = {{z2}}$ hoặc mẫu số $f$ sẽ cho kết luận ngược.
+    $z = {{zqs}} > z_{0.05} = {{z1}}$ nên bác bỏ $H_0$. Chọn nhầm $z_{0.025} = {{z2}}$ hoặc mẫu số $f$ sẽ cho kết luận ngược.
 - id: c5-kl-hai-phia-tb
   dang: ket-luan
   the: c5-mien-bac-bo
@@ -603,9 +550,9 @@
   - chon: Bác bỏ $H_0$, vì $|z| = {{zqs}} > z_{0.05} = {{z1}}$
     loi: alpha-mot-phia-hai-phia
     vi_sao: Hai phía phải tra $z_{\alpha/2} = z_{0.025} = {{z2}}$.
-  - chon: Bác bỏ $H_0$, vì p-value ${{p1}}$ nhỏ hơn $\alpha = 0.05$
+  - chon: Bác bỏ $H_0$, vì $|z| = {{zqs}}$ lớn hơn 1
     loi: khac
-    vi_sao: Hai phía thì p-value nhân đôi thành ${{p2}}$, lớn hơn $\alpha$.
+    vi_sao: Ngưỡng hai phía là $z_{0.025} = {{z2}}$, không phải 1.
   - chon: Bác bỏ $H_0$, kết luận $\mu$ nhỏ hơn {{mu0}}
     loi: sai-chieu-h1
     vi_sao: $z > 0$ cho thấy $\bar x$ lớn hơn $\mu_0$, và chưa đủ bằng chứng bác bỏ.
@@ -613,10 +560,10 @@
     loi: khac
     vi_sao: Chưa bác bỏ chỉ là chưa đủ bằng chứng, không khẳng định $H_0$ đúng.
   giai_thich: |
-    Hai phía: $|z| = {{zqs}} < z_{0.025} = {{z2}}$ nên chưa bác bỏ. Dùng $z_{0.05} = {{z1}}$ hoặc p-value một đuôi ${{p1}}$ (chưa nhân đôi thành ${{p2}}$) sẽ sai.
+    Hai phía: $|z| = {{zqs}} < z_{0.025} = {{z2}}$ nên chưa bác bỏ. Dùng $z_{0.05} = {{z1}}$ (ngưỡng một phía) sẽ sai.
 - id: c5-kl-chua-bac-bo
   dang: ket-luan
-  the: c5-p-value
+  the: c5-mien-bac-bo
   muc: '5.1'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338'}
   bien_the:
@@ -715,21 +662,6 @@
   dap_an: '{{eps}}'
   giai_thich: |
     $\varepsilon = z_{\alpha/2}\sigma/\sqrt n = {{za2}} \times {{sigma}}/\sqrt{ {{n}} } = {{eps}}$.
-- id: c5-dien-p-mot-phia
-  loai: dien
-  dang: tinh
-  the: c5-p-value
-  muc: '5.1'
-  nguon: {loai: moi}
-  tinh: tinh/p_value.py
-  bien_the:
-  - {z: 2.33, phi_z: 0.9901, p_mot: 0.0099, p_hai: 0.0198, sai_phi: 0.9901, sai_nua: 0.005}
-  - {z: 1.96, phi_z: 0.975, p_mot: 0.025, p_hai: 0.05, sai_phi: 0.975, sai_nua: 0.0125}
-  - {z: 1.28, phi_z: 0.8997, p_mot: 0.1003, p_hai: 0.2006, sai_phi: 0.8997, sai_nua: 0.0501}
-  de: Kiểm định phía phải cho thống kê $z = {{z}}$. Tra bảng chuẩn, p-value bằng bao nhiêu?
-  dap_an: '{{p_mot}}'
-  giai_thich: |
-    $\Phi({{z}}) = {{phi_z}}$ nên $p = 1 - {{phi_z}} = {{p_mot}}$.
 - id: c5-dk-ty-le-du
   dang: dieu-kien
   the: c5-dieu-kien-ty-le
@@ -854,9 +786,9 @@
   - chon: Bác bỏ $H_0$, vì $|z| = {{zqs}} > z_{0.05} = {{z1}}$
     loi: alpha-mot-phia-hai-phia
     vi_sao: Hai phía phải tra $z_{\alpha/2} = z_{0.025} = {{z2}}$.
-  - chon: Bác bỏ $H_0$, vì p-value ${{p1}}$ nhỏ hơn $\alpha = 0.05$
+  - chon: Bác bỏ $H_0$, vì $|z| = {{zqs}}$ lớn hơn 1
     loi: khac
-    vi_sao: Hai phía thì p-value nhân đôi thành ${{p2}}$, lớn hơn $\alpha$.
+    vi_sao: Ngưỡng hai phía là $z_{0.025} = {{z2}}$, không phải 1.
   - chon: Bác bỏ $H_0$, kết luận tỷ lệ thật nhỏ hơn {{p0}}
     loi: sai-chieu-h1
     vi_sao: $z > 0$ cho thấy $f > p_0$, và chưa đủ bằng chứng bác bỏ.
@@ -864,7 +796,7 @@
     loi: khac
     vi_sao: Chưa bác bỏ không chứng minh $H_0$ đúng.
   giai_thich: |
-    $|z| = {{zqs}} < z_{0.025} = {{z2}}$ nên chưa bác bỏ $H_0$; p-value hai phía là ${{p2}} > 0.05$.
+    $|z| = {{zqs}} < z_{0.025} = {{z2}}$ nên chưa bác bỏ $H_0$.
 - id: c5-tt-dk-ty-le
   nhom: thi-thu
   dang: dieu-kien

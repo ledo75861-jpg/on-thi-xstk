@@ -347,6 +347,10 @@ em, i, cite { font-style: italic; padding-inline-end: 0.14em; }
 .so-lieu-nhan { font-weight: 700; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
 .so-lieu table { border-collapse: collapse; margin: 8px 0; }
 .so-lieu th, .so-lieu td, .khoi table th, .khoi table td, .cau-de table th, .cau-de table td { border: 1px solid var(--line); padding: 4px 10px; text-align: right; font-variant-numeric: tabular-nums; }
+/* Bảng trong thẻ: chữ căn trái; cột số muốn căn phải thì ghi |--:| trong nội dung. */
+.the table th, .the table td { text-align: left; }
+.the table [align="right"] { text-align: right; }
+.the table [align="center"] { text-align: center; }
 .khoi table, .cau-de table { border-collapse: collapse; margin: 10px 0; display: block; overflow-x: auto; }
 .chip-hang { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 

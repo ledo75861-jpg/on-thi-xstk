@@ -60,70 +60,76 @@ class Cong:
 
 
 def h52():
-    """Miền bác bỏ ở ba trường hợp (để dành cho thẻ "Một phía và hai phía"), alpha = 0.05 (xếp dọc để chữ đủ lớn trên điện thoại)."""
+    """Hình 5.3: cùng thống kê -2, một phía (ngưỡng -1.75) và hai phía (ngưỡng ±2.13)."""
+    t1, t2 = tq(0.05, 15), tq(0.025, 15)
+    assert (t1, t2) == (1.75, 2.13) and T_QS < -t1 and T_QS > -t2
     b = []
-    z1, z2 = zq(0.05), zq(0.025)
-    ds = [('H₁: μ &gt; μ₀', 'z &gt; 1.64', 'α = 0.05'), ('H₁: μ &lt; μ₀', 'z &lt; −1.64', 'α = 0.05'), ('H₁: μ ≠ μ₀', '|z| &gt; 1.96', 'mỗi đuôi 0.025')]
-    for i, (h1, mien, a) in enumerate(ds):
-        c = Cong(14, 82 + i * 118, 250, 56)
-        if i == 0:
-            b += [c.vung(z1, c.hi), c.vien(), c.moc(z1, f'{z1}', cao=30)]
-        elif i == 1:
-            b += [c.vung(c.lo, -z1), c.vien(), c.moc(-z1, f'−{z1}', cao=30)]
+    for x0, h1, ketqua, hai in ((10, 'H₁: μ &lt; 500', 'bác bỏ', False), (250, 'H₁: μ ≠ 500', 'chưa bác bỏ', True)):
+        c = Cong(x0, 100, 220, 66)
+        ng = t2 if hai else t1
+        b.append(c.vung(c.lo, -ng))
+        if hai:
+            b.append(c.vung(ng, c.hi))
+        b += [c.vien(), line(c.X(-ng), c.y, c.X(-ng), 54, INK, 1.5, '5 4')]
+        if hai:
+            b += [line(c.X(ng), c.y, c.X(ng), 54, INK, 1.5, '5 4'), text(c.X(ng), 122, f'{ng}')]
+        m = c.X(T_QS)
+        b.append(f'<circle cx="{m:.1f}" cy="{c.y:.1f}" r="6" fill="{BLUE}"/>')
+        if hai:
+            b += [text(m + 5, 122, '−2', 'start', BLUE), text(c.X(-ng) - 2, 122, f'−{ng}', 'end')]
         else:
-            b += [c.vung(c.lo, -z2), c.vung(z2, c.hi), c.vien(), c.moc(-z2, f'−{z2}', cao=30), c.moc(z2, f'{z2}', cao=30)]
-        b += [text(290, 52 + i * 118, h1, 'start', weight='bold'), text(290, 76 + i * 118, mien, 'start'), text(290, 100 + i * 118, a, 'start')]
-    svg(460, 365, ''.join(b), 'mien-bac-bo.svg')
+            b += [text(m, 122, '−2', 'end', BLUE), text(c.X(-ng) + 2, 122, f'−{ng}', 'start')]
+        b += [text(x0 + 110, 20, h1, weight='bold'), text(x0 + 110, 148, ketqua, weight='bold')]
+    svg(480, 156, ''.join(b), 'mien-bac-bo.svg')
 
 
 def h53():
     """Hình 5.4: z = 1.80 nằm giữa z_0.05 = 1.64 và z_0.025 = 1.96."""
-    c = Cong(30, 150, 420, 100)
+    c = Cong(30, 120, 420, 74)
     z1, z2, zt = zq(0.05), zq(0.025), 1.8
     b = [c.vung(z1, c.hi), c.vien(),
-         line(c.X(z1), c.y, c.X(z1), 40, INK, 1.5, '5 4'), line(c.X(z2), c.y, c.X(z2), 40, INK, 1.5, '5 4'),
-         line(c.X(zt), c.y, c.X(zt), 40, BLUE, 3),
-         text(c.X(z1) - 6, 34, f'z₀.₀₅ = {z1}', 'end'), text(c.X(z2) + 6, 34, f'z₀.₀₂₅ = {z2}', 'start'),
-         text(c.X(zt), 174, f'z = {zt:.2f}', fill=BLUE, weight='bold'),
-         text(c.X(0), 120, 'chưa bác bỏ', size=16), text(c.X(2.9), 135, 'miền bác bỏ', size=16)]
-    svg(480, 190, ''.join(b), 'bay-alpha.svg')
+         line(c.X(z1), c.y, c.X(z1), 34, INK, 1.5, '5 4'), line(c.X(z2), c.y, c.X(z2), 34, INK, 1.5, '5 4'),
+         line(c.X(zt), c.y, c.X(zt), 34, BLUE, 3),
+         text(c.X(z1) - 6, 26, f'z₀.₀₅ = {z1}', 'end'), text(c.X(z2) + 6, 26, f'z₀.₀₂₅ = {z2}', 'start'),
+         text(c.X(zt), 142, f'z = {zt:.2f}', fill=BLUE, weight='bold'),
+         text(c.X(0), 96, 'chưa bác bỏ', size=16), text(c.X(2.9), 108, 'miền bác bỏ', size=16)]
+    svg(480, 150, ''.join(b), 'bay-alpha.svg')
 
 
 def h55():
-    """Hình 5.5: thống kê 1.70 nằm giữa z_0.05 = 1.64 và t_0.05(15) = 1.75."""
+    """Hình 5.5: thống kê -1.70 nằm giữa -t_0.05(15) = -1.75 và -z_0.05 = -1.64 (miền bác bỏ bên trái)."""
     x0, x1 = 20, 460
-    X = lambda v: x0 + (v - 1.5) / 0.4 * (x1 - x0)
-    zc, tc, st = zq(0.05), tq(0.05, 15), 1.70
+    X = lambda v: x0 + (v + 1.9) / 0.4 * (x1 - x0)
+    zc, tc, st = zq(0.05), tq(0.05, 15), (497.45 - MU0) / SE
+    assert round(st, 4) == -1.7 and -tc < st < -zc
     b = []
-    for y, nhan, a in ((30, 'Dùng Z (sai): bác bỏ', zc), (90, 'Dùng T (đúng): chưa bác bỏ', tc)):
+    for y, nhan, a in ((22, 'Dùng Z (sai): bác bỏ', zc), (66, 'Dùng T (đúng): chưa bác bỏ', tc)):
         b.append(f'<rect x="{x0}" y="{y}" width="{x1 - x0}" height="22" fill="{GREY}"/>')
-        b.append(f'<rect x="{X(a):.1f}" y="{y}" width="{x1 - X(a):.1f}" height="22" fill="{YEL}"/>')
-        b.append(line(X(a), y - 4, X(a), y + 26, INK, 2))
-        b.append(text(x0, y - 8, nhan, 'start', size=16))
-    b.append(line(X(st), 24, X(st), 118, BLUE, 3))
-    b.append(text(X(zc) - 4, 140, f'{zc}', 'end'))
-    b.append(text(X(tc) + 4, 140, f'{tc}', 'start'))
-    b.append(text(X(st), 160, f'thống kê = {st:.2f}', fill=BLUE, weight='bold'))
-    svg(480, 175, ''.join(b), 'bay-z-n-nho.svg')
+        b.append(f'<rect x="{x0}" y="{y}" width="{X(-a) - x0:.1f}" height="22" fill="{YEL}"/>')
+        b.append(line(X(-a), y - 4, X(-a), y + 26, INK, 2))
+        b.append(text(x1, y - 8, nhan, 'end', size=16))
+    b.append(line(X(st), 16, X(st), 90, BLUE, 3))
+    b.append(text(X(-tc) - 4, 106, f'−{tc}', 'end'))
+    b.append(text(X(-zc) + 4, 106, f'−{zc}', 'start'))
+    b.append(text(X(st), 124, f'thống kê = −{-st:.2f}', fill=BLUE, weight='bold'))
+    svg(480, 130, ''.join(b), 'bay-z-n-nho.svg')
 
 
 def h57():
-    """Hình 5.6: f = 0.088 cách p0 = 0.06 gần 1.86 sai số chuẩn (n = 250)."""
+    """Hình 5.6: f = 0.088 cách p0 = 0.06 gần hai lần sai số chuẩn (n = 250)."""
     n, x, p0 = 250, 22, 0.06
     f = x / n
     se = math.sqrt(p0 * (1 - p0) / n)
     x0, x1 = 30, 450
-    X = lambda v: x0 + (v - 0.04) / 0.06 * (x1 - x0)
-    b = [line(x0, 100, x1, 100), line(X(p0), 90, X(p0), 110, INK, 2), line(X(f), 90, X(f), 110, BLUE, 3),
-         text(X(p0), 132, 'p₀ = 0.06'), text(X(f), 132, 'f = 0.088', fill=BLUE, weight='bold')]
-    for k in (1, 2):
-        a, c = p0 + (k - 1) * se, p0 + k * se
-        if k == 2:
-            c = f
-        b.append(f'<rect x="{X(a):.1f}" y="66" width="{X(c) - X(a):.1f}" height="16" fill="{YEL}" stroke="{INK}" stroke-width="1"/>')
-    b.append(text((X(p0) + X(f)) / 2, 44, f'z = (0.088 − 0.06)/√(0.06·0.94/250) ≈ {(f - p0) / se:.2f}', fill=BLUE, weight='bold', size=16))
-    b.append(text(x0, 168, f'ô vàng: sai số chuẩn dưới H₀ = √(p₀(1−p₀)/n) ≈ {se:.4f}', 'start', size=16))
-    svg(480, 182, ''.join(b), 'ty-le-mau.svg')
+    X = lambda v: x0 + (v - 0.05) / 0.048 * (x1 - x0)
+    b = []
+    for a, c, nhan in ((p0, p0 + se, f'{se:.4f}'), (p0 + se, f, '')):
+        b.append(f'<rect x="{X(a):.1f}" y="18" width="{X(c) - X(a):.1f}" height="28" fill="{YEL}" stroke="{INK}" stroke-width="1.2"/>')
+        if nhan:
+            b.append(text((X(a) + X(c)) / 2, 38, nhan))
+    b += [line(x0, 64, x1, 64), line(X(p0), 10, X(p0), 72, INK, 2), line(X(f), 10, X(f), 72, BLUE, 3),
+          text(X(p0), 94, '0.06'), text(X(f), 94, '0.088', fill=BLUE, weight='bold')]
+    svg(480, 104, ''.join(b), 'ty-le-mau.svg')
 
 
 # Ví dụ xuyên suốt của chương (góp ý duyệt 22/12): máy đóng gói 500 g, n = 16, x̄ = 497, s = 6, α = 0.05.
@@ -132,6 +138,10 @@ SE = S / math.sqrt(N)
 T_QS = (XB - MU0) / SE
 T_TH = tq(ALPHA, N - 1)
 assert (SE, T_QS, T_TH) == (1.5, -2.0, 1.75) and T_QS < -T_TH  # số viết trong ba thẻ đầu
+# Thẻ bẫy đề cho độ lệch chuẩn chưa hiệu chỉnh 6.75 g: đổi sang s thì chưa bác bỏ, không đổi thì bác bỏ.
+S_HC = 6.75 * math.sqrt(N / (N - 1))
+T_HC, T_SAI = (XB - MU0) / (S_HC / math.sqrt(N)), (XB - MU0) / (6.75 / math.sqrt(N))
+assert (round(S_HC, 4), round(T_HC, 4), round(T_SAI, 4)) == (6.9714, -1.7213, -1.7778) and T_SAI < -T_TH < T_HC
 
 
 def the2():

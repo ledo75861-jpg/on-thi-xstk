@@ -1,0 +1,265 @@
+# Bài gộp bg-kd-tram-sac. Số của biến thể do tinh/bg_tram_sac.py tính.
+id: bg-kd-tram-sac
+khoi: kiem-dinh
+chuong: [c4, c5]
+nhom: luyen-tap
+tieu_de: Thời gian sạc và lượt sạc lỗi ở trạm xe điện
+nguon: { loai: moi }
+tinh: tinh/bg_tram_sac.py
+bien_the:
+- mu0: 40
+  x:
+  - 33
+  - 36
+  - 39
+  - 42
+  - 45
+  dem:
+  - 6
+  - 9
+  - 11
+  - 7
+  - 3
+  nB: 150
+  mB: 12
+  nC: 120
+  mC: 15
+  N: 4000
+  n: 36
+  x1: 33
+  x2: 36
+  x3: 39
+  x4: 42
+  x5: 45
+  k1: 6
+  k2: 9
+  k3: 11
+  k4: 7
+  k5: 3
+  xb: 38.3333
+  s: 3.5936
+  fB: 0.08
+  cd: 146.3362
+  ct: 493.6638
+  a_cd: 174.6895
+  a_ct: 465.3105
+  c_cd: 305.8204
+  c_ct: 334.1796
+  k_cd: 263.3075
+  k_ct: 736.6925
+  zqs: -2.7827
+  z_hc: -2.8222
+  z_s: -0.4638
+  z_dau: 2.7827
+  z_bo: -1.6696
+  za: 1.64
+  za2: 1.96
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_1: bác bỏ
+  kq_trai: bác bỏ
+  kq_phai: chưa bác bỏ
+  dau: '>'
+- mu0: 30
+  x:
+  - 25
+  - 28
+  - 31
+  - 34
+  - 37
+  dem:
+  - 8
+  - 14
+  - 10
+  - 6
+  - 2
+  nB: 200
+  mB: 14
+  nC: 160
+  mC: 18
+  N: 2500
+  n: 40
+  x1: 25
+  x2: 28
+  x3: 31
+  x4: 34
+  x5: 37
+  k1: 8
+  k2: 14
+  k3: 10
+  k4: 6
+  k5: 2
+  xb: 29.5
+  s: 3.3968
+  fB: 0.07
+  cd: 86.5961
+  ct: 263.4039
+  a_cd: 101.0294
+  a_ct: 248.9706
+  c_cd: 168.7489
+  c_ct: 181.2511
+  k_cd: 158.8457
+  k_ct: 403.6543
+  zqs: -0.9309
+  z_hc: -0.9428
+  z_s: -0.1472
+  z_dau: 0.9309
+  z_bo: 1.8619
+  za: 1.64
+  za2: 1.96
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_1: chưa bác bỏ
+  kq_trai: chưa bác bỏ
+  kq_phai: chưa bác bỏ
+  dau: <
+- mu0: 50
+  x:
+  - 43
+  - 46
+  - 49
+  - 52
+  - 55
+  dem:
+  - 1
+  - 4
+  - 9
+  - 15
+  - 11
+  nB: 120
+  mB: 18
+  nC: 140
+  mC: 12
+  N: 6000
+  n: 40
+  x1: 43
+  x2: 46
+  x3: 49
+  x4: 52
+  x5: 55
+  k1: 1
+  k2: 4
+  k3: 9
+  k4: 15
+  k5: 11
+  xb: 51.325
+  s: 3.1492
+  fB: 0.15
+  cd: 516.6709
+  ct: 1283.3291
+  a_cd: 579.2552
+  a_ct: 1220.7448
+  c_cd: 865.007
+  c_ct: 934.993
+  k_cd: 236.0513
+  k_ct: 792.5201
+  zqs: 2.661
+  z_hc: 2.6949
+  z_s: 0.4207
+  z_dau: -2.661
+  z_bo: -2.0083
+  za: 1.64
+  za2: 1.96
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_1: bác bỏ
+  kq_trai: chưa bác bỏ
+  kq_phai: bác bỏ
+  dau: '>'
+so_lieu: |
+  Một công ty công bố thời gian trung bình của một lượt sạc xe điện là {{mu0}} phút. Ở trạm A, người ta ghi thời gian của một mẫu ngẫu nhiên các lượt sạc; không biết phân phối của thời gian sạc:
+
+  | Thời gian (phút) | {{x1}} | {{x2}} | {{x3}} | {{x4}} | {{x5}} |
+  |---|---|---|---|---|---|
+  | Số lượt | {{k1}} | {{k2}} | {{k3}} | {{k4}} | {{k5}} |
+
+  Ở hai trạm khác, người ta đếm số lượt sạc bị lỗi trong một mẫu ngẫu nhiên các lượt:
+
+  | Trạm | số lượt kiểm tra | số lượt lỗi |
+  |---|---|---|
+  | B | {{nB}} | {{mB}} |
+  | C | {{nC}} | {{mC}} |
+
+  Một kỹ sư cho rằng thời gian sạc trung bình ở trạm A **khác** con số công bố và kiểm định nhận định này ở mức ý nghĩa 5%.
+cau:
+  - buoc: nhan-dien
+    chuong: c5
+    the: c5-mot-phia-hai-phia
+    de: 'Gọi $\mu_A$ là thời gian sạc trung bình ở trạm A. Xác định giả thuyết không và giả thuyết đối.'
+    dap_an: '$H_0: \mu_A = {{mu0}}$, $H_1: \mu_A \ne {{mu0}}$'
+    sai:
+      - chon: '$H_0: \mu_A = {{mu0}}$, $H_1: \mu_A > {{mu0}}$'
+        loi: sai-chieu-h1
+        vi_sao: Nhận định "khác" không chỉ chiều nào.
+      - chon: '$H_0: \mu_A = {{mu0}}$, $H_1: \mu_A < {{mu0}}$'
+        loi: sai-chieu-h1
+        vi_sao: 'Nhận định chỉ nói "khác", không nói nhỏ hơn.'
+      - chon: '$H_0: \mu_A \ne {{mu0}}$, $H_1: \mu_A = {{mu0}}$'
+        loi: khac
+        vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+      - chon: '$H_0: \bar x_A = {{mu0}}$, $H_1: \bar x_A \ne {{mu0}}$'
+        loi: gia-thuyet-mau
+        vi_sao: Giả thuyết nói về trung bình tổng thể, không phải trung bình mẫu.
+    giai_thich: |
+      "Khác" gồm cả lớn hơn và nhỏ hơn nên $H_1: \mu_A \ne {{mu0}}$.
+  - buoc: tinh
+    chuong: c4
+    the: c4-uoc-luong-so-luong
+    de: 'Trong một tháng, trạm B phục vụ {{N}} lượt sạc. Khoảng tin cậy 95% cho số lượt sạc lỗi trong tháng đó là'
+    dap_an: '({{cd}}; {{ct}})'
+    sai:
+      - chon: '({{a_cd}}; {{a_ct}})'
+        loi: alpha-mot-phia-hai-phia
+        vi_sao: 'Tra $z_{0.05}$ thay cho $z_{0.025}$.'
+      - chon: '({{c_cd}}; {{c_ct}})'
+        loi: khac
+        vi_sao: 'Để $n$ ngoài dấu căn: sai số chuẩn là $\sqrt{f(1-f)/n}$.'
+      - chon: '({{k_cd}}; {{k_ct}})'
+        loi: khac
+        vi_sao: Đã lấy số liệu của trạm C thay vì trạm B.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $f_B = {{mB}}/{{nB}}$. Khoảng cho tỷ lệ là $f \pm z_{0.025}\sqrt{f(1-f)/n_B}$; nhân hai cận với {{N}} được $({{cd}}; {{ct}})$.
+  - buoc: tinh
+    chuong: c5
+    the: c5-thong-ke-kiem-dinh-tb
+    de: Giá trị quan sát của thống kê kiểm định cho nhận định của kỹ sư bằng
+    dap_an: Các câu kia sai
+    ket_qua: '{{zqs}}'
+    sai:
+      - chon: '{{z_hc}}'
+        loi: khac
+        vi_sao: 'Tính độ lệch chuẩn mẫu với mẫu số $n$ thay vì $n - 1$.'
+      - chon: '{{z_s}}'
+        loi: s-thay-se
+        vi_sao: 'Chia cho $s$ thay vì $s/\sqrt n$.'
+      - chon: '{{z_dau}}'
+        loi: sai-chieu-h1
+        vi_sao: 'Lấy $\mu_0 - \bar x$, ngược dấu.'
+      - chon: '{{z_bo}}'
+        loi: khac
+        vi_sao: Lấy trung bình của năm giá trị mà bỏ qua số lượt.
+    giai_thich: |
+      Bảng tần số có $n = {{n}}$, $\bar x \approx {{xb}}$, $s \approx {{s}}$; $g_{qs} = (\bar x - \mu_0)/(s/\sqrt n) \approx {{zqs}}$. Giá trị này không có trong bốn phương án số. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: ket-luan
+    chuong: c5
+    the: c5-mien-bac-bo
+    de: Miền bác bỏ và kết luận đúng cho nhận định của kỹ sư là
+    dap_an: '$(-\infty; -{{za2}}) \cup ({{za2}}; +\infty)$, {{kq}} $H_0$'
+    sai:
+      - chon: '$(-\infty; -{{za}}) \cup ({{za}}; +\infty)$, {{kq_1}} $H_0$'
+        loi: alpha-mot-phia-hai-phia
+        vi_sao: 'Hai phía tra $z_{\alpha/2}$, không tra $z_{\alpha}$.'
+      - chon: '$(-\infty; -{{za}})$, {{kq_trai}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: '$H_1$ có dấu $\ne$ nên bác bỏ ở cả hai đuôi.'
+      - chon: '$({{za}}; +\infty)$, {{kq_phai}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: '$H_1$ có dấu $\ne$ nên bác bỏ ở cả hai đuôi.'
+      - chon: '$(-\infty; -{{za2}}) \cup ({{za2}}; +\infty)$, {{kq_sai}} $H_0$'
+        loi: nham-ket-luan
+        vi_sao: 'So $|g_{qs}|$ với {{za2}} cho kết luận ngược lại.'
+    giai_thich: |
+      $n = {{n}} \ge 30$ nên dùng $Z$ với $s$ thay $\sigma$. Miền bác bỏ $|g_{qs}| > {{za2}}$; $g_{qs} \approx {{zqs}}$ nên {{kq}} $H_0$.

@@ -69,7 +69,7 @@ def doc_lap_cap():
 def sai_so_hieu():
     """Hình 6.3: từ 499 đến 501 là hai lần sai số chuẩn (1 g)."""
     X = lambda v: 90 + (v - 499) * 150
-    b = [rect(X(499), 30, 150, 34, YEL, INK), rect(X(500), 30, 150, 34, YEL, INK),
+    b = [text(456, 70, 'g', 'start', size=16), rect(X(499), 30, 150, 34, YEL, INK), rect(X(500), 30, 150, 34, YEL, INK),
          line(40, 64, 440, 64)]
     for v in (499, 500, 501):
         b += [line(X(v), 60, X(v), 72, INK, 2), text(X(v), 94, f'{v}')]
@@ -90,7 +90,7 @@ def nguong_hieu():
          f'<path d="M{pts(-3.4, 3.4, 120)}" fill="none" stroke="{INK}" stroke-width="1.8"/>',
          line(40, 112, 440, 112), line(X(ng), 112, X(ng), 52, INK, 1.5, '5 4'), line(X(0), 108, X(0), 116),
          text(X(0), 134, '0'), text(X(ng) - 4, 134, '1.64', 'end'), dot(X(2), 112, BLUE, 7),
-         text(X(2) + 6, 134, '2', 'start', BLUE, weight='bold'), text(X(2.5), 60, '5%', weight='bold')]
+         text(X(2) + 6, 134, '2', 'start', BLUE, weight='bold'), text(X(2.5), 60, '5%', weight='bold'), text(446, 118, 'z', 'start', size=16)]
     svg(480, 142, STYLE_VANG + ''.join(b), 'nguong-hieu.svg')
 
 
@@ -111,7 +111,7 @@ def hieu_cap():
     b = [line(30, 50, 450, 50), line(X(0), 38, X(0), 62, INK, 2), text(X(0), 82, '0')]
     for d in (1, 2, 3, 4, 5):
         b += [dot(X(d), 50), text(X(d), 82, str(d))]
-    b += [line(X(3), 26, X(3), 44, BLUE, 3), text(X(3), 18, 'trung bình 3', fill=BLUE, weight='bold')]
+    b += [text(472, 30, 'd (giây)', 'end', size=16), line(X(3), 26, X(3), 44, BLUE, 3), text(X(3), 18, 'trung bình 3', fill=BLUE, weight='bold')]
     svg(480, 90, ''.join(b), 'hieu-cap.svg')
 
 
@@ -128,7 +128,7 @@ def ty_le_gop():
 def ktc_hieu():
     """Hình 6.8: khoảng 95% hai phía quanh hiệu 2."""
     X = lambda v: 60 + v * 90
-    b = [line(30, 44, 450, 44, INK, 1), line(X(0), 30, X(0), 58, INK, 2), text(X(0), 82, '0'),
+    b = [line(30, 44, 450, 44, INK, 1), line(X(0), 44, X(0), 66, INK, 2), text(X(0), 82, '0'),
          line(X(0.04), 44, X(3.96), 44, BLUE, 5), dot(X(2), 44, INK, 6), text(X(2), 82, '2'),
          line(X(0.04), 32, X(0.04), 56, BLUE, 3), text(X(0.04) + 4, 24, '0.04', 'start'),
          line(X(3.96), 32, X(3.96), 56, BLUE, 3), text(X(3.96), 24, '3.96')]

@@ -9,7 +9,7 @@
     - hinh: hinh/gia-thuyet.svg
       chu_thich: 'Hình 6.1. Trung bình của hai mẫu cách nhau 2 g'
     - md: |
-        Gọi $\mu_1$, $\mu_2$ là khối lượng trung bình của **mọi** gói do máy A, máy B đóng ra. Chưa biết chúng, ta đặt:
+        Đánh số máy A là 1, máy B là 2. Gọi $\mu_1$, $\mu_2$ là khối lượng trung bình của **mọi** gói mỗi máy đóng ra:
 
         - $H_0: \mu_1 = \mu_2$, hai máy đóng như nhau.
         - $H_1: \mu_1 > \mu_2$, máy A đóng nặng hơn. Đây là điều đang nghi.
@@ -88,11 +88,11 @@
   ky_hieu_khac: 'Slide đánh số bốn dạng: (4a) biết $\sigma_1, \sigma_2$; (4b) gộp; (4c) không gộp; (4d) mẫu lớn, không nói phân phối (Bảng 7b, ch5 tr. 356–357).'
   khoi:
     - md: |
-        Bài hai máy dùng bảng chuẩn ($Z$). Bài khác có khi dùng bảng Student ($T$). Với hai mẫu độc lập, hỏi lần lượt:
+        Có bài tra bảng chuẩn ($Z$), có bài tra bảng Student ($T$). Với hai mẫu độc lập, hỏi lần lượt:
 
-        1. Đề có nói cả hai tổng thể phân phối chuẩn không? **Không** thì cần $n_1, n_2 \ge 30$, rồi dùng $Z$.
+        1. Đề có nói cả hai tổng thể phân phối chuẩn không? **Không** thì cần hai cỡ mẫu $n_1, n_2 \ge 30$, rồi dùng $Z$.
         2. **Có**: biết $\sigma_1, \sigma_2$ (độ lệch chuẩn của cả hai tổng thể) chưa? Biết thì $Z$.
-        3. Chưa biết thì $T$. Lấy $s_1$ chia $s_2$: từ $1/2$ đến $2$ thì **gộp** hai độ lệch làm một, ra ngoài thì **để riêng**.
+        3. Chưa biết thì $T$. Lấy hai độ lệch chuẩn mẫu $s_1$ chia $s_2$: từ $1/2$ đến $2$ thì **gộp** hai độ lệch làm một, ra ngoài thì **để riêng**.
     - nho: 'tổng thể chuẩn mà chưa biết $\sigma$ thì dùng $T$, kể cả mẫu lớn.'
     - vi_sao: |
         Biết $\sigma_1, \sigma_2$ thì mẫu số là số cố định. Chưa biết thì phải thay bằng $s_1$, $s_2$, mà mỗi mẫu cho một số khác nhau. Thêm nguồn may rủi này nên tra Student, ngưỡng xa hơn.
@@ -113,7 +113,7 @@
         1. Giả thuyết: $H_0: \mu_1 = \mu_2$, $H_1: \mu_1 > \mu_2$.
         2. Dạng: độc lập, không nói chuẩn, $n_1, n_2 \ge 30$ nên dùng $Z$.
         3. Tính: $z = \dfrac{501 - 499}{\sqrt{4.8^2/36 + 4.8^2/64}} = 2$.
-        4. Ngưỡng: $z_{0.05} = 1.64$.
+        4. Ngưỡng chừa 5% ở bên phải, ký hiệu $z_{0.05}$, bằng 1.64.
         5. Kết luận: $2 > 1.64$ nên bác bỏ $H_0$. Có bằng chứng máy A đóng nặng hơn.
     - nho: 'câu kết luận phải trả lời đúng câu đề hỏi.'
     - vi_sao: |
@@ -128,13 +128,13 @@
   ky_hieu_khac: 'Slide ký hiệu phương sai gộp $s_p^2$ (ch5 tr. 356).'
   khoi:
     - md: |
-        Lần khác chỉ cân 10 gói máy A và 8 gói máy B. Khối lượng có phân phối chuẩn, chưa biết $\sigma_1, \sigma_2$. Độ lệch chuẩn mẫu $s_1 = 3$, $s_2 = 4$, tỷ số $0.75$ nên gộp.
+        Lần khác chỉ cân 10 gói máy A và 8 gói máy B. Khối lượng có phân phối chuẩn, chưa biết độ lệch chuẩn tổng thể $\sigma_1, \sigma_2$. Độ lệch chuẩn mẫu $s_1 = 3$, $s_2 = 4$, tỷ số $0.75$ nên gộp.
 
-        Gộp là lấy trung bình của $s_1^2 = 9$ và $s_2^2 = 16$, máy cân nhiều gói hơn được tính nặng hơn. Vì thế kết quả gần 9 hơn trung bình cộng 12.5:
+        Gộp là lấy trung bình của $s_1^2 = 9$ và $s_2^2 = 16$, máy cân nhiều gói hơn được tính nặng hơn. Kết quả, gọi là **phương sai gộp** $s_p^2$, gần 9 hơn trung bình cộng 12.5:
         $$s_p^2 = \frac{9 \times 9 + 7 \times 16}{10 + 8 - 2} = 12.0625$$
     - hinh: hinh/phuong-sai-gop.svg
       chu_thich: 'Hình 6.5. Kết quả nằm giữa 9 và 16, gần 9 hơn trung bình cộng 12.5'
-    - nho: '$s_p^2$ (phương sai gộp) luôn nằm giữa hai phương sai mẫu.'
+    - nho: 'phương sai gộp luôn nằm giữa hai phương sai mẫu.'
     - vi_sao: |
         Công thức chung, với $n - 1$ là bậc tự do của mỗi mẫu:
         $$s_p^2 = \frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}$$
@@ -149,7 +149,7 @@
     - md: |
         10 gói máy A được trung bình 503 g, 8 gói máy B được 499 g, phương sai gộp $s_p^2 = 12.0625$. Máy A có nặng hơn không?
 
-        Sai số chuẩn của hiệu giờ dùng $s_p^2$ cho cả hai máy, nằm dưới dấu căn:
+        Sai số chuẩn dùng $s_p^2$ cho cả hai máy (phần dưới dấu căn). Số lần sai số chuẩn giờ gọi là $t$:
         $$t = \frac{503 - 499}{\sqrt{12.0625\,(1/10 + 1/8)}} = 2.4280$$
         Tra bảng Student, $10 + 8 - 2 = 16$ bậc tự do, được ngưỡng $1.75$. Vì $2.4280 > 1.75$ nên bác bỏ $H_0: \mu_1 = \mu_2$: máy A đóng nặng hơn.
     - nho: 'gộp thì tra dòng $n_1 + n_2 - 2$.'
@@ -165,7 +165,7 @@
   ky_hieu_khac: 'Slide dạng (4c), gọi bậc tự do là $\nu$ (hay $v$) và làm tròn thành số nguyên (ch5 tr. 356, 378).'
   khoi:
     - md: |
-        Lần này cân 10 gói máy A, 15 gói máy B, tổng thể chuẩn. Được $s_1 = 2$, $s_2 = 6$, trung bình chênh 4 g. Tỷ số $s_1/s_2 = 0.33$ dưới $1/2$, nên mỗi máy giữ phần dao động riêng:
+        Lần này cân 10 gói máy A, 15 gói máy B, tổng thể chuẩn. Được $s_1 = 2$, $s_2 = 6$, trung bình chênh 4 g. Tỷ số $s_1/s_2 = 0.33$ dưới $1/2$, nên mỗi máy giữ phần dao động riêng, gọi là $a$ và $b$:
         $$a = \frac{2^2}{10} = 0.4 \qquad b = \frac{6^2}{15} = 2.4$$
         $$t = \frac{4}{\sqrt{a + b}} = 2.3905$$
         Dòng cần tra bảng Student ký hiệu là $\nu$, tính rồi làm tròn:
@@ -230,7 +230,7 @@
     - vi_sao: |
         Một mẫu nhỏ lấy từ tổng thể lệch thì trung bình của nó không chuẩn, kéo theo hiệu hai trung bình cũng không chuẩn.
 
-        Không đủ điều kiện thì xác suất bác bỏ nhầm thật sự khác $\alpha$ đã chọn, kết luận không còn đáng tin.
+        Không đủ điều kiện thì xác suất bác bỏ nhầm thật sự khác mức ý nghĩa $\alpha$ đã chọn, kết luận không còn đáng tin.
 
         Cách gộp còn cần hai tổng thể có độ dao động như nhau, kiểm bằng $s_1/s_2$ trong $[1/2;\ 2]$.
 
@@ -317,7 +317,7 @@
   ky_hieu_khac: 'Slide ký hiệu tỷ lệ mẫu gộp là $\bar f$, $m_1, m_2$ là số phần tử có tính chất trong hai mẫu (Bảng 7a, ch5 tr. 355).'
   khoi:
     - md: |
-        Lỗi bao bì: máy A 20 trên 100 gói ($f_1 = 0.2$), máy B 36 trên 300 gói ($f_2 = 0.12$). Hai tỷ lệ thật $p_1$, $p_2$ có khác nhau không (mức 5%)?
+        Lỗi bao bì: máy A 20 trên 100 gói, máy B 36 trên 300 gói. Tỷ lệ lỗi trong mẫu là $f_1 = 0.2$, $f_2 = 0.12$. Tỷ lệ lỗi thật $p_1$, $p_2$ có khác nhau không (mức 5%)?
 
         Nếu $H_0: p_1 = p_2$ đúng thì hai máy chung một tỷ lệ, nên nhập hai mẫu làm một: **tỷ lệ gộp** $\bar f = 56/400 = 0.14$.
     - hinh: hinh/ty-le-gop.svg
@@ -366,7 +366,7 @@
     - vi_sao: |
         Số gói lỗi trong mẫu theo phân phối nhị thức. Chỉ khi cả hai cỡ mẫu đủ lớn thì mỗi tỷ lệ mẫu mới gần chuẩn, và hiệu của chúng mới tra được bảng chuẩn.
 
-        Không đủ điều kiện thì ngưỡng tra bảng cho xác suất bác bỏ nhầm khác $\alpha$.
+        Không đủ điều kiện thì ngưỡng tra bảng cho xác suất bác bỏ nhầm khác mức ý nghĩa $\alpha$.
 
 - id: c6-ktc-hai-tb
   muc: "6.5"
@@ -403,9 +403,9 @@
         Khoảng là $(0.36;\ +\infty)$. Hỏi **nhiều nhất** thì lấy cận trên $2 + 1.64 = 3.64$, khoảng là $(-\infty;\ 3.64)$. Cả hai câu trả lời đều có độ tin cậy 95%, mỗi câu dùng một cận.
     - hinh: hinh/ktc-mot-phia.svg
       chu_thich: 'Hình 6.9. Mỗi khoảng một phía chỉ có một đầu chặn'
-    - nho: 'một phía dùng $z_\alpha$, hai phía dùng $z_{\alpha/2}$.'
+    - nho: 'một phía dồn cả 5% vào một đầu (1.64), hai phía chia đôi (1.96).'
     - vi_sao: |
-        $z_{0.05} = 1.64$ chừa lại 5% ở một đuôi, $z_{0.025} = 1.96$ chừa 2.5% ở mỗi đuôi. Cả hai khoảng đều có độ tin cậy 95%.
+        $z_\alpha$ là ngưỡng chừa lại phần $\alpha$ ở một đuôi. $z_{0.05} = 1.64$ chừa lại 5% ở một đuôi, $z_{0.025} = 1.96$ chừa 2.5% ở mỗi đuôi. Cả hai khoảng đều có độ tin cậy 95%.
 
         Dùng Student thì cũng vậy: một phía tra cột $\alpha$, hai phía tra cột $\alpha/2$.
 

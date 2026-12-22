@@ -346,7 +346,7 @@
         $$n \ge \left(\frac{1.96}{2 \times 0.04}\right)^2 = 600.25$$
         Làm tròn lên, cần soi **601** gói.
 
-        Đề có cho mẫu sơ bộ thì slide vẫn quy ước dùng công thức này.
+        Kể cả khi đề đã cho mẫu sơ bộ, slide vẫn quy ước dùng công thức này.
     - nho: 'tìm cỡ mẫu cho tỷ lệ: $n \ge (z_{\alpha/2}/(2\varepsilon))^2$.'
     - vi_sao: |
         $\varepsilon = z_{\alpha/2}\sqrt{f(1-f)/n}$. Tích $f(1-f)$ lớn nhất bằng $1/4$, khi $f = 0.5$. Thay $1/4$ vào rồi giải ra $n$ thì được công thức trên, đủ dùng cho mọi giá trị của $f$.

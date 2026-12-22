@@ -56,6 +56,8 @@ Chuỗi YAML có `{{`, `$...: `, dấu phẩy trong `{ }` thì đặt trong nhá
 - Ở màn hình 1366 × 768 phải thấy nút "Đã hiểu, tiếp" mà không cuộn: `npm run build && npm run do-the` (thẻ mới
   vượt là lỗi, thẻ cũ chỉ nhắc).
 - Mỗi chương một ví dụ xuyên suốt.
+- Bảng trong thẻ căn trái sẵn; cột số muốn căn phải ghi `|--:|`. Công thức trong ô dùng `\dfrac`.
+- Ô vàng `#fde68a` trong SVG ở nền tối vẫn vàng đậm (chữ đè lên ô tự đổi sang tối), nên chữ gọi "vùng vàng" được.
 
 Thẻ cũ (chưa viết lại):
 

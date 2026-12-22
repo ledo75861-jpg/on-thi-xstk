@@ -54,7 +54,7 @@ def he_day_du():
 
 def luoi_tong_7():
     b, x0, y0, cw, ch = [], 110, 26, 46, 24
-    b += [tx(x0 + 3 * cw, 16, 'con thứ hai', size=15), tx(46, y0 + 3 * ch + 6, 'con thứ nhất', size=15)]
+    b += [tx(x0 + 3 * cw, 16, 'con thứ hai', size=15), tx(40, y0 + 3 * ch - 4, 'con thứ', size=15), tx(40, y0 + 3 * ch + 16, 'nhất', size=15)]
     for r in range(1, 7):
         b.append(tx(x0 - 14, y0 + (r - 1) * ch + 17, str(r), size=15))
         for k in range(1, 7):

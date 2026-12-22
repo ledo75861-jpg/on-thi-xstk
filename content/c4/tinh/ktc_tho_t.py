@@ -17,11 +17,14 @@ def tinh(bt):
         'bac': n - 1,
         'xb': lam_tron(xb),
         's': lam_tron(s),
+        's6': round(s, 6),                               # đủ chữ số để bấm máy lại ra đúng kết quả
         'sh': lam_tron(sh),
         'tq': tq,
         'za2': za2,
         'eps': lam_tron(eps),
         'can_tren': lam_tron(xb + eps),
+        'can_duoi': lam_tron(xb - eps),
+        'sh_duoi': lam_tron(xb - tq * sh / sqrt(n)), 'z_duoi': lam_tron(xb - za2 * s / sqrt(n)), 's_duoi': lam_tron(xb - tq * s),
         'sai_sh': lam_tron(xb + tq * sh / sqrt(n)),      # dùng độ lệch chuẩn chưa hiệu chỉnh
         'sai_z': lam_tron(xb + za2 * s / sqrt(n)),       # lỗi z-khi-n-nho
         'sai_s': lam_tron(xb + tq * s),                  # lỗi s-thay-se

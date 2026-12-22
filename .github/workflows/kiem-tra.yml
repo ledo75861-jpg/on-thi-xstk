@@ -40,6 +40,8 @@ jobs:
         run: npm run kiem-tra
       - name: Build trang
         run: npm run build
+      - name: Đo chiều cao thẻ ở màn hình 1366 × 768
+        run: npm run do-the
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         with:

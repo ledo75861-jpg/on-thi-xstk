@@ -102,7 +102,7 @@
     loi: khac
     vi_sao: Khoảng tin cậy không đo độ phân tán của từng quan sát trong mẫu.
   giai_thich: |
-    Độ tin cậy là tỷ lệ khoảng đoán trúng khi lặp lại cùng một cách làm nhiều lần: làm 50 lần thì khoảng 47 đến 48 khoảng chứa giá trị thật (Hình 5.7).
+    Độ tin cậy là tỷ lệ khoảng đoán trúng khi lặp lại cùng một cách làm nhiều lần: làm 50 lần thì khoảng 47 đến 48 khoảng chứa giá trị thật (Hình 4.1, chương 4).
 - id: c5-dk-ty-le
   dang: dieu-kien
   the: c5-dieu-kien-ty-le
@@ -136,9 +136,9 @@
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   bien_the:
-  - {n: 12, bac: 11, mo_ta: 'lệch phải rõ, có vài giá trị rất lớn'}
-  - {n: 15, bac: 14, mo_ta: có hai đỉnh tách biệt}
-  - {n: 10, bac: 9, mo_ta: 'lệch trái rõ, có vài giá trị rất nhỏ'}
+  - {n: 12, bac: 11, mo_ta: 'lệch phải rõ, có vài giá trị rất lớn', vd: dữ liệu lệch phải rõ}
+  - {n: 15, bac: 14, mo_ta: có hai đỉnh tách biệt, vd: dữ liệu có hai đỉnh}
+  - {n: 10, bac: 9, mo_ta: 'lệch trái rõ, có vài giá trị rất nhỏ', vd: dữ liệu lệch trái rõ}
   de: 'Kiểm định $H_0: \mu = \mu_0$ với $H_1: \mu \ne \mu_0$ về trung bình, với $n = {{n}}$ quan sát, chưa biết $\sigma$. Biểu đồ của mẫu {{mo_ta}}. Phát biểu đúng là'
   dap_an: 'Chưa đủ điều kiện: $n$ nhỏ, dữ liệu không giống chuẩn'
   sai:
@@ -147,15 +147,15 @@
     vi_sao: $n$ nhỏ và chưa biết $\sigma$ không dùng $Z$ được.
   - chon: Dùng $T$ với {{bac}} bậc tự do, vì chưa biết $\sigma$ của tổng thể
     loi: quen-dieu-kien
-    vi_sao: $T$ cũng cần tổng thể chuẩn khi $n$ nhỏ; dữ liệu lệch rõ nên không thỏa.
-  - chon: Dùng $T$ với {{n}} bậc tự do, vì dữ liệu lệch nên cần bảng Student
+    vi_sao: $T$ cũng cần tổng thể chuẩn khi $n$ nhỏ; {{vd}} nên không thỏa.
+  - chon: Dùng $T$ với {{n}} bậc tự do, vì {{vd}} nên cần bảng Student
     loi: sai-bac-tu-do
     vi_sao: Bậc tự do là $n - 1$, và điều kiện chuẩn vẫn chưa thỏa.
   - chon: Dùng kiểm định tỷ lệ thay cho kiểm định trung bình của mẫu
     loi: khac
     vi_sao: Đề xét trung bình của biến số liệu, không phải tỷ lệ.
   giai_thich: |
-    Cả hai thống kê $Z$ và $T$ đều cần $\bar x$ gần chuẩn; $n = {{n}}$ nhỏ mà dữ liệu lệch rõ thì điều đó không đảm bảo.
+    Cả hai thống kê $Z$ và $T$ đều cần $\bar x$ gần chuẩn; $n = {{n}}$ nhỏ mà {{vd}} thì điều đó không đảm bảo.
 - id: c5-dk-tb-n-lon
   dang: dieu-kien
   the: c5-dieu-kien-trung-binh
@@ -184,58 +184,92 @@
     $n = {{n}}$ lớn: định lý giới hạn trung tâm cho $\bar x$ xấp xỉ chuẩn; $s$ gần $\sigma$ nên dùng $Z$ với $s$.
 - id: c5-tra-z-mot-phia
   dang: tinh
-  the: c5-mien-bac-bo
+  the: c5-mot-phia-hai-phia
   muc: '5.1'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 342'}
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 342
   tinh: tinh/z_tra.py
   bien_the:
-  - {alpha: 0.05, z1: 1.64, sai_a2: 1.96, sai_am: -1.64, sai_tin: 0.95}
-  - {alpha: 0.01, z1: 2.33, sai_a2: 2.58, sai_am: -2.33, sai_tin: 0.99}
-  - {alpha: 0.1, z1: 1.28, sai_a2: 1.64, sai_am: -1.28, sai_tin: 0.9}
-  de: 'Kiểm định $H_0: \mu = \mu_0$ với $H_1: \mu > \mu_0$ (phía phải), đã biết $\sigma$, mức ý nghĩa $\alpha = {{alpha}}$. Miền bác bỏ là $z > c$ với $c$ bằng'
-  dap_an: '{{z1}}'
+    - alpha: 0.05
+      z1: 1.64
+      sai_a2: 1.96
+      sai_am: -1.64
+      sai_tin: 0.95
+    - alpha: 0.01
+      z1: 2.33
+      sai_a2: 2.58
+      sai_am: -2.33
+      sai_tin: 0.99
+    - alpha: 0.1
+      z1: 1.28
+      sai_a2: 1.64
+      sai_am: -1.28
+      sai_tin: 0.9
+  de: 'Kiểm định $H_0: \mu = \mu_0$ với $H_1: \mu > \mu_0$, đã biết $\sigma$, mức ý nghĩa $\alpha = {{alpha}}$. Miền bác bỏ của thống kê kiểm định là'
+  dap_an: '({{z1}}; +∞)'
   sai:
-  - chon: '{{sai_a2}}'
-    loi: alpha-2-mot-phia
-    vi_sao: Tra $z_{\alpha/2}$ cho kiểm định một phía; một phía dùng $z_\alpha$.
-  - chon: '{{sai_am}}'
-    loi: sai-chieu-h1
-    vi_sao: Đó là ngưỡng của phía trái; $H_1$ phía phải lấy ngưỡng dương.
-  - chon: '{{sai_tin}}'
-    loi: khac
-    vi_sao: Đây là độ tin cậy $1 - \alpha$, không phải phân vị chuẩn.
-  - chon: Các câu kia sai
-    loi: khac
-    vi_sao: Có phương án đúng.
+    - chon: '({{sai_a2}}; +∞)'
+      loi: alpha-2-mot-phia
+      vi_sao: 'Tra $z_{\alpha/2}$ cho kiểm định một phía.'
+    - chon: '(−∞; −{{z1}})'
+      loi: sai-chieu-h1
+      vi_sao: 'Đó là miền của $H_1: \mu < \mu_0$.'
+    - chon: '(−{{z1}}; {{z1}})'
+      loi: nham-ket-luan
+      vi_sao: Đó là vùng chưa bác bỏ, không phải miền bác bỏ.
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Có phương án đúng.
   giai_thich: |
-    Phía phải: toàn bộ $\alpha$ dồn vào một đuôi nên $c = z_{\alpha} = {{z1}}$.
+    Một phía phải: bác bỏ khi $z > z_{\alpha} = {{z1}}$.
 - id: c5-tra-t-mot-phia
   dang: tinh
   the: c5-chon-z-hay-t
   muc: '5.2'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 343
   tinh: tinh/t_tra.py
   bien_the:
-  - {alpha: 0.05, n: 9, bac: 8, t1: 1.86, sai_z: 1.64, sai_n: 1.83, sai_a2: 2.31}
-  - {alpha: 0.01, n: 7, bac: 6, t1: 3.14, sai_z: 2.33, sai_n: 3.0, sai_a2: 3.71}
-  - {alpha: 0.005, n: 8, bac: 7, t1: 3.5, sai_z: 2.58, sai_n: 3.36, sai_a2: 4.03}
-  de: 'Kiểm định $H_0: \mu = \mu_0$ với $H_1: \mu > \mu_0$ (phía phải) về trung bình, chưa biết $\sigma$, $n = {{n}}$, tổng thể chuẩn, $\alpha = {{alpha}}$. Giá trị tới hạn tra bảng là'
-  dap_an: '{{t1}}'
+    - alpha: 0.05
+      n: 9
+      bac: 8
+      t1: 1.86
+      sai_z: 1.64
+      sai_n: 1.83
+      sai_a2: 2.31
+    - alpha: 0.01
+      n: 7
+      bac: 6
+      t1: 3.14
+      sai_z: 2.33
+      sai_n: 3.0
+      sai_a2: 3.71
+    - alpha: 0.005
+      n: 8
+      bac: 7
+      t1: 3.5
+      sai_z: 2.58
+      sai_n: 3.36
+      sai_a2: 4.03
+  de: 'Kiểm định $H_0: \mu = \mu_0$ với $H_1: \mu > \mu_0$ về trung bình, chưa biết $\sigma$, $n = {{n}}$, tổng thể chuẩn, $\alpha = {{alpha}}$. Miền bác bỏ của thống kê kiểm định là'
+  dap_an: '({{t1}}; +∞)'
   sai:
-  - chon: '{{sai_z}}'
-    loi: z-khi-n-nho
-    vi_sao: Dùng bảng chuẩn khi $n$ nhỏ và chưa biết $\sigma$.
-  - chon: '{{sai_n}}'
-    loi: sai-bac-tu-do
-    vi_sao: Tra dòng $n = {{n}}$ thay vì $n - 1 = {{bac}}$ bậc tự do.
-  - chon: '{{sai_a2}}'
-    loi: alpha-2-mot-phia
-    vi_sao: Tra $t_{\alpha/2}$ cho kiểm định một phía.
-  - chon: Các câu kia sai
-    loi: khac
-    vi_sao: Có phương án đúng.
+    - chon: '({{sai_z}}; +∞)'
+      loi: z-khi-n-nho
+      vi_sao: 'Mẫu nhỏ, chưa biết $\sigma$: tra Student.'
+    - chon: '({{sai_n}}; +∞)'
+      loi: sai-bac-tu-do
+      vi_sao: 'Bậc tự do là $n - 1 = {{bac}}$.'
+    - chon: '({{sai_a2}}; +∞)'
+      loi: alpha-2-mot-phia
+      vi_sao: 'Tra $t_{\alpha/2}$ cho kiểm định một phía.'
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Có phương án đúng.
   giai_thich: |
-    Dùng $t_{\alpha}(n-1) = t_{ {{alpha}} }({{bac}}) = {{t1}}$.
+    Một phía phải, {{bac}} bậc tự do: bác bỏ khi $t > t_{\alpha}({{bac}}) = {{t1}}$.
 - id: c5-z-ty-le
   dang: tinh
   the: c5-kiem-dinh-ty-le
@@ -273,7 +307,7 @@
   - {n: 300, x: 12, p0: 0.07, f: 0.04, se0: 0.0147, zqs: -2.0365, sai_f: -2.6517, sai_khong_can: -0.1176, sai_dau: 2.0365, sai_hieu: -0.03}
   - {n: 200, x: 9, p0: 0.08, f: 0.045, se0: 0.0192, zqs: -1.8245, sai_f: -2.3877, sai_khong_can: -0.129, sai_dau: 1.8245, sai_hieu: -0.035}
   - {n: 500, x: 36, p0: 0.1, f: 0.072, se0: 0.0134, zqs: -2.087, sai_f: -2.4222, sai_khong_can: -0.0933, sai_dau: 2.087, sai_hieu: -0.028}
-  de: 'Một hãng tuyên bố tỷ lệ khách hài lòng là {{p0}}; nghi ngờ tỷ lệ thật thấp hơn, nên kiểm định $H_0: p = {{p0}}$ với $H_1: p < {{p0}}$. Khảo sát {{n}} khách thấy {{x}} người hài lòng, thống kê kiểm định $z$ bằng'
+  de: 'Một hãng cho biết tỷ lệ khách trả hàng là {{p0}}; một người nghi ngờ tỷ lệ thật thấp hơn, nên kiểm định $H_0: p = {{p0}}$ với $H_1: p < {{p0}}$. Khảo sát {{n}} khách thấy {{x}} người trả hàng, thống kê kiểm định $z$ bằng'
   dap_an: '{{zqs}}'
   sai:
   - chon: '{{sai_f}}'
@@ -345,6 +379,59 @@
     vi_sao: Lấy $\mu_0 - \bar x$ thay vì $\bar x - \mu_0$.
   giai_thich: |
     Sai số chuẩn $\sigma/\sqrt n = {{se}}$, nên $z = ({{xb}} - {{mu0}})/({{sigma}}/\sqrt{ {{n}} }) = {{zqs}}$.
+- id: c5-nguong-xb
+  dang: tinh
+  the: c5-mot-phia-hai-phia
+  muc: '5.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 336-345
+  tinh: tinh/nguong_xb.py
+  bien_the:
+    - mu0: 5
+      sigma: 4.0
+      n: 16
+      alpha: 0.05
+      za: 1.64
+      ng: 6.64
+      sai_a2: 6.96
+      sai_s: 11.56
+      sai_tru: 3.36
+    - mu0: 12
+      sigma: 9.0
+      n: 25
+      alpha: 0.01
+      za: 2.33
+      ng: 16.194
+      sai_a2: 16.644
+      sai_s: 32.97
+      sai_tru: 7.806
+    - mu0: 2.5
+      sigma: 1.5
+      n: 36
+      alpha: 0.1
+      za: 1.28
+      ng: 2.82
+      sai_a2: 2.91
+      sai_s: 4.42
+      sai_tru: 2.18
+  de: 'Kiểm định $H_0: \mu = {{mu0}}$ với $H_1: \mu > {{mu0}}$, đã biết $\sigma = {{sigma}}$, cỡ mẫu $n = {{n}}$, mức ý nghĩa $\alpha = {{alpha}}$. Trung bình mẫu $\bar x$ phải lớn hơn giá trị nào thì bác bỏ $H_0$?'
+  dap_an: '{{ng}}'
+  sai:
+    - chon: '{{sai_a2}}'
+      loi: alpha-2-mot-phia
+      vi_sao: 'Tra $z_{\alpha/2}$ cho kiểm định một phía.'
+    - chon: '{{sai_s}}'
+      loi: s-thay-se
+      vi_sao: 'Dùng $\sigma$ thay cho $\sigma/\sqrt n$.'
+    - chon: '{{sai_tru}}'
+      loi: sai-chieu-h1
+      vi_sao: Trừ thay vì cộng, tức ngưỡng của kiểm định phía trái.
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Có phương án đúng.
+  giai_thich: |
+    Bác bỏ khi $(\bar x - \mu_0)/(\sigma/\sqrt n) > z_\alpha = {{za}}$, tức $\bar x > \mu_0 + z_\alpha\,\sigma/\sqrt n \approx {{ng}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c5-t-tb
   dang: tinh
   the: c5-thong-ke-kiem-dinh-tb
@@ -403,81 +490,210 @@
   dang: tinh
   the: c4-khoang-tin-cay-hai-phia
   muc: '5.4'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 4, tr. 299
   tinh: tinh/ktc_hai_tb.py
   bien_the:
-  - {n: 16, xb: 24.5, sigma: 8.0, mu0: 20, conf: 0.95, za2: 1.96, za: 1.64, eps: 3.92, can_tren: 28.42, can_duoi: 20.58, sai_tam: 23.92, sai_za: 27.78, sai_s: 40.18}
-  - {n: 25, xb: 46.0, sigma: 10.0, mu0: 40, conf: 0.9, za2: 1.64, za: 1.28, eps: 3.28, can_tren: 49.28, can_duoi: 42.72, sai_tam: 43.28, sai_za: 48.56, sai_s: 62.4}
-  - {n: 36, xb: 31.2, sigma: 9.0, mu0: 28, conf: 0.95, za2: 1.96, za: 1.64, eps: 2.94, can_tren: 34.14, can_duoi: 28.26, sai_tam: 30.94, sai_za: 33.66, sai_s: 48.84}
-  de: Biết $\sigma = {{sigma}}$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$. Cận trên của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho $\mu$ là
-  dap_an: '{{can_tren}}'
+    - n: 16
+      xb: 24.5
+      sigma: 8.0
+      mu0: 20
+      conf: 0.95
+      za2: 1.96
+      za: 1.64
+      eps: 3.92
+      can_tren: 28.42
+      can_duoi: 20.58
+      sai_tam: 23.92
+      sai_za: 27.78
+      sai_s: 40.18
+      tam_duoi: 16.08
+      za_duoi: 21.22
+      s_duoi: 8.82
+    - n: 25
+      xb: 46.0
+      sigma: 10.0
+      mu0: 40
+      conf: 0.9
+      za2: 1.64
+      za: 1.28
+      eps: 3.28
+      can_tren: 49.28
+      can_duoi: 42.72
+      sai_tam: 43.28
+      sai_za: 48.56
+      sai_s: 62.4
+      tam_duoi: 36.72
+      za_duoi: 43.44
+      s_duoi: 29.6
+    - n: 36
+      xb: 31.2
+      sigma: 9.0
+      mu0: 28
+      conf: 0.95
+      za2: 1.96
+      za: 1.64
+      eps: 2.94
+      can_tren: 34.14
+      can_duoi: 28.26
+      sai_tam: 30.94
+      sai_za: 33.66
+      sai_s: 48.84
+      tam_duoi: 25.06
+      za_duoi: 28.74
+      s_duoi: 13.56
+  de: 'Biết $\sigma = {{sigma}}$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$; giá trị công bố là {{mu0}}. Khoảng tin cậy {{conf}} cho $\mu$ là'
+  dap_an: '({{can_duoi}}; {{can_tren}})'
   sai:
-  - chon: '{{sai_tam}}'
-    loi: tam-p0
-    vi_sao: Đặt tâm khoảng ở $\mu_0 = {{mu0}}$; khoảng tin cậy dựng quanh $\bar x$.
-  - chon: '{{sai_za}}'
-    loi: alpha-mot-phia-hai-phia
-    vi_sao: Tra $z_\alpha$ ({{za}}) thay cho $z_{\alpha/2}$ ({{za2}}) cho khoảng hai phía.
-  - chon: '{{sai_s}}'
-    loi: s-thay-se
-    vi_sao: Dùng $\sigma$ thay cho $\sigma/\sqrt n$ trong độ chính xác.
-  - chon: Các câu kia sai
-    loi: khac
-    vi_sao: Có phương án đúng.
+    - chon: '({{tam_duoi}}; {{sai_tam}})'
+      loi: tam-p0
+      vi_sao: 'Đặt tâm khoảng ở giá trị công bố thay vì ở $\bar x$.'
+    - chon: '({{za_duoi}}; {{sai_za}})'
+      loi: alpha-mot-phia-hai-phia
+      vi_sao: 'Tra $z_\alpha$ thay cho $z_{\alpha/2}$.'
+    - chon: '({{s_duoi}}; {{sai_s}})'
+      loi: s-thay-se
+      vi_sao: 'Dùng $\sigma$ thay cho $\sigma/\sqrt n$.'
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Có phương án đúng.
   giai_thich: |
-    $\varepsilon = z_{\alpha/2}\sigma/\sqrt n = {{za2}} \times {{sigma}}/\sqrt{ {{n}} } = {{eps}}$; cận trên $= \bar x + \varepsilon = {{can_tren}}$.
+    $\bar x \pm z_{\alpha/2}\,\sigma/\sqrt n$ với $z_{\alpha/2} = {{za2}}$, tức $({{can_duoi}}; {{can_tren}})$.
 - id: c5-ktc-mot-phia-tb
   dang: tinh
   the: c4-khoang-tin-cay-mot-phia
   muc: '5.4'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 4, tr. 299
   tinh: tinh/ktc_mot_tb.py
   bien_the:
-  - {n: 16, xb: 24.5, sigma: 8.0, mu0: 20, conf: 0.95, za: 1.64, za2: 1.96, can_tren: 27.78, sai_a2: 28.42, sai_duoi: 21.22, sai_s: 37.62, sai_tam: 23.28}
-  - {n: 25, xb: 46.0, sigma: 10.0, mu0: 40, conf: 0.9, za: 1.28, za2: 1.64, can_tren: 48.56, sai_a2: 49.28, sai_duoi: 43.44, sai_s: 58.8, sai_tam: 42.56}
-  - {n: 49, xb: 18.2, sigma: 7.7, mu0: 15, conf: 0.95, za: 1.64, za2: 1.96, can_tren: 20.004, sai_a2: 20.356, sai_duoi: 16.396, sai_s: 30.828, sai_tam: 16.804}
-  de: Biết $\sigma = {{sigma}}$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$. Cận trên của khoảng tin cậy một phía "$\mu <$ cận trên" với độ tin cậy {{conf}} là
-  dap_an: '{{can_tren}}'
+    - n: 16
+      xb: 24.5
+      sigma: 8.0
+      mu0: 20
+      conf: 0.95
+      za: 1.64
+      za2: 1.96
+      can_tren: 27.78
+      sai_a2: 28.42
+      sai_duoi: 21.22
+      sai_s: 37.62
+      sai_tam: 23.28
+    - n: 25
+      xb: 46.0
+      sigma: 10.0
+      mu0: 40
+      conf: 0.9
+      za: 1.28
+      za2: 1.64
+      can_tren: 48.56
+      sai_a2: 49.28
+      sai_duoi: 43.44
+      sai_s: 58.8
+      sai_tam: 42.56
+    - n: 49
+      xb: 18.2
+      sigma: 7.7
+      mu0: 15
+      conf: 0.95
+      za: 1.64
+      za2: 1.96
+      can_tren: 20.004
+      sai_a2: 20.356
+      sai_duoi: 16.396
+      sai_s: 30.828
+      sai_tam: 16.804
+  de: 'Biết $\sigma = {{sigma}}$. Mẫu $n = {{n}}$ có $\bar x = {{xb}}$; giá trị công bố là {{mu0}}. Khoảng tin cậy một phía dạng $(-\infty; b)$ với độ tin cậy {{conf}} cho $\mu$ là'
+  dap_an: '(−∞; {{can_tren}})'
   sai:
-  - chon: '{{sai_a2}}'
-    loi: alpha-2-mot-phia
-    vi_sao: Tra $z_{\alpha/2}$ ({{za2}}) cho khoảng một phía; một phía dùng $z_\alpha$ ({{za}}).
-  - chon: '{{sai_duoi}}'
-    loi: khac
-    vi_sao: Đây là cận dưới $\bar x - \varepsilon_1$, không phải cận trên.
-  - chon: '{{sai_s}}'
-    loi: s-thay-se
-    vi_sao: Dùng $\sigma$ thay cho $\sigma/\sqrt n$ trong độ chính xác.
-  - chon: '{{sai_tam}}'
-    loi: tam-p0
-    vi_sao: Đặt tâm ở $\mu_0 = {{mu0}}$; khoảng dựng quanh $\bar x$.
+    - chon: '(−∞; {{sai_a2}})'
+      loi: alpha-2-mot-phia
+      vi_sao: 'Tra $z_{\alpha/2}$ cho khoảng một phía.'
+    - chon: '(−∞; {{sai_duoi}})'
+      loi: khac
+      vi_sao: Trừ độ chính xác thay vì cộng.
+    - chon: '(−∞; {{sai_s}})'
+      loi: s-thay-se
+      vi_sao: 'Dùng $\sigma$ thay cho $\sigma/\sqrt n$.'
+    - chon: '(−∞; {{sai_tam}})'
+      loi: tam-p0
+      vi_sao: 'Đặt tâm ở giá trị công bố thay vì ở $\bar x$.'
   giai_thich: |
     $\varepsilon_1 = z_\alpha\sigma/\sqrt n = {{za}} \times {{sigma}}/\sqrt{ {{n}} }$; cận trên $= \bar x + \varepsilon_1 = {{can_tren}}$.
 - id: c5-ktc-ty-le
   dang: tinh
   the: c4-bay-tam-ktc
   muc: '5.4'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 4, tr. 299
   tinh: tinh/ktc_ty_le.py
   bien_the:
-  - {n: 250, x: 30, p0: 0.1, conf: 0.95, f: 0.12, za: 1.64, za2: 1.96, eps: 0.0403, can_duoi: 0.0797, can_tren: 0.1603, sai_tam: 0.0597, sai_p0: 0.0828, sai_za: 0.0863}
-  - {n: 300, x: 54, p0: 0.12, conf: 0.9, f: 0.18, za: 1.28, za2: 1.64, eps: 0.0364, can_duoi: 0.1436, can_tren: 0.2164, sai_tam: 0.0836, sai_p0: 0.1492, sai_za: 0.1516}
-  - {n: 200, x: 26, p0: 0.08, conf: 0.95, f: 0.13, za: 1.64, za2: 1.96, eps: 0.0466, can_duoi: 0.0834, can_tren: 0.1766, sai_tam: 0.0334, sai_p0: 0.0924, sai_za: 0.091}
-  de: Kiểm {{n}} sản phẩm thấy {{x}} sản phẩm lỗi; nhà máy cam kết tỷ lệ lỗi $p_0 = {{p0}}$. Cận dưới của khoảng tin cậy hai phía với độ tin cậy {{conf}} cho tỷ lệ lỗi thật là
-  dap_an: '{{can_duoi}}'
+    - n: 250
+      x: 30
+      p0: 0.1
+      conf: 0.95
+      f: 0.12
+      za: 1.64
+      za2: 1.96
+      eps: 0.0403
+      can_duoi: 0.0797
+      can_tren: 0.1603
+      sai_tam: 0.0597
+      sai_p0: 0.0828
+      sai_za: 0.0863
+      tam_tren: 0.1403
+      p0_tren: 0.1572
+      za_tren: 0.1537
+    - n: 300
+      x: 54
+      p0: 0.12
+      conf: 0.9
+      f: 0.18
+      za: 1.28
+      za2: 1.64
+      eps: 0.0364
+      can_duoi: 0.1436
+      can_tren: 0.2164
+      sai_tam: 0.0836
+      sai_p0: 0.1492
+      sai_za: 0.1516
+      tam_tren: 0.1564
+      p0_tren: 0.2108
+      za_tren: 0.2084
+    - n: 200
+      x: 26
+      p0: 0.08
+      conf: 0.95
+      f: 0.13
+      za: 1.64
+      za2: 1.96
+      eps: 0.0466
+      can_duoi: 0.0834
+      can_tren: 0.1766
+      sai_tam: 0.0334
+      sai_p0: 0.0924
+      sai_za: 0.091
+      tam_tren: 0.1266
+      p0_tren: 0.1676
+      za_tren: 0.169
+  de: 'Kiểm {{n}} sản phẩm thấy {{x}} sản phẩm lỗi; nhà máy cam kết tỷ lệ lỗi {{p0}}. Khoảng tin cậy {{conf}} cho tỷ lệ lỗi thật là'
+  dap_an: '({{can_duoi}}; {{can_tren}})'
   sai:
-  - chon: '{{sai_tam}}'
-    loi: tam-p0
-    vi_sao: Đặt tâm ở $p_0$; khoảng tin cậy dựng quanh $f = {{f}}$.
-  - chon: '{{sai_p0}}'
-    loi: f-thay-p0
-    vi_sao: Dùng $p_0$ trong căn của độ chính xác; khoảng tin cậy dùng $f$.
-  - chon: '{{sai_za}}'
-    loi: alpha-mot-phia-hai-phia
-    vi_sao: Dùng $z_\alpha = {{za}}$ (ngưỡng của một phía) thay cho $z_{\alpha/2} = {{za2}}$; khoảng hai phía phải chia $\alpha$ cho hai đầu nên cần $z_{\alpha/2}$.
-  - chon: Các câu kia sai
-    loi: khac
-    vi_sao: Có phương án đúng.
+    - chon: '({{sai_tam}}; {{tam_tren}})'
+      loi: tam-p0
+      vi_sao: 'Đặt tâm khoảng ở tỷ lệ cam kết thay vì ở $f$.'
+    - chon: '({{sai_p0}}; {{p0_tren}})'
+      loi: f-thay-p0
+      vi_sao: 'Khoảng tin cậy dùng $f$ dưới dấu căn, không dùng $p_0$.'
+    - chon: '({{sai_za}}; {{za_tren}})'
+      loi: alpha-mot-phia-hai-phia
+      vi_sao: 'Tra $z_\alpha$ thay cho $z_{\alpha/2}$.'
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Có phương án đúng.
   giai_thich: |
     $\varepsilon = z_{\alpha/2}\sqrt{f(1-f)/n} = {{eps}}$; cận dưới $= f - \varepsilon = {{can_duoi}}$.
 - id: c5-kl-t-nho
@@ -536,7 +752,7 @@
     $z = {{zqs}} > z_{0.05} = {{z1}}$ nên bác bỏ $H_0$. Chọn nhầm $z_{0.025} = {{z2}}$ hoặc mẫu số $f$ sẽ cho kết luận ngược.
 - id: c5-kl-hai-phia-tb
   dang: ket-luan
-  the: c5-mien-bac-bo
+  the: c5-mot-phia-hai-phia
   muc: '5.1'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 342'}
   tinh: tinh/kl_hai_tb.py
@@ -652,13 +868,60 @@
   dang: tinh
   the: c4-khoang-tin-cay-hai-phia
   muc: '5.4'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 4, tr. 299
   tinh: tinh/ktc_hai_tb.py
   bien_the:
-  - {n: 16, xb: 24.5, sigma: 8.0, mu0: 20, conf: 0.95, za2: 1.96, za: 1.64, eps: 3.92, can_tren: 28.42, can_duoi: 20.58, sai_tam: 23.92, sai_za: 27.78, sai_s: 40.18}
-  - {n: 25, xb: 46.0, sigma: 10.0, mu0: 40, conf: 0.9, za2: 1.64, za: 1.28, eps: 3.28, can_tren: 49.28, can_duoi: 42.72, sai_tam: 43.28, sai_za: 48.56, sai_s: 62.4}
-  - {n: 49, xb: 18.2, sigma: 7.7, mu0: 15, conf: 0.99, za2: 2.58, za: 2.33, eps: 2.838, can_tren: 21.038, can_duoi: 15.362, sai_tam: 17.838, sai_za: 20.763, sai_s: 38.066}
-  de: Biết $\sigma = {{sigma}}$, mẫu $n = {{n}}$. Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía với độ tin cậy {{conf}} bằng bao nhiêu?
+    - n: 16
+      xb: 24.5
+      sigma: 8.0
+      mu0: 20
+      conf: 0.95
+      za2: 1.96
+      za: 1.64
+      eps: 3.92
+      can_tren: 28.42
+      can_duoi: 20.58
+      sai_tam: 23.92
+      sai_za: 27.78
+      sai_s: 40.18
+      tam_duoi: 16.08
+      za_duoi: 21.22
+      s_duoi: 8.82
+    - n: 25
+      xb: 46.0
+      sigma: 10.0
+      mu0: 40
+      conf: 0.9
+      za2: 1.64
+      za: 1.28
+      eps: 3.28
+      can_tren: 49.28
+      can_duoi: 42.72
+      sai_tam: 43.28
+      sai_za: 48.56
+      sai_s: 62.4
+      tam_duoi: 36.72
+      za_duoi: 43.44
+      s_duoi: 29.6
+    - n: 49
+      xb: 18.2
+      sigma: 7.7
+      mu0: 15
+      conf: 0.99
+      za2: 2.58
+      za: 2.33
+      eps: 2.838
+      can_tren: 21.038
+      can_duoi: 15.362
+      sai_tam: 17.838
+      sai_za: 20.763
+      sai_s: 38.066
+      tam_duoi: 12.162
+      za_duoi: 15.637
+      s_duoi: -1.666
+  de: 'Biết $\sigma = {{sigma}}$, mẫu $n = {{n}}$. Độ chính xác $\varepsilon$ của khoảng tin cậy hai phía với độ tin cậy {{conf}} bằng bao nhiêu?'
   dap_an: '{{eps}}'
   giai_thich: |
     $\varepsilon = z_{\alpha/2}\sigma/\sqrt n = {{za2}} \times {{sigma}}/\sqrt{ {{n}} } = {{eps}}$.
@@ -721,29 +984,29 @@
   muc: '5.4'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
   bien_the:
-  - {ten: bên phải, dung: '$(-\infty;\ \bar x + \varepsilon_1)$', nguoc: '$(\bar x - \varepsilon_1;\ +\infty)$', chan: trên, chan_nguoc: dưới}
-  - {ten: bên trái, dung: '$(\bar x - \varepsilon_1;\ +\infty)$', nguoc: '$(-\infty;\ \bar x + \varepsilon_1)$', chan: dưới, chan_nguoc: trên}
-  - {ten: bên phải, dung: '$(-\infty;\ \bar x + \varepsilon_1)$', nguoc: '$(\bar x - \varepsilon_1;\ +\infty)$', chan: trên, chan_nguoc: dưới}
-  de: 'Biết $\sigma$, mẫu lớn, độ tin cậy 95%. Slide đặt tên khoảng một phía theo vị trí của cận hữu hạn so với $\bar x$ (cận nằm bên phải $\bar x$ thì gọi là khoảng bên phải, cận nằm bên trái $\bar x$ thì gọi là khoảng bên trái). Khoảng tin cậy {{ten}} cho trung bình $\mu$ có dạng ($\varepsilon_1 = z_\alpha\,\sigma/\sqrt n$)'
-  dap_an: 'Khoảng {{dung}}, chỉ chặn {{chan}} cho $\mu$'
+  - {ten: bên phải, dung: '$(-\infty;\ \bar x + \varepsilon_1)$', nguoc: '$(\bar x - \varepsilon_1;\ +\infty)$', chan: trên, chan_nguoc: dưới, gt: 'Biết $\sigma$, mẫu lớn', ts: 'trung bình $\mu$', kh: '$\mu$', tam: '$\bar x$', ct: '$\varepsilon_1 = z_\alpha\,\sigma/\sqrt n$', hai: '$(\bar x - \varepsilon;\ \bar x + \varepsilon)$', mot: '$(\bar x - \varepsilon_1;\ \bar x + \varepsilon_1)$'}
+  - {ten: bên trái, dung: '$(\bar x - \varepsilon_1;\ +\infty)$', nguoc: '$(-\infty;\ \bar x + \varepsilon_1)$', chan: dưới, chan_nguoc: trên, gt: 'Biết $\sigma$, mẫu lớn', ts: 'trung bình $\mu$', kh: '$\mu$', tam: '$\bar x$', ct: '$\varepsilon_1 = z_\alpha\,\sigma/\sqrt n$', hai: '$(\bar x - \varepsilon;\ \bar x + \varepsilon)$', mot: '$(\bar x - \varepsilon_1;\ \bar x + \varepsilon_1)$'}
+  - {ten: bên trái, dung: '$(f - \varepsilon_1;\ 1)$', nguoc: '$(0;\ f + \varepsilon_1)$', chan: dưới, chan_nguoc: trên, gt: 'Mẫu lớn', ts: 'tỷ lệ $p$', kh: '$p$', tam: '$f$', ct: '$\varepsilon_1 = z_\alpha\sqrt{f(1-f)/n}$', hai: '$(f - \varepsilon;\ f + \varepsilon)$', mot: '$(f - \varepsilon_1;\ f + \varepsilon_1)$'}
+  de: '{{gt}}, độ tin cậy 95%. Slide đặt tên khoảng một phía theo vị trí của cận hữu hạn so với {{tam}} (cận nằm bên phải {{tam}} thì gọi là khoảng bên phải, cận nằm bên trái {{tam}} thì gọi là khoảng bên trái). Khoảng tin cậy {{ten}} cho {{ts}} có dạng ({{ct}})'
+  dap_an: 'Khoảng {{dung}}, chỉ chặn {{chan}} cho {{kh}}'
   sai:
-  - chon: 'Khoảng {{nguoc}}, chỉ chặn {{chan_nguoc}} cho $\mu$'
+  - chon: 'Khoảng {{nguoc}}, chỉ chặn {{chan_nguoc}} cho {{kh}}'
     loi: khac
-    vi_sao: Đã đổi tên hai khoảng; slide gọi theo vị trí cận hữu hạn so với $\bar x$ (cận bên trái $\bar x$ là khoảng bên trái).
-  - chon: Khoảng $(\bar x - \varepsilon;\ \bar x + \varepsilon)$ chặn cả hai phía
+    vi_sao: Đã đổi tên hai khoảng; slide gọi theo vị trí cận hữu hạn so với {{tam}} (cận bên trái {{tam}} là khoảng bên trái).
+  - chon: 'Khoảng {{hai}} chặn cả hai phía'
     loi: khac
     vi_sao: Đây là khoảng hai phía, không phải khoảng một phía mà đề hỏi.
-  - chon: Khoảng $(\bar x - \varepsilon_1;\ \bar x + \varepsilon_1)$ tra theo $z_\alpha$
+  - chon: 'Khoảng {{mot}} tra theo $z_\alpha$'
     loi: alpha-mot-phia-hai-phia
     vi_sao: Khoảng một phía chỉ có một cận hữu hạn; dùng $z_\alpha$ cho khoảng hai phía là sai.
   - chon: Không lập được, vì khoảng tin cậy luôn phải có hai cận
     loi: khac
     vi_sao: Khoảng một phía hợp lệ, có một đầu bỏ ngỏ (slide ch4 tr. 299).
   giai_thich: |
-    Slide đặt tên theo cận hữu hạn: cận nằm bên trái $\bar x$ là khoảng bên trái $(\bar x - \varepsilon_1;\ +\infty)$, cận nằm bên phải $\bar x$ là khoảng bên phải $(-\infty;\ \bar x + \varepsilon_1)$ (slide ch4 tr. 299).
+    Slide đặt tên theo cận hữu hạn: cận nằm bên trái {{tam}} là khoảng bên trái, cận nằm bên phải {{tam}} là khoảng bên phải. Khoảng {{ten}} ở đây là {{dung}} (slide ch4 tr. 299).
 - id: c5-kl-bac-bo-ro-tb
   dang: ket-luan
-  the: c5-mien-bac-bo
+  the: c5-mot-phia-hai-phia
   muc: '5.1'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 342'}
   tinh: tinh/kl_ro_tb.py
@@ -795,7 +1058,7 @@
   giai_thich: 'Miền bác bỏ của $H_1: p > {{p0}}$ là $z > {{z1}}$. Mẫu có $f = {{f}} < p_0$, lệch ngược chiều $H_1$, nên $z = {{zqs}}$ âm, ở rất xa miền bác bỏ: chưa bác bỏ $H_0$.'
 - id: c5-kl-gan-gia-tri-ty
   dang: ket-luan
-  the: c5-mien-bac-bo
+  the: c5-mot-phia-hai-phia
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 343'}
   tinh: tinh/kl_gan_ty.py
@@ -847,7 +1110,7 @@
   giai_thich: 'Phía trái: bác bỏ khi $z < -z_{0.05} = -{{z1}}$. Ở đây $z = {{zqs}}$ nằm sâu trong miền bác bỏ, và $f = {{f}} < p_0$ đúng chiều $H_1$: bác bỏ $H_0$.'
 - id: c5-kl-hai-phia-ro-tb
   dang: ket-luan
-  the: c5-mien-bac-bo
+  the: c5-mot-phia-hai-phia
   muc: '5.1'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 342'}
   tinh: tinh/kl_hai_tb_ro.py
@@ -898,6 +1161,101 @@
     vi_sao: Lấy $\mu_0 - \bar x$ thay vì $\bar x - \mu_0$.
   giai_thich: |
     Bước 1: $\bar x = {{xb}}$. Bước 2: $S_{xx} = \sum (x_i - \bar x)^2$ rồi $s = \sqrt{S_{xx}/(n-1)} = {{s}}$ (chia $n - 1$ = {{n}} - 1). Bước 3: $t = (\bar x - \mu_0)/(s/\sqrt n) = {{tqs}}$ (tính với $\bar x$, $s$ chưa làm tròn).
+- id: c5-rr-tho
+  dang: ket-luan
+  the: c5-mien-bac-bo
+  muc: '5.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 336-345
+  tinh: tinh/rr_tho.py
+  bien_the:
+    - boi: Một kỹ sư nghi ngờ điện áp đánh thủng trung bình của một loại tụ điện thấp hơn 1250 V.
+      du_lieu: 1218; 1258; 1226; 1232; 1240
+      mu0: 1250
+      phia: -1
+      alpha: 0.05
+      h1: '$H_1: \mu < 1250$'
+      mien: (−∞; −2.13)
+      mien_z: (−∞; −1.64)
+      mien_2: (−∞; −2.78)
+      mien_nguoc: (2.13; +∞)
+      n: 5
+      bac: 4
+      xb: 1234.8
+      s: 15.2709
+      tqs: -2.2257
+      tc: 2.13
+      zc: 1.64
+      tc2: 2.78
+      kq: bác bỏ
+      kq_sai: chưa bác bỏ
+      kq_z: bác bỏ
+      kq_2: chưa bác bỏ
+      kq_nguoc: chưa bác bỏ
+    - boi: Một nhà sản xuất cho rằng lò xo mới chịu tải trung bình lớn hơn 29 N.
+      du_lieu: 31; 27; 34; 30; 28; 33; 32
+      mu0: 29
+      phia: 1
+      alpha: 0.05
+      h1: '$H_1: \mu > 29$'
+      mien: (1.94; +∞)
+      mien_z: (1.64; +∞)
+      mien_2: (2.45; +∞)
+      mien_nguoc: (−∞; −1.94)
+      n: 7
+      bac: 6
+      xb: 30.7143
+      s: 2.5635
+      tqs: 1.7693
+      tc: 1.94
+      zc: 1.64
+      tc2: 2.45
+      kq: chưa bác bỏ
+      kq_sai: bác bỏ
+      kq_z: bác bỏ
+      kq_2: chưa bác bỏ
+      kq_nguoc: chưa bác bỏ
+    - boi: Một phòng thí nghiệm nghi ngờ thời gian khô trung bình của loại sơn mới dài hơn 45 phút.
+      du_lieu: 46; 49; 44; 47; 45; 48; 46
+      mu0: 45
+      phia: 1
+      alpha: 0.01
+      h1: '$H_1: \mu > 45$'
+      mien: (3.14; +∞)
+      mien_z: (2.33; +∞)
+      mien_2: (3.71; +∞)
+      mien_nguoc: (−∞; −3.14)
+      n: 7
+      bac: 6
+      xb: 46.4286
+      s: 1.7182
+      tqs: 2.1997
+      tc: 3.14
+      zc: 2.33
+      tc2: 3.71
+      kq: chưa bác bỏ
+      kq_sai: bác bỏ
+      kq_z: chưa bác bỏ
+      kq_2: chưa bác bỏ
+      kq_nguoc: chưa bác bỏ
+  de: '{{boi}} Kết quả đo: {{du_lieu}}. Tổng thể có phân phối chuẩn, chưa biết $\sigma$. Kiểm định $H_0: \mu = {{mu0}}$ với {{h1}} ở mức ý nghĩa $\alpha = {{alpha}}$. Miền bác bỏ và kết luận đúng là'
+  dap_an: '{{mien}}, {{kq}} $H_0$'
+  sai:
+    - chon: '{{mien_z}}, {{kq_z}} $H_0$'
+      loi: z-khi-n-nho
+      vi_sao: 'Mẫu nhỏ, chưa biết $\sigma$: tra Student.'
+    - chon: '{{mien_2}}, {{kq_2}} $H_0$'
+      loi: alpha-2-mot-phia
+      vi_sao: 'Tra $t_{\alpha/2}$ cho kiểm định một phía.'
+    - chon: '{{mien_nguoc}}, {{kq_nguoc}} $H_0$'
+      loi: sai-chieu-h1
+      vi_sao: 'Lấy miền bác bỏ ở phía ngược với $H_1$.'
+    - chon: '{{mien}}, {{kq_sai}} $H_0$'
+      loi: nham-ket-luan
+      vi_sao: So thống kê với miền bác bỏ sai.
+  giai_thich: |
+    $\bar x \approx {{xb}}$, $s \approx {{s}}$, $t \approx {{tqs}}$; miền bác bỏ {{mien}} với {{bac}} bậc tự do, nên {{kq}} $H_0$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c5-t-chua-hieu-chinh
   dang: tinh
   the: c5-bay-sd-chua-hieu-chinh
@@ -1044,6 +1402,102 @@
     vi_sao: Có phương án đúng.
   giai_thich: |
     Sai số chuẩn $s/\sqrt n = {{se}}$; $t = ({{xb}} - {{mu0}})/({{s}}/\sqrt{ {{n}} }) = {{tqs}}$, âm vì $\bar x < \mu_0$.
+- id: c5-tt-rr-tho
+  nhom: thi-thu
+  dang: ket-luan
+  the: c5-mien-bac-bo
+  muc: '5.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 5, tr. 336-345
+  tinh: tinh/rr_tho.py
+  bien_the:
+    - boi: Một công ty nghi ngờ thời lượng pin trung bình thấp hơn mức quảng cáo 20 giờ.
+      du_lieu: 18.5; 19.2; 20.1; 18.9; 19.4; 18.2; 19.0
+      mu0: 20
+      phia: -1
+      alpha: 0.05
+      h1: '$H_1: \mu < 20$'
+      mien: (−∞; −1.94)
+      mien_z: (−∞; −1.64)
+      mien_2: (−∞; −2.45)
+      mien_nguoc: (1.94; +∞)
+      n: 7
+      bac: 6
+      xb: 19.0429
+      s: 0.6188
+      tqs: -4.0927
+      tc: 1.94
+      zc: 1.64
+      tc2: 2.45
+      kq: bác bỏ
+      kq_sai: chưa bác bỏ
+      kq_z: bác bỏ
+      kq_2: bác bỏ
+      kq_nguoc: chưa bác bỏ
+    - boi: Một trạm trộn cho rằng cường độ nén trung bình của bê tông cao hơn 30 MPa.
+      du_lieu: 30.8; 31.5; 29.6; 30.9; 31.2; 29.9; 30.4; 30.1
+      mu0: 30
+      phia: 1
+      alpha: 0.01
+      h1: '$H_1: \mu > 30$'
+      mien: (3.0; +∞)
+      mien_z: (2.33; +∞)
+      mien_2: (3.5; +∞)
+      mien_nguoc: (−∞; −3.0)
+      n: 8
+      bac: 7
+      xb: 30.55
+      s: 0.6612
+      tqs: 2.3529
+      tc: 3.0
+      zc: 2.33
+      tc2: 3.5
+      kq: chưa bác bỏ
+      kq_sai: bác bỏ
+      kq_z: bác bỏ
+      kq_2: chưa bác bỏ
+      kq_nguoc: chưa bác bỏ
+    - boi: Một xưởng nghi ngờ khối lượng trung bình của gói hàng thấp hơn 500 g.
+      du_lieu: 496; 501; 497; 494; 499
+      mu0: 500
+      phia: -1
+      alpha: 0.01
+      h1: '$H_1: \mu < 500$'
+      mien: (−∞; −3.75)
+      mien_z: (−∞; −2.33)
+      mien_2: (−∞; −4.6)
+      mien_nguoc: (3.75; +∞)
+      n: 5
+      bac: 4
+      xb: 497.4
+      s: 2.7019
+      tqs: -2.1518
+      tc: 3.75
+      zc: 2.33
+      tc2: 4.6
+      kq: chưa bác bỏ
+      kq_sai: bác bỏ
+      kq_z: chưa bác bỏ
+      kq_2: chưa bác bỏ
+      kq_nguoc: chưa bác bỏ
+  de: '{{boi}} Kết quả đo: {{du_lieu}}. Tổng thể có phân phối chuẩn, chưa biết $\sigma$. Kiểm định $H_0: \mu = {{mu0}}$ với {{h1}} ở mức ý nghĩa $\alpha = {{alpha}}$. Miền bác bỏ và kết luận đúng là'
+  dap_an: '{{mien}}, {{kq}} $H_0$'
+  sai:
+    - chon: '{{mien_z}}, {{kq_z}} $H_0$'
+      loi: z-khi-n-nho
+      vi_sao: 'Mẫu nhỏ, chưa biết $\sigma$: tra Student.'
+    - chon: '{{mien_2}}, {{kq_2}} $H_0$'
+      loi: alpha-2-mot-phia
+      vi_sao: 'Tra $t_{\alpha/2}$ cho kiểm định một phía.'
+    - chon: '{{mien_nguoc}}, {{kq_nguoc}} $H_0$'
+      loi: sai-chieu-h1
+      vi_sao: 'Lấy miền bác bỏ ở phía ngược với $H_1$.'
+    - chon: '{{mien}}, {{kq_sai}} $H_0$'
+      loi: nham-ket-luan
+      vi_sao: So thống kê với miền bác bỏ sai.
+  giai_thich: |
+    $\bar x \approx {{xb}}$, $s \approx {{s}}$, $t \approx {{tqs}}$; miền bác bỏ {{mien}} với {{bac}} bậc tự do, nên {{kq}} $H_0$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c5-tt-kl-hai-phia-ty-le
   nhom: thi-thu
   dang: ket-luan

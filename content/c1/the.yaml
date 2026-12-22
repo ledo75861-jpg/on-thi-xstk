@@ -174,9 +174,7 @@
 
         Với $n = 6$, $p = 0.3$, $q = 0.7$: $np - q = 1.8 - 0.7 = 1.1$, nên $1.1 \le k_0 \le 2.1$, chỉ có $k_0 = 2$ nguyên, đúng với cột cao nhất.
 
-        | $k$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
-        |---|---|---|---|---|---|---|---|
-        | $P_6(k)$ | 0.1176 | 0.3025 | 0.3241 | 0.1852 | 0.0595 | 0.0102 | 0.0007 |
+        Ở Hình 1.7, $P_6(1) = 0.3025$, $P_6(2) = 0.3241$, $P_6(3) = 0.1852$: xác suất còn tăng khi $k$ đi từ 1 lên 2 và giảm khi đi từ 2 lên 3, đúng như tỷ số trên dự báo.
     - md: |
         Trường hợp biên: nếu $np - q$ là số nguyên thì có hai giá trị nguyên ($np - q$ và $np - q + 1$), hai cột cao bằng nhau. Ví dụ $n = 5$, $p = 1/6$: $np - q = 0$, nên $k_0 = 0$ hoặc $k_0 = 1$, cùng xác suất 0.4019.
 
@@ -209,7 +207,7 @@
     - hinh: hinh/cay-toan-phan.svg
       chu_thich: 'Hình 1.8. Ba phân xưởng $H_1, H_2, H_3$ và nhánh phế phẩm $F$; số cuối nhánh là $P(H_i)P(F|H_i)$'
     - md: |
-        Cộng ba nhánh: $P(F) = 0.0045 + 0.007 + 0.008 = 0.0195$. Đây không phải trung bình cộng của ba tỷ lệ $(1\% + 2\% + 4\%)/3 = 2.33\%$, vì phân xưởng làm nhiều hơn thì kéo tỷ lệ chung về phía mình (trọng số $0.45, 0.35, 0.20$).
+        Cộng ba nhánh: $P(F) = 0.0045 + 0.007 + 0.008 = 0.0195$. Đây không phải trung bình cộng của ba tỷ lệ $(1\% + 2\% + 4\%)/3 \approx 2.33\%$, vì phân xưởng làm nhiều hơn thì kéo tỷ lệ chung về phía mình (trọng số $0.45, 0.35, 0.20$).
 
 - id: c1-bayes
   muc: "1.6"

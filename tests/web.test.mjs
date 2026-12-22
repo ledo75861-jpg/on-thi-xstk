@@ -40,6 +40,27 @@ test('ghepDe: thiếu thì bớt đề và nói rõ thiếu ở đâu', () => {
   assert.ok(r.gioiHan[0].includes('AN'));
 });
 
+test('ghepDe: hai phần cùng khối chia bài gộp theo nhãn chương, không dùng lại', () => {
+  const hai = {
+    so_de_toi_da: 2,
+    phan: [
+      { khoi: 'kiem-dinh', ten: 'Một mẫu', chuong: ['c4', 'c5'], so_cau: 4, so_nhom: 1 },
+      { khoi: 'kiem-dinh', ten: 'Hai mẫu', chuong: ['c6'], so_cau: 4, so_nhom: 1 },
+    ],
+  };
+  const nhom = [
+    ...[0, 1].map((i) => ({ id: `bg-1m-${i}`, so_cau: 4, chuong: ['c4', 'c5'] })),
+    ...[0, 1].map((i) => ({ id: `bg-2m-${i}`, so_cau: 4, chuong: ['c6'] })),
+    { id: 'bg-tron', so_cau: 4, chuong: ['c5', 'c6'] },
+  ];
+  const { de } = ghepDe({ cau: {}, nhom: { 'kiem-dinh': nhom } }, hai);
+  assert.equal(de.length, 2);
+  for (const d of de) {
+    assert.ok(d.phan[0].muc[0].nhom.startsWith('bg-1m'));
+    assert.ok(d.phan[1].muc[0].nhom.startsWith('bg-2m'));
+  }
+});
+
 test('thuTuPhuongAn: "Các câu kia sai" luôn ở cuối', () => {
   const pa = [{ chon: 'a' }, { chon: 'b' }, { chon: 'c' }, { chon: 'd' }, { chon: 'Các câu kia sai', cuoi: true }];
   for (let i = 0; i < 30; i++) assert.equal(thuTuPhuongAn(pa).at(-1), 4);
@@ -86,10 +107,11 @@ test('tinhDiem: sai trừ 25%, âm tính 0, làm tròn mức 0.5', () => {
   assert.equal(lam(7.8), 8);
 });
 
-test('khopSo: sai số 1% tương đối, nhận dấu phẩy', () => {
+test('khopSo: lệch tối đa 0.0005 tuyệt đối, nhận dấu phẩy', () => {
   assert.ok(khopSo('0,1234', '0.1234'));
-  assert.ok(khopSo('0.1240', '0.1234'));
-  assert.ok(!khopSo('0.126', '0.1234'));
+  assert.ok(khopSo('0.1239', '0.1234'));
+  assert.ok(!khopSo('0.1240', '0.1234'));
+  assert.ok(!khopSo('245.8', '246')); // không còn chấm theo tỷ lệ
   assert.equal(docSo('abc'), null);
 });
 

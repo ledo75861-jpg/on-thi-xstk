@@ -19,11 +19,12 @@ file_cong_thuc: ""
 luyen_tap:
   so_cau_moi_luot: 10
   dung_lien_tiep_de_thuoc: 2   # đúng 2 lần liên tiếp thì coi là đã thuộc; sai thì quay lại ở lượt sau
-  sai_so_dien: 0.01            # ô điền số: chấp nhận sai số 1% tương đối
+  sai_so_dien: 0.0005          # ô điền số: chấp nhận lệch tối đa 0.0005 so với đáp số (tuyệt đối)
 
 # Thi thử: chỉ trắc nghiệm 5 phương án, chấm như đề thật.
 # Số câu, thời gian: người dùng xác nhận 21/12/2026 (22 câu, 70 phút).
-# Cấu trúc theo phần dựa theo mô tả đề năm nay, CHƯA phải cấu trúc chính thức (trang ghi rõ).
+# Cấu trúc theo phần: người dùng chọn 22/12/2026 theo hai đề cuối kỳ gần nhất (HK243, HK251): 6/4/4/4/4.
+# CHƯA phải cấu trúc chính thức (trang ghi rõ).
 thi_thu:
   so_cau: 22
   thoi_gian_phut: 70
@@ -34,12 +35,13 @@ thi_thu:
   lam_tron_diem: 0.5
   so_de_toi_da: 5
   so_de_toi_thieu: 4           # kiem-tra nhắc khi câu để riêng chưa đủ cho số đề này
-  ghi_chu: Cấu trúc đề thi thử dựa theo mô tả đề năm nay, chưa phải cấu trúc chính thức của môn.
+  ghi_chu: Cấu trúc đề thi thử dựa theo hai đề cuối kỳ gần nhất (HK243, HK251), chưa phải cấu trúc chính thức của môn.
   # Mỗi phần: lấy so_nhom bài gộp (nhóm 2–4 câu dùng chung số liệu) của khối, phần còn lại là câu lẻ
   # để riêng của các chương trong `chuong`. Tổng so_cau các phần bằng thi_thu.so_cau.
-  # Người dùng duyệt 21/12/2026 (chia theo số buổi trong đề cương HK261).
+  # Hai phần cùng khối: bài gộp vào phần chứa đủ mọi chương ghi ở nhãn `chuong` của bài; `ten_khoi` là tên khối.
   phan:
-    - { khoi: xac-suat, ten: Xác suất, chuong: [c1, c2, c3], so_cau: 8, so_nhom: 2 }
-    - { khoi: kiem-dinh, ten: Ước lượng và kiểm định, chuong: [c4, c5, c6], so_cau: 8, so_nhom: 2 }
-    - { khoi: anova, ten: Phân tích phương sai, chuong: [c7], so_cau: 3, so_nhom: 1 }
-    - { khoi: hoi-quy, ten: Hồi quy tuyến tính, chuong: [c8], so_cau: 3, so_nhom: 1 }
+    - { khoi: xac-suat, ten: Xác suất, chuong: [c1, c2, c3], so_cau: 6, so_nhom: 1 }
+    - { khoi: kiem-dinh, ten: "Một mẫu: ước lượng và kiểm định", ten_khoi: Ước lượng và kiểm định, chuong: [c4, c5], so_cau: 4, so_nhom: 1 }
+    - { khoi: kiem-dinh, ten: So sánh hai mẫu, ten_khoi: Ước lượng và kiểm định, chuong: [c6], so_cau: 4, so_nhom: 1 }
+    - { khoi: anova, ten: Phân tích phương sai, chuong: [c7], so_cau: 4, so_nhom: 1 }
+    - { khoi: hoi-quy, ten: Hồi quy tuyến tính, chuong: [c8], so_cau: 4, so_nhom: 1 }

@@ -25,6 +25,7 @@ import { docNoiDung } from './lib/noi-dung.mjs';
 import { doKho } from './lib/can-phuong-an.mjs';
 import { xuatCau, xuatBaiGop } from './lib/xuat.mjs';
 import { ghepDe } from './lib/ghep-de.mjs';
+import { loiSoTrungGian } from './lib/so-trung-gian.mjs';
 
 const args = process.argv.slice(2);
 const lay = (ten) => {
@@ -126,6 +127,18 @@ const xuatGop = [];
   }
 }
 
+// Số trung gian trong thẻ và lời giải phải bấm máy ra đúng kết quả đã ghi (mọi biến thể). Chỉ nhắc.
+{
+  const xem = (noi, vans) => {
+    const sai = [...new Set(vans.flatMap((v) => loiSoTrungGian(v ?? '')))];
+    if (sai.length) loi.canh(noi, `số trung gian không khớp: ${sai.join('; ')}`);
+  };
+  const vanCau = (c) => c.bt.flatMap((b) => [b.de, b.giai_thich, ...(b.pa ?? []).map((p) => p.vi_sao)]);
+  for (const c of chuong) for (const t of c.the) xem(`${c.ma}/the.yaml > ${t.id}`, (t.khoi ?? []).flatMap((k) => [k.bay, k.md, k.vi_sao, k.nho].filter((x) => typeof x === 'string')));
+  for (const [ma, ds] of Object.entries(xuatChuong)) for (const q of ds) xem(`${ma}/cau-hoi.yaml > ${q.id}`, vanCau(q));
+  for (const g of xuatGop) for (const c of g.cau) xem(`bai-gop/${c.id}`, vanCau(c));
+}
+
 // Lỗi bắt buộc phải có câu dùng; phương pháp phải có thẻ điều kiện (chỉ nhắc khi đã có chương liên quan).
 const loiDaDung = new Set();
 for (const s of [...chuong.flatMap((c) => c.cauHoi), ...baiGop.flatMap((g) => g.cau ?? [])]) for (const x of s?.sai ?? []) loiDaDung.add(x?.loi);
@@ -140,8 +153,11 @@ const tongPhan = (tt.phan ?? []).reduce((s, p) => s + p.so_cau, 0);
 if (tongPhan !== tt.so_cau) loi.them('config/site.yaml', `thi_thu.phan có tổng ${tongPhan} câu, khác thi_thu.so_cau = ${tt.so_cau}`);
 const kho = { cau: {}, nhom: {} };
 for (const [ma, ds] of Object.entries(xuatChuong)) kho.cau[ma] = ds.filter((q) => q.nhom === 'thi-thu' && q.loai === 'trac-nghiem');
-for (const g of xuatGop.filter((g) => g.nhom === 'thi-thu')) (kho.nhom[g.khoi] ??= []).push({ id: g.id, so_cau: g.cau.length });
+for (const g of xuatGop.filter((g) => g.nhom === 'thi-thu')) (kho.nhom[g.khoi] ??= []).push({ id: g.id, so_cau: g.cau.length, chuong: g.chuong });
 const ghep = ghepDe(kho, tt);
+for (const g of xuatGop.filter((g) => g.nhom === 'thi-thu'))
+  if ((tt.phan ?? []).length && !tt.phan.some((p) => p.khoi === g.khoi && g.chuong.every((m) => (p.chuong ?? []).includes(m))))
+    loi.canh(`bai-gop/${g.id}.yaml`, `không phần thi thử nào chứa đủ các chương ${g.chuong.join(', ')} nên bài này không vào đề`);
 if (chuong.length || baiGop.length) {
   dem.push(`Thi thử: ghép được ${ghep.de.length} đề${ghep.gioiHan.length ? ` (${ghep.gioiHan.join('; ')})` : ''}`);
   if (ghep.de.length < (tt.so_de_toi_thieu ?? 0)) loi.canh('thi-thu', `phần để riêng mới đủ ${ghep.de.length}/${tt.so_de_toi_thieu} đề thi thử`);

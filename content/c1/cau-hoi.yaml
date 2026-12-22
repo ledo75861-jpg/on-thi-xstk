@@ -21,20 +21,57 @@
   dang: tinh
   the: c1-xac-suat-co-dien
   muc: '1.2'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 22'}
-  tinh: tinh/co_dien_bi.py
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 22
+  tinh: tinh/co_dien_it_nhat.py
   bien_the:
-  - {a: 7, b: 5, k: 4, j: 2, N: 12, dung: 0.4242, sai_bo_nhom: 0.0424, sai_bernoulli: 0.3545, sai_cong: 0.0626, sai_it_nhat: 0.8485}
-  - {a: 8, b: 6, k: 5, j: 3, N: 14, dung: 0.4196, sai_bo_nhom: 0.028, sai_bernoulli: 0.3427, sai_cong: 0.0355, sai_it_nhat: 0.6573}
-  - {a: 9, b: 4, k: 4, j: 2, N: 13, dung: 0.3021, sai_bo_nhom: 0.0503, sai_bernoulli: 0.2723, sai_cong: 0.0587, sai_it_nhat: 0.9483}
-  de: Một hộp có {{a}} bi đỏ và {{b}} bi xanh cùng kích thước. Lấy ngẫu nhiên cùng lúc {{k}} bi. Xác suất được đúng {{j}} bi đỏ là
+    - a: 4
+      b: 8
+      k: 3
+      j: 2
+      N: 12
+      dung: 0.2364
+      sai_dung_j: 0.2182
+      sai_dem_trung: 0.2727
+      sai_hoan: 0.2593
+      sai_bu: 0.7636
+    - a: 6
+      b: 9
+      k: 4
+      j: 2
+      N: 15
+      dung: 0.5385
+      sai_dung_j: 0.3956
+      sai_dem_trung: 0.8571
+      sai_hoan: 0.5248
+      sai_bu: 0.4615
+    - a: 3
+      b: 7
+      k: 4
+      j: 2
+      N: 10
+      dung: 0.3333
+      sai_dung_j: 0.3
+      sai_dem_trung: 0.4
+      sai_hoan: 0.3483
+      sai_bu: 0.6667
+  de: 'Một lô gồm {{a}} linh kiện lỗi và {{b}} linh kiện đạt. Kỹ sư lấy ngẫu nhiên cùng lúc {{k}} linh kiện để kiểm tra. Xác suất có ít nhất {{j}} linh kiện lỗi trong số lấy ra là'
   dap_an: '{{dung}}'
   sai:
-  - {chon: '{{sai_bo_nhom}}', loi: khac, vi_sao: 'Chỉ đếm cách chọn bi đỏ, quên chọn nốt bi xanh (thiếu thừa số $C_{ {{b}} }^{ {{k}} - {{j}} }$).'}
-  - {chon: '{{sai_bernoulli}}', loi: doc-lap-thay-phu-thuoc, vi_sao: 'Coi như lấy có hoàn lại ($C_{ {{k}} }^{ {{j}} } p^{ {{j}} } q^{ {{k}} - {{j}} }$); lấy cùng lúc thì các bi không độc lập.'}
-  - {chon: '{{sai_cong}}', loi: khac, vi_sao: 'Cộng hai số tổ hợp thay vì nhân (quy tắc nhân: chọn bi đỏ rồi chọn bi xanh).'}
-  - {chon: Các câu kia sai, loi: khac, vi_sao: Có phương án đúng.}
-  giai_thich: $n = C_{ {{N}} }^{ {{k}} }$; số cách thuận lợi $C_{ {{a}} }^{ {{j}} } C_{ {{b}} }^{ {{k}} - {{j}} }$; xác suất bằng tỷ số, $= {{dung}}$.
+    - chon: '{{sai_dung_j}}'
+      loi: khac
+      vi_sao: 'Mới tính trường hợp đúng {{j}} linh kiện lỗi, đề hỏi ít nhất.'
+    - chon: '{{sai_dem_trung}}'
+      loi: khac
+      vi_sao: 'Chọn trước {{j}} linh kiện lỗi rồi chọn nốt từ phần còn lại bất kỳ, nên có bộ bị đếm nhiều lần.'
+    - chon: '{{sai_hoan}}'
+      loi: doc-lap-thay-phu-thuoc
+      vi_sao: Coi các lần lấy độc lập (có hoàn lại), trong khi lấy cùng lúc.
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Kết quả đúng có trong các phương án số, tính lại theo lời giải.
+  giai_thich: 'Lấy cùng lúc {{k}} trong {{N}} linh kiện. Cộng số cách chọn có đúng $i$ linh kiện lỗi, $C_{ {{a}} }^{i} C_{ {{b}} }^{ {{k}}-i}$, với mọi $i \ge {{j}}$, rồi chia $C_{ {{N}} }^{ {{k}} }$: được {{dung}}.'
 - id: c1-dien-co-dien
   loai: dien
   dang: tinh
@@ -102,70 +139,198 @@
   dang: tinh
   the: c1-tan-suat-hinh-hoc
   muc: '1.2'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 33'}
-  tinh: tinh/hinh_hoc.py
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 33
+  tinh: tinh/gap_nhau.py
   bien_the:
-  - {L: 10, s: 6, dung: 0.18, sai_dai: 0.6, sai_vuong: 0.36, sai_bu: 0.82, sai_nua: 0.3}
-  - {L: 12, s: 5, dung: 0.0868, sai_dai: 0.4167, sai_vuong: 0.1736, sai_bu: 0.9132, sai_nua: 0.2083}
-  - {L: 8, s: 3, dung: 0.0703, sai_dai: 0.375, sai_vuong: 0.1406, sai_bu: 0.9297, sai_nua: 0.1875}
-  de: Chọn ngẫu nhiên hai số $x$, $y$ độc lập trong đoạn $[0; {{L}}]$. Xác suất $x + y \le {{s}}$ là
+    - L: 60
+      d: 15
+      dung: 0.4375
+      sai_bu: 0.5625
+      sai_dai: 0.25
+      sai_hai_dai: 0.5
+      sai_mot_chieu: 0.2188
+    - L: 60
+      d: 20
+      dung: 0.5556
+      sai_bu: 0.4444
+      sai_dai: 0.3333
+      sai_hai_dai: 0.6667
+      sai_mot_chieu: 0.2778
+    - L: 30
+      d: 5
+      dung: 0.3056
+      sai_bu: 0.6944
+      sai_dai: 0.1667
+      sai_hai_dai: 0.3333
+      sai_mot_chieu: 0.1528
+  de: 'Hai kỹ thuật viên đến phòng máy tại hai thời điểm ngẫu nhiên, độc lập trong cùng một khoảng {{L}} phút. Người đến trước chờ tối đa {{d}} phút rồi rời đi. Xác suất hai người gặp nhau là'
   dap_an: '{{dung}}'
   sai:
-  - {chon: '{{sai_dai}}', loi: khac, vi_sao: 'Lấy tỷ số độ dài $s/L$; hai số $x$, $y$ tạo miền phẳng nên phải dùng diện tích.'}
-  - {chon: '{{sai_vuong}}', loi: khac, vi_sao: 'Lấy diện tích hình vuông cạnh $s$, quên miền $x + y \le s$ chỉ là một nửa hình vuông đó.'}
-  - {chon: '{{sai_bu}}', loi: khac, vi_sao: 'Lấy phần bù $1 - P$, tức xác suất $x + y > s$.'}
-  - {chon: '{{sai_nua}}', loi: khac, vi_sao: Lấy nửa tỷ số độ dài $s/(2L)$ thay cho tỷ số diện tích.}
-  giai_thich: '$\Omega$ là hình vuông cạnh {{L}}; miền thuận lợi là tam giác vuông cạnh {{s}}, diện tích ${{s}}^2/2$. Tỷ số diện tích: $P = {{dung}}$.'
+    - chon: '{{sai_bu}}'
+      loi: khac
+      vi_sao: Đó là xác suất hai người không gặp nhau (phần bù).
+    - chon: '{{sai_dai}}'
+      loi: khac
+      vi_sao: 'Lấy tỷ số độ dài {{d}}/{{L}}, trong khi có hai thời điểm nên phải tính diện tích.'
+    - chon: '{{sai_hai_dai}}'
+      loi: khac
+      vi_sao: 'Lấy $2 \cdot {{d}}/{{L}}$: nhân đôi tỷ số độ dài, không tính diện tích hai tam giác bị loại.'
+    - chon: '{{sai_mot_chieu}}'
+      loi: khac
+      vi_sao: Chỉ tính trường hợp một người cố định đến trước.
+  giai_thich: 'Gọi $x, y$ là hai thời điểm đến: điểm $(x; y)$ đều trên hình vuông cạnh {{L}}. Gặp nhau khi $|x - y| \le {{d}}$; phần không gặp là hai tam giác vuông cạnh ${{L}} - {{d}}$. Vậy $P = 1 - (({{L}} - {{d}})/{{L}})^2 = {{dung}}$.'
 - id: c1-cong-hai
   dang: tinh
   the: c1-cong-thuc-cong
   muc: '1.3'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 47'}
-  tinh: tinh/cong_hai.py
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 47
+  tinh: tinh/khong_loi_nao.py
   bien_the:
-  - {pa: 0.5, pb: 0.4, pab: 0.15, dung: 0.75, sai_quen_giao: 0.9, sai_nhan: 0.2, sai_tru_hai: 0.6, sai_doc_lap: 0.7, dung_mot: 0.6, sai_khong_co: 0.25}
-  - {pa: 0.6, pb: 0.3, pab: 0.1, dung: 0.8, sai_quen_giao: 0.9, sai_nhan: 0.18, sai_tru_hai: 0.7, sai_doc_lap: 0.72, dung_mot: 0.7, sai_khong_co: 0.2}
-  - {pa: 0.35, pb: 0.45, pab: 0.2, dung: 0.6, sai_quen_giao: 0.8, sai_nhan: 0.1575, sai_tru_hai: 0.4, sai_doc_lap: 0.6425, dung_mot: 0.4, sai_khong_co: 0.4}
-  de: Cho $P(A) = {{pa}}$, $P(B) = {{pb}}$, $P(AB) = {{pab}}$. Xác suất $P(A + B)$ là
+    - pa: 0.2
+      pb: 0.15
+      pba: 0.4
+      pab: 0.08
+      hop: 0.27
+      dung: 0.73
+      sai_hop: 0.27
+      sai_quen_giao: 0.65
+      sai_doc_lap: 0.68
+      sai_khong_ca_hai: 0.92
+    - pa: 0.3
+      pb: 0.25
+      pba: 0.5
+      pab: 0.15
+      hop: 0.4
+      dung: 0.6
+      sai_hop: 0.4
+      sai_quen_giao: 0.45
+      sai_doc_lap: 0.525
+      sai_khong_ca_hai: 0.85
+    - pa: 0.25
+      pb: 0.1
+      pba: 0.2
+      pab: 0.05
+      hop: 0.3
+      dung: 0.7
+      sai_hop: 0.3
+      sai_quen_giao: 0.65
+      sai_doc_lap: 0.675
+      sai_khong_ca_hai: 0.95
+  de: 'Một thiết bị đo gặp lỗi nguồn với xác suất {{pa}} và lỗi cảm biến với xác suất {{pb}}. Khi đã có lỗi nguồn thì xác suất có lỗi cảm biến là {{pba}}. Xác suất thiết bị không gặp lỗi nào trong hai lỗi trên là'
   dap_an: '{{dung}}'
   sai:
-  - {chon: '{{sai_quen_giao}}', loi: khac, vi_sao: 'Quên trừ $P(AB)$: phần chung bị đếm hai lần.'}
-  - {chon: '{{sai_nhan}}', loi: khac, vi_sao: Nhân $P(A)P(B)$ thay vì dùng công thức cộng.}
-  - {chon: '{{sai_tru_hai}}', loi: khac, vi_sao: 'Trừ $P(AB)$ hai lần, đó là xác suất "đúng một trong hai biến cố".'}
-  - {chon: '{{sai_doc_lap}}', loi: doc-lap-thay-phu-thuoc, vi_sao: 'Trừ $P(A)P(B)$ thay cho $P(AB)$, chỉ đúng khi $A$, $B$ độc lập, mà đề đã cho sẵn $P(AB)$.'}
-  giai_thich: $P(A + B) = {{pa}} + {{pb}} - {{pab}} = {{dung}}$.
+    - chon: '{{sai_hop}}'
+      loi: khac
+      vi_sao: Đó là xác suất có ít nhất một lỗi, chưa lấy phần bù.
+    - chon: '{{sai_quen_giao}}'
+      loi: khac
+      vi_sao: 'Tính $1 - P(A) - P(B)$, trừ phần giao hai lần mà không cộng lại.'
+    - chon: '{{sai_doc_lap}}'
+      loi: doc-lap-thay-phu-thuoc
+      vi_sao: 'Coi hai lỗi độc lập rồi nhân hai phần bù, trong khi $P(B|A) = {{pba}}$ khác $P(B) = {{pb}}$.'
+    - chon: '{{sai_khong_ca_hai}}'
+      loi: khac
+      vi_sao: Đó là xác suất không bị đồng thời cả hai lỗi.
+  giai_thich: 'Gọi $A$: lỗi nguồn, $B$: lỗi cảm biến. $P(AB) = P(A)P(B|A) = {{pab}}$, $P(A + B) = {{pa}} + {{pb}} - {{pab}} = {{hop}}$. Không lỗi nào: $1 - {{hop}} = {{dung}}$.'
 - id: c1-dien-cong-ba
   loai: dien
   dang: tinh
   the: c1-cong-thuc-cong
   muc: '1.3'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 47'}
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 47
   tinh: tinh/cong_ba.py
   bien_the:
-  - {N: 60, a: 25, b: 20, c: 18, ab: 8, ac: 6, bc: 5, abc: 2, dem: 46, dung: 0.7667}
-  - {N: 80, a: 30, b: 28, c: 22, ab: 10, ac: 9, bc: 7, abc: 3, dem: 57, dung: 0.7125}
-  - {N: 50, a: 18, b: 16, c: 12, ab: 6, ac: 4, bc: 3, abc: 1, dem: 34, dung: 0.68}
-  de: Trong {{N}} học sinh, {{a}} em học đàn, {{b}} em học vẽ, {{c}} em học múa; {{ab}} em học đàn và vẽ, {{ac}} em học đàn và múa, {{bc}} em học vẽ và múa, {{abc}} em học cả ba. Chọn ngẫu nhiên một em. Xác suất em đó học ít nhất một môn bằng bao nhiêu (làm tròn 4 chữ số thập phân)?
+    - N: 60
+      a: 25
+      b: 20
+      c: 18
+      ab: 8
+      ac: 6
+      bc: 5
+      abc: 2
+      dem: 31
+      dung: 0.5167
+    - N: 80
+      a: 30
+      b: 28
+      c: 22
+      ab: 10
+      ac: 9
+      bc: 7
+      abc: 3
+      dem: 37
+      dung: 0.4625
+    - N: 50
+      a: 18
+      b: 16
+      c: 12
+      ab: 6
+      ac: 4
+      bc: 3
+      abc: 1
+      dem: 23
+      dung: 0.46
+  de: 'Trong {{N}} kỹ sư, {{a}} người biết Python, {{b}} người biết Java, {{c}} người biết C++; {{ab}} người biết Python và Java, {{ac}} người biết Python và C++, {{bc}} người biết Java và C++, {{abc}} người biết cả ba. Chọn ngẫu nhiên một người. Xác suất người đó biết đúng một trong ba ngôn ngữ bằng bao nhiêu (làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa)?'
   dap_an: '{{dung}}'
-  giai_thich: 'Công thức cộng ba biến cố: $({{a}} + {{b}} + {{c}} - {{ab}} - {{ac}} - {{bc}} + {{abc}})/{{N}} = {{dem}}/{{N}} = {{dung}}$.'
+  giai_thich: 'Số người biết đúng một ngôn ngữ: tổng ba nhóm, trừ hai lần các giao đôi, cộng ba lần giao ba: ${{a}} + {{b}} + {{c}} - 2({{ab}} + {{ac}} + {{bc}}) + 3 \cdot {{abc}} = {{dem}}$. Xác suất ${{dem}}/{{N}} = {{dung}}$.'
 - id: c1-cong-dung-mot
   dang: tinh
   the: c1-cong-thuc-cong
   muc: '1.3'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 47'}
-  tinh: tinh/cong_hai.py
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 47
+  tinh: tinh/dung_mot_dk.py
   bien_the:
-  - {pa: 0.5, pb: 0.4, pab: 0.15, dung: 0.75, sai_quen_giao: 0.9, sai_nhan: 0.2, sai_tru_hai: 0.6, sai_doc_lap: 0.7, dung_mot: 0.6, sai_khong_co: 0.25}
-  - {pa: 0.6, pb: 0.3, pab: 0.1, dung: 0.8, sai_quen_giao: 0.9, sai_nhan: 0.18, sai_tru_hai: 0.7, sai_doc_lap: 0.72, dung_mot: 0.7, sai_khong_co: 0.2}
-  - {pa: 0.35, pb: 0.45, pab: 0.15, dung: 0.65, sai_quen_giao: 0.8, sai_nhan: 0.1575, sai_tru_hai: 0.5, sai_doc_lap: 0.6425, dung_mot: 0.5, sai_khong_co: 0.35}
-  de: Cho $P(A) = {{pa}}$, $P(B) = {{pb}}$, $P(AB) = {{pab}}$. Xác suất đúng một trong hai biến cố $A$, $B$ xảy ra là
-  dap_an: '{{dung_mot}}'
+    - pa: 0.3
+      pb: 0.2
+      pba: 0.5
+      pab: 0.15
+      dung: 0.2
+      sai_hop: 0.35
+      sai_doc_lap: 0.38
+      sai_chi_a: 0.15
+      sai_tong: 0.5
+    - pa: 0.4
+      pb: 0.3
+      pba: 0.25
+      pab: 0.1
+      dung: 0.5
+      sai_hop: 0.6
+      sai_doc_lap: 0.46
+      sai_chi_a: 0.3
+      sai_tong: 0.7
+    - pa: 0.25
+      pb: 0.2
+      pba: 0.6
+      pab: 0.15
+      dung: 0.15
+      sai_hop: 0.3
+      sai_doc_lap: 0.35
+      sai_chi_a: 0.1
+      sai_tong: 0.45
+  de: 'Trong một đợt khảo sát, xác suất một khách hàng dùng gói dữ liệu là {{pa}}, dùng gói truyền hình là {{pb}}. Trong số khách dùng gói dữ liệu, tỷ lệ dùng cả gói truyền hình là {{pba}}. Xác suất một khách hàng dùng đúng một trong hai gói là'
+  dap_an: '{{dung}}'
   sai:
-  - {chon: '{{dung}}', loi: khac, vi_sao: 'Đó là $P(A + B)$, gồm cả trường hợp cả hai cùng xảy ra.'}
-  - {chon: '{{sai_quen_giao}}', loi: khac, vi_sao: 'Cộng $P(A) + P(B)$, đếm phần chung hai lần.'}
-  - {chon: '{{pab}}', loi: khac, vi_sao: 'Đó là $P(AB)$, xác suất cả hai cùng xảy ra.'}
-  - {chon: '{{sai_khong_co}}', loi: khac, vi_sao: 'Đó là xác suất không biến cố nào xảy ra, $1 - P(A + B)$.'}
-  giai_thich: '"Đúng một" là $A$ hoặc $B$ nhưng không cả hai: $P(A) + P(B) - 2P(AB) = {{dung_mot}}$.'
+    - chon: '{{sai_hop}}'
+      loi: khac
+      vi_sao: Đó là xác suất dùng ít nhất một gói.
+    - chon: '{{sai_doc_lap}}'
+      loi: doc-lap-thay-phu-thuoc
+      vi_sao: 'Tính phần giao bằng $P(A)P(B)$, coi hai việc độc lập.'
+    - chon: '{{sai_chi_a}}'
+      loi: khac
+      vi_sao: Mới tính khách chỉ dùng gói dữ liệu, thiếu khách chỉ dùng gói truyền hình.
+    - chon: '{{sai_tong}}'
+      loi: khac
+      vi_sao: Cộng hai xác suất, chưa trừ phần dùng cả hai.
+  giai_thich: '$P(AB) = P(A)P(B|A) = {{pab}}$. Đúng một gói: $P(A) + P(B) - 2P(AB) = {{pa}} + {{pb}} - 2 \cdot {{pab}} = {{dung}}$.'
 - id: c1-co-dieu-kien-bang
   dang: tinh
   the: c1-co-dieu-kien
@@ -189,15 +354,35 @@
   dang: tinh
   the: c1-co-dieu-kien
   muc: '1.4'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 50'}
-  tinh: tinh/dk_don.py
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 50
+  tinh: tinh/dk_bu.py
   bien_the:
-  - {pab: 0.12, pb: 0.3, dung: 0.4}
-  - {pab: 0.18, pb: 0.45, dung: 0.4}
-  - {pab: 0.07, pb: 0.25, dung: 0.28}
-  de: Cho $P(AB) = {{pab}}$ và $P(B) = {{pb}}$. Xác suất $P(A|B)$ bằng bao nhiêu (làm tròn 4 chữ số thập phân)?
+    - pa: 0.45
+      pb: 0.35
+      hop: 0.62
+      pab: 0.18
+      tu: 0.27
+      bu: 0.65
+      dung: 0.4154
+    - pa: 0.55
+      pb: 0.25
+      hop: 0.65
+      pab: 0.15
+      tu: 0.4
+      bu: 0.75
+      dung: 0.5333
+    - pa: 0.4
+      pb: 0.45
+      hop: 0.67
+      pab: 0.18
+      tu: 0.22
+      bu: 0.55
+      dung: 0.4
+  de: 'Cho $P(A) = {{pa}}$, $P(B) = {{pb}}$ và $P(A + B) = {{hop}}$. Biết rằng $B$ không xảy ra, xác suất $A$ xảy ra bằng bao nhiêu (làm tròn kết quả cuối 4 chữ số thập phân, không làm tròn ở bước giữa)?'
   dap_an: '{{dung}}'
-  giai_thich: $P(A|B) = P(AB)/P(B) = {{pab}}/{{pb}} = {{dung}}$.
+  giai_thich: '$P(AB) = {{pa}} + {{pb}} - {{hop}} = {{pab}}$. $P(A|\bar B) = (P(A) - P(AB))/(1 - P(B)) = {{tu}}/{{bu}} = {{dung}}$.'
 - id: c1-co-dieu-kien-xuc-xac
   dang: tinh
   the: c1-co-dieu-kien
@@ -220,38 +405,100 @@
   dang: tinh
   the: c1-cong-thuc-nhan-doc-lap
   muc: '1.4'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 54'}
-  tinh: tinh/nhan_khong_hoan_lai.py
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 54
+  tinh: tinh/dau_tien.py
   bien_the:
-  - {a: 5, b: 5, N: 10, dung: 0.2222, sai_hoan: 0.25, sai_quen_tong: 0.2, sai_chi_dk: 0.4444, sai_khac_mau: 0.5556}
-  - {a: 6, b: 4, N: 10, dung: 0.3333, sai_hoan: 0.36, sai_quen_tong: 0.3, sai_chi_dk: 0.5556, sai_khac_mau: 0.5333}
-  - {a: 8, b: 4, N: 12, dung: 0.4242, sai_hoan: 0.4444, sai_quen_tong: 0.3889, sai_chi_dk: 0.6364, sai_khac_mau: 0.4848}
-  de: Hộp có {{a}} bi đỏ và {{b}} bi vàng. Rút lần lượt hai bi, không bỏ lại. Xác suất cả hai bi đều đỏ là
+    - a: 3
+      b: 7
+      N: 10
+      dung: 0.175
+      sai_hoan: 0.147
+      sai_quen_tong: 0.126
+      sai_chi_cuoi: 0.375
+      sai_vi_tri: 0.525
+    - a: 4
+      b: 8
+      N: 12
+      dung: 0.1697
+      sai_hoan: 0.1481
+      sai_quen_tong: 0.1296
+      sai_chi_cuoi: 0.4
+      sai_vi_tri: 0.5091
+    - a: 2
+      b: 6
+      N: 8
+      dung: 0.1786
+      sai_hoan: 0.1406
+      sai_quen_tong: 0.1172
+      sai_chi_cuoi: 0.3333
+      sai_vi_tri: 0.5357
+  de: 'Một hộp có {{a}} linh kiện lỗi và {{b}} linh kiện đạt. Kiểm lần lượt từng linh kiện, không bỏ lại, và dừng khi gặp linh kiện lỗi đầu tiên. Xác suất việc kiểm tra dừng đúng ở lần thứ ba là'
   dap_an: '{{dung}}'
   sai:
-  - {chon: '{{sai_hoan}}', loi: doc-lap-thay-phu-thuoc, vi_sao: Nhân thẳng $P(Đ_1)P(Đ_2)$ như có hoàn lại; thực ra $P(Đ_2|Đ_1) \ne P(Đ_2)$.}
-  - {chon: '{{sai_quen_tong}}', loi: khac, vi_sao: 'Lần hai vẫn chia cho cả {{N}} bi, quên hộp đã mất một bi.'}
-  - {chon: '{{sai_chi_dk}}', loi: khac, vi_sao: 'Mới là $P(Đ_2|Đ_1)$, chưa nhân với $P(Đ_1)$.'}
-  - {chon: Các câu kia sai, loi: khac, vi_sao: Có phương án đúng.}
-  giai_thich: $P(Đ_1Đ_2) = P(Đ_1)P(Đ_2|Đ_1) = \frac{ {{a}} }{ {{N}} } \cdot \frac{ {{a}} - 1}{ {{N}} - 1} = {{dung}}$.
+    - chon: '{{sai_hoan}}'
+      loi: doc-lap-thay-phu-thuoc
+      vi_sao: Coi các lần kiểm độc lập (có bỏ lại).
+    - chon: '{{sai_quen_tong}}'
+      loi: khac
+      vi_sao: 'Số linh kiện đạt đã giảm nhưng mẫu số vẫn giữ {{N}}.'
+    - chon: '{{sai_chi_cuoi}}'
+      loi: khac
+      vi_sao: Mới tính xác suất lần thứ ba gặp lỗi khi hai lần đầu đạt, chưa nhân xác suất hai lần đầu.
+    - chon: '{{sai_vi_tri}}'
+      loi: khac
+      vi_sao: Tính xác suất có đúng một lỗi trong ba lần ở vị trí bất kỳ.
+  giai_thich: 'Hai lần đầu đạt, lần ba lỗi: $\frac{ {{b}} }{ {{N}} } \cdot \frac{ {{b}} - 1}{ {{N}} - 1} \cdot \frac{ {{a}} }{ {{N}} - 2} = {{dung}}$.'
 - id: c1-it-nhat-doc-lap
   dang: tinh
   the: c1-cong-thuc-nhan-doc-lap
   muc: '1.4'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 57'}
-  tinh: tinh/it_nhat_doc_lap.py
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 57
+  tinh: tinh/he_thong.py
   bien_the:
-  - {p1: 0.35, p2: 0.45, dung: 0.6425, sai_ca_hai: 0.1575, sai_cong: 0.8, sai_khong_co: 0.3575, sai_dung_mot: 0.485}
-  - {p1: 0.6, p2: 0.5, dung: 0.8, sai_ca_hai: 0.3, sai_cong: 1.1, sai_khong_co: 0.2, sai_dung_mot: 0.5}
-  - {p1: 0.2, p2: 0.3, dung: 0.44, sai_ca_hai: 0.06, sai_cong: 0.5, sai_khong_co: 0.56, sai_dung_mot: 0.38}
-  de: Hai máy làm việc độc lập, xác suất làm ra sản phẩm tốt lần lượt là {{p1}} và {{p2}}. Mỗi máy làm một sản phẩm. Xác suất có ít nhất một sản phẩm tốt là
+    - p1: 0.9
+      p2: 0.8
+      p3: 0.7
+      dung: 0.916
+      sai_noi_tiep: 0.504
+      sai_song_song: 0.994
+      sai_dao: 0.686
+      sai_hong: 0.084
+    - p1: 0.8
+      p2: 0.75
+      p3: 0.6
+      dung: 0.84
+      sai_noi_tiep: 0.36
+      sai_song_song: 0.98
+      sai_dao: 0.57
+      sai_hong: 0.16
+    - p1: 0.95
+      p2: 0.9
+      p3: 0.5
+      dung: 0.9275
+      sai_noi_tiep: 0.4275
+      sai_song_song: 0.9975
+      sai_dao: 0.4975
+      sai_hong: 0.0725
+  de: 'Một hệ thống có hai nhánh song song: nhánh thứ nhất gồm linh kiện A và B mắc nối tiếp, nhánh thứ hai chỉ có linh kiện C. Các linh kiện hoạt động độc lập, xác suất hoạt động tốt của A, B, C lần lượt là {{p1}}, {{p2}}, {{p3}}. Xác suất hệ thống hoạt động là'
   dap_an: '{{dung}}'
   sai:
-  - {chon: '{{sai_ca_hai}}', loi: khac, vi_sao: Đó là xác suất cả hai đều tốt.}
-  - {chon: '{{sai_cong}}', loi: khac, vi_sao: 'Cộng thẳng $p_1 + p_2$, đếm phần cả hai tốt hai lần.'}
-  - {chon: '{{sai_khong_co}}', loi: khac, vi_sao: 'Đó là xác suất cả hai đều hỏng, tức không có sản phẩm tốt.'}
-  - {chon: '{{sai_dung_mot}}', loi: khac, vi_sao: 'Đó là xác suất đúng một sản phẩm tốt, bỏ trường hợp cả hai tốt.'}
-  giai_thich: 'Qua đối lập: $1 - (1 - {{p1}})(1 - {{p2}}) = {{dung}}$ vì hai máy độc lập nên nhân được xác suất hỏng.'
+    - chon: '{{sai_noi_tiep}}'
+      loi: khac
+      vi_sao: Coi cả ba linh kiện nối tiếp.
+    - chon: '{{sai_song_song}}'
+      loi: khac
+      vi_sao: Coi cả ba linh kiện song song.
+    - chon: '{{sai_dao}}'
+      loi: khac
+      vi_sao: 'Đảo sơ đồ: A, B song song rồi nối tiếp với C.'
+    - chon: '{{sai_hong}}'
+      loi: khac
+      vi_sao: Đó là xác suất hệ thống hỏng.
+  giai_thich: 'Nhánh nối tiếp hoạt động khi cả A và B tốt: ${{p1}} \cdot {{p2}}$. Hệ thống chỉ hỏng khi cả hai nhánh hỏng: $P = 1 - (1 - {{p1}} \cdot {{p2}})(1 - {{p3}}) = {{dung}}$.'
 - id: c1-doc-lap-kiem-tra
   dang: ket-luan
   the: c1-cong-thuc-nhan-doc-lap
@@ -323,38 +570,103 @@
   dang: tinh
   the: c1-bernoulli
   muc: '1.5'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 67'}
-  tinh: tinh/bern_it_nhat.py
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 67
+  tinh: tinh/n_toi_thieu.py
   bien_the:
-  - {n: 5, p: 0.2, dung: 0.6723, sai_khong: 0.3277, sai_pn: 0.9997, sai_dung_mot: 0.4096, sai_mot_lan: 0.2}
-  - {n: 4, p: 0.1, dung: 0.3439, sai_khong: 0.6561, sai_pn: 0.9999, sai_dung_mot: 0.2916, sai_mot_lan: 0.1}
-  - {n: 6, p: 0.15, dung: 0.6229, sai_khong: 0.3771, sai_pn: 1.0, sai_dung_mot: 0.3993, sai_mot_lan: 0.15}
-  de: Một linh kiện hỏng với xác suất {{p}}, các linh kiện độc lập. Kiểm {{n}} linh kiện, xác suất có ít nhất một linh kiện hỏng là
+    - p: 0.05
+      m: 0.9
+      dung: 45
+      sai_duoi: 44
+      sai_tren: 46
+      sai_tuyen_tinh: 18
+      sai_ky_vong: 20
+    - p: 0.08
+      m: 0.95
+      dung: 36
+      sai_duoi: 35
+      sai_tren: 37
+      sai_tuyen_tinh: 12
+      sai_ky_vong: 13
+    - p: 0.04
+      m: 0.9
+      dung: 57
+      sai_duoi: 56
+      sai_tren: 58
+      sai_tuyen_tinh: 23
+      sai_ky_vong: 25
+  de: 'Mỗi linh kiện của một dây chuyền bị lỗi với xác suất {{p}}, độc lập với nhau. Cần kiểm tra tối thiểu bao nhiêu linh kiện để xác suất gặp ít nhất một linh kiện lỗi không nhỏ hơn {{m}}?'
   dap_an: '{{dung}}'
   sai:
-  - {chon: '{{sai_khong}}', loi: khac, vi_sao: 'Đó là xác suất không có linh kiện hỏng nào, $q^n$.'}
-  - {chon: '{{sai_pn}}', loi: khac, vi_sao: 'Lấy $1 - p^n$, tức phần bù của "cả {{n}} đều hỏng", không phải "không có cái nào hỏng".'}
-  - {chon: '{{sai_dung_mot}}', loi: khac, vi_sao: Đó là xác suất có đúng một linh kiện hỏng.}
-  - {chon: '{{sai_mot_lan}}', loi: khac, vi_sao: 'Chỉ xét một linh kiện, bỏ qua {{n}} lần thử.'}
-  giai_thich: 'Qua đối lập: $1 - P_{ {{n}} }(0) = 1 - (1 - {{p}})^{ {{n}} } = {{dung}}$.'
+    - chon: '{{sai_duoi}}'
+      loi: khac
+      vi_sao: 'Làm tròn xuống: với số này xác suất vẫn còn nhỏ hơn {{m}}.'
+    - chon: '{{sai_tren}}'
+      loi: khac
+      vi_sao: Thừa một linh kiện, chưa phải số tối thiểu.
+    - chon: '{{sai_tuyen_tinh}}'
+      loi: khac
+      vi_sao: 'Coi xác suất gặp lỗi tăng đều, lấy $n \cdot {{p}} \ge {{m}}$.'
+    - chon: '{{sai_ky_vong}}'
+      loi: khac
+      vi_sao: 'Lấy $1/{{p}}$, là số linh kiện để trung bình gặp một lỗi.'
+  giai_thich: 'Cần $1 - (1 - {{p}})^n \ge {{m}}$, tức $n \ge \ln(1 - {{m}})/\ln(1 - {{p}})$. Lấy số nguyên nhỏ nhất thỏa mãn: {{dung}}.'
 - id: c1-bernoulli-khoang
   dang: tinh
   the: c1-bernoulli
   muc: '1.5'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 67'}
-  tinh: tinh/bern_khoang.py
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 67
+  tinh: tinh/bern_co_dk.py
   bien_the:
-  - {n: 5, p: 0.3, dung: 0.4718, sai_quen_p1: 0.8319, sai_quen_p0: 0.6399, sai_dung_hai: 0.3087, sai_hon_hai: 0.1631}
-  - {n: 6, p: 0.2, dung: 0.3446, sai_quen_p1: 0.7379, sai_quen_p0: 0.6068, sai_dung_hai: 0.2458, sai_hon_hai: 0.0989}
-  - {n: 8, p: 0.1, dung: 0.1869, sai_quen_p1: 0.5695, sai_quen_p0: 0.6174, sai_dung_hai: 0.1488, sai_hon_hai: 0.0381}
-  de: Làm {{n}} phép thử độc lập, mỗi phép thử thành công với xác suất {{p}}. Xác suất có ít nhất 2 lần thành công là
+    - n: 5
+      p: 0.3
+      k: 2
+      pk: 0.3087
+      c: 0.8319
+      dung: 0.3711
+      sai_khong_dk: 0.3087
+      sai_nhan: 0.2568
+      sai_mot_chac: 0.4116
+      sai_hai: 0.6543
+    - n: 6
+      p: 0.2
+      k: 2
+      pk: 0.2458
+      c: 0.7379
+      dung: 0.3331
+      sai_khong_dk: 0.2458
+      sai_nhan: 0.1813
+      sai_mot_chac: 0.4096
+      sai_hai: 0.7131
+    - n: 4
+      p: 0.4
+      k: 2
+      pk: 0.3456
+      c: 0.8704
+      dung: 0.3971
+      sai_khong_dk: 0.3456
+      sai_nhan: 0.3008
+      sai_mot_chac: 0.432
+      sai_hai: 0.6585
+  de: 'Kiểm {{n}} sản phẩm, mỗi sản phẩm lỗi với xác suất {{p}}, độc lập với nhau. Biết có ít nhất một sản phẩm lỗi, xác suất có đúng {{k}} sản phẩm lỗi là'
   dap_an: '{{dung}}'
   sai:
-  - {chon: '{{sai_quen_p1}}', loi: khac, vi_sao: 'Trừ $P(0)$ nhưng quên trừ $P(1)$, nên còn lẫn trường hợp đúng 1 lần.'}
-  - {chon: '{{sai_quen_p0}}', loi: khac, vi_sao: 'Trừ $P(1)$ nhưng quên trừ $P(0)$, nên còn lẫn trường hợp 0 lần.'}
-  - {chon: '{{sai_dung_hai}}', loi: khac, vi_sao: 'Đó là xác suất đúng 2 lần, bỏ qua 3, 4, ... lần.'}
-  - {chon: '{{sai_hon_hai}}', loi: khac, vi_sao: 'Đó là xác suất nhiều hơn 2 lần ($\ge 3$), bỏ trường hợp đúng 2 lần.'}
-  giai_thich: $P(X \ge 2) = 1 - P_{ {{n}} }(0) - P_{ {{n}} }(1) = {{dung}}$.
+    - chon: '{{sai_khong_dk}}'
+      loi: khac
+      vi_sao: Bỏ qua điều kiện "có ít nhất một sản phẩm lỗi".
+    - chon: '{{sai_nhan}}'
+      loi: khac
+      vi_sao: Nhân với xác suất của điều kiện thay vì chia.
+    - chon: '{{sai_mot_chac}}'
+      loi: khac
+      vi_sao: Coi một sản phẩm định trước chắc chắn lỗi rồi Bernoulli cho phần còn lại.
+    - chon: '{{sai_hai}}'
+      loi: khac
+      vi_sao: Chia cho xác suất có ít nhất hai sản phẩm lỗi, sai điều kiện.
+  giai_thich: 'Gọi $X$ là số sản phẩm lỗi. $P(X = {{k}} | X \ge 1) = P(X = {{k}})/P(X \ge 1) = {{pk}}/{{c}} = {{dung}}$ (tính từ giá trị chưa làm tròn).'
 - id: c1-bernoulli-k0
   dang: tinh
   the: c1-so-lan-kha-nang-nhat
@@ -423,24 +735,202 @@
   de: Ba phân xưởng làm ra {{p1}}, {{p2}}, {{p3}} số sản phẩm của nhà máy, với tỷ lệ phế phẩm lần lượt {{f1}}, {{f2}}, {{f3}}. Tỷ lệ phế phẩm chung của nhà máy bằng bao nhiêu (làm tròn 4 chữ số thập phân)?
   dap_an: '{{dung}}'
   giai_thich: 'Xác suất toàn phần: $P(F) = \sum P(H_i)P(F|H_i) = {{dung}}$.'
+- id: c1-tinh-hai-khay
+  dang: tinh
+  the: c1-xac-suat-toan-phan
+  muc: '1.6'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 74
+  tinh: tinh/hai_hop.py
+  bien_the:
+    - a: 6
+      b: 4
+      c: 7
+      d: 3
+      dung: 0.3091
+      sai_khong_chuyen: 0.3
+      sai_gop: 0.35
+      sai_khong_tang: 0.34
+      sai_mot_nhanh: 0.1455
+      nguoc: 0.4706
+      ng_pk: 0.4
+      ng_dao: 0.3636
+      ng_tu: 0.1455
+      ng_bu: 0.5294
+    - a: 5
+      b: 3
+      c: 4
+      d: 6
+      dung: 0.5795
+      sai_khong_chuyen: 0.6
+      sai_gop: 0.5
+      sai_khong_tang: 0.6375
+      sai_mot_nhanh: 0.2386
+      nguoc: 0.4118
+      ng_pk: 0.375
+      ng_dao: 0.6364
+      ng_tu: 0.2386
+      ng_bu: 0.5882
+    - a: 3
+      b: 7
+      c: 8
+      d: 2
+      dung: 0.2455
+      sai_khong_chuyen: 0.2
+      sai_gop: 0.45
+      sai_khong_tang: 0.27
+      sai_mot_nhanh: 0.1909
+      nguoc: 0.7778
+      ng_pk: 0.7
+      ng_dao: 0.2727
+      ng_tu: 0.1909
+      ng_bu: 0.2222
+  de: 'Khay I có {{a}} chip đạt và {{b}} chip lỗi, khay II có {{c}} chip đạt và {{d}} chip lỗi. Chuyển ngẫu nhiên một chip từ khay I sang khay II, sau đó lấy ngẫu nhiên một chip từ khay II. Xác suất chip lấy ra bị lỗi là'
+  dap_an: '{{dung}}'
+  sai:
+    - chon: '{{sai_khong_chuyen}}'
+      loi: khac
+      vi_sao: Bỏ qua bước chuyển chip.
+    - chon: '{{sai_gop}}'
+      loi: khac
+      vi_sao: Đổ chung hai khay rồi tính tỷ lệ chip lỗi.
+    - chon: '{{sai_khong_tang}}'
+      loi: khac
+      vi_sao: Quên khay II đã tăng thêm một chip ở mẫu số.
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Kết quả đúng có trong các phương án số, tính lại theo lời giải.
+  giai_thich: 'Xét chip chuyển sang là lỗi hay đạt (hai biến cố đầy đủ), rồi dùng công thức toàn phần với khay II có ${{c}} + {{d}} + 1$ chip: được {{dung}}.'
+- id: c1-tinh-chon-may
+  dang: tinh
+  the: c1-xac-suat-toan-phan
+  muc: '1.6'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 74
+  tinh: tinh/chon_may_bern.py
+  bien_the:
+    - h: 0.6
+      p1: 0.05
+      p2: 0.2
+      n: 4
+      k: 1
+      m1: 0.1715
+      m2: 0.4096
+      dung: 0.2667
+      sai_gop_p: 0.3102
+      sai_mot_may: 0.1715
+      sai_bo_trong_so: 0.2905
+      sai_quen_to_hop: 0.0667
+    - h: 0.3
+      p1: 0.1
+      p2: 0.3
+      n: 5
+      k: 2
+      m1: 0.0729
+      m2: 0.3087
+      dung: 0.238
+      sai_gop_p: 0.2529
+      sai_mot_may: 0.0729
+      sai_bo_trong_so: 0.1908
+      sai_quen_to_hop: 0.0238
+    - h: 0.7
+      p1: 0.1
+      p2: 0.25
+      n: 6
+      k: 2
+      m1: 0.0984
+      m2: 0.2966
+      dung: 0.1579
+      sai_gop_p: 0.1685
+      sai_mot_may: 0.0984
+      sai_bo_trong_so: 0.1975
+      sai_quen_to_hop: 0.0105
+  de: 'Một đơn hàng được giao cho máy I với xác suất {{h}}, nếu không thì giao cho máy II. Máy I làm ra sản phẩm lỗi với xác suất {{p1}}, máy II với xác suất {{p2}}, các sản phẩm của cùng một máy độc lập nhau. Cả đơn {{n}} sản phẩm do một máy làm. Xác suất đơn hàng có đúng {{k}} sản phẩm lỗi là'
+  dap_an: Các câu kia sai
+  sai:
+    - chon: '{{sai_gop_p}}'
+      loi: khac
+      vi_sao: Lấy tỷ lệ lỗi trung bình rồi mới dùng Bernoulli, trong khi cả đơn do cùng một máy làm.
+    - chon: '{{sai_mot_may}}'
+      loi: khac
+      vi_sao: Chỉ tính trường hợp đơn giao cho máy I.
+    - chon: '{{sai_bo_trong_so}}'
+      loi: khac
+      vi_sao: Lấy trung bình cộng hai máy, bỏ xác suất giao đơn.
+    - chon: '{{sai_quen_to_hop}}'
+      loi: khac
+      vi_sao: Quên hệ số tổ hợp trong công thức Bernoulli.
+  giai_thich: 'Bernoulli cho từng máy: máy I được {{m1}}, máy II được {{m2}}. Toàn phần: ${{h}} \cdot {{m1}} + (1 - {{h}}) \cdot {{m2}}$, được {{dung}} (tính từ giá trị chưa làm tròn).'
+  ket_qua: '{{dung}}'
 - id: c1-bayes-ba-nhom
   dang: tinh
   the: c1-bayes
   muc: '1.6'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 74'}
-  tinh: tinh/bayes.py
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 74
+  tinh: tinh/bayes_tot.py
   bien_the:
-  - {p1: 0.45, p2: 0.35, p3: 0.2, f1: 0.01, f2: 0.02, f3: 0.04, k: 2, pF: 0.0195, dung: 0.359, sai_tu: 0.007, sai_dao: 0.02, sai_tb: 0.3, sai_pk: 0.35}
-  - {p1: 0.5, p2: 0.3, p3: 0.2, f1: 0.02, f2: 0.03, f3: 0.06, k: 3, pF: 0.031, dung: 0.3871, sai_tu: 0.012, sai_dao: 0.06, sai_tb: 0.3273, sai_pk: 0.2}
-  - {p1: 0.4, p2: 0.4, p3: 0.2, f1: 0.05, f2: 0.03, f3: 0.1, k: 1, pF: 0.052, dung: 0.3846, sai_tu: 0.02, sai_dao: 0.05, sai_tb: 0.3333, sai_pk: 0.4}
-  de: Ba phân xưởng làm ra {{p1}}, {{p2}}, {{p3}} số sản phẩm, tỷ lệ phế phẩm {{f1}}, {{f2}}, {{f3}}. Lấy ngẫu nhiên một sản phẩm và thấy nó là phế phẩm. Xác suất sản phẩm đó do phân xưởng {{k}} làm ra là
+    - p1: 0.5
+      p2: 0.3
+      p3: 0.2
+      f1: 0.1
+      f2: 0.25
+      f3: 0.4
+      k: 1
+      dat: 0.795
+      tu: 0.45
+      dung: 0.566
+      sai_tu: 0.45
+      sai_nham_bc: 0.2439
+      sai_dao: 0.9
+      sai_pk: 0.5
+    - p1: 0.4
+      p2: 0.35
+      p3: 0.25
+      f1: 0.3
+      f2: 0.1
+      f3: 0.2
+      k: 2
+      dat: 0.795
+      tu: 0.315
+      dung: 0.3962
+      sai_tu: 0.315
+      sai_nham_bc: 0.1707
+      sai_dao: 0.9
+      sai_pk: 0.35
+    - p1: 0.25
+      p2: 0.45
+      p3: 0.3
+      f1: 0.05
+      f2: 0.15
+      f3: 0.35
+      k: 3
+      dat: 0.815
+      tu: 0.195
+      dung: 0.2393
+      sai_tu: 0.195
+      sai_nham_bc: 0.5676
+      sai_dao: 0.65
+      sai_pk: 0.3
+  de: 'Ba nhà cung cấp 1, 2, 3 giao lần lượt {{p1}}, {{p2}}, {{p3}} tổng số cảm biến cho một nhà máy; tỷ lệ cảm biến không đạt hiệu chuẩn tương ứng là {{f1}}, {{f2}}, {{f3}}. Chọn ngẫu nhiên một cảm biến và thấy nó đạt hiệu chuẩn. Xác suất cảm biến đó của nhà cung cấp {{k}} là'
   dap_an: '{{dung}}'
   sai:
-  - {chon: '{{sai_tu}}', loi: khac, vi_sao: 'Mới là tử số $P(H_k)P(F|H_k)$, chưa chia cho $P(F) = {{pF}}$.'}
-  - {chon: '{{sai_dao}}', loi: nham-p-a-b, vi_sao: Lấy $P(F|H_k)$ (tỷ lệ phế phẩm của phân xưởng) thay vì $P(H_k|F)$.}
-  - {chon: '{{sai_tb}}', loi: khac, vi_sao: Chia tử số cho trung bình cộng các tỷ lệ phế phẩm thay vì cho $P(F)$.}
-  - {chon: '{{sai_pk}}', loi: khac, vi_sao: 'Lấy tỷ trọng $P(H_k)$, cho rằng biết sản phẩm phế phẩm không làm đổi gì.'}
-  giai_thich: 'Bayes: $P(H_{ {{k}} }|F) = P(H_{ {{k}} })P(F|H_{ {{k}} })/P(F)$ với $P(F) = {{pF}}$, được {{dung}}.'
+    - chon: '{{sai_tu}}'
+      loi: khac
+      vi_sao: 'Mới là tử số, chưa chia cho xác suất cảm biến đạt {{dat}}.'
+    - chon: '{{sai_nham_bc}}'
+      loi: khac
+      vi_sao: 'Điều kiện nhầm: tính cho cảm biến không đạt.'
+    - chon: '{{sai_dao}}'
+      loi: nham-p-a-b
+      vi_sao: 'Lấy xác suất đạt của nhà cung cấp {{k}} thay vì xác suất cảm biến đạt là của họ.'
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Kết quả đúng có trong các phương án số, tính lại theo lời giải.
+  giai_thich: 'Xác suất đạt: $1 - ({{p1}} \cdot {{f1}} + {{p2}} \cdot {{f2}} + {{p3}} \cdot {{f3}}) = {{dat}}$. Bayes: tỷ trọng nhân $(1 - f)$ của nhà cung cấp {{k}} là {{tu}}, chia {{dat}} được {{dung}}.'
 - id: c1-bayes-xet-nghiem
   dang: tinh
   the: c1-bayes
@@ -492,6 +982,73 @@
   - {chon: '{{sai_tu}}', loi: khac, vi_sao: 'Mới là tử số $P(\text{bệnh})P(\text{dương } m \text{ lần}|\text{bệnh})$, chưa chia cho $P(\text{dương } m \text{ lần})$.'}
   - {chon: '{{sai_cong}}', loi: khac, vi_sao: 'Nhân xác suất sau một lần với $m$, cộng dồn các lần.'}
   giai_thich: 'Dương tính {{m}} lần: bệnh với xác suất ${{pb}} \cdot {{se}}^{ {{m}} }$, không bệnh với $(1 - {{pb}}) \cdot {{fp}}^{ {{m}} }$; Bayes cho {{dung}}.'
+- id: c1-tinh-hai-khay-nguoc
+  dang: tinh
+  the: c1-bayes
+  muc: '1.6'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 81
+  tinh: tinh/hai_hop.py
+  bien_the:
+    - a: 6
+      b: 4
+      c: 7
+      d: 3
+      dung: 0.3091
+      sai_khong_chuyen: 0.3
+      sai_gop: 0.35
+      sai_khong_tang: 0.34
+      sai_mot_nhanh: 0.1455
+      nguoc: 0.4706
+      ng_pk: 0.4
+      ng_dao: 0.3636
+      ng_tu: 0.1455
+      ng_bu: 0.5294
+    - a: 5
+      b: 3
+      c: 4
+      d: 6
+      dung: 0.5795
+      sai_khong_chuyen: 0.6
+      sai_gop: 0.5
+      sai_khong_tang: 0.6375
+      sai_mot_nhanh: 0.2386
+      nguoc: 0.4118
+      ng_pk: 0.375
+      ng_dao: 0.6364
+      ng_tu: 0.2386
+      ng_bu: 0.5882
+    - a: 3
+      b: 7
+      c: 8
+      d: 2
+      dung: 0.2455
+      sai_khong_chuyen: 0.2
+      sai_gop: 0.45
+      sai_khong_tang: 0.27
+      sai_mot_nhanh: 0.1909
+      nguoc: 0.7778
+      ng_pk: 0.7
+      ng_dao: 0.2727
+      ng_tu: 0.1909
+      ng_bu: 0.2222
+  de: 'Khay I có {{a}} chip đạt và {{b}} chip lỗi, khay II có {{c}} chip đạt và {{d}} chip lỗi. Chuyển ngẫu nhiên một chip từ khay I sang khay II, sau đó lấy ngẫu nhiên một chip từ khay II và thấy nó bị lỗi. Xác suất chip đã chuyển sang cũng là chip lỗi là'
+  dap_an: '{{nguoc}}'
+  sai:
+    - chon: '{{ng_pk}}'
+      loi: khac
+      vi_sao: Lấy xác suất chuyển chip lỗi ban đầu, bỏ qua thông tin chip lấy ra bị lỗi.
+    - chon: '{{ng_dao}}'
+      loi: nham-p-a-b
+      vi_sao: Lấy xác suất lấy được chip lỗi khi đã chuyển chip lỗi.
+    - chon: '{{ng_tu}}'
+      loi: khac
+      vi_sao: Mới là tử số, chưa chia cho xác suất lấy được chip lỗi.
+    - chon: '{{ng_bu}}'
+      loi: khac
+      vi_sao: Đó là xác suất chip đã chuyển sang là chip đạt.
+  giai_thich: 'Bayes: xác suất (chuyển chip lỗi và lấy ra chip lỗi) là {{ng_tu}}, chia cho xác suất toàn phần lấy ra chip lỗi {{dung}}, được {{nguoc}} (tính từ giá trị chưa làm tròn).'
 - id: c1-nd-ky-hieu-bayes
   dang: nhan-dien
   the: c1-bayes
@@ -534,36 +1091,116 @@
   dang: tinh
   the: c1-bernoulli
   muc: '1.5'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 67'}
-  tinh: tinh/bern_khoang.py
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 67
+  tinh: tinh/bern_ge2_dk.py
   bien_the:
-  - {n: 7, p: 0.25, dung: 0.5551, sai_quen_p1: 0.8665, sai_quen_p0: 0.6885, sai_dung_hai: 0.3115, sai_hon_hai: 0.2436}
-  - {n: 9, p: 0.15, dung: 0.4005, sai_quen_p1: 0.7684, sai_quen_p0: 0.6321, sai_dung_hai: 0.2597, sai_hon_hai: 0.1409}
-  - {n: 6, p: 0.35, dung: 0.6809, sai_quen_p1: 0.9246, sai_quen_p0: 0.7563, sai_dung_hai: 0.328, sai_hon_hai: 0.3529}
-  de: Một lô hàng rất lớn có tỷ lệ sản phẩm lỗi {{p}}. Kiểm ngẫu nhiên {{n}} sản phẩm. Xác suất có ít nhất 2 sản phẩm lỗi là
+    - n: 8
+      p: 0.1
+      hai: 0.1869
+      c: 0.5695
+      dung: 0.3282
+      sai_khong_dk: 0.1869
+      sai_dung_hai: 0.2613
+      sai_mot_chac: 0.5217
+      sai_nhan: 0.1064
+    - n: 10
+      p: 0.15
+      hai: 0.4557
+      c: 0.8031
+      dung: 0.5674
+      sai_khong_dk: 0.4557
+      sai_dung_hai: 0.3435
+      sai_mot_chac: 0.7684
+      sai_nhan: 0.366
+    - n: 6
+      p: 0.2
+      hai: 0.3446
+      c: 0.7379
+      dung: 0.4671
+      sai_khong_dk: 0.3446
+      sai_dung_hai: 0.3331
+      sai_mot_chac: 0.6723
+      sai_nhan: 0.2543
+  de: 'Một lô hàng rất lớn có tỷ lệ sản phẩm lỗi {{p}}. Kiểm ngẫu nhiên {{n}} sản phẩm và đã phát hiện ít nhất một sản phẩm lỗi. Xác suất số sản phẩm lỗi trong đó không ít hơn 2 là'
   dap_an: '{{dung}}'
   sai:
-  - {chon: '{{sai_quen_p1}}', loi: khac, vi_sao: Trừ $P(0)$ nhưng quên trừ $P(1)$.}
-  - {chon: '{{sai_quen_p0}}', loi: khac, vi_sao: Trừ $P(1)$ nhưng quên trừ $P(0)$.}
-  - {chon: '{{sai_dung_hai}}', loi: khac, vi_sao: Đó là xác suất đúng 2 sản phẩm lỗi.}
-  - {chon: '{{sai_hon_hai}}', loi: khac, vi_sao: Đó là xác suất nhiều hơn 2 sản phẩm lỗi.}
-  giai_thich: 'Lô rất lớn nên các lần kiểm xem như độc lập (Bernoulli): $1 - P(0) - P(1) = {{dung}}$.'
+    - chon: '{{sai_khong_dk}}'
+      loi: khac
+      vi_sao: Bỏ qua thông tin đã phát hiện ít nhất một sản phẩm lỗi.
+    - chon: '{{sai_dung_hai}}'
+      loi: khac
+      vi_sao: Đọc "không ít hơn 2" thành "đúng 2".
+    - chon: '{{sai_mot_chac}}'
+      loi: khac
+      vi_sao: Coi một sản phẩm định trước đã lỗi rồi cần thêm ít nhất một trong số còn lại.
+    - chon: Các câu kia sai
+      loi: khac
+      vi_sao: Kết quả đúng có trong các phương án số, tính lại theo lời giải.
+  giai_thich: '$P(X \ge 2 | X \ge 1) = P(X \ge 2)/P(X \ge 1) = {{hai}}/{{c}} = {{dung}}$ (tính từ giá trị chưa làm tròn).'
 - id: c1-tt-bayes
   nhom: thi-thu
   dang: tinh
   the: c1-bayes
   muc: '1.6'
-  nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 74'}
-  tinh: tinh/bayes.py
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 1, tr. 74
+  tinh: tinh/bayes_hai_mon.py
   bien_the:
-  - {p1: 0.3, p2: 0.5, p3: 0.2, f1: 0.04, f2: 0.02, f3: 0.05, k: 3, pF: 0.032, dung: 0.3125, sai_tu: 0.01, sai_dao: 0.05, sai_tb: 0.2727, sai_pk: 0.2}
-  - {p1: 0.25, p2: 0.25, p3: 0.5, f1: 0.06, f2: 0.03, f3: 0.02, k: 1, pF: 0.0325, dung: 0.4615, sai_tu: 0.015, sai_dao: 0.06, sai_tb: 0.4091, sai_pk: 0.25}
-  - {p1: 0.5, p2: 0.2, p3: 0.3, f1: 0.01, f2: 0.07, f3: 0.03, k: 2, pF: 0.028, dung: 0.5, sai_tu: 0.014, sai_dao: 0.07, sai_tb: 0.3818, sai_pk: 0.2}
-  de: Ba kho {{p1}}, {{p2}}, {{p3}} tổng lượng hàng, tỷ lệ hàng lỗi lần lượt {{f1}}, {{f2}}, {{f3}}. Lấy ngẫu nhiên một món hàng thấy bị lỗi. Xác suất món hàng đó từ kho {{k}} là
+    - p1: 0.3
+      p2: 0.5
+      p3: 0.2
+      f1: 0.1
+      f2: 0.05
+      f3: 0.2
+      k: 3
+      hai: 0.01225
+      dung: 0.6531
+      sai_mot_mon: 0.4211
+      sai_binh_phuong: 0.8864
+      sai_bo_trong_so: 0.7619
+      sai_pk: 0.2
+    - p1: 0.25
+      p2: 0.25
+      p3: 0.5
+      f1: 0.15
+      f2: 0.1
+      f3: 0.05
+      k: 1
+      hai: 0.009375
+      dung: 0.6
+      sai_mot_mon: 0.4286
+      sai_binh_phuong: 0.7347
+      sai_bo_trong_so: 0.6429
+      sai_pk: 0.25
+    - p1: 0.5
+      p2: 0.3
+      p3: 0.2
+      f1: 0.04
+      f2: 0.1
+      f3: 0.15
+      k: 2
+      hai: 0.0083
+      dung: 0.3614
+      sai_mot_mon: 0.375
+      sai_binh_phuong: 0.4688
+      sai_bo_trong_so: 0.2933
+      sai_pk: 0.3
+  de: 'Ba kho 1, 2, 3 chứa lần lượt {{p1}}, {{p2}}, {{p3}} tổng lượng hàng, tỷ lệ hàng lỗi của mỗi kho là {{f1}}, {{f2}}, {{f3}}; mỗi kho có rất nhiều hàng. Chọn một kho theo tỷ trọng hàng, rồi lấy ngẫu nhiên hai món từ kho đó và thấy cả hai đều lỗi. Xác suất hai món đó thuộc kho {{k}} là'
   dap_an: '{{dung}}'
   sai:
-  - {chon: '{{sai_tu}}', loi: khac, vi_sao: 'Mới là tử số, chưa chia cho $P(F) = {{pF}}$.'}
-  - {chon: '{{sai_dao}}', loi: nham-p-a-b, vi_sao: Lấy tỷ lệ lỗi của kho thay vì xác suất kho có điều kiện lỗi.}
-  - {chon: '{{sai_tb}}', loi: khac, vi_sao: Chia tử số cho trung bình cộng các tỷ lệ lỗi thay vì cho $P(F)$.}
-  - {chon: '{{sai_pk}}', loi: khac, vi_sao: 'Lấy tỷ trọng của kho, bỏ thông tin hàng bị lỗi.'}
-  giai_thich: 'Bayes: $P(H_{ {{k}} }|F) = P(H_{ {{k}} })P(F|H_{ {{k}} })/P(F)$, $P(F) = {{pF}}$, được {{dung}}.'
+    - chon: '{{sai_mot_mon}}'
+      loi: khac
+      vi_sao: Chỉ dùng thông tin một món lỗi.
+    - chon: '{{sai_binh_phuong}}'
+      loi: khac
+      vi_sao: Mẫu số lấy bình phương của xác suất một món lỗi, trong khi hai món cùng một kho.
+    - chon: '{{sai_bo_trong_so}}'
+      loi: khac
+      vi_sao: Bỏ tỷ trọng của các kho.
+    - chon: '{{sai_pk}}'
+      loi: khac
+      vi_sao: Lấy tỷ trọng ban đầu, bỏ qua kết quả kiểm tra.
+  giai_thich: 'Với mỗi kho, xác suất cả hai món lỗi là $f^2$. Bayes: tử số $P(H_{ {{k}} }) f_{ {{k}} }^2$, mẫu số $\sum P(H_i) f_i^2 = {{hai}}$, được {{dung}}.'

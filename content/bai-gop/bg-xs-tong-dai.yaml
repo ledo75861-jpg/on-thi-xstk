@@ -1,0 +1,117 @@
+# Bài gộp xác suất, theo phong cách đề cũ. Số của biến thể do tinh/xs_tong_dai.py tính.
+id: bg-xs-tong-dai
+khoi: xac-suat
+chuong:
+  - c1
+  - c3
+nhom: luyen-tap
+tieu_de: Cuộc gọi đến tổng đài
+nguon:
+  loai: moi
+tinh: tinh/xs_tong_dai.py
+bien_the:
+  - lam: 12
+    u: 10
+    w: 15
+    tb: 5
+    mu: 3
+    e: 0.0498
+    d2: 0.1353
+    s2a: 0.8647
+    s2b: 0.4346
+    s2c: 0.0271
+    d3: 0.8428
+    s3a: 0.8009
+    s3b: 0.9502
+    s3c: 0.2358
+  - lam: 30
+    u: 4
+    w: 6
+    tb: 2
+    mu: 3
+    e: 0.0498
+    d2: 0.1353
+    s2a: 0.8647
+    s2b: 0.8752
+    s2c: 0.0677
+    d3: 0.8428
+    s3a: 0.8009
+    s3b: 0.9502
+    s3c: 0.2358
+  - lam: 20
+    u: 6
+    w: 12
+    tb: 3
+    mu: 4
+    e: 0.0183
+    d2: 0.1353
+    s2a: 0.8647
+    s2b: 0.7408
+    s2c: 0.0451
+    d3: 0.9254
+    s3a: 0.9084
+    s3b: 0.9817
+    s3c: 0.1493
+so_lieu: |
+  Số cuộc gọi đến một tổng đài trong một khoảng thời gian có phân phối Poisson, trung bình {{lam}} cuộc mỗi giờ và tỷ lệ với độ dài khoảng. Số cuộc gọi ở các khoảng thời gian không chồng nhau độc lập với nhau.
+cau:
+  - buoc: nhan-dien
+    chuong: c3
+    the: c3-poisson-mu
+    de: Thời gian (phút) từ lúc này đến cuộc gọi kế tiếp có phân phối nào?
+    dap_an: 'Phân phối mũ, trung bình {{tb}} phút'
+    sai:
+      - chon: 'Phân phối mũ, trung bình {{lam}} phút'
+        loi: nham-tham-so
+        vi_sao: '{{lam}} là số cuộc mỗi giờ; thời gian trung bình giữa hai cuộc là $60/{{lam}}$ phút.'
+      - chon: 'Phân phối Poisson, trung bình {{lam}}'
+        loi: khac
+        vi_sao: Poisson đếm số cuộc gọi, không đo thời gian.
+      - chon: 'Phân phối đều trên $[0;\ {{tb}}]$ phút'
+        loi: khac
+        vi_sao: Cuộc gọi đến ngẫu nhiên theo Poisson thì thời gian chờ có phân phối mũ, không đều.
+      - chon: 'Phân phối chuẩn, trung bình {{tb}} phút'
+        loi: khac
+        vi_sao: Thời gian chờ không âm và lệch phải, không đối xứng.
+    giai_thich: |
+      Số cuộc theo Poisson thì thời gian giữa hai cuộc theo phân phối mũ, trung bình $60/{{lam}} = {{tb}}$ phút.
+  - buoc: tinh
+    chuong: c3
+    the: c3-mu
+    de: 'Tính xác suất hơn {{u}} phút nữa mới có cuộc gọi kế tiếp.'
+    dap_an: '{{d2}}'
+    sai:
+      - chon: '{{s2a}}'
+        loi: khac
+        vi_sao: 'Đây là xác suất có cuộc gọi trong {{u}} phút.'
+      - chon: '{{s2b}}'
+        loi: nham-tham-so
+        vi_sao: 'Lấy {{lam}} làm thời gian trung bình.'
+      - chon: '{{s2c}}'
+        loi: khac
+        vi_sao: Đây là giá trị mật độ, không phải xác suất.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Trung bình {{lam}} cuộc mỗi giờ. $P = e^{-{{lam}} \cdot {{u}}/60} \approx {{d2}}$.
+  - buoc: tinh
+    chuong: c1
+    the: c1-co-dieu-kien
+    de: 'Trong {{w}} phút vừa qua biết chắc đã có ít nhất một cuộc gọi. Tính xác suất có ít nhất hai cuộc trong {{w}} phút đó.'
+    dap_an: '{{d3}}'
+    sai:
+      - chon: '{{s3a}}'
+        loi: khac
+        vi_sao: Đây là xác suất có ít nhất hai cuộc khi chưa biết gì.
+      - chon: '{{s3b}}'
+        loi: khac
+        vi_sao: Đây là xác suất của điều kiện.
+      - chon: '{{s3c}}'
+        loi: khac
+        vi_sao: Đây là xác suất có đúng hai cuộc, biết có ít nhất một.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $\lambda$ cho {{w}} phút là $\mu = {{lam}} \cdot {{w}}/60 = {{mu}}$. $P(N \ge 2 \mid N \ge 1) = \dfrac{1 - e^{-\mu}(1+\mu)}{1 - e^{-\mu}} \approx {{d3}}$.

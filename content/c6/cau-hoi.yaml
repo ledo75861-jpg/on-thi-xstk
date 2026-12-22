@@ -603,7 +603,7 @@
     $s_p^2 = \dfrac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2} = {{sp2}}$.
 - id: c6-se-hieu-gop
   dang: tinh
-  the: c6-phuong-sai-gop
+  the: c6-thong-ke-gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -677,7 +677,7 @@
     $s_p^2 = \dfrac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}$, $s_p \approx {{sp6}}$; sai số chuẩn $= s_p\sqrt{1/n_1 + 1/n_2} \approx {{se}}$.
 - id: c6-t-gop
   dang: tinh
-  the: c6-phuong-sai-gop
+  the: c6-thong-ke-gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -766,7 +766,7 @@
     Tỷ số $s_1/s_2$ nằm trong $[1/2; 2]$ nên gộp: $s_p^2 \approx {{sp26}}$, $t = \dfrac{\bar x_1 - \bar x_2}{\sqrt{s_p^2 (1/n_1 + 1/n_2)}} \approx {{tqs}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c6-t-tho
   dang: tinh
-  the: c6-phuong-sai-gop
+  the: c6-thong-ke-gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -930,7 +930,7 @@
     Bác bỏ khi $z = (\bar x_1 - \bar x_2)/SE > z_\alpha$, tức $\bar x_1 - \bar x_2 > z_\alpha \times SE$ với $SE = \sqrt{s_1^2/n_1 + s_2^2/n_2} \approx {{se6}}$, $z_\alpha = {{za}}$; ngưỡng là $\approx {{ng}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c6-rr-t-trai
   dang: tinh
-  the: c6-phuong-sai-gop
+  the: c6-thong-ke-gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -1556,7 +1556,7 @@
     Tâm khoảng là $\bar x_1 - \bar x_2 = {{d}}$, nửa chiều dài $\varepsilon = {{eps}} = {{za2}} \times SE$ nên $SE \approx {{se6}}$; $z = {{d}}/SE \approx {{zqs}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
 - id: c6-ktc-tb-mot-phia
   dang: tinh
-  the: c6-ktc-hai-tb
+  the: c6-ktc-mot-phia
   muc: '6.5'
   nguon:
     loai: slide
@@ -1943,7 +1943,7 @@
     Chiều dài $= 2\varepsilon = 2 z_{\alpha/2}\sqrt{f_1(1-f_1)/n_1 + f_2(1-f_2)/n_2} \approx {{dai}}$.
 - id: c6-kl-gop-ro
   dang: ket-luan
-  the: c6-phuong-sai-gop
+  the: c6-thong-ke-gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -2715,7 +2715,7 @@
 - id: c6-dien-t-tho
   loai: dien
   dang: tinh
-  the: c6-phuong-sai-gop
+  the: c6-thong-ke-gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -3012,7 +3012,7 @@
 - id: c6-tt-t-tho
   nhom: thi-thu
   dang: tinh
-  the: c6-phuong-sai-gop
+  the: c6-thong-ke-gop
   muc: '6.2'
   nguon:
     loai: slide

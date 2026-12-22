@@ -1,0 +1,250 @@
+# Bài gộp bg-av-ba-loai-son, theo phong cách đề cũ. Số của biến thể do tinh/bg_av_ba_loai_son.py tính.
+id: bg-av-ba-loai-son
+khoi: anova
+chuong:
+- c7
+nhom: thi-thu
+tieu_de: Thời gian khô của ba loại sơn
+nguon:
+  loai: moi
+tinh: tinh/bg_av_ba_loai_son.py
+bien_the:
+- ten:
+  - Sơn A
+  - Sơn B
+  - Sơn C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Loại sơn
+  n:
+  - 7
+  - 9
+  - 6
+  xb:
+  - 45.9
+  - 48.9
+  - 41.8
+  ssb: 181.6
+  e12: 4.568
+  bang: |-
+    | Loại sơn | Sơn A | Sơn B | Sơn C |
+    |---|---|---|---|
+    | Số quan sát | 7 | 9 | 6 |
+    | Trung bình mẫu | 45.9 | 48.9 | 41.8 |
+  ktc_cho: (-7.568; 1.568)
+  hieu: -3.0
+  msw: 18.8096
+  msw_z: 21.3875
+  msw_1p: 27.4524
+  msw_dai: 75.2385
+  t: 2.09
+  d2: 19
+  kmot: (38.0995; 45.5005)
+  xi: 41.8
+  ni: 6
+  e: 3.7005
+  kmot_n: (39.8675; 43.7325)
+  kmot_1p: (38.7369; 44.8631)
+  kmot_can: (32.7357; 50.8643)
+  fkl: $F \approx 4.8273$, bác bỏ $H_0$
+  fkl_nguoc: $F \approx 4.8273$, chưa bác bỏ $H_0$
+  fkl_ss: $F \approx 0.5081$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 0.6934$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 3.7263$, bác bỏ $H_0$
+  f: 4.8273
+  ng: 3.52
+  ssw: 357.3829
+  d1: 2
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+- ten:
+  - Sơn A
+  - Sơn B
+  - Sơn C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Loại sơn
+  n:
+  - 6
+  - 7
+  - 5
+  xb:
+  - 47.0
+  - 42.7
+  - 42.7
+  ssb: 73.96
+  e12: 4.056
+  bang: |-
+    | Loại sơn | Sơn A | Sơn B | Sơn C |
+    |---|---|---|---|
+    | Số quan sát | 6 | 7 | 5 |
+    | Trung bình mẫu | 47 | 42.7 | 42.7 |
+  ktc_cho: (0.244; 8.356)
+  hieu: 4.3
+  msw: 11.715
+  msw_z: 13.8353
+  msw_1p: 17.355
+  msw_dai: 46.86
+  t: 2.13
+  d2: 15
+  kmot: (39.4396; 45.9604)
+  xi: 42.7
+  ni: 5
+  e: 3.2604
+  kmot_n: (40.9816; 44.4184)
+  kmot_1p: (40.0213; 45.3787)
+  kmot_can: (35.4096; 49.9904)
+  fkl: $F \approx 3.1566$, chưa bác bỏ $H_0$
+  fkl_nguoc: $F \approx 3.1566$, bác bỏ $H_0$
+  fkl_ss: $F \approx 0.4209$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 0.5261$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 2.5253$, chưa bác bỏ $H_0$
+  f: 3.1566
+  ng: 3.68
+  ssw: 175.7251
+  d1: 2
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+- ten:
+  - Sơn A
+  - Sơn B
+  - Sơn C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Loại sơn
+  n:
+  - 7
+  - 9
+  - 4
+  xb:
+  - 42.1
+  - 48.0
+  - 47.1
+  ssb: 146.11
+  e12: 3.356
+  bang: |-
+    | Loại sơn | Sơn A | Sơn B | Sơn C |
+    |---|---|---|---|
+    | Số quan sát | 7 | 9 | 4 |
+    | Trung bình mẫu | 42.1 | 48 | 47.1 |
+  ktc_cho: (-9.256; -2.544)
+  hieu: -5.9
+  msw: 9.9609
+  msw_z: 11.5439
+  msw_1p: 14.6476
+  msw_dai: 39.8437
+  t: 2.11
+  d2: 17
+  kmot: (43.7703; 50.4297)
+  xi: 47.1
+  ni: 4
+  e: 3.3297
+  kmot_n: (45.6109; 48.5891)
+  kmot_1p: (44.3542; 49.8458)
+  kmot_can: (40.4406; 53.7594)
+  fkl: $F \approx 7.3342$, bác bỏ $H_0$
+  fkl_nguoc: $F \approx 7.3342$, chưa bác bỏ $H_0$
+  fkl_ss: $F \approx 0.8628$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 1.0144$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 5.7523$, bác bỏ $H_0$
+  f: 7.3342
+  ng: 3.59
+  ssw: 169.3357
+  d1: 2
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+so_lieu: |-
+  Một nhà sản xuất đo thời gian khô (phút) của ba loại sơn A, B, C trên các tấm thử riêng biệt, chọn ngẫu nhiên.
+
+  {{bang}}
+
+  Tổng bình phương giữa các loại sơn là $SSB = {{ssb}}$. Phân tích phương sai một nhân tố được dùng để kiểm định ở mức ý nghĩa 5% xem thời gian khô trung bình của ba loại sơn có khác nhau hay không.
+cau:
+- buoc: dieu-kien
+  chuong: c7
+  the: c7-dieu-kien
+  de: |-
+    Phân tích dùng một trung bình bình phương trong nhóm $MSW$ chung cho cả ba loại sơn. Giả định nào cho phép làm như vậy?
+  dap_an: Ba tổng thể thời gian khô có phương sai bằng nhau
+  sai:
+  - chon: Ba tổng thể thời gian khô có trung bình bằng nhau
+    loi: quen-dieu-kien
+    vi_sao: Trung bình bằng nhau là giả thuyết đang kiểm định.
+  - chon: Ba mẫu thời gian khô có số tấm thử đúng bằng nhau
+    loi: quen-dieu-kien
+    vi_sao: ANOVA một nhân tố dùng được khi cỡ mẫu khác nhau.
+  - chon: Ba tổng thể tấm thử có số phần tử đúng bằng nhau
+    loi: quen-dieu-kien
+    vi_sao: Cỡ tổng thể không phải giả định của mô hình.
+  - chon: Ba trung bình mẫu thời gian khô bằng trung bình chung
+    loi: quen-dieu-kien
+    vi_sao: Trung bình mẫu khác nhau do số liệu; không cần giả định này.
+  giai_thich: |-
+    MSW gộp độ phân tán trong cả ba mẫu để ước lượng một phương sai chung, nên cần ba phương sai tổng thể bằng nhau.
+- buoc: tinh
+  chuong: c7
+  the: c7-khoang-hieu
+  de: |-
+    Báo cáo ghi khoảng tin cậy 95% theo LSD của Fisher cho $\mu_A - \mu_B$ là {{ktc_cho}}. Trung bình bình phương trong nhóm $MSW$ bằng
+  dap_an: '{{msw}}'
+  sai:
+  - chon: '{{msw_z}}'
+    loi: khac
+    vi_sao: Dùng $z = 1.96$ thay cho phân vị Student.
+  - chon: '{{msw_1p}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.05}$ thay cho $t_{0.025}$.
+  - chon: '{{msw_dai}}'
+    loi: khac
+    vi_sao: Lấy cả chiều dài khoảng làm $\varepsilon$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    Nửa độ dài khoảng là $\varepsilon = t_{0.025}(N-k)\sqrt{MSW(1/n_A + 1/n_B)}$ với $N - k = {{d2}}$, $t_{0.025} = {{t}}$. Giải ra $MSW = (\varepsilon/t)^2 / (1/n_A + 1/n_B) \approx {{msw}}$.
+- buoc: tinh
+  chuong: c7
+  the: c7-khoang-mot-nhom
+  de: Khoảng tin cậy 95% cho trung bình $\mu_C$, dùng phương sai chung của mô hình ANOVA, là
+  dap_an: '{{kmot}}'
+  sai:
+  - chon: '{{kmot_n}}'
+    loi: khac
+    vi_sao: Chia MSW cho tổng số quan sát $N$ thay vì số quan sát của nhóm.
+  - chon: '{{kmot_1p}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.05}$ thay cho $t_{0.025}$.
+  - chon: '{{kmot_can}}'
+    loi: s-thay-se
+    vi_sao: Quên chia MSW cho số quan sát của nhóm.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $\bar x_{C} \pm t_{0.025}(N-k)\sqrt{MSW/n_{C}}$ với $\bar x_{C} \approx {{xi}}$, $n_{C} = {{ni}}$, $MSW \approx {{msw}}$, $t = {{t}}$ ({{d2}} bậc tự do): $\varepsilon \approx {{e}}$, khoảng {{kmot}}.
+- buoc: ket-luan
+  chuong: c7
+  the: c7-lam-tron-bai
+  de: Giá trị thống kê kiểm định $F$ và kết luận ở mức ý nghĩa 5% là
+  dap_an: '{{fkl}}'
+  sai:
+  - chon: '{{fkl_nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: So sai $F$ với giá trị tới hạn.
+  - chon: '{{fkl_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Lấy SSB chia SSW, quên chia bậc tự do.
+  - chon: '{{fkl_kn}}'
+    loi: khac
+    vi_sao: Quên nhân số quan sát khi tính SSB.
+  - chon: '{{fkl_df}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do $k$ và $N$ thay cho $k - 1$ và $N - k$.
+  giai_thich: |-
+    $SSB \approx {{ssb}}$, $SSW \approx {{ssw}}$, $F \approx {{f}}$. Giá trị tới hạn $f_{0.05}({{d1}}; {{d2}}) = {{ng}}$ và $F {{dau}} {{ng}}$ nên {{ketluan}}.

@@ -1,0 +1,11 @@
+ma: c7
+so: 7
+ten: Phân tích phương sai
+gioi_thieu: Có từ ba nhóm trở lên, quyết định xem trung bình các nhóm có bằng nhau hết không, rồi tìm cặp nhóm nào khác nhau.
+khoi: anova
+doi_chieu_slide: true
+muc:
+  "7.1": Bài toán, giả thuyết và giả thiết mô hình
+  "7.2": Bảng ANOVA
+  "7.3": Miền bác bỏ, kết luận và hệ số xác định
+  "7.4": So sánh từng cặp (LSD) và khoảng tin cậy

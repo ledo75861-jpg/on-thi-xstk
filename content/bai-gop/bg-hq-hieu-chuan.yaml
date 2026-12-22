@@ -1,0 +1,216 @@
+# Bài gộp bg-hq-hieu-chuan, theo phong cách đề cũ. Số của biến thể do tinh/bg_hq_hieu_chuan.py tính.
+id: bg-hq-hieu-chuan
+khoi: hoi-quy
+chuong:
+- c8
+nhom: luyen-tap
+tieu_de: Hiệu chuẩn một thiết bị đo nồng độ
+nguon:
+  loai: moi
+tinh: tinh/bg_hq_hieu_chuan.py
+bien_the:
+- n: 17
+  sx: 277
+  sy: 312.6
+  sx2: 5247
+  sy2: 6710.5
+  sxy: 5880.2
+  x0: 8
+  y0: 5.5
+  bang: |-
+    $$n = 17,\quad \sum x_i = 277,\quad \sum y_i = 312.6,$$
+    $$\sum x_i^2 = 5247,\quad \sum y_i^2 = 6710.5,\quad \sum x_i y_i = 5880.2.$$
+  sigd: 2.8131
+  sigd_n1: 2.7238
+  sigd_var: 7.9134
+  sigd_sst: 8.0097
+  sse: 118.7013
+  nu: 15
+  k1: (0.8512; 1.2937)
+  k1_1p: (0.8907; 1.2542)
+  k1_sxx: (1.0643; 1.0806)
+  k1_var: (0.4501; 1.6948)
+  b1c: 1.0724
+  se1: 0.1039
+  t: 2.13
+  e1: 0.2212
+  du: -3.9934
+  yh0: 9.4934
+  b0c: 0.9139
+  du_dau: 3.9934
+  du_tb: -12.8882
+  du_chan: -3.0794
+  tk: $T \approx 0.5009$, chưa bác bỏ $H_0$
+  tk_nguoc: $T \approx 0.5009$, bác bỏ $H_0$
+  tk_se1: $T \approx 8.7992$, bác bỏ $H_0$
+  tk_tb2: $T \approx 0.54$, chưa bác bỏ $H_0$
+  tk_n: $T \approx 1.3395$, chưa bác bỏ $H_0$
+  tq: 0.5009
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+- n: 17
+  sx: 249
+  sy: 294.6
+  sx2: 4453
+  sy2: 5870.54
+  sxy: 5075.0
+  x0: 18
+  y0: 18.4
+  bang: |-
+    $$n = 17,\quad \sum x_i = 249,\quad \sum y_i = 294.6,$$
+    $$\sum x_i^2 = 4453,\quad \sum y_i^2 = 5870.54,\quad \sum x_i y_i = 5075.$$
+  sigd: 1.8002
+  sigd_n1: 1.743
+  sigd_var: 3.2406
+  sigd_sst: 7.1428
+  sse: 48.6097
+  nu: 15
+  k1: (0.808; 1.0781)
+  k1_1p: (0.8321; 1.054)
+  k1_sxx: (0.9383; 0.9478)
+  k1_var: (0.6999; 1.1862)
+  b1c: 0.943
+  se1: 0.0634
+  t: 2.13
+  e1: 0.1351
+  du: -2.0914
+  yh0: 20.4914
+  b0c: 3.5167
+  du_dau: 2.0914
+  du_tb: 1.0706
+  du_chan: 1.4253
+  tk: $T \approx 3.4265$, bác bỏ $H_0$
+  tk_nguoc: $T \approx 3.4265$, chưa bác bỏ $H_0$
+  tk_se1: $T \approx 55.4568$, bác bỏ $H_0$
+  tk_tb2: $T \approx 3.7862$, bác bỏ $H_0$
+  tk_n: $T \approx 8.0546$, bác bỏ $H_0$
+  tq: 3.4265
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+- n: 15
+  sx: 219
+  sy: 222.7
+  sx2: 3961
+  sy2: 4177.41
+  sxy: 4046.5
+  x0: 26
+  y0: 22.9
+  bang: |-
+    $$n = 15,\quad \sum x_i = 219,\quad \sum y_i = 222.7,$$
+    $$\sum x_i^2 = 3961,\quad \sum y_i^2 = 4177.41,\quad \sum x_i y_i = 4046.5.$$
+  sigd: 1.8229
+  sigd_n1: 1.7566
+  sigd_var: 3.323
+  sigd_sst: 8.1856
+  sse: 43.1995
+  nu: 13
+  k1: (0.8987; 1.1837)
+  k1_1p: (0.9245; 1.158)
+  k1_sxx: (1.0361; 1.0464)
+  k1_var: (0.7815; 1.301)
+  b1c: 1.0412
+  se1: 0.066
+  t: 2.16
+  e1: 0.1425
+  du: -3.8166
+  yh0: 26.7166
+  b0c: -0.3552
+  du_dau: 3.8166
+  du_tb: 8.0533
+  du_chan: -4.1719
+  tk: $T \approx -0.3314$, chưa bác bỏ $H_0$
+  tk_nguoc: $T \approx -0.3314$, bác bỏ $H_0$
+  tk_se1: $T \approx -5.3849$, bác bỏ $H_0$
+  tk_tb2: $T \approx -0.3688$, chưa bác bỏ $H_0$
+  tk_n: $T \approx -0.7547$, chưa bác bỏ $H_0$
+  tq: -0.3314
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+so_lieu: |-
+  Để hiệu chuẩn một thiết bị, kỹ thuật viên đo các dung dịch đã biết nồng độ ($x$, mg/L) và ghi số đọc của thiết bị ($y$, mg/L). Số liệu tổng hợp:
+
+  {{bang}}
+
+  Giả sử quan hệ giữa hai đại lượng theo mô hình hồi quy tuyến tính đơn với sai số độc lập, phân phối chuẩn, phương sai không đổi. Thiết bị được coi là không lệch gốc nếu hệ số chặn $\beta_0$ bằng 0.
+cau:
+- buoc: tinh
+  chuong: c8
+  the: c8-do-lech-sai-so
+  de: Tính độ lệch chuẩn mẫu của phần dư, tức ước lượng $\hat\sigma$ của độ lệch chuẩn sai số.
+  dap_an: '{{sigd}}'
+  sai:
+  - chon: '{{sigd_n1}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia SSE cho $n - 1$ thay vì $n - 2$.
+  - chon: '{{sigd_var}}'
+    loi: khac
+    vi_sao: Đây là $\hat\sigma^2$, quên lấy căn.
+  - chon: '{{sigd_sst}}'
+    loi: nham-ssr-sse
+    vi_sao: Dùng SST thay cho SSE.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $SSE \approx {{sse}}$, $\hat\sigma = \sqrt{SSE/(n-2)} \approx {{sigd}}$ với $n - 2 = {{nu}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-ktc-goc
+  de: Tìm khoảng tin cậy 95% cho hệ số góc $\beta_1$.
+  dap_an: '{{k1}}'
+  sai:
+  - chon: '{{k1_1p}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.05}$ thay cho $t_{0.025}$.
+  - chon: '{{k1_sxx}}'
+    loi: khac
+    vi_sao: Chia $\hat\sigma$ cho $S_{xx}$ mà không lấy căn.
+  - chon: '{{k1_var}}'
+    loi: khac
+    vi_sao: Dùng $\hat\sigma^2$ thay cho $\hat\sigma$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $\hat\beta_1 \approx {{b1c}}$, $SE(\hat\beta_1) = \hat\sigma/\sqrt{S_{xx}} \approx {{se1}}$, $t_{0.025}({{nu}}) = {{t}}$, $\varepsilon \approx {{e1}}$; khoảng {{k1}}. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-phan-du-doc
+  de: Dùng đường hồi quy mẫu, tính phần dư của quan sát có $x = {{x0}}$, $y = {{y0}}$.
+  dap_an: '{{du}}'
+  sai:
+  - chon: '{{du_dau}}'
+    loi: khac
+    vi_sao: 'Lấy giá trị dự đoán trừ quan sát: sai dấu.'
+  - chon: '{{du_tb}}'
+    loi: khac
+    vi_sao: Lấy quan sát trừ $\bar y$, không dùng đường hồi quy.
+  - chon: '{{du_chan}}'
+    loi: khac
+    vi_sao: Quên hệ số chặn khi tính giá trị dự đoán.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $\hat\beta_0 \approx {{b0c}}$, $\hat\beta_1 \approx {{b1c}}$, $\hat y \approx {{yh0}}$; phần dư $e = y - \hat y \approx {{du}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: ket-luan
+  chuong: c8
+  the: c8-kiem-dinh-t
+  de: |-
+    Kiểm định $H_0: \beta_0 = 0$ với $H_1: \beta_0 \ne 0$ ở mức ý nghĩa 5%: giá trị thống kê và kết luận là
+  dap_an: '{{tk}}'
+  sai:
+  - chon: '{{tk_nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: So sai $|T|$ với $t_{0.025}(n-2)$.
+  - chon: '{{tk_se1}}'
+    loi: khac
+    vi_sao: Dùng sai số chuẩn của hệ số góc.
+  - chon: '{{tk_tb2}}'
+    loi: khac
+    vi_sao: Dùng $\bar x^2$ thay cho $\overline{x^2}$.
+  - chon: '{{tk_n}}'
+    loi: khac
+    vi_sao: Lấy sai số chuẩn $\hat\sigma/\sqrt n$ như của một trung bình.
+  giai_thich: |-
+    $T = \hat\beta_0/SE(\hat\beta_0) \approx {{tq}}$; $t_{0.025}({{nu}}) = {{t}}$. Vì $|T| {{dau}} {{t}}$ nên {{ketluan}}. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.

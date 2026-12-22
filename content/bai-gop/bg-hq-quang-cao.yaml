@@ -1,0 +1,218 @@
+# Bài gộp bg-hq-quang-cao, theo phong cách đề cũ. Số của biến thể do tinh/bg_hq_quang_cao.py tính.
+id: bg-hq-quang-cao
+khoi: hoi-quy
+chuong:
+- c8
+nhom: thi-thu
+tieu_de: Chi phí quảng cáo và doanh thu
+nguon:
+  loai: moi
+tinh: tinh/bg_hq_quang_cao.py
+bien_the:
+- n: 11
+  sx: 271
+  sy: 249.5
+  sx2: 8245
+  sy2: 6249.53
+  sxy: 6967.1
+  bang: |-
+    $$n = 11,\quad \sum x_i = 271,\quad \sum y_i = 249.5,$$
+    $$\sum x_i^2 = 8245,\quad \sum y_i^2 = 6249.53,\quad \sum x_i y_i = 6967.1.$$
+  b1: 0.523
+  b1_xy: 1.3894
+  b1_goc: 0.845
+  b1_r: 0.8524
+  sxx: 1568.5455
+  sxy_c: 820.3273
+  sse_d: 161.3967
+  syy: 590.4164
+  ssr: 429.0197
+  sse_d_sst: 590.4164
+  sse_d_ssr: 429.0197
+  sse_d_mse: 17.933
+  k0: (4.4403; 15.1544)
+  b0c: 9.7973
+  se0: 2.9274
+  t0: 1.83
+  e0: 5.3571
+  x2tb: 749.5455
+  nu: 9
+  k0_1p: (5.7576; 13.8371)
+  k0_tb2: (4.9767; 14.618)
+  k0_se1: (9.6017; 9.993)
+  fk: $F \approx 23.9235$, bác bỏ $H_0$
+  fk_nguoc: $F \approx 23.9235$, chưa bác bỏ $H_0$
+  fk_df: $F \approx 26.5817$, bác bỏ $H_0$
+  fk_ms: $F \approx 2.6582$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 32.9235$, bác bỏ $H_0$
+  f: 23.9235
+  ng: 5.12
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+- n: 12
+  sx: 235
+  sy: 301.6
+  sx2: 5585
+  sy2: 8219.06
+  sxy: 6231.4
+  bang: |-
+    $$n = 12,\quad \sum x_i = 235,\quad \sum y_i = 301.6,$$
+    $$\sum x_i^2 = 5585,\quad \sum y_i^2 = 8219.06,\quad \sum x_i y_i = 6231.4.$$
+  b1: 0.3307
+  b1_xy: 0.5088
+  b1_goc: 1.1157
+  b1_r: 0.4102
+  sxx: 982.9167
+  sxy_c: 325.0667
+  sse_d: 531.3418
+  syy: 638.8467
+  ssr: 107.5049
+  sse_d_sst: 638.8467
+  sse_d_ssr: 107.5049
+  sse_d_mse: 53.1342
+  k0: (9.578; 27.7356)
+  b0c: 18.6568
+  se0: 5.0159
+  t0: 1.81
+  e0: 9.0788
+  x2tb: 465.4167
+  nu: 10
+  k0_1p: (11.785; 25.5286)
+  k0_tb2: (10.4155; 26.8981)
+  k0_se1: (18.236; 19.0776)
+  fk: $F \approx 2.0233$, chưa bác bỏ $H_0$
+  fk_nguoc: $F \approx 2.0233$, bác bỏ $H_0$
+  fk_df: $F \approx 2.2256$, chưa bác bỏ $H_0$
+  fk_ms: $F \approx 0.2023$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 12.0233$, bác bỏ $H_0$
+  f: 2.0233
+  ng: 4.96
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+- n: 12
+  sx: 250
+  sy: 228.5
+  sx2: 6230
+  sy2: 4509.81
+  sxy: 4999.4
+  bang: |-
+    $$n = 12,\quad \sum x_i = 250,\quad \sum y_i = 228.5,$$
+    $$\sum x_i^2 = 6230,\quad \sum y_i^2 = 4509.81,\quad \sum x_i y_i = 4999.4.$$
+  b1: 0.2339
+  b1_xy: 1.505
+  b1_goc: 0.8025
+  b1_r: 0.5933
+  sxx: 1021.6667
+  sxy_c: 238.9833
+  sse_d: 102.8873
+  syy: 158.7892
+  ssr: 55.9018
+  sse_d_sst: 158.7892
+  sse_d_ssr: 55.9018
+  sse_d_mse: 10.2887
+  k0: (10.0298; 18.3071)
+  b0c: 14.1684
+  se0: 2.2865
+  t0: 1.81
+  e0: 4.1386
+  x2tb: 519.1667
+  nu: 10
+  k0_1p: (11.0359; 17.301)
+  k0_tb2: (10.3843; 17.9525)
+  k0_se1: (13.9868; 14.3501)
+  fk: $F \approx 5.4333$, bác bỏ $H_0$
+  fk_nguoc: $F \approx 5.4333$, chưa bác bỏ $H_0$
+  fk_df: $F \approx 5.9766$, bác bỏ $H_0$
+  fk_ms: $F \approx 0.5433$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 15.4333$, bác bỏ $H_0$
+  f: 5.4333
+  ng: 4.96
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+so_lieu: |-
+  Một chuỗi cửa hàng khảo sát chi phí quảng cáo trong tháng ($x$, triệu đồng) và doanh thu tháng đó ($y$, trăm triệu đồng) ở các cửa hàng chọn ngẫu nhiên. Số liệu tổng hợp:
+
+  {{bang}}
+
+  Giả sử quan hệ giữa hai đại lượng theo mô hình hồi quy tuyến tính đơn với sai số độc lập, phân phối chuẩn, phương sai không đổi. Công ty cần biết chi phí quảng cáo có ảnh hưởng tuyến tính tới doanh thu hay không, mức ý nghĩa 5%.
+cau:
+- buoc: tinh
+  chuong: c8
+  the: c8-tinh-he-so
+  de: Tính hệ số góc của đường hồi quy mẫu $y$ theo $x$.
+  dap_an: '{{b1}}'
+  sai:
+  - chon: '{{b1_xy}}'
+    loi: khac
+    vi_sao: 'Chia $S_{xy}$ cho $S_{yy}$: đó là hệ số góc khi hồi quy $x$ theo $y$.'
+  - chon: '{{b1_goc}}'
+    loi: khac
+    vi_sao: Dùng $\sum x_i y_i / \sum x_i^2$, quên trừ trung bình.
+  - chon: '{{b1_r}}'
+    loi: khac
+    vi_sao: Đây là hệ số tương quan $r$, không phải hệ số góc.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $S_{xx} \approx {{sxx}}$, $S_{xy} \approx {{sxy_c}}$, $\hat\beta_1 = S_{xy}/S_{xx} \approx {{b1}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-ba-tong
+  de: Tính tổng bình phương sai số $SSE$.
+  dap_an: '{{sse_d}}'
+  sai:
+  - chon: '{{sse_d_sst}}'
+    loi: khac
+    vi_sao: Đây là SST, biến thiên toàn phần của y.
+  - chon: '{{sse_d_ssr}}'
+    loi: nham-ssr-sse
+    vi_sao: Đây là SSR, phần được đường thẳng giải thích.
+  - chon: '{{sse_d_mse}}'
+    loi: khac
+    vi_sao: Đây là $SSE/(n-2)$, ước lượng phương sai sai số.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $SST = S_{yy} \approx {{syy}}$, $SSR = S_{xy}^2/S_{xx} \approx {{ssr}}$, $SSE = SST - SSR \approx {{sse_d}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-ktc-chan
+  de: Tìm khoảng tin cậy 90% cho hệ số chặn $\beta_0$.
+  dap_an: '{{k0}}'
+  sai:
+  - chon: '{{k0_1p}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.1}$ thay cho $t_{0.05}$.
+  - chon: '{{k0_tb2}}'
+    loi: khac
+    vi_sao: Dùng $\bar x^2$ thay cho $\overline{x^2} = \sum x^2/n$.
+  - chon: '{{k0_se1}}'
+    loi: khac
+    vi_sao: Dùng sai số chuẩn của hệ số góc cho hệ số chặn.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $\hat\beta_0 \approx {{b0c}}$, $\overline{x^2} \approx {{x2tb}}$, $SE(\hat\beta_0) = \hat\sigma\sqrt{\overline{x^2}/S_{xx}} \approx {{se0}}$, $t_{0.05}({{nu}}) = {{t0}}$, $\varepsilon \approx {{e0}}$; khoảng {{k0}}. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: ket-luan
+  chuong: c8
+  the: c8-kiem-dinh-f
+  de: 'Kiểm định $F$ cho hệ số góc ở mức ý nghĩa 5%: giá trị thống kê và kết luận là'
+  dap_an: '{{fk}}'
+  sai:
+  - chon: '{{fk_nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: So sai $F$ với giá trị tới hạn $f_{0.05}(1; n-2)$.
+  - chon: '{{fk_df}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia SSE cho $n - 1$ thay vì $n - 2$.
+  - chon: '{{fk_ms}}'
+    loi: khac
+    vi_sao: Lấy SSR chia SSE, quên chia bậc tự do.
+  - chon: '{{fk_sst}}'
+    loi: nham-ssr-sse
+    vi_sao: Đưa SST vào tử số thay cho SSR.
+  giai_thich: |-
+    $F = \dfrac{SSR}{SSE/(n-2)} \approx {{f}}$; $f_{0.05}(1; {{nu}}) = {{ng}}$. Vì $F {{dau}} {{ng}}$ nên {{ketluan}}. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.

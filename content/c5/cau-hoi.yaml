@@ -79,7 +79,7 @@
     Mỗi phần tử chỉ có hai kết quả, ta so tỷ lệ mẫu $f$ với mức $p_0$; dùng $Z$ với mẫu số $\sqrt{p_0(1-p_0)/n}$.
 - id: c5-ktc-y-nghia
   dang: nhan-dien
-  the: c4-khoang-tin-cay-hai-phia
+  the: c4-khoang-tin-cay-y-nghia
   muc: '5.4'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 305'}
   bien_the:
@@ -102,7 +102,7 @@
     loi: khac
     vi_sao: Khoảng tin cậy không đo độ phân tán của từng quan sát trong mẫu.
   giai_thich: |
-    Độ tin cậy là tỷ lệ khoảng đoán trúng khi lặp lại cùng một cách làm nhiều lần: làm 50 lần thì khoảng 47 đến 48 khoảng chứa giá trị thật (Hình 4.1, chương 4).
+    Độ tin cậy là tỷ lệ khoảng đoán trúng khi lặp lại cùng một cách làm nhiều lần: làm 50 lần thì khoảng 47 đến 48 khoảng chứa giá trị thật (Hình 4.2, chương 4).
 - id: c5-dk-ty-le
   dang: dieu-kien
   the: c5-dieu-kien-ty-le

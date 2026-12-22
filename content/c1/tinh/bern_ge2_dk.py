@@ -11,6 +11,8 @@ def tinh(bt):
     return {
         'hai': lam_tron(hai),
         'c': lam_tron(c),
+        'hai_6': round(hai, 6),  # đủ chữ số để bấm máy lại ra đúng 'dung'
+        'c_6': round(c, 6),
         'dung': lam_tron(hai / c),
         'sai_khong_dk': lam_tron(hai),                                      # bỏ điều kiện
         'sai_dung_hai': lam_tron(comb(n, 2) * p ** 2 * q ** (n - 2) / c),   # đọc "ít nhất 2" thành "đúng 2"

@@ -1098,6 +1098,8 @@
   bien_the:
     - n: 8
       p: 0.1
+      hai_6: 0.186895
+      c_6: 0.569533
       hai: 0.1869
       c: 0.5695
       dung: 0.3282
@@ -1107,6 +1109,8 @@
       sai_nhan: 0.1064
     - n: 10
       p: 0.15
+      hai_6: 0.4557
+      c_6: 0.803126
       hai: 0.4557
       c: 0.8031
       dung: 0.5674
@@ -1116,6 +1120,8 @@
       sai_nhan: 0.366
     - n: 6
       p: 0.2
+      hai_6: 0.34464
+      c_6: 0.737856
       hai: 0.3446
       c: 0.7379
       dung: 0.4671
@@ -1138,7 +1144,7 @@
     - chon: Các câu kia sai
       loi: khac
       vi_sao: Kết quả đúng có trong các phương án số, tính lại theo lời giải.
-  giai_thich: '$P(X \ge 2 | X \ge 1) = P(X \ge 2)/P(X \ge 1) = {{hai}}/{{c}} = {{dung}}$ (tính từ giá trị chưa làm tròn).'
+  giai_thich: '$P(X \ge 2 | X \ge 1) = P(X \ge 2)/P(X \ge 1) = {{hai_6}}/{{c_6}} = {{dung}}$.'
 - id: c1-tt-bayes
   nhom: thi-thu
   dang: tinh

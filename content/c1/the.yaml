@@ -1,244 +1,447 @@
 - id: c1-bien-co
   muc: "1.1"
-  tieu_de: 'Phép thử, không gian mẫu và biến cố'
+  tieu_de: 'Khi nào thì bạn thắng?'
   loai: khai-niem
   ky_hieu_khac: 'Slide (tr. 19, 20): không gian mẫu $\Omega$, biến cố sơ cấp, biến cố chắc chắn $\Omega$, biến cố không thể có $\emptyset$.'
   khoi:
     - md: |
-        **Biến cố** là một nhóm kết cục của phép thử mà ta quan tâm xem có xảy ra hay không; về mặt toán, nó là một tập con của **không gian mẫu** $\Omega$, tức tập mọi kết cục không chia nhỏ được (biến cố sơ cấp) của phép thử.
+        Tung một con xúc xắc, bạn thắng nếu số chấm chia hết cho 3.
 
-        Làm sao nói "kết quả tung xúc xắc chia hết cho 3" bằng toán?
+        Việc tung gọi là **phép thử**. Nó có 6 kết quả không chia nhỏ được, gọi là **biến cố sơ cấp**. Gom cả 6 lại được **không gian mẫu** $\Omega = \{1, 2, 3, 4, 5, 6\}$.
 
-        Tung một con xúc xắc: phép thử có 6 kết cục không chia nhỏ được, mỗi kết cục là "ra mặt $i$ chấm", $i = 1, \dots, 6$. Vậy $\Omega = \{1, 2, 3, 4, 5, 6\}$. Gọi $D$ là biến cố "số chấm chia hết cho 3". Các kết cục làm $D$ xảy ra là mặt 3 và mặt 6, nên $D = \{3, 6\}$: biến cố $D$ xảy ra khi và chỉ khi kết cục thuộc $D$. Hình 1.1 tô vàng hai ô đó.
+        Bạn thắng khi ra 3 hoặc 6. Nhóm $D = \{3, 6\}$ gọi là một **biến cố**.
     - hinh: hinh/bien-co.svg
-      chu_thich: 'Hình 1.1. Không gian mẫu của một con xúc xắc; vùng vàng là biến cố $D = \{3, 6\}$'
+      chu_thich: 'Hình 1.1. Hai ô vàng là biến cố $D$'
     - md: |
-        Hai trường hợp biên: biến cố **chắc chắn** là cả $\Omega$ (tung xúc xắc ra số từ 1 đến 6), luôn xảy ra; biến cố **không thể có** là $\emptyset$ (ra mặt 7 chấm), không bao giờ xảy ra. Biến cố điển hình như $D$ nằm giữa hai đầu đó và gọi là biến cố ngẫu nhiên.
+        Cả $\Omega$ luôn xảy ra (**chắc chắn**). Ra mặt 7 chấm không bao giờ xảy ra (**không thể có**, ký hiệu $\emptyset$).
+    - nho: 'kết quả rơi vào nhóm nào thì biến cố đó xảy ra.'
 
 - id: c1-quan-he-bien-co
   muc: "1.1"
-  tieu_de: 'Xung khắc, đối lập và hệ biến cố đầy đủ'
+  tieu_de: 'Không trùng nhau đã đủ là đối lập chưa?'
   loai: khai-niem
-  ky_hieu_khac: 'Slide (tr. 39, 41): "nhóm biến cố đầy đủ" cũng gọi là hệ biến cố đầy đủ; tổng $A + B$ (hợp), tích $AB$ (giao), hiệu $A \setminus B$, biến cố đối lập $\bar A$.'
+  ky_hieu_khac: 'Slide (tr. 39, 41): tổng $A + B$ (hợp), tích $AB$ (giao), hiệu $A \setminus B$, biến cố đối lập $\bar A$.'
   khoi:
     - md: |
-        Hai biến cố **xung khắc** nếu không thể cùng xảy ra (không có kết cục chung); hai biến cố **đối lập** nếu xung khắc và gộp lại phủ hết $\Omega$, nên cái này xảy ra khi và chỉ khi cái kia không xảy ra.
+        Vẫn con xúc xắc. Gọi $B$ là "ra số chẵn", $C$ là "ra số lẻ", $D$ là "chia hết cho 3".
 
-        Hai biến cố "không đụng nhau" có chắc là "một trong hai phải xảy ra" không?
+        $B$ và $C$ không thể cùng xảy ra: ta gọi là **xung khắc**. Chúng còn phủ đủ 6 mặt, nên cái này không xảy ra thì cái kia phải xảy ra: đó là **đối lập**, viết $C = \bar B$.
 
-        Không: xung khắc chỉ đòi hỏi không đụng nhau. Ta xét ba biến cố của một con xúc xắc, $B$ = "chẵn" $= \{2, 4, 6\}$, $C$ = "lẻ" $= \{1, 3, 5\}$, $D$ = "chia hết cho 3" $= \{3, 6\}$. $B$ và $C$ không chung ô nào và hợp lại đủ 6 ô, nên đối lập, ký hiệu $C = \bar B$. $B$ và $D$ chung ô 6, nên không xung khắc; tích $BD = \{6\}$ là biến cố "vừa chẵn vừa chia hết cho 3". Hình 1.2 xếp ba hàng cạnh nhau.
+        Xung khắc chưa chắc đối lập: "ra mặt 1" và "ra mặt 2" không cùng xảy ra, nhưng ra mặt 3 thì cả hai đều không xảy ra.
+
+        $B$ và $D$ cùng chứa mặt 6 nên không xung khắc. Phần chung "vừa chẵn vừa chia hết cho 3" là **tích** $BD = \{6\}$.
     - hinh: hinh/quan-he.svg
-      chu_thich: 'Hình 1.2. $B$ (vàng) và $C$ (xanh) đối lập; $B$ và $D$ (xám) chung ô 6'
+      chu_thich: 'Hình 1.2. Ba hàng $B$, $C$, $D$ trên cùng 6 mặt'
+    - nho: 'đối lập là xung khắc và phủ hết.'
+    - vi_sao: |
+        Xung khắc chỉ đòi hai biến cố không có kết quả chung. Đối lập đòi thêm: gộp lại phải đủ $\Omega$.
+
+        "Ít nhất một trong hai xảy ra" gọi là **tổng** $A + B$.
+
+- id: c1-he-day-du
+  muc: "1.1"
+  tieu_de: 'Chia hết khả năng thành các phần rời'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 41): "nhóm biến cố đầy đủ", cũng gọi là hệ biến cố đầy đủ.'
+  khoi:
     - md: |
-        Mở rộng ra nhiều biến cố: $\{A_1, \dots, A_n\}$ là **hệ biến cố đầy đủ** khi chúng xung khắc từng đôi và tổng là $\Omega$ (đúng một biến cố trong hệ xảy ra). Sáu mặt $A_1, \dots, A_6$ là một hệ đầy đủ; $\{C, A_2, A_4, D\}$ thì không, vì $C$ và $D$ cùng chứa ô 3 nên không xung khắc.
+        Tung xúc xắc xong, đúng một trong sáu mặt $A_1, \dots, A_6$ hiện ra. Không thể hai mặt, cũng không thể không mặt nào.
+
+        Một bộ biến cố **từng đôi xung khắc** và **gộp lại đủ** $\Omega$ gọi là **hệ biến cố đầy đủ**.
+
+        Thử với bốn biến cố: $C$ (lẻ), $A_2$, $A_4$, $D$ (chia hết cho 3). Chúng phủ đủ 6 mặt, nhưng $C$ và $D$ cùng chứa mặt 3, nên không phải hệ đầy đủ.
+    - hinh: hinh/he-day-du.svg
+      chu_thich: 'Hình 1.3. Mặt 3 (viền đậm) nằm ở cả $C$ và $D$'
+    - nho: 'hệ đầy đủ thì luôn có đúng một biến cố xảy ra.'
 
 - id: c1-xac-suat-co-dien
   muc: "1.2"
-  tieu_de: 'Xác suất theo định nghĩa cổ điển'
+  tieu_de: 'Hai xúc xắc ra tổng 7 dễ hay khó?'
   loai: khai-niem
-  ky_hieu_khac: 'Slide (tr. 22): $P(A) = m_A / n$, $n = |\Omega|$ là số kết cục, $m_A$ là số kết cục thuận lợi cho $A$.'
+  ky_hieu_khac: 'Slide (tr. 22): $P(A) = m_A / n$, gọi là định nghĩa cổ điển.'
   khoi:
     - md: |
-        **Xác suất cổ điển** của biến cố $A$ là $P(A) = m_A / n$, trong đó $n$ là số kết cục đồng khả năng của phép thử và $m_A$ là số kết cục thuận lợi cho $A$ (số ô của $A$ trong $\Omega$).
+        Tung hai con xúc xắc. Khả năng tổng số chấm bằng 7 là bao nhiêu?
 
-        Tung hai con xúc xắc, khả năng ra tổng 7 là bao nhiêu?
+        Nếu mọi kết quả dễ xảy ra như nhau, chỉ cần đếm: phần thuận lợi trên tất cả. Số đo khả năng của biến cố $A$ gọi là **xác suất** $P(A)$.
 
-        Mỗi cặp (con 1, con 2) là một kết cục, có $6 \times 6 = 36$ cặp, đồng khả năng vì mỗi con cân đối. Tổng bằng 7 có 6 cặp: 16, 25, 34, 43, 52, 61. Vậy $P = 6/36 = 1/6$. Biến cố "có ít nhất một mặt 6" có $6 + 6 - 1 = 11$ ô (trừ 1 vì ô 66 đã đếm hai lần), nên $P = 11/36$. Hình 1.3 tô vàng các ô tổng 7 và viền xanh các ô có mặt 6.
+        Có $n = 36$ cặp. Số cặp thuận lợi là $m_A = 6$ (các ô vàng).
+        $$P(A) = \frac{m_A}{n} = \frac{6}{36} = \frac16$$
     - hinh: hinh/hai-xuc-xac.svg
-      chu_thich: 'Hình 1.3. 36 kết cục của hai con xúc xắc; vàng: tổng 7 (6 ô), viền xanh: có mặt 6 (11 ô)'
+      chu_thich: 'Hình 1.4. 36 cặp; ô vàng có tổng bằng 7'
+    - nho: 'đếm số trường hợp thuận lợi, chia cho tổng số trường hợp.'
+    - vi_sao: |
+        Mỗi con có 6 mặt, và con nào cũng cân đối, nên có $6 \times 6 = 36$ cặp (con 1, con 2) **đồng khả năng**, tức dễ xảy ra như nhau.
+
+- id: c1-bay-khong-dong-kha-nang
+  muc: "1.2"
+  tieu_de: 'Đếm những thứ không dễ như nhau'
+  loai: bay
+  khoi:
     - md: |
-        Chữ "đồng khả năng" là điều kiện bắt buộc. Nếu đếm các tổng $2, 3, \dots, 12$ (11 giá trị) thì ra "$1/11$ cho mỗi tổng" là sai, vì tổng 7 có 6 cặp còn tổng 2 chỉ có 1 cặp (ô 11): 11 tổng không đồng khả năng, 36 cặp thì có. Với bài lấy $k$ bi từ hộp, ta đếm bằng tổ hợp: $n = C_N^k$ cách lấy $k$ từ $N$ bi, và $m_A$ bằng tích các tổ hợp theo từng màu.
+        Vẫn hai xúc xắc. Tổng số chấm chỉ có thể là 2, 3, …, 12, tức 11 giá trị. Vậy xác suất tổng bằng 7 có phải $1/11$ không?
+
+        Không. Tổng 7 có 6 cặp, còn tổng 2 chỉ có đúng 1 cặp.
+    - hinh: hinh/tong-khong-deu.svg
+      chu_thich: 'Hình 1.5. Số cặp của mỗi tổng không bằng nhau'
+    - bay: Chia cho số giá trị của tổng
+      md: |
+        11 tổng không dễ như nhau nên không đem đếm được. Phải đếm trên 36 cặp: $P = 6/36$.
+    - nho: 'chỉ được đếm rồi chia khi các kết quả đồng khả năng.'
+
+- id: c1-dem-to-hop
+  muc: "1.2"
+  tieu_de: 'Lấy cả nắm thì đếm thế nào?'
+  loai: vi-du
+  ky_hieu_khac: '$C_N^k$ còn viết là $\binom{N}{k}$; máy tính bấm phím nCr.'
+  khoi:
+    - md: |
+        Lô 10 sản phẩm có 3 phế phẩm. Lấy cùng lúc 4 cái, khả năng có đúng 1 phế phẩm là bao nhiêu?
+
+        Số cách lấy $k$ món từ $N$ món, không kể thứ tự, gọi là **tổ hợp** $C_N^k$.
+
+        Tất cả: $C_{10}^4 = 210$ cách. Thuận lợi: chọn 1 phế phẩm trong 3 **và** 3 chính phẩm trong 7.
+        $$P = \frac{C_3^1\, C_7^3}{C_{10}^4} = \frac{3 \cdot 35}{210} = 0.5$$
+    - hinh: hinh/lo-hang.svg
+      chu_thich: 'Hình 1.6. Lô hàng 10 sản phẩm'
+    - nho: 'mỗi nhóm chọn riêng một tổ hợp, rồi nhân lại.'
+    - vi_sao: |
+        Mỗi cách lấy phế phẩm ghép được với mọi cách lấy chính phẩm, nên số cách là tích $3 \times 35$. Lấy cùng lúc thì mọi nhóm 4 sản phẩm đồng khả năng.
 
 - id: c1-tan-suat-hinh-hoc
   muc: "1.2"
-  tieu_de: 'Khi không đếm được: tần suất và xác suất hình học'
+  tieu_de: 'Không đếm trước được thì làm thử'
   loai: khai-niem
-  ky_hieu_khac: 'Slide (tr. 29, 33): tần suất $f(A) = k/n$; xác suất hình học $P(A) = \text{độ đo}(D)/\text{độ đo}(\Omega)$.'
+  ky_hieu_khac: 'Slide (tr. 29): tần suất $f(A) = k/n$.'
   khoi:
     - md: |
-        Khi phép thử không có hữu hạn kết cục đồng khả năng, ta dùng **tần suất** $f(A) = k/n$ (làm $n$ phép thử, biến cố $A$ xảy ra $k$ lần) để ước lượng $P(A)$ khi $n$ lớn, hoặc **xác suất hình học** (tỷ số độ dài, diện tích hay thể tích) khi kết cục là một điểm chọn ngẫu nhiên trong một miền.
+        Một máy làm ra chính phẩm hoặc phế phẩm. Hai khả năng đó đâu dễ như nhau, vậy không thể nói mỗi bên $1/2$.
 
-        Máy sản xuất ra chính phẩm hay phế phẩm thì xác suất chính phẩm có phải $1/2$ không? Không, vì hai kết cục không đồng khả năng, nên ta đếm tỷ lệ thực tế. Hình 1.4 lấy bốn người gieo đồng xu (số liệu slide): $n$ càng lớn, tần suất mặt sấp càng sát 0.5.
+        Ta cứ làm thử $n$ lần, đếm được $k$ lần xảy ra. Tỷ số đó gọi là **tần suất**, và khi $n$ lớn nó gần xác suất.
+        $$f(A) = \frac{k}{n}$$
+
+        Ba người, bốn lượt gieo đồng xu (Pearson gieo hai lượt): gieo càng nhiều, tỷ lệ mặt sấp càng sát 0.5.
     - hinh: hinh/tan-suat.svg
-      chu_thich: 'Hình 1.4. Tần suất mặt sấp của bốn người gieo đồng xu so với đường 0.5'
+      chu_thich: 'Hình 1.7. Tần suất mặt sấp: ba người, bốn lượt gieo'
+    - nho: 'đề cho số lần quan sát thì ước lượng xác suất bằng $k/n$.'
+
+- id: c1-xac-suat-hinh-hoc
+  muc: "1.2"
+  tieu_de: 'Vô số kết quả thì đo diện tích'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 33): xác suất hình học $P(A) = \text{độ đo}(D)/\text{độ đo}(\Omega)$.'
+  khoi:
     - md: |
-        Ví dụ hình học: chọn ngẫu nhiên $x$ và $y$ trong đoạn $[0; 10]$, tính $P(x + y \le 4)$. $\Omega$ là hình vuông $10 \times 10$ có diện tích 100; miền thuận lợi là tam giác vuông cạnh 4 có diện tích $4 \cdot 4/2 = 8$. Vậy $P = 8/100 = 0.08$, lấy tỷ số diện tích vì đây là miền phẳng (đoạn thẳng thì tỷ số độ dài).
+        Chọn ngẫu nhiên hai số $x$, $y$ từ 0 đến 10. Khả năng $x + y \le 4$ là bao nhiêu? Có vô số cặp, không đếm được.
+
+        Mỗi cặp là một điểm trong hình vuông. Điểm nào cũng như nhau, nên ta so diện tích phần thuận lợi với cả hình. Đây là **xác suất hình học**.
+
+        Phần thuận lợi là tam giác cạnh 4:
+        $$P = \frac{4 \cdot 4 / 2}{10 \cdot 10} = \frac{8}{100} = 0.08$$
+    - hinh: hinh/hinh-hoc.svg
+      chu_thich: 'Hình 1.8. Tam giác vàng trong hình vuông'
+    - nho: 'đoạn thẳng thì so độ dài, miền phẳng thì so diện tích.'
 
 - id: c1-cong-thuc-cong
   muc: "1.3"
-  tieu_de: 'Công thức cộng xác suất'
+  tieu_de: 'Chơi ít nhất một trong hai môn'
   loai: khai-niem
-  ky_hieu_khac: 'Slide (tr. 47): $P(A + B) = P(A) + P(B) - P(AB)$; $A + B$ là biến cố "ít nhất một trong hai xảy ra".'
+  ky_hieu_khac: 'Slide (tr. 47): công thức cộng $P(A + B) = P(A) + P(B) - P(AB)$.'
   khoi:
     - md: |
-        **Công thức cộng** cho xác suất của biến cố "ít nhất một trong hai xảy ra" là $P(A + B) = P(A) + P(B) - P(AB)$, trong đó $AB$ là biến cố "cả hai cùng xảy ra".
+        Lớp 40 em: 22 em đá bóng ($A$), 18 em đi bơi ($B$), 7 em làm cả hai. Gặp một em, khả năng em đó có chơi ít nhất một môn?
 
-        Vì sao phải trừ $P(AB)$? Cộng $P(A) + P(B)$ đã tính phần chung $AB$ hai lần, nên trừ đi một lần để còn đúng một lần.
+        Cộng $22 + 18$ là đếm 7 em chung hai lần, nên phải trừ bớt một lần. Đó là **công thức cộng**:
         $$P(A + B) = P(A) + P(B) - P(AB)$$
-
-        Lớp 40 học sinh, 22 em chơi bóng đá ($A$), 18 em đi bơi ($B$), 7 em làm cả hai. Hình 1.5 điền số vào từng vùng: 15 chỉ bóng đá, 7 cả hai, 11 chỉ bơi, 7 không môn nào. Khi đó $P(A + B) = \frac{22}{40} + \frac{18}{40} - \frac{7}{40} = \frac{33}{40} = 0.825$, khớp với $15 + 7 + 11 = 33$.
+        $$= \frac{22}{40} + \frac{18}{40} - \frac{7}{40} = \frac{33}{40}$$
     - hinh: hinh/venn.svg
-      chu_thich: 'Hình 1.5. Lớp 40 học sinh: bóng đá $A$ (vàng), bơi $B$ (xanh), phần chung 7 em'
-    - md: |
-        Các trường hợp biên và điển hình:
+      chu_thich: 'Hình 1.9. Số em trong từng vùng'
+    - nho: 'cộng hai cái, trừ phần chung.'
+    - vi_sao: |
+        Đếm theo vùng cũng ra: $15 + 7 + 11 = 33$ em.
 
-        - $A$, $B$ xung khắc: $P(AB) = 0$ nên $P(A + B) = P(A) + P(B)$.
-        - $B = \bar A$: $P(A) + P(\bar A) = 1$, nên $P(\bar A) = 1 - P(A)$.
-        - "Ít nhất một" thường dễ tính qua đối lập: $P(\text{ít nhất một}) = 1 - P(\text{không có cái nào})$. Ở lớp trên, $1 - 7/40 = 33/40$.
-        - "Đúng một trong hai" là $P(A) + P(B) - 2P(AB) = 22/40 + 18/40 - 14/40 = 26/40$.
+        Nếu $A$, $B$ xung khắc thì $P(AB) = 0$, chỉ còn cộng.
+
+        Ba biến cố thì cộng ba cái, trừ ba phần chung từng đôi, rồi cộng lại phần chung cả ba:
+        $$P(A+B+C) = P(A) + P(B) + P(C) - P(AB) - P(AC) - P(BC) + P(ABC)$$
+
+- id: c1-doi-lap-it-nhat
+  muc: "1.3"
+  tieu_de: 'Tính phần ngược lại cho nhanh'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 41): $P(\bar A) = 1 - P(A)$.'
+  khoi:
+    - md: |
+        Vẫn lớp 40 em. Muốn biết khả năng gặp em chơi ít nhất một môn, có cách khác: nhìn những em không chơi gì.
+
+        Một biến cố và biến cố đối lập của nó (nó không xảy ra) chia nhau trọn 100%. Vì thế:
+        $$P(A) = 1 - P(\bar A)$$
+
+        Có 7 em không chơi môn nào, nên
+        $$P(\text{ít nhất một môn}) = 1 - \frac{7}{40} = \frac{33}{40}$$
+    - hinh: hinh/venn-khong.svg
+      chu_thich: 'Hình 1.10. Vùng vàng: 7 em không chơi môn nào'
+    - nho: 'thấy chữ "ít nhất một" thì thử lấy 1 trừ "không có cái nào".'
+
+- id: c1-dung-mot-trong-hai
+  muc: "1.3"
+  tieu_de: 'Đúng một môn, không hơn'
+  loai: khai-niem
+  ky_hieu_khac: '"Đúng một trong hai" là biến cố $A\bar B + \bar A B$.'
+  khoi:
+    - md: |
+        Cũng lớp đó, nhưng hỏi: em được gặp chơi **đúng một** môn, khả năng là bao nhiêu?
+
+        Lần này 7 em chơi cả hai không được tính lần nào. Mà $22 + 18$ đếm họ hai lần, nên phải trừ cả hai lần:
+        $$P = P(A) + P(B) - 2P(AB)$$
+        $$= \frac{22}{40} + \frac{18}{40} - \frac{14}{40} = \frac{26}{40}$$
+
+        Đếm lại trên hình: $15 + 11 = 26$ em.
+    - hinh: hinh/venn-dung-mot.svg
+      chu_thich: 'Hình 1.11. Hai vùng vàng là "đúng một môn"'
+    - nho: '"ít nhất một" trừ $P(AB)$ một lần, "đúng một" trừ hai lần.'
 
 - id: c1-co-dieu-kien
   muc: "1.4"
-  tieu_de: 'Xác suất có điều kiện'
+  tieu_de: 'Biết thêm một điều thì khả năng đổi'
   loai: khai-niem
-  ky_hieu_khac: 'Slide (tr. 50): $P(A/B)$ hay $P(A|B)$, đọc "xác suất của $A$ biết $B$ đã xảy ra"; trang dùng $P(A|B)$.'
+  ky_hieu_khac: 'Slide (tr. 50) viết $P(A/B)$ hoặc $P(A|B)$, gọi là xác suất có điều kiện.'
   khoi:
     - md: |
-        **Xác suất có điều kiện** $P(A|B)$ là xác suất của $A$ khi ta đã biết $B$ xảy ra:
-        $$P(A|B) = \frac{P(AB)}{P(B)} \qquad (P(B) > 0)$$
-
-        Biết thêm một thông tin thì khả năng thay đổi thế nào? Biết $B$ xảy ra nghĩa là ta chỉ còn xét các kết cục trong $B$ (thu hẹp $\Omega$ về $B$), nên mẫu số là $P(B)$, và tử số chỉ giữ phần của $A$ nằm trong $B$, tức $AB$.
-
-        Ví dụ: 60 sinh viên, 24 nữ và 36 nam; 9 nữ và 18 nam mặc áo xanh.
+        60 sinh viên như bảng dưới. Bạn được chọn **là nữ**. Khả năng bạn ấy mặc áo xanh?
 
         | | Nữ | Nam | Tổng |
-        |---|---|---|---|
+        |---|--:|--:|--:|
         | Áo xanh | 9 | 18 | 27 |
         | Khác | 15 | 18 | 33 |
         | Tổng | 24 | 36 | 60 |
 
-        Biết bạn được chọn là nữ, xác suất mặc áo xanh là $P(\text{xanh}|\text{nữ}) = \frac{9/60}{24/60} = \frac{9}{24} = 0.375$. Cách nhẩm: chỉ nhìn cột "Nữ" (24 người), trong đó 9 người áo xanh.
-    - md: |
-        Hai biên: nếu $B \subset A$ thì $P(A|B) = 1$; nếu $A$, $B$ xung khắc thì $P(A|B) = 0$ (biết $B$ xảy ra thì $A$ chắc chắn không xảy ra).
+        Gọi $A$ là "mặc áo xanh", $B$ là "là nữ". Đã biết là nữ thì chỉ nhìn cột "Nữ": 9 trên 24 người. Ta viết $P(A|B)$, đọc là "xác suất của $A$ **khi biết** $B$".
+        $$P(A|B) = \frac{P(AB)}{P(B)} = \frac{9/60}{24/60} = 0.375$$
+    - nho: 'sau dấu gạch đứng là điều đã biết, chỉ xét trong nhóm đó.'
+    - vi_sao: |
+        Biết $B$ xảy ra thì các kết quả ngoài $B$ bị loại, nên $B$ thành "tất cả" mới và nằm ở mẫu. Tử chỉ giữ phần của $A$ nằm trong $B$, tức $AB$. Công thức cần $P(B) > 0$.
+
+        Nếu mọi kết quả của $B$ đều thuộc $A$ thì $P(A|B) = 1$. Nếu $A$, $B$ xung khắc thì $P(A|B) = 0$.
 
 - id: c1-cong-thuc-nhan-doc-lap
   muc: "1.4"
-  tieu_de: 'Công thức nhân và biến cố độc lập'
+  tieu_de: 'Cả hai lần đều ra đỏ'
   loai: khai-niem
-  ky_hieu_khac: 'Slide (tr. 53, 57): $P(AB) = P(A)P(B|A)$; độc lập khi $P(A|B) = P(A)$; "độc lập toàn thể" cho nhiều biến cố.'
+  ky_hieu_khac: 'Slide (tr. 53): công thức nhân $P(AB) = P(A)P(B|A)$.'
   khoi:
     - md: |
-        **Công thức nhân**: $P(AB) = P(A)\,P(B|A)$, nghĩa là cả hai xảy ra bằng khả năng $A$ xảy ra, rồi nhân với khả năng $B$ xảy ra sau khi $A$ đã xảy ra. Hai biến cố **độc lập** khi biết cái này không làm đổi xác suất cái kia, tức $P(B|A) = P(B)$, và khi đó $P(AB) = P(A)P(B)$.
+        Hộp có 5 bi đỏ, 5 bi vàng. Rút hai bi, không bỏ lại. Khả năng cả hai đỏ?
 
-        Rút hai bi từ hộp 5 đỏ 5 vàng, xác suất cả hai đỏ là bao nhiêu? Còn tùy rút có bỏ bi lại hay không. Hình 1.6 là cây cho trường hợp không bỏ lại: nhánh đầu $5/10$; sau khi đã lấy một bi đỏ, hộp còn 4 đỏ trong 9 bi, nên nhánh sau là $4/9$ (xác suất phụ thuộc kết quả lần trước). Vậy $P(\text{Đ}_1\text{Đ}_2) = \frac{5}{10} \cdot \frac{4}{9} = \frac{2}{9}$.
+        Gọi $Đ_1$, $Đ_2$ là bi thứ nhất, thứ hai đỏ. Đi từng bước: $P(Đ_1) = 5/10$. Khi đó hộp còn 4 đỏ trong 9 bi, nên $P(Đ_2|Đ_1) = 4/9$ (đỏ lần hai, biết lần đầu đỏ). Nhân lại, đó là **công thức nhân**:
+        $$P(Đ_1Đ_2) = P(Đ_1)\,P(Đ_2|Đ_1) = \frac{5}{10} \cdot \frac{4}{9} = \frac29$$
     - hinh: hinh/cay-nhan.svg
-      chu_thich: 'Hình 1.6. Rút hai bi không hoàn lại từ hộp 5 đỏ 5 vàng; số trên nhánh là xác suất có điều kiện'
-    - md: |
-        Có bỏ bi lại thì lần hai vẫn là 5 đỏ trong 10 bi, $P(\text{Đ}_2|\text{Đ}_1) = 5/10 = P(\text{Đ}_2)$: hai lần độc lập và $P = \frac{5}{10} \cdot \frac{5}{10} = 0.25$.
+      chu_thich: 'Hình 1.12. Đ là đỏ, V là vàng, số trên nhánh là xác suất'
+    - nho: 'đi dọc một nhánh cây thì nhân các số lại.'
+    - vi_sao: |
+        Lấy công thức có điều kiện $P(Đ_2|Đ_1) = P(Đ_1Đ_2)/P(Đ_1)$ rồi nhân hai vế với $P(Đ_1)$.
 
-        Với nhiều biến cố độc lập toàn thể, $P(A_1 \cdots A_n) = P(A_1) \cdots P(A_n)$. Ví dụ hai máy làm ra sản phẩm tốt với xác suất 0.9 và 0.7, độc lập. "Ít nhất một sản phẩm tốt" tính qua đối lập: $1 - 0.1 \times 0.3 = 0.97$, vì "không có sản phẩm tốt" là cả hai đều hỏng.
+- id: c1-doc-lap
+  muc: "1.4"
+  tieu_de: 'Lần trước có ảnh hưởng lần sau không?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 57): độc lập khi $P(A|B) = P(A)$.'
+  khoi:
+    - md: |
+        Vẫn hộp 5 đỏ, 5 vàng, nhưng rút xong thì **bỏ bi lại**. Lúc rút lần hai, hộp y như cũ.
+
+        Gọi $Đ_1$, $Đ_2$ là lần một, lần hai ra đỏ. Biết $Đ_1$ xảy ra cũng không làm khả năng của $Đ_2$ đổi. Hai biến cố như vậy gọi là **độc lập**:
+        $$P(Đ_2|Đ_1) = P(Đ_2)$$
+
+        Khi đó chỉ việc nhân thẳng:
+        $$P(Đ_1Đ_2) = P(Đ_1)\,P(Đ_2) = \frac{5}{10} \cdot \frac{5}{10} = 0.25$$
+    - hinh: hinh/cay-hoan-lai.svg
+      chu_thich: 'Hình 1.13. Có bỏ lại: nhánh nào ở lần hai cũng là 5/10'
+    - nho: 'độc lập thì $P(Đ_1Đ_2) = P(Đ_1)P(Đ_2)$.'
+
+- id: c1-it-nhat-mot-doc-lap
+  muc: "1.4"
+  tieu_de: 'Hai máy, cần ít nhất một cái tốt'
+  loai: vi-du
+  ky_hieu_khac: 'Slide (tr. 57): nhiều biến cố "độc lập toàn thể" thì $P(A_1 \cdots A_n) = P(A_1) \cdots P(A_n)$.'
+  khoi:
+    - md: |
+        Hai máy làm độc lập, mỗi máy một sản phẩm. Máy 1 ra sản phẩm tốt với xác suất 0.9, máy 2 là 0.7. Khả năng có ít nhất một sản phẩm tốt?
+
+        Ngược lại của câu đó là cả hai cùng hỏng. Độc lập nên nhân: $0.1 \times 0.3 = 0.03$. Lấy 1 trừ đi:
+        $$P = 1 - 0.1 \times 0.3 = 0.97$$
+    - hinh: hinh/hai-may.svg
+      chu_thich: 'Hình 1.14. Chỉ ô vàng là cả hai hỏng'
+    - nho: 'độc lập mà hỏi "ít nhất một": 1 trừ tích các xác suất hỏng.'
+    - vi_sao: |
+        Không cộng $0.9 + 0.7$ vì hai máy có thể cùng tốt, phần đó bị đếm hai lần, tổng vượt cả 1.
 
 - id: c1-bay-xung-khac-doc-lap
   muc: "1.4"
-  tieu_de: 'Xung khắc không có nghĩa là độc lập'
+  tieu_de: 'Xung khắc không phải là độc lập'
   loai: bay
   khoi:
     - md: |
-        Hai biến cố có $P(A) = 0.3$ và $P(B) = 0.4$. Nếu **xung khắc** thì $P(AB) = 0$. Nếu **độc lập** thì $P(AB) = 0.3 \times 0.4 = 0.12$. Hai kết quả khác nhau, nên hai tính chất không đi cùng nhau.
-    - bay: Xung khắc rồi tưởng độc lập
-      md: |
-        Lý do: xung khắc nghĩa là có $A$ xảy ra thì chắc chắn $B$ không xảy ra, tức biết $A$ đã làm $P(B)$ về 0, nên thông tin về $A$ có ảnh hưởng đến $B$. Độc lập đòi hỏi $P(B|A) = P(B)$. Hai tính chất chỉ trùng khi một trong hai biến cố có xác suất 0.
+        Cho $P(A) = 0.3$, $P(B) = 0.4$. Nghe "hai biến cố không liên quan", nhiều người chọn luôn $P(AB) = 0$.
 
-        Cách kiểm tra độc lập: tính $P(A)P(B)$ rồi so với $P(AB)$ cho sẵn (hoặc tính được từ bảng); bằng nhau mới độc lập.
+        **Xung khắc** là không cùng xảy ra được: $P(AB) = 0$. **Độc lập** là không ảnh hưởng nhau: $P(AB) = 0.3 \times 0.4 = 0.12$.
+    - hinh: hinh/xung-khac.svg
+      chu_thich: 'Hình 1.15. Trái: rời nhau. Phải: chồng nhau 0.12'
+    - bay: Thấy xung khắc rồi tưởng độc lập
+      md: |
+        Xung khắc thì biết $A$ xảy ra là chắc chắn $B$ không xảy ra. Đó là ảnh hưởng rất mạnh.
+    - nho: 'muốn kiểm độc lập thì so $P(AB)$ với $P(A)P(B)$.'
+    - vi_sao: |
+        Độc lập đòi $P(B|A) = P(B)$. Nếu xung khắc thì $P(B|A) = 0$, nên chỉ bằng nhau khi $P(B) = 0$. Hai tính chất chỉ cùng đúng khi một biến cố có xác suất 0.
 
 - id: c1-bernoulli
   muc: "1.5"
-  tieu_de: 'Công thức Bernoulli'
+  tieu_de: 'Sáu lần tung, đúng hai lần sấp'
   loai: khai-niem
-  ky_hieu_khac: 'Slide (tr. 67): $P_n(k) = C_n^k p^k q^{n-k}$, $q = 1 - p$; $p$ là xác suất thành công.'
+  ky_hieu_khac: 'Slide (tr. 67): công thức Bernoulli $P_n(k) = C_n^k p^k q^{n-k}$.'
   khoi:
     - md: |
-        **Công thức Bernoulli** cho xác suất $B$ xảy ra đúng $k$ lần khi làm $n$ phép thử độc lập, mỗi phép thử $B$ ("thành công") xảy ra với xác suất $p$ không đổi và không xảy ra với $q = 1 - p$.
+        Đồng xu lệch, mỗi lần ra sấp với xác suất $p = 0.3$, ra ngửa $q = 1 - p = 0.7$. Tung $n = 6$ lần, khả năng được đúng $k = 2$ lần sấp?
 
-        Vì sao có dạng này, và mỗi thừa số từ đâu ra?
+        Một thứ tự cụ thể, như trên hình, có xác suất $0.3^2 \cdot 0.7^4$. Có $C_6^2 = 15$ cách chọn chỗ cho hai lần sấp. Đây là **công thức Bernoulli**:
+        $$P_6(2) = C_6^2 \, p^2 q^4 = 0.3241$$
+    - hinh: hinh/day-bernoulli.svg
+      chu_thich: 'Hình 1.16. Một trong 15 thứ tự có hai lần sấp'
+    - nho: 'số cách sắp xếp nhân xác suất của một cách.'
+    - vi_sao: |
+        Các lần tung độc lập nên xác suất của một thứ tự là tích. 15 thứ tự khác nhau xung khắc nên cộng lại, thành 15 lần một thứ tự.
         $$P_n(k) = C_n^k \, p^k \, q^{n-k}$$
+        Điều kiện: các lần thử độc lập và $p$ không đổi.
 
-        Lý do từng thừa số: một dãy cụ thể có $k$ lần thành công và $n - k$ lần thất bại có xác suất $p^k q^{n-k}$ (nhân vì các lần độc lập); số dãy như thế là số cách chọn $k$ vị trí thành công trong $n$ vị trí, tức $C_n^k$; các dãy khác nhau xung khắc nên cộng lại, ra $C_n^k$ lần xác suất mỗi dãy.
-
-        Ví dụ: tung 6 lần một đồng xu lệch, mặt sấp xuất hiện với $p = 0.3$. Đúng 2 lần sấp: $P_6(2) = C_6^2 \cdot 0.3^2 \cdot 0.7^4 = 15 \cdot 0.09 \cdot 0.2401 = 0.3241$. Hình 1.7 vẽ $P_6(k)$ cho mọi $k$ từ 0 đến 6.
-    - hinh: hinh/bernoulli.svg
-      chu_thich: 'Hình 1.7. $P_6(k)$ với $n = 6$, $p = 0.3$; cột vàng $k = 2$ cao nhất'
+- id: c1-bernoulli-nhieu-k
+  muc: "1.5"
+  tieu_de: 'Ít nhất một lần sấp'
+  loai: khai-niem
+  ky_hieu_khac: '$P_n(k_1 \le X \le k_2)$ là tổng $P_n(k)$ với $k$ từ $k_1$ đến $k_2$, $X$ là số lần thành công.'
+  khoi:
     - md: |
-        Cho khoảng: $P(k_1 \le X \le k_2)$ là tổng các $P_n(k)$. "Ít nhất một lần" tính qua đối lập: $1 - P_n(0) = 1 - q^n$; ở ví dụ trên $1 - 0.7^6 = 0.8824$.
+        Vẫn 6 lần tung. Khả năng có **ít nhất một** lần sấp?
+
+        Hỏi một khoảng thì cộng các cột trong khoảng. Ở đây phải cộng sáu cột, từ $k = 1$ đến 6. Nhanh hơn: lấy 1 trừ cột còn lại, $k = 0$.
+        $$P = 1 - q^6 = 1 - 0.7^6 = 0.8824$$
+    - hinh: hinh/bernoulli-it-nhat.svg
+      chu_thich: 'Hình 1.17. Sáu cột vàng là "ít nhất một lần"'
+    - nho: 'ít nhất một lần: $1 - q^n$.'
+    - vi_sao: |
+        Các cột ứng với những số lần khác nhau, xung khắc nhau nên cộng được, và cả bảy cột cộng lại bằng 1.
+
+        Đề hỏi cần ít nhất bao nhiêu lần để $1 - q^n \ge m$: tìm số nguyên $n$ nhỏ nhất thỏa $q^n \le 1 - m$.
 
 - id: c1-so-lan-kha-nang-nhat
   muc: "1.5"
-  tieu_de: 'Số lần thành công có khả năng nhất'
+  tieu_de: 'Hay gặp mấy lần sấp nhất?'
   loai: khai-niem
-  ky_hieu_khac: 'Slide (tr. 67, 69): $k_0$ thỏa $np - q \le k_0 \le np - q + 1$.'
+  ky_hieu_khac: 'Slide (tr. 67, 69): số lần có khả năng nhất $k_0$, $np - q \le k_0 \le np - q + 1$.'
   khoi:
     - md: |
-        **Số lần có khả năng nhất** $k_0$ là giá trị $k$ làm $P_n(k)$ lớn nhất, và nó thỏa $np - q \le k_0 \le np - q + 1$ ($k_0$ nguyên).
+        Tung 6 lần đồng xu có $p = 0.3$. Số lần sấp nào dễ gặp nhất, tức cột nào cao nhất?
 
-        Trong $n$ phép thử, thành công hay xảy ra mấy lần? Cột nào trong Hình 1.7 cao nhất? Lý do của khoảng trên: tỷ số $P_n(k+1)/P_n(k) = \frac{(n-k)p}{(k+1)q}$ lớn hơn 1 khi $k < np - q$, nên xác suất còn tăng cho đến khi $k$ vượt $np - q$; sau đó giảm.
+        Không cần tính cả bảy cột. Số đó, gọi là $k_0$, nằm trong một khoảng rộng đúng 1:
+        $$np - q \le k_0 \le np - q + 1$$
 
-        Với $n = 6$, $p = 0.3$, $q = 0.7$: $np - q = 1.8 - 0.7 = 1.1$, nên $1.1 \le k_0 \le 2.1$, chỉ có $k_0 = 2$ nguyên, đúng với cột cao nhất.
+        $np - q = 1.8 - 0.7 = 1.1$, nên $1.1 \le k_0 \le 2.1$. Vậy $k_0 = 2$.
+    - hinh: hinh/bernoulli.svg
+      chu_thich: 'Hình 1.18. Cột vàng $k = 2$ cao nhất'
+    - nho: '$np - q$ là số nguyên thì có hai đáp số liền nhau.'
+    - vi_sao: |
+        So hai cột liền nhau:
+        $$\frac{P_n(k+1)}{P_n(k)} = \frac{(n-k)\,p}{(k+1)\,q}$$
+        Tỷ số này lớn hơn 1 khi $k < np - q$, tức cột sau còn cao hơn cột trước. Qua mốc đó thì cột thấp dần.
 
-        Ở Hình 1.7, $P_6(1) = 0.3025$, $P_6(2) = 0.3241$, $P_6(3) = 0.1852$: xác suất còn tăng khi $k$ đi từ 1 lên 2 và giảm khi đi từ 2 lên 3, đúng như tỷ số trên dự báo.
-    - md: |
-        Trường hợp biên: nếu $np - q$ là số nguyên thì có hai giá trị nguyên ($np - q$ và $np - q + 1$), hai cột cao bằng nhau. Ví dụ $n = 5$, $p = 1/6$: $np - q = 0$, nên $k_0 = 0$ hoặc $k_0 = 1$, cùng xác suất 0.4019.
+        Ví dụ $n = 5$, $p = 1/6$ có $np - q = 0$, nên $k_0 = 0$ và $k_0 = 1$ cùng xác suất 0.4019.
 
 - id: c1-bay-bernoulli-khong-hoan-lai
   muc: "1.5"
-  tieu_de: 'Dùng Bernoulli khi các lần thử không độc lập'
+  tieu_de: 'Lấy không bỏ lại thì đừng dùng Bernoulli'
   loai: bay
   khoi:
     - md: |
-        Lô 10 sản phẩm có 3 phế phẩm, lấy ngẫu nhiên 4 sản phẩm cùng lúc. Xác suất có đúng 1 phế phẩm, tính đúng bằng tổ hợp, là $\frac{C_3^1 C_7^3}{C_{10}^4} = \frac{3 \cdot 35}{210} = 0.5$.
-    - bay: Áp Bernoulli với $p = 0.3$
+        Lô 10 sản phẩm có 3 phế phẩm, lấy cùng lúc 4 cái. Đếm bằng tổ hợp thì xác suất có đúng 1 phế phẩm là:
+        $$\frac{C_3^1 C_7^3}{C_{10}^4} = 0.5$$
+    - bay: Dùng Bernoulli với $p = 0.3$
       md: |
-        Bernoulli với $n = 4$, $p = 0.3$ cho $C_4^1 \cdot 0.3 \cdot 0.7^3 = 0.4116$, lệch xa 0.5. Lý do: sau mỗi lần lấy không hoàn lại, tỷ lệ phế phẩm còn lại trong hộp đổi, nên $p$ không còn không đổi và các lần không độc lập.
-
-        Bernoulli chỉ dùng được khi có hoàn lại, hoặc khi lấy từ tổng thể rất lớn (kho hàng nghìn sản phẩm) nên việc lấy đi vài sản phẩm hầu như không đổi tỷ lệ.
+        Công thức "lặp $n$ lần" cho $C_4^1 \cdot 0.3 \cdot 0.7^3 = 0.4116$, sai. Lấy đi một cái là tỷ lệ phế phẩm còn lại đổi ngay, nên các lần lấy không độc lập.
+    - nho: 'Bernoulli cần $p$ giữ nguyên qua mọi lần.'
+    - vi_sao: |
+        Bernoulli dùng được khi lấy có bỏ lại, hoặc khi kho rất lớn (hàng nghìn sản phẩm) nên lấy vài cái hầu như không đổi tỷ lệ.
 
 - id: c1-xac-suat-toan-phan
   muc: "1.6"
-  tieu_de: 'Công thức xác suất toàn phần'
+  tieu_de: 'Hàng trong kho chung có bị hỏng không?'
   loai: khai-niem
-  ky_hieu_khac: 'Slide (tr. 74): $P(F) = \sum P(H_i)P(F|H_i)$ với $\{H_i\}$ là hệ biến cố đầy đủ.'
+  ky_hieu_khac: 'Slide (tr. 74): công thức xác suất toàn phần $P(F) = \sum P(H_i)P(F|H_i)$.'
   khoi:
     - md: |
-        **Xác suất toàn phần**: nếu $\{H_1, \dots, H_n\}$ là hệ biến cố đầy đủ (các "nguyên nhân" loại trừ nhau và phủ hết khả năng) thì
-        $$P(F) = P(H_1)P(F|H_1) + \dots + P(H_n)P(F|H_n)$$
+        Ba phân xưởng làm ra 45%, 35%, 20% số hàng, tỷ lệ hỏng 1%, 2%, 4%. Lấy một món trong kho chung, khả năng nó hỏng?
 
-        Một sản phẩm lấy từ kho chung có hỏng không, khi ta chỉ biết tỷ lệ hỏng của từng phân xưởng? Ta chia theo nguồn gốc rồi cộng: $F$ gồm các phần $FH_1, \dots, FH_n$ xung khắc nhau (một sản phẩm chỉ do một phân xưởng làm ra), nên $P(F) = \sum P(FH_i)$, và mỗi $P(FH_i) = P(H_i)P(F|H_i)$ theo công thức nhân.
-
-        Ví dụ: ba phân xưởng làm ra 45%, 35%, 20% sản phẩm, tỷ lệ hỏng 1%, 2%, 4%. Hình 1.8 ghi số lên cây: các nhánh cho $0.45 \cdot 0.01 = 0.0045$, $0.35 \cdot 0.02 = 0.007$, $0.20 \cdot 0.04 = 0.008$.
+        Ba nơi làm ra là $H_1, H_2, H_3$; hỏng là $F$. Món hỏng phải đến từ một trong ba xưởng. Ta tính riêng từng đường dẫn tới hỏng rồi cộng. Đó là **xác suất toàn phần**:
+        $$P(F) = 0.45 \cdot 0.01 + 0.35 \cdot 0.02 + 0.20 \cdot 0.04 = 0.0195$$
     - hinh: hinh/cay-toan-phan.svg
-      chu_thich: 'Hình 1.8. Ba phân xưởng $H_1, H_2, H_3$ và nhánh phế phẩm $F$; số cuối nhánh là $P(H_i)P(F|H_i)$'
-    - md: |
-        Cộng ba nhánh: $P(F) = 0.0045 + 0.007 + 0.008 = 0.0195$. Đây không phải trung bình cộng của ba tỷ lệ $(1\% + 2\% + 4\%)/3 \approx 2.33\%$, vì phân xưởng làm nhiều hơn thì kéo tỷ lệ chung về phía mình (trọng số $0.45, 0.35, 0.20$).
+      chu_thich: 'Hình 1.19. Cuối mỗi nhánh là phần hàng hỏng của xưởng đó'
+    - nho: 'nhân dọc từng nhánh, cộng các nhánh.'
+    - vi_sao: |
+        Mỗi món do đúng một xưởng làm, nên $H_1, H_2, H_3$ là hệ biến cố đầy đủ (rời nhau, phủ hết).
+        $$P(F) = P(H_1)P(F|H_1) + \dots + P(H_n)P(F|H_n)$$
+        Kết quả không phải trung bình cộng $(1\% + 2\% + 4\%)/3$, vì xưởng làm nhiều hơn chiếm phần lớn hơn.
 
 - id: c1-bayes
   muc: "1.6"
-  tieu_de: 'Công thức Bayes'
+  tieu_de: 'Xét nghiệm dương tính, có mắc bệnh không?'
   loai: khai-niem
-  ky_hieu_khac: 'Slide (tr. 74, 81): $P(H_k|F) = P(H_k)P(F|H_k)/P(F)$; ví dụ xét nghiệm bệnh B.'
+  ky_hieu_khac: 'Slide (tr. 74, 81): công thức Bayes $P(H_k|F) = P(H_k)P(F|H_k)/P(F)$; ví dụ xét nghiệm bệnh B.'
   khoi:
     - md: |
-        **Công thức Bayes** đảo chiều điều kiện: biết kết quả $F$ đã xảy ra, xác suất nó đến từ nguyên nhân $H_k$ bằng $P(H_k)P(F|H_k)$ chia cho $P(F)$ (lấy từ công thức toàn phần).
+        0.5% dân số mắc một bệnh. Người bệnh xét nghiệm luôn dương tính, người khỏe vẫn dương tính 4%. Bạn dương tính, khả năng mắc bệnh?
 
-        Xét nghiệm dương tính thì khả năng mắc bệnh là bao nhiêu?
-        $$P(H_k|F) = \frac{P(H_k)\,P(F|H_k)}{P(F)}$$
-        Lấy theo định nghĩa có điều kiện: $P(H_k|F) = P(H_kF)/P(F)$, tử số theo công thức nhân bằng $P(H_k)P(F|H_k)$, mẫu số là toàn phần.
-
-        Ví dụ: 0.5% dân số mắc bệnh; người bệnh luôn dương tính, người khỏe vẫn dương tính 4%. Hình 1.9 xét 10 000 người: 50 người bệnh (đều dương tính) và $4\% \times 9950 = 398$ người khỏe dương tính giả, tổng cộng $50 + 398 = 448$ người dương tính.
+        Xét 10 000 người: 50 người bệnh và $4\% \times 9950 = 398$ người khỏe cùng dương tính.
     - hinh: hinh/bayes.svg
-      chu_thich: 'Hình 1.9. Trong 10 000 người có 448 người dương tính, trong đó 50 người bệnh'
+      chu_thich: 'Hình 1.20. Người bệnh chỉ là phần vàng'
     - md: |
-        Vậy $P(\text{bệnh}|\text{dương}) = \frac{0.005 \cdot 1}{0.005 \cdot 1 + 0.995 \cdot 0.04} = \frac{50}{448} = 0.1116$, chỉ khoảng 11%. Bệnh hiếm nên đa số người dương tính là dương tính giả.
+        Lấy phần do bệnh chia cho tất cả dương tính:
+        $$P = \frac{50}{50 + 398} = 0.1116$$
+        Đi ngược từ kết quả về nguyên nhân như vậy là **công thức Bayes**.
+    - nho: 'nhánh đang hỏi chia cho tổng các nhánh.'
+    - vi_sao: |
+        $$P(H_k|F) = \frac{P(H_k)\,P(F|H_k)}{P(F)}$$
+        Tử là $P(H_kF)$ theo công thức nhân, mẫu $P(F)$ là xác suất toàn phần. Ở đây: $\dfrac{0.005 \cdot 1}{0.005 \cdot 1 + 0.995 \cdot 0.04}$.
 
-        Xét nghiệm thêm lần hai độc lập, cả hai lần dương: người khỏe dương hai lần với xác suất $0.04^2 = 0.0016$, nên $\frac{0.005}{0.005 + 0.995 \cdot 0.0016} = 0.7585$. Mỗi lần dương tính thêm làm khả năng bệnh tăng mạnh.
+        Chỉ khoảng 11% vì bệnh hiếm, nên đa số người dương tính là người khỏe.
+
+- id: c1-bayes-nhieu-lan
+  muc: "1.6"
+  tieu_de: 'Dương tính cả hai lần thì sao?'
+  loai: vi-du
+  ky_hieu_khac: 'Hai lần xét nghiệm coi là độc lập khi đã biết người đó bệnh hay khỏe.'
+  khoi:
+    - md: |
+        Người lúc nãy đi xét nghiệm lần nữa, độc lập với lần đầu, và lại dương tính.
+
+        Vẫn đếm 10 000 người. Cả 50 người bệnh dương tính hai lần. Người khỏe phải dương oan hai lần, xác suất $0.04 \times 0.04 = 0.0016$, nên có $9950 \times 0.0016 = 15.92$ người (tính trung bình).
+        $$P = \frac{50}{50 + 15.92} = \frac{50}{65.92} = 0.7585$$
+        Từ khoảng 11% nhảy lên gần 76%.
+    - hinh: hinh/bayes-hai-lan.svg
+      chu_thich: 'Hình 1.21. Phần người bệnh giờ chiếm đa số'
+    - nho: 'thêm lần thử thì nhân thêm vào từng nhánh, rồi mới chia.'
+    - vi_sao: |
+        Viết theo tỷ lệ trong dân số cũng ra: $\dfrac{0.005}{0.005 + 0.995 \cdot 0.0016}$, tức tỷ lệ người nhân xác suất hai lần cùng dương.
 
 - id: c1-bay-nham-p-a-b
   muc: "1.6"
-  tieu_de: 'Nhầm $P(A|B)$ với $P(B|A)$'
+  tieu_de: 'Đọc ngược hai chiều điều kiện'
   loai: bay
   khoi:
     - md: |
-        Ở ví dụ xét nghiệm của Hình 1.9, "người bệnh thì dương tính" có xác suất $P(\text{dương}|\text{bệnh}) = 1$, còn "dương tính thì bệnh" có $P(\text{bệnh}|\text{dương}) = 0.1116$. Hai số khác nhau rất xa.
-    - bay: Đọc $P(F|H)$ thành $P(H|F)$
-      md: |
-        Lý do khác nhau: $P(F|H)$ chia cho $P(H)$ (nhóm bệnh, chỉ 50 người) còn $P(H|F)$ chia cho $P(F)$ (nhóm dương, 448 người). Mẫu số khác nên giá trị khác; chỉ hai tử số $P(HF)$ là chung.
+        Vẫn bài xét nghiệm đó. Hai câu sau đây khác nhau thế nào? "Bị bệnh thì dương tính" và "dương tính thì bị bệnh" nghe gần giống nhau.
 
-        Cách tránh: đọc chữ sau dấu gạch đứng là "đã biết", và đó là nhóm ta thu hẹp xuống. Câu "biết dương tính thì..." thu về nhóm dương tính.
+        Câu đầu xét trong 50 người bệnh: $50/50 = 1$. Câu sau xét trong 448 người dương tính: $50/448 = 0.1116$.
+    - hinh: hinh/hai-chieu.svg
+      chu_thich: 'Hình 1.22. Cùng 50 người vàng, hai nhóm để chia khác nhau'
+    - bay: Lấy $P(F|H)$ làm $P(H|F)$
+      md: |
+        Gọi $F$ là dương tính, $H$ là bệnh. Nếu đề cho $P(F|H) = 1$ mà hỏi $P(H|F)$ thì phải dùng Bayes.
+    - nho: 'chữ sau gạch đứng cho biết chia cho nhóm nào.'

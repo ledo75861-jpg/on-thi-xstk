@@ -1,0 +1,229 @@
+# Bài gộp bg-av-ba-bo-sac, theo phong cách đề cũ. Số của biến thể do tinh/bg_av_ba_bo_sac.py tính.
+id: bg-av-ba-bo-sac
+khoi: anova
+chuong:
+- c7
+nhom: luyen-tap
+tieu_de: Thời gian sạc đầy của ba bộ sạc
+nguon:
+  loai: moi
+tinh: tinh/bg_av_ba_bo_sac.py
+bien_the:
+- ten:
+  - Bộ sạc A
+  - Bộ sạc B
+  - Bộ sạc C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Bộ sạc
+  d:
+  - 65; 59; 66; 65
+  - 52; 60; 55; 61; 54; 50
+  - 67; 61; 59; 62
+  bang: |-
+    | Bộ sạc | Số đo |
+    |---|---|
+    | Bộ sạc A | 65; 59; 66; 65 |
+    | Bộ sạc B | 52; 60; 55; 61; 54; 50 |
+    | Bộ sạc C | 67; 61; 59; 62 |
+  sst: 366.8571
+  sst_ssb: 206.0238
+  sst_ssw: 160.8333
+  sst_ms: 117.6331
+  sst_kn: 202.7429
+  lsd: 5.4301
+  msw: 14.6212
+  d2: 11
+  t: 2.2
+  lsd_1p: 4.4428
+  lsd_2n: 5.9196
+  lsd_mot: 4.2061
+  fkl: $F \approx 7.0454$, bác bỏ $H_0$
+  fkl_nguoc: $F \approx 7.0454$, chưa bác bỏ $H_0$
+  fkl_ss: $F \approx 1.281$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 1.4332$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 5.9779$, bác bỏ $H_0$
+  f: 7.0454
+  ng: 3.98
+  ssb: 206.0238
+  ssw: 160.8333
+  d1: 2
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+- ten:
+  - Bộ sạc A
+  - Bộ sạc B
+  - Bộ sạc C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Bộ sạc
+  d:
+  - 73; 67; 68; 63; 67; 67
+  - 58; 69; 64; 62
+  - 67; 66; 69; 61; 67
+  bang: |-
+    | Bộ sạc | Số đo |
+    |---|---|
+    | Bộ sạc A | 73; 67; 68; 63; 67; 67 |
+    | Bộ sạc B | 58; 69; 64; 62 |
+    | Bộ sạc C | 67; 66; 69; 61; 67 |
+  sst: 193.7333
+  sst_ssb: 43.4833
+  sst_ssw: 150.25
+  sst_ms: 34.2625
+  sst_kn: 159.7825
+  lsd: 4.9793
+  msw: 12.5208
+  d2: 12
+  t: 2.18
+  lsd_1p: 4.0657
+  lsd_2n: 5.6349
+  lsd_mot: 3.1492
+  fkl: $F \approx 1.7364$, chưa bác bỏ $H_0$
+  fkl_nguoc: $F \approx 1.7364$, bác bỏ $H_0$
+  fkl_ss: $F \approx 0.2894$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 0.3807$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 1.447$, chưa bác bỏ $H_0$
+  f: 1.7364
+  ng: 3.89
+  ssb: 43.4833
+  ssw: 150.25
+  d1: 2
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+- ten:
+  - Bộ sạc A
+  - Bộ sạc B
+  - Bộ sạc C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Bộ sạc
+  d:
+  - 62; 60; 65; 68
+  - 61; 54; 53; 62
+  - 52; 56; 56; 62; 57; 59
+  bang: |-
+    | Bộ sạc | Số đo |
+    |---|---|
+    | Bộ sạc A | 62; 60; 65; 68 |
+    | Bộ sạc B | 61; 54; 53; 62 |
+    | Bộ sạc C | 52; 56; 56; 62; 57; 59 |
+  sst: 280.9286
+  sst_ssb: 123.1786
+  sst_ssw: 157.75
+  sst_ms: 75.9302
+  sst_kn: 186.3992
+  lsd: 5.8911
+  msw: 14.3409
+  d2: 11
+  t: 2.2
+  lsd_1p: 4.82
+  lsd_2n: 7.1342
+  lsd_mot: 4.1656
+  fkl: $F \approx 4.2947$, bác bỏ $H_0$
+  fkl_nguoc: $F \approx 4.2947$, chưa bác bỏ $H_0$
+  fkl_ss: $F \approx 0.7808$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 0.9989$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 3.644$, chưa bác bỏ $H_0$
+  f: 4.2947
+  ng: 3.98
+  ssb: 123.1786
+  ssw: 157.75
+  d1: 2
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+so_lieu: |-
+  Một phòng thử nghiệm đo thời gian sạc đầy (phút) một mẫu pin bằng ba bộ sạc A, B, C. Mỗi lần đo dùng một viên pin khác nhau, chọn ngẫu nhiên. Số đo như sau.
+
+  {{bang}}
+
+  Giả sử các tổng thể có phân phối chuẩn, phương sai bằng nhau và các mẫu độc lập. Cần kiểm định ở mức ý nghĩa 5% xem thời gian sạc đầy trung bình của ba bộ sạc có khác nhau hay không.
+cau:
+- buoc: nhan-dien
+  chuong: c7
+  the: c7-hai-gia-thuyet
+  de: |-
+    Gọi $\mu_A, \mu_B, \mu_C$ là trung bình tổng thể của từng nhóm. Xác định giả thuyết không và giả thuyết đối.
+  dap_an: '$H_0: \mu_A = \mu_B = \mu_C$; $H_1$: có ít nhất hai trung bình khác nhau'
+  sai:
+  - chon: '$H_0: \mu_A = \mu_B = \mu_C$; $H_1$: mọi trung bình đôi một khác nhau'
+    loi: khac
+    vi_sao: $H_1$ chỉ cần có một cặp khác nhau, không đòi mọi cặp đều khác.
+  - chon: '$H_0: \bar x_A = \bar x_B = \bar x_C$; $H_1$: có ít nhất hai $\bar x$ khác nhau'
+    loi: nham-tham-so
+    vi_sao: Giả thuyết nói về tham số của tổng thể, không nói về số đo của mẫu.
+  - chon: '$H_0$: có ít nhất hai trung bình khác nhau; $H_1: \mu_A = \mu_B = \mu_C$'
+    loi: sai-chieu-h1
+    vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+  - chon: '$H_0: \mu_A = \mu_B = \mu_C$; $H_1: \mu_A > \mu_B > \mu_C$'
+    loi: sai-chieu-h1
+    vi_sao: Phân tích phương sai không kiểm định một thứ tự lớn bé định trước.
+  giai_thich: |-
+    ANOVA kiểm định $H_0: \mu_A = \mu_B = \mu_C$ với $H_1$: tồn tại ít nhất một cặp trung bình khác nhau.
+- buoc: tinh
+  chuong: c7
+  the: c7-tong-toan-phan
+  de: Tính tổng của biến thiên giữa các nhóm và biến thiên trong các nhóm, $SST = SSB + SSW$.
+  dap_an: '{{sst}}'
+  sai:
+  - chon: '{{sst_ssb}}'
+    loi: khac
+    vi_sao: Đây mới là SSB, còn thiếu biến thiên trong nhóm.
+  - chon: '{{sst_ms}}'
+    loi: nham-ss-ms
+    vi_sao: 'Cộng MSB với MSW: đó là các tổng đã chia bậc tự do.'
+  - chon: '{{sst_kn}}'
+    loi: khac
+    vi_sao: Khi tính SSB quên nhân số quan sát của mỗi nhóm.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $SSB = \sum n_j(\bar x_j - \bar{\bar x})^2 \approx {{sst_ssb}}$, trong đó $\bar{\bar x}$ là trung bình của toàn bộ số đo; $SSW$ là tổng bình phương độ lệch của từng số đo so với trung bình nhóm mình, $\approx {{sst_ssw}}$. $SST = SSB + SSW \approx {{sst}}$.
+- buoc: tinh
+  chuong: c7
+  the: c7-so-tung-cap
+  de: |-
+    Theo phương pháp so sánh bội của Fisher ở mức 5%, sai khác nhỏ nhất có ý nghĩa (LSD) giữa nhóm A và nhóm B bằng
+  dap_an: '{{lsd}}'
+  sai:
+  - chon: '{{lsd_1p}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.05}$ thay cho $t_{0.025}$.
+  - chon: '{{lsd_2n}}'
+    loi: khac
+    vi_sao: Chỉ gộp phương sai của hai nhóm đang so, trong ANOVA phải dùng MSW của cả bài.
+  - chon: '{{lsd_mot}}'
+    loi: khac
+    vi_sao: Chỉ dùng số quan sát của nhóm A, thiếu $1/n$ của nhóm B.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $LSD = t_{0.025}(N-k)\sqrt{MSW(1/n_{A} + 1/n_{B})}$ với $MSW \approx {{msw}}$, $N - k = {{d2}}$, $t_{0.025} = {{t}}$, được $\approx {{lsd}}$.
+- buoc: ket-luan
+  chuong: c7
+  the: c7-lam-tron-bai
+  de: Giá trị thống kê kiểm định $F$ và kết luận ở mức ý nghĩa 5% là
+  dap_an: '{{fkl}}'
+  sai:
+  - chon: '{{fkl_nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: So sai $F$ với giá trị tới hạn.
+  - chon: '{{fkl_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Lấy SSB chia SSW, quên chia bậc tự do.
+  - chon: '{{fkl_kn}}'
+    loi: khac
+    vi_sao: Quên nhân số quan sát khi tính SSB.
+  - chon: '{{fkl_df}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do $k$ và $N$ thay cho $k - 1$ và $N - k$.
+  giai_thich: |-
+    $SSB \approx {{ssb}}$, $SSW \approx {{ssw}}$, $F \approx {{f}}$. Giá trị tới hạn $f_{0.05}({{d1}}; {{d2}}) = {{ng}}$ và $F {{dau}} {{ng}}$ nên {{ketluan}}.

@@ -1,0 +1,244 @@
+# Bài gộp bg-av-chong-tham, theo phong cách đề cũ. Số của biến thể do tinh/bg_av_chong_tham.py tính.
+id: bg-av-chong-tham
+khoi: anova
+chuong:
+- c7
+nhom: luyen-tap
+tieu_de: Độ thấm nước của vải theo ba cách xử lý
+nguon:
+  loai: moi
+tinh: tinh/bg_av_chong_tham.py
+bien_the:
+- ten:
+  - Cách A
+  - Cách B
+  - Cách C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Cách xử lý
+  d:
+  - 25; 27; 28; 25; 31
+  - 17; 23; 16; 20; 23
+  - 24; 17; 19; 19
+  bang: |-
+    | Cách xử lý | Số đo |
+    |---|---|
+    | Cách A | 25; 27; 28; 25; 31 |
+    | Cách B | 17; 23; 16; 20; 23 |
+    | Cách C | 24; 17; 19; 19 |
+  f: 10.3225
+  ssb: 177.0786
+  ssw: 94.35
+  d1: 2
+  d2: 11
+  f_ss: 1.8768
+  f_df: 8.7585
+  f_kn: 2.1482
+  f_nguoc: 0.0969
+  dich: 123.3643
+  dich_cu: 177.0786
+  dich_cong: 257.0786
+  dich_c2: 193.0786
+  dich_m: 151.9357
+  tb_cu: 22.4286
+  tb_moi: 23.8571
+  cap: Cặp A–B và cặp A–C khác nhau
+  cap_1: Không cặp nào khác nhau
+  cap_2: Cả ba cặp đều khác nhau
+  cap_3: Chỉ cặp A–B khác nhau
+  cap_4: Chỉ cặp A–C khác nhau
+  msw: 8.5773
+  t: 2.2
+  h12: 7.4
+  l12: 4.075
+  h13: 7.45
+  l13: 4.3222
+  h23: 0.05
+  l23: 4.3222
+- ten:
+  - Cách A
+  - Cách B
+  - Cách C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Cách xử lý
+  d:
+  - 20; 25; 27; 21; 27
+  - 16; 19; 19; 18; 15; 15
+  - 20; 15; 16; 21; 19
+  bang: |-
+    | Cách xử lý | Số đo |
+    |---|---|
+    | Cách A | 20; 25; 27; 21; 27 |
+    | Cách B | 16; 19; 19; 18; 15; 15 |
+    | Cách C | 20; 15; 16; 21; 19 |
+  f: 10.7702
+  ssb: 147.1375
+  ssw: 88.8
+  d1: 2
+  d2: 13
+  f_ss: 1.657
+  f_df: 8.8371
+  f_kn: 2.0579
+  f_nguoc: 0.0928
+  dich: 84.1375
+  dich_cu: 147.1375
+  dich_cong: 243.1375
+  dich_c2: 163.1375
+  dich_m: 120.1375
+  tb_cu: 19.5625
+  tb_moi: 21.0625
+  cap: Cặp A–B và cặp A–C khác nhau
+  cap_1: Chỉ cặp A–B khác nhau
+  cap_2: Cả ba cặp đều khác nhau
+  cap_3: Chỉ cặp A–C khác nhau
+  cap_4: Không cặp nào khác nhau
+  msw: 6.8308
+  t: 2.16
+  h12: 7.0
+  l12: 3.4184
+  h13: 5.8
+  l13: 3.5704
+  h23: 1.2
+  l23: 3.4184
+- ten:
+  - Cách A
+  - Cách B
+  - Cách C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Cách xử lý
+  d:
+  - 20; 21; 25; 25; 26; 23
+  - 24; 20; 18; 18; 18; 20
+  - 21; 27; 23; 23
+  bang: |-
+    | Cách xử lý | Số đo |
+    |---|---|
+    | Cách A | 20; 21; 25; 25; 26; 23 |
+    | Cách B | 24; 20; 18; 18; 18; 20 |
+    | Cách C | 21; 27; 23; 23 |
+  f: 4.4956
+  ssb: 52.3333
+  ssw: 75.6667
+  d1: 2
+  d2: 13
+  f_ss: 0.6916
+  f_df: 3.6887
+  f_kn: 0.8137
+  f_nguoc: 0.2224
+  dich: 0.3333
+  dich_cu: 52.3333
+  dich_cong: 148.3333
+  dich_c2: 68.3333
+  dich_m: 36.3333
+  tb_cu: 22.0
+  tb_moi: 23.5
+  cap: Cặp A–B và cặp B–C khác nhau
+  cap_1: Không cặp nào khác nhau
+  cap_2: Cả ba cặp đều khác nhau
+  cap_3: Chỉ cặp A–B khác nhau
+  cap_4: Chỉ cặp B–C khác nhau
+  msw: 5.8205
+  t: 2.16
+  h12: 3.6667
+  l12: 3.0087
+  h13: 0.1667
+  l13: 3.3638
+  h23: 3.8333
+  l23: 3.3638
+so_lieu: |-
+  Một xưởng dệt thử ba cách xử lý chống thấm A, B, C. Mỗi cách được áp dụng cho một lô tấm vải riêng, chọn ngẫu nhiên; lượng nước thấm qua (ml) đo được như sau.
+
+  {{bang}}
+
+  Giả sử các tổng thể có phân phối chuẩn, phương sai bằng nhau. Cần kiểm định ở mức ý nghĩa 5% xem lượng nước thấm trung bình của ba cách xử lý có khác nhau hay không.
+cau:
+- buoc: dieu-kien
+  chuong: c7
+  the: c7-dieu-kien
+  de: Cách lấy số liệu nào dưới đây sẽ làm mất giả định các mẫu độc lập?
+  dap_an: Cùng một nhóm tấm vải được đo sau cả ba cách xử lý
+  sai:
+  - chon: Mỗi cách xử lý dùng một lô tấm vải riêng, ngẫu nhiên
+    loi: quen-dieu-kien
+    vi_sao: Đây là cách lấy mẫu độc lập.
+  - chon: Ba cách xử lý có số tấm vải đem thử không bằng nhau
+    loi: quen-dieu-kien
+    vi_sao: Cỡ mẫu khác nhau không làm các mẫu phụ thuộc nhau.
+  - chon: Ba lô tấm vải được đo bằng cùng một loại dụng cụ đo
+    loi: quen-dieu-kien
+    vi_sao: Dùng cùng loại dụng cụ không ghép các số đo với nhau.
+  - chon: Trung bình mẫu của ba cách xử lý chênh nhau rất nhiều
+    loi: quen-dieu-kien
+    vi_sao: Trung bình chênh nhau là bằng chứng chống H0, không liên quan tính độc lập.
+  giai_thich: Đo lặp trên cùng các tấm vải thì ba số đo của một tấm liên quan nhau, các mẫu không còn độc lập.
+- buoc: tinh
+  chuong: c7
+  the: c7-thong-ke-f
+  de: Tính giá trị thống kê kiểm định $F$ của bài toán.
+  dap_an: Các câu kia sai
+  sai:
+  - chon: '{{f_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Lấy SSB chia SSW, quên chia mỗi tổng cho bậc tự do.
+  - chon: '{{f_df}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do $k$ và $N$ thay cho $k - 1$ và $N - k$.
+  - chon: '{{f_kn}}'
+    loi: khac
+    vi_sao: Quên nhân số quan sát khi tính SSB.
+  - chon: '{{f_nguoc}}'
+    loi: khac
+    vi_sao: Lấy MSW chia MSB, ngược tử với mẫu.
+  giai_thich: |-
+    $SSB \approx {{ssb}}$, $SSW \approx {{ssw}}$, bậc tự do {{d1}} và {{d2}}; $F = \dfrac{SSB/{{d1}}}{SSW/{{d2}}} \approx {{f}}$. Khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối. Kết quả {{f}} không có trong bốn phương án số.
+  ket_qua: '{{f}}'
+- buoc: tinh
+  chuong: c7
+  the: c7-hai-kieu-chenh
+  de: |-
+    Giả sử mọi số đo của nhóm B đều bị ghi thiếu 4 đơn vị. Sau khi cộng bù 4 vào từng số đo của nhóm này (các nhóm khác giữ nguyên), $SSB$ mới bằng
+  dap_an: '{{dich}}'
+  sai:
+  - chon: '{{dich_cu}}'
+    loi: khac
+    vi_sao: Trung bình một nhóm đổi thì SSB cũng đổi; chỉ SSW giữ nguyên.
+  - chon: '{{dich_cong}}'
+    loi: khac
+    vi_sao: 'Cộng thêm $n_j \cdot 4^2$ vào SSB cũ: SSB không cộng tính như vậy.'
+  - chon: '{{dich_m}}'
+    loi: khac
+    vi_sao: Quên tính lại trung bình chung sau khi sửa số liệu.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    Trung bình nhóm B tăng 4, trung bình chung đổi từ $\approx {{tb_cu}}$ thành $\approx {{tb_moi}}$. Tính lại $SSB = \sum n_j(\bar x_j - \bar{\bar x})^2 \approx {{dich}}$; SSW không đổi.
+- buoc: ket-luan
+  chuong: c7
+  the: c7-so-tung-cap
+  de: |-
+    Với số liệu ban đầu trong bảng (không cộng bù gì), dùng phương pháp so sánh bội của Fisher ở mức 5%, kết luận nào đúng về trung bình của từng cặp nhóm?
+  dap_an: '{{cap}}'
+  sai:
+  - chon: '{{cap_1}}'
+    loi: khac
+    vi_sao: 'Sai ở ít nhất một cặp: mỗi cặp phải so hiệu trung bình với LSD của chính cặp đó.'
+  - chon: '{{cap_2}}'
+    loi: khac
+    vi_sao: 'Sai ở ít nhất một cặp: mỗi cặp phải so hiệu trung bình với LSD của chính cặp đó.'
+  - chon: '{{cap_3}}'
+    loi: khac
+    vi_sao: 'Sai ở ít nhất một cặp: mỗi cặp phải so hiệu trung bình với LSD của chính cặp đó.'
+  - chon: '{{cap_4}}'
+    loi: khac
+    vi_sao: 'Sai ở ít nhất một cặp: mỗi cặp phải so hiệu trung bình với LSD của chính cặp đó.'
+  giai_thich: |-
+    $MSW \approx {{msw}}$, $t_{0.025}({{d2}}) = {{t}}$. Theo thứ tự cặp (1; 2), (1; 3), (2; 3): hiệu trung bình $\approx$ {{h12}}; {{h13}}; {{h23}} còn LSD $\approx$ {{l12}}; {{l13}}; {{l23}}. Cặp có hiệu lớn hơn LSD thì khác nhau.

@@ -1,0 +1,255 @@
+# Bài gộp bg-av-che-do-lai, theo phong cách đề cũ. Số của biến thể do tinh/bg_av_che_do_lai.py tính.
+id: bg-av-che-do-lai
+khoi: anova
+chuong:
+- c7
+nhom: thi-thu
+tieu_de: Quãng đường của xe điện ở ba chế độ lái
+nguon:
+  loai: moi
+tinh: tinh/bg_av_che_do_lai.py
+bien_the:
+- ten:
+  - Chế độ A
+  - Chế độ B
+  - Chế độ C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Chế độ
+  n:
+  - 8
+  - 5
+  - 5
+  sx:
+  - 313
+  - 182
+  - 184
+  sx2:
+  - 12271
+  - 6650
+  - 6788
+  bang: |-
+    | Chế độ | Chế độ A | Chế độ B | Chế độ C |
+    |---|---|---|---|
+    | Số quan sát | 8 | 5 | 5 |
+    | Tổng các số đo | 313 | 182 | 184 |
+    | Tổng bình phương các số đo | 12271 | 6650 | 6788 |
+  ssb: 28.7361
+  ssb_kn: 4.5666
+  ssb_ms: 14.3681
+  ssb_ssw: 66.875
+  ssb_sst: 95.6111
+  ktc: (-0.2389; 4.8889)
+  msw: 4.4583
+  d2: 15
+  t: 2.13
+  hieu: 2.325
+  e: 2.5639
+  ktc_1p: (0.2185; 4.4315)
+  ktc_2n: (-0.1162; 4.7662)
+  ktc_mot: (0.7349; 3.9151)
+  fkl: $F \approx 3.2227$, chưa bác bỏ $H_0$
+  fkl_nguoc: $F \approx 3.2227$, bác bỏ $H_0$
+  fkl_ss: $F \approx 0.4297$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 0.5121$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 2.5782$, chưa bác bỏ $H_0$
+  f: 3.2227
+  ng: 3.68
+  ssw: 66.875
+  d1: 2
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+- ten:
+  - Chế độ A
+  - Chế độ B
+  - Chế độ C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Chế độ
+  n:
+  - 7
+  - 6
+  - 5
+  sx:
+  - 250
+  - 242
+  - 189
+  sx2:
+  - 8958
+  - 9776
+  - 7187
+  bang: |-
+    | Chế độ | Chế độ A | Chế độ B | Chế độ C |
+    |---|---|---|---|
+    | Số quan sát | 7 | 6 | 5 |
+    | Tổng các số đo | 250 | 242 | 189 |
+    | Tổng bình phương các số đo | 8958 | 9776 | 7187 |
+  ssb: 68.9381
+  ssb_kn: 10.7415
+  ssb_ms: 34.469
+  ssb_ssw: 87.5619
+  ssb_sst: 156.5
+  ktc: (-5.0991; 0.9276)
+  msw: 5.8375
+  d2: 15
+  t: 2.13
+  hieu: -2.0857
+  e: 3.0133
+  ktc_1p: (-4.5615; 0.39)
+  ktc_2n: (-5.595; 1.4235)
+  ktc_mot: (-4.0308; -0.1406)
+  fkl: $F \approx 5.9048$, bác bỏ $H_0$
+  fkl_nguoc: $F \approx 5.9048$, chưa bác bỏ $H_0$
+  fkl_ss: $F \approx 0.7873$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 0.92$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 4.7238$, bác bỏ $H_0$
+  f: 5.9048
+  ng: 3.68
+  ssw: 87.5619
+  d1: 2
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+- ten:
+  - Chế độ A
+  - Chế độ B
+  - Chế độ C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Chế độ
+  n:
+  - 5
+  - 7
+  - 7
+  sx:
+  - 203
+  - 270
+  - 270
+  sx2:
+  - 8285
+  - 10444
+  - 10450
+  bang: |-
+    | Chế độ | Chế độ A | Chế độ B | Chế độ C |
+    |---|---|---|---|
+    | Số quan sát | 5 | 7 | 7 |
+    | Tổng các số đo | 203 | 270 | 270 |
+    | Tổng bình phương các số đo | 8285 | 10444 | 10450 |
+  ssb: 15.1609
+  ssb_kn: 2.8042
+  ssb_ms: 7.5805
+  ssb_ssw: 108.6286
+  ssb_sst: 123.7895
+  ktc: (-1.2059; 5.2631)
+  msw: 6.7893
+  d2: 16
+  t: 2.12
+  hieu: 2.0286
+  e: 3.2345
+  ktc_1p: (-0.6414; 4.6985)
+  ktc_2n: (-1.6395; 5.6967)
+  ktc_mot: (-0.4418; 4.4989)
+  fkl: $F \approx 1.1165$, chưa bác bỏ $H_0$
+  fkl_nguoc: $F \approx 1.1165$, bác bỏ $H_0$
+  fkl_ss: $F \approx 0.1396$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 0.2065$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 0.8839$, chưa bác bỏ $H_0$
+  f: 1.1165
+  ng: 3.63
+  ssw: 108.6286
+  d1: 2
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+so_lieu: |-
+  Một hãng xe đo quãng đường đi được sau một lần sạc (đơn vị chục km) ở ba chế độ lái A, B, C, mỗi lần đo dùng một xe khác nhau. Số liệu tổng hợp theo từng chế độ:
+
+  {{bang}}
+
+  Giả sử các tổng thể có phân phối chuẩn, phương sai bằng nhau và các mẫu độc lập. Cần kiểm định ở mức ý nghĩa 5% xem quãng đường trung bình ở ba chế độ lái có khác nhau hay không.
+cau:
+- buoc: nhan-dien
+  chuong: c7
+  the: c7-hai-gia-thuyet
+  de: |-
+    Gọi $\mu_A, \mu_B, \mu_C$ là trung bình tổng thể của từng nhóm. Xác định giả thuyết không và giả thuyết đối.
+  dap_an: '$H_0: \mu_A = \mu_B = \mu_C$; $H_1$: có ít nhất hai trung bình khác nhau'
+  sai:
+  - chon: '$H_0: \mu_A = \mu_B = \mu_C$; $H_1$: mọi trung bình đôi một khác nhau'
+    loi: khac
+    vi_sao: $H_1$ chỉ cần có một cặp khác nhau, không đòi mọi cặp đều khác.
+  - chon: '$H_0: \bar x_A = \bar x_B = \bar x_C$; $H_1$: có ít nhất hai $\bar x$ khác nhau'
+    loi: nham-tham-so
+    vi_sao: Giả thuyết nói về tham số của tổng thể, không nói về số đo của mẫu.
+  - chon: '$H_0$: có ít nhất hai trung bình khác nhau; $H_1: \mu_A = \mu_B = \mu_C$'
+    loi: sai-chieu-h1
+    vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+  - chon: '$H_0: \mu_A = \mu_B = \mu_C$; $H_1: \mu_A > \mu_B > \mu_C$'
+    loi: sai-chieu-h1
+    vi_sao: Phân tích phương sai không kiểm định một thứ tự lớn bé định trước.
+  giai_thich: |-
+    ANOVA kiểm định $H_0: \mu_A = \mu_B = \mu_C$ với $H_1$: tồn tại ít nhất một cặp trung bình khác nhau.
+- buoc: tinh
+  chuong: c7
+  the: c7-tong-giua-nhom
+  de: Tính tổng bình phương giữa các nhóm $SSB$.
+  dap_an: '{{ssb}}'
+  sai:
+  - chon: '{{ssb_kn}}'
+    loi: khac
+    vi_sao: Quên nhân số quan sát của mỗi nhóm.
+  - chon: '{{ssb_ms}}'
+    loi: nham-ss-ms
+    vi_sao: Đây là MSB = SSB chia bậc tự do.
+  - chon: '{{ssb_ssw}}'
+    loi: khac
+    vi_sao: Đây là biến thiên trong nhóm (SSW).
+  - chon: '{{ssb_sst}}'
+    loi: khac
+    vi_sao: Đây là SST, gồm cả biến thiên trong nhóm.
+  giai_thich: |-
+    Trung bình chung $\bar{\bar x} = \sum n_j \bar x_j / \sum n_j$ (tính theo số quan sát, không lấy trung bình cộng của các trung bình nhóm). $SSB = \sum n_j(\bar x_j - \bar{\bar x})^2 \approx {{ssb}}$.
+- buoc: tinh
+  chuong: c7
+  the: c7-khoang-hieu
+  de: Khoảng tin cậy 95% theo LSD của Fisher cho chênh lệch $\mu_A - \mu_C$ là
+  dap_an: '{{ktc}}'
+  sai:
+  - chon: '{{ktc_1p}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.05}$ thay cho $t_{0.025}$.
+  - chon: '{{ktc_2n}}'
+    loi: khac
+    vi_sao: Chỉ gộp phương sai của hai nhóm đang so.
+  - chon: '{{ktc_mot}}'
+    loi: khac
+    vi_sao: Chỉ dùng số quan sát của nhóm A.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    Hiệu trung bình mẫu $\approx {{hieu}}$; $\varepsilon = t_{0.025}({{d2}})\sqrt{MSW(1/n_{A} + 1/n_{C})} \approx {{e}}$ với $t = {{t}}$, $MSW \approx {{msw}}$. Khoảng là hiệu $\pm\, \varepsilon$: {{ktc}}.
+- buoc: ket-luan
+  chuong: c7
+  the: c7-lam-tron-bai
+  de: Giá trị thống kê kiểm định $F$ và kết luận ở mức ý nghĩa 5% là
+  dap_an: '{{fkl}}'
+  sai:
+  - chon: '{{fkl_nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: So sai $F$ với giá trị tới hạn.
+  - chon: '{{fkl_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Lấy SSB chia SSW, quên chia bậc tự do.
+  - chon: '{{fkl_kn}}'
+    loi: khac
+    vi_sao: Quên nhân số quan sát khi tính SSB.
+  - chon: '{{fkl_df}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do $k$ và $N$ thay cho $k - 1$ và $N - k$.
+  giai_thich: |-
+    $SSB \approx {{ssb}}$, $SSW \approx {{ssw}}$, $F \approx {{f}}$. Giá trị tới hạn $f_{0.05}({{d1}}; {{d2}}) = {{ng}}$ và $F {{dau}} {{ng}}$ nên {{ketluan}}.

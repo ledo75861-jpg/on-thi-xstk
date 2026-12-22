@@ -134,7 +134,7 @@ cau:
         vi_sao: Nhận định "khác" không chỉ chiều nào.
       - chon: '$H_0: \mu_B = {{mu0}}$, $H_1: \mu_B < {{mu0}}$'
         loi: sai-chieu-h1
-        vi_sao: 'Đặt chiều theo số liệu mẫu chứ không theo nhận định.'
+        vi_sao: 'Nhận định chỉ nói "khác", không nói nhỏ hơn.'
       - chon: '$H_0: \mu_B \ne {{mu0}}$, $H_1: \mu_B = {{mu0}}$'
         loi: khac
         vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'

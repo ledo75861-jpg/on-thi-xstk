@@ -93,16 +93,16 @@
   ky_hieu_khac: 'Slide (tr. 435) viết $b = \hat\beta_1$, $a = \hat\beta_0$; máy tính chế độ A+BX cho $A$ là hệ số chặn, $B$ là hệ số góc.'
   khoi:
     - md: |
-        Muốn viết được đường thẳng thì phải tìm hai số của nó. Ta đã có $S_{xx} = 10$, $S_{xy} = 17$, trung bình số giờ $\bar x = 3$ và trung bình điểm $\bar y = 6$.
+        Đường thẳng cần hai số. Ta đã có $S_{xx} = 10$, $S_{xy} = 17$, trung bình số giờ $\bar x = 3$ và trung bình điểm $\bar y = 6$.
 
         Hệ số góc là $S_{xy}$ chia $S_{xx}$. Có hệ số góc rồi mới tính hệ số chặn:
         $$\hat\beta_1 = \frac{S_{xy}}{S_{xx}} = \frac{17}{10} = 1.7$$
         $$\hat\beta_0 = \bar y - \hat\beta_1 \bar x = 6 - 1.7 \times 3 = 0.9$$
 
-        Vậy $\hat y = 0.9 + 1.7x$. Muốn đoán điểm của một bạn học 3.5 giờ thì thay số giờ đó vào đường: $\hat y = 0.9 + 1.7 \times 3.5 = 6.85$.
+        Vậy $\hat y = 0.9 + 1.7x$. Bạn học 3.5 giờ được đoán: $\hat y = 0.9 + 1.7 \times 3.5 = 6.85$.
     - bay: Dự đoán ngoài khoảng số liệu
       md: |
-        Số liệu chỉ có từ 1 đến 5 giờ. Học 6 giờ thì đường cho $0.9 + 1.7 \times 6 = 11.1$ điểm, vượt thang 10. Ngoài khoảng đó, không có gì bảo đảm đường thẳng còn đúng.
+        Số liệu chỉ có từ 1 đến 5 giờ. Học 6 giờ thì đường cho $0.9 + 1.7 \times 6 = 11.1$ điểm, vượt thang 10. Ngoài khoảng đó, đường thẳng có thể không còn đúng.
     - nho: 'đường hồi quy luôn đi qua điểm $(\bar x; \bar y)$.'
     - vi_sao: |
         Công thức $\hat\beta_0 = \bar y - \hat\beta_1 \bar x$ viết lại thành $\bar y = \hat\beta_0 + \hat\beta_1 \bar x$, tức điểm $(\bar x; \bar y)$ nằm trên đường.

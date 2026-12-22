@@ -1,0 +1,153 @@
+# Bài gộp xác suất, theo phong cách đề cũ. Số của biến thể do tinh/xs_truc_thep.py tính.
+id: bg-xs-truc-thep
+khoi: xac-suat
+chuong:
+  - c1
+  - c3
+nhom: luyen-tap
+tieu_de: Đường kính trục thép
+nguon:
+  loai: moi
+tinh: tinh/xs_truc_thep.py
+bien_the:
+  - mu: 50
+    c: 50.1
+    z0: 2
+    r: 0.0228
+    e: 0.08
+    d: 50.04
+    n: 5
+    sd: 0.05
+    lo: 49.92
+    hi: 50.08
+    ze: 1.6
+    zd: 0.8
+    trong: 0.8904
+    tren: 0.1571
+    d1: 0.05
+    s1a: 0.2
+    s1b: 0.0025
+    s1c: 0.1
+    d2: 0.1764
+    s2a: 0.2119
+    s2b: 0.1571
+    s2c: 0.238
+    d3: 0.9041
+    s3a: 0.5597
+    s3b: 0.3444
+    s3c: 0.6286
+  - mu: 20
+    c: 20.06
+    z0: 1.5
+    r: 0.0668
+    e: 0.06
+    d: 20.02
+    n: 6
+    sd: 0.04
+    lo: 19.94
+    hi: 20.06
+    ze: 1.5
+    zd: 0.5
+    trong: 0.8664
+    tren: 0.2417
+    d1: 0.04
+    s1a: 0.09
+    s1b: 0.0016
+    s1c: 0.06
+    d2: 0.279
+    s2a: 0.3085
+    s2b: 0.2417
+    s2c: 0.3561
+    d3: 0.8143
+    s3a: 0.423
+    s3b: 0.3913
+    s3c: 0.4882
+  - mu: 80
+    c: 80.25
+    z0: 2.5
+    r: 0.0062
+    e: 0.15
+    d: 80.1
+    n: 4
+    sd: 0.1
+    lo: 79.85
+    hi: 80.15
+    ze: 1.5
+    zd: 1
+    trong: 0.8664
+    tren: 0.0919
+    d1: 0.1
+    s1a: 0.625
+    s1b: 0.01
+    s1c: 0.25
+    d2: 0.1061
+    s2a: 0.1587
+    s2b: 0.0919
+    s2c: 0.1832
+    d3: 0.911
+    s3a: 0.5635
+    s3b: 0.3476
+    s3c: 0.6504
+so_lieu: |
+  Đường kính (mm) của trục thép do một máy tiện làm ra có phân phối chuẩn, trung bình {{mu}} mm. Thống kê cho thấy tỷ lệ trục có đường kính lớn hơn {{c}} mm là {{r}}. Trục **đạt** khi đường kính lệch khỏi {{mu}} mm không quá {{e}} mm. Các trục độc lập với nhau.
+cau:
+  - buoc: tinh
+    chuong: c3
+    the: c3-chuan-phan-vi
+    de: Tính độ lệch chuẩn (mm) của đường kính.
+    dap_an: '{{d1}}'
+    sai:
+      - chon: '{{s1a}}'
+        loi: khac
+        vi_sao: 'Nhân với $z$ thay vì chia.'
+      - chon: '{{s1b}}'
+        loi: nham-tham-so
+        vi_sao: Đây là phương sai.
+      - chon: '{{s1c}}'
+        loi: khac
+        vi_sao: 'Lấy khoảng cách đến mốc làm độ lệch chuẩn, quên chia cho $z$.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $P(X > {{c}}) = {{r}}$ nên $\Phi(z) = 1 - {{r}}$, tra được $z = {{z0}}$. $\sigma = ({{c}} - {{mu}})/{{z0}} = {{d1}}$.
+  - buoc: tinh
+    chuong: c1
+    the: c1-co-dieu-kien
+    de: 'Một trục đạt yêu cầu. Tính xác suất đường kính của nó lớn hơn {{d}} mm.'
+    dap_an: '{{d2}}'
+    sai:
+      - chon: '{{s2a}}'
+        loi: khac
+        vi_sao: 'Đây là $P(X > {{d}})$, chưa dùng điều đã biết.'
+      - chon: '{{s2b}}'
+        loi: khac
+        vi_sao: 'Đây là $P({{d}} < X \le {{hi}})$, quên chia cho tỷ lệ đạt.'
+      - chon: '{{s2c}}'
+        loi: khac
+        vi_sao: 'Tử số phải là phần vừa đạt vừa lớn hơn {{d}}, không phải cả đuôi.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Đạt là ${{lo}} \le X \le {{hi}}$, $\sigma = {{sd}}$. $P(X > {{d}} \mid \text{đạt}) = \dfrac{P({{d}} < X \le {{hi}})}{P(\text{đạt})} = \dfrac{ {{tren}} }{ {{trong}} } \approx {{d2}}$.
+  - buoc: tinh
+    chuong: c3
+    the: c3-hai-tang
+    de: 'Kiểm {{n}} trục. Tính xác suất có nhiều nhất một trục không đạt.'
+    dap_an: '{{d3}}'
+    sai:
+      - chon: '{{s3a}}'
+        loi: khac
+        vi_sao: 'Chỉ tính trường hợp cả {{n}} trục đạt.'
+      - chon: '{{s3b}}'
+        loi: khac
+        vi_sao: Chỉ tính đúng một trục không đạt.
+      - chon: '{{s3c}}'
+        loi: khac
+        vi_sao: 'Chỉ đòi $n-1$ trục cụ thể đạt, chưa tính các cách chọn và trường hợp cả lô đạt.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Một trục đạt với $p = 2\Phi({{ze}}) - 1 = {{trong}}$. Nhiều nhất một trục không đạt: $p^{ {{n}} } + {{n}}\,p^{ {{n}}-1 }(1-p) \approx {{d3}}$.

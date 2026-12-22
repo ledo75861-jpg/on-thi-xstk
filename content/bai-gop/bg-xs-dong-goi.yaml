@@ -1,0 +1,201 @@
+# Bài gộp xác suất, theo phong cách đề cũ. Số của biến thể do tinh/xs_dong_goi.py tính.
+id: bg-xs-dong-goi
+khoi: xac-suat
+chuong:
+  - c1
+  - c3
+nhom: thi-thu
+tieu_de: Khối lượng gói của hai dây đóng gói
+nguon:
+  loai: moi
+tinh: tinh/xs_dong_goi.py
+bien_the:
+  - h: 0.6
+    m1: 500
+    s1: 4
+    m2: 497
+    s2: 3
+    lo: 494
+    hi: 506
+    k: 25
+    T: 12530
+    g: 0.4
+    p1: 0.1336
+    p2: 0.16
+    zh: 0.6
+    zt: 1.5
+    hieu: 3
+    sh: 5
+    ET: 12500
+    sT: 20
+    d1: 0.1442
+    s1a: 0.1468
+    s1b: 0.1036
+    s1c: 0.6342
+    d2: 0.444
+    s2a: 0.16
+    s2b: 0.4
+    s2c: 0.064
+    s2d: 0.556
+    d3: 0.7257
+    s3a: 0.6664
+    s3b: 0.2743
+    s3c: 0.5478
+    d4: 0.0668
+    s4a: 0.9332
+    s4b: 0.3821
+    s4c: 0.4721
+  - h: 0.7
+    m1: 250
+    s1: 3
+    m2: 251
+    s2: 4
+    lo: 247
+    hi: 256
+    k: 16
+    T: 4018
+    g: 0.3
+    p1: 0.1815
+    p2: 0.2643
+    zh: -0.2
+    zt: 1.5
+    hieu: -1
+    sh: 5
+    ET: 4000
+    sT: 12
+    d1: 0.2063
+    s1a: 0.2229
+    s1b: 0.1587
+    s1c: 0.6694
+    d2: 0.3843
+    s2a: 0.2643
+    s2b: 0.3
+    s2c: 0.0793
+    s2d: 0.6157
+    d3: 0.4207
+    s3a: 0.4443
+    s3b: 0.5793
+    s3c: 0.484
+    d4: 0.0668
+    s4a: 0.9332
+    s4b: 0.352
+    s4c: 0.4522
+  - h: 0.55
+    m1: 1000
+    s1: 6
+    m2: 1003
+    s2: 8
+    lo: 991
+    hi: 1015
+    k: 36
+    T: 36054
+    g: 0.45
+    p1: 0.073
+    p2: 0.1336
+    zh: -0.3
+    zt: 1.5
+    hieu: -3
+    sh: 10
+    ET: 36000
+    sT: 36
+    d1: 0.1003
+    s1a: 0.1033
+    s1b: 0.0668
+    s1c: 0.7884
+    d2: 0.5996
+    s2a: 0.1336
+    s2b: 0.45
+    s2c: 0.0601
+    s2d: 0.4004
+    d3: 0.3821
+    s3a: 0.4168
+    s3b: 0.6179
+    s3c: 0.488
+    d4: 0.0668
+    s4a: 0.9332
+    s4b: 0.4013
+    s4c: 0.484
+so_lieu: |
+  Một xưởng có hai dây đóng gói. Khối lượng (g) gói của dây I phân phối chuẩn, trung bình {{m1}}, độ lệch chuẩn {{s1}}; của dây II phân phối chuẩn, trung bình {{m2}}, độ lệch chuẩn {{s2}}. Dây I làm ra tỷ lệ {{h}} tổng số gói, còn lại của dây II. Gói **đạt** khi khối lượng nằm trong đoạn từ {{lo}} g đến {{hi}} g. Các gói độc lập với nhau.
+cau:
+  - buoc: tinh
+    chuong: c1
+    the: c1-xac-suat-toan-phan
+    de: Lấy ngẫu nhiên một gói trong kho chung. Tính xác suất gói đó không đạt.
+    dap_an: '{{d1}}'
+    sai:
+      - chon: '{{s1a}}'
+        loi: khac
+        vi_sao: Lấy trung bình cộng hai tỷ lệ không đạt, bỏ qua sản lượng.
+      - chon: '{{s1b}}'
+        loi: khac
+        vi_sao: 'Chỉ tính gói thiếu dưới {{lo}} g, quên gói vượt {{hi}} g.'
+      - chon: '{{s1c}}'
+        loi: nham-tham-so
+        vi_sao: Chia cho phương sai thay vì độ lệch chuẩn.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Mỗi dây: $P(\text{không đạt}) = \Phi\!\left(\dfrac{ {{lo}} - \mu}{\sigma}\right) + 1 - \Phi\!\left(\dfrac{ {{hi}} - \mu}{\sigma}\right)$, được $p_1 = {{p1}}$, $p_2 = {{p2}}$. Toàn phần: $P = {{h}} \cdot {{p1}} + {{g}} \cdot {{p2}} \approx {{d1}}$.
+  - buoc: tinh
+    chuong: c1
+    the: c1-bayes
+    de: Một gói lấy từ kho chung không đạt. Tính xác suất gói đó của dây II.
+    dap_an: Các câu kia sai
+    sai:
+      - chon: '{{p2}}'
+        loi: nham-p-a-b
+        vi_sao: 'Đây là $P(\text{không đạt}|\text{II})$.'
+      - chon: '{{s2b}}'
+        loi: khac
+        vi_sao: Tỷ lệ sản lượng dây II, chưa dùng thông tin gói không đạt.
+      - chon: '{{s2c}}'
+        loi: khac
+        vi_sao: Mới có xác suất giao, chưa chia cho xác suất không đạt.
+      - chon: '{{s2d}}'
+        loi: khac
+        vi_sao: Đây là xác suất gói không đạt đó của dây I.
+    giai_thich: |
+      $p_1 = {{p1}}$, $p_2 = {{p2}}$ (tra bảng chuẩn hai đầu). Bayes: $\dfrac{ {{g}} \cdot {{p2}} }{ {{h}} \cdot {{p1}} + {{g}} \cdot {{p2}} } \approx {{d2}}$, không trùng phương án số nào.
+    ket_qua: '{{d2}}'
+  - buoc: tinh
+    chuong: c3
+    the: c3-chuan-tong
+    de: Lấy độc lập một gói của dây I và một gói của dây II. Tính xác suất gói của dây I nặng hơn.
+    dap_an: '{{d3}}'
+    sai:
+      - chon: '{{s3a}}'
+        loi: khac
+        vi_sao: Cộng hai độ lệch chuẩn; phải cộng hai phương sai rồi khai căn.
+      - chon: '{{s3b}}'
+        loi: sai-chieu-h1
+        vi_sao: Đây là xác suất gói của dây II nặng hơn.
+      - chon: '{{s3c}}'
+        loi: nham-tham-so
+        vi_sao: Chia cho phương sai của hiệu, quên khai căn.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Hiệu $X - Y$ chuẩn với trung bình ${{m1}} - {{m2}} = {{hieu}}$ và độ lệch chuẩn $\sqrt{ {{s1}}^2 + {{s2}}^2 } = {{sh}}$. $P(X - Y > 0) = \Phi({{hieu}}/{{sh}}) = \Phi({{zh}}) = {{d3}}$.
+  - buoc: tinh
+    chuong: c3
+    the: c3-chuan-tong
+    de: 'Một thùng gồm {{k}} gói của dây I. Tính xác suất tổng khối lượng {{k}} gói vượt {{T}} g.'
+    dap_an: '{{d4}}'
+    sai:
+      - chon: '{{s4a}}'
+        loi: khac
+        vi_sao: 'Đây là xác suất tổng không vượt {{T}} g.'
+      - chon: '{{s4b}}'
+        loi: nham-tham-so
+        vi_sao: 'Lấy độ lệch chuẩn của tổng là $k\sigma$; đúng là $\sigma\sqrt k$.'
+      - chon: '{{s4c}}'
+        loi: nham-tham-so
+        vi_sao: Chia cho phương sai của tổng, quên khai căn.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Tổng {{k}} gói chuẩn với trung bình $k\mu = {{ET}}$ và độ lệch chuẩn $\sigma\sqrt k = {{sT}}$. $z = ({{T}} - {{ET}})/{{sT}} = {{zt}}$, $P = 1 - \Phi({{zt}}) = {{d4}}$.

@@ -1,0 +1,173 @@
+# Bài gộp xác suất, theo phong cách đề cũ. Số của biến thể do tinh/xs_mat_do.py tính.
+id: bg-xs-mat-do
+khoi: xac-suat
+chuong:
+  - c1
+  - c2
+nhom: luyen-tap
+tieu_de: Thời gian đáp ứng của cảm biến
+nguon:
+  loai: moi
+tinh: tinh/xs_mat_do.py
+bien_the:
+  - a: 2
+    b: 1
+    c: 1.5
+    n: 5
+    j: 2
+    a4: 16
+    EX: 1.2
+    EX2: 1.6
+    Sb: 0.6875
+    Sc: 0.2617
+    d1: 0.75
+    s1a: 0.1875
+    s1b: 0.25
+    s1c: 0.625
+    d2: 0.16
+    s2a: 1.6
+    s2b: 1.2
+    s2c: 0.4
+    d3: 0.3807
+    s3a: 0.2617
+    s3b: 0.6193
+    s3c: 0.9492
+    d4: 0.1442
+    s4a: 0.3173
+    s4b: 0.0144
+    s4c: 0.9642
+  - a: 4
+    b: 1.5
+    c: 2.5
+    n: 5
+    j: 4
+    a4: 256
+    EX: 2.4
+    EX2: 6.4
+    Sb: 0.8484
+    Sc: 0.4812
+    d1: 0.0469
+    s1a: 0.0117
+    s1b: 0.0156
+    s1c: 0.0195
+    d2: 0.64
+    s2a: 6.4
+    s2b: 2.4
+    s2c: 0.8
+    d3: 0.5672
+    s3a: 0.4812
+    s3b: 0.4328
+    s3c: 0.9492
+    d4: 0.3927
+    s4a: 0.0022
+    s4b: 0.0785
+    s4c: 0.8322
+  - a: 3
+    b: 1.5
+    c: 2.5
+    n: 6
+    j: 4
+    a4: 81
+    EX: 1.8
+    EX2: 3.6
+    Sb: 0.6875
+    Sc: 0.1319
+    d1: 0.1481
+    s1a: 0.037
+    s1b: 0.0494
+    s1c: 0.0823
+    d2: 0.36
+    s2a: 3.6
+    s2b: 1.8
+    s2c: 0.6
+    d3: 0.1919
+    s3a: 0.1319
+    s3b: 0.8081
+    s3c: 0.8889
+    d4: 0.3273
+    s4a: 0.0676
+    s4b: 0.0218
+    s4c: 0.7208
+so_lieu: |
+  Thời gian đáp ứng $X$ (giây) của một loại cảm biến có hàm mật độ $f(x) = k\,x^2({{a}} - x)$ khi $x \in [0;\ {{a}}]$, và $f(x) = 0$ khi $x$ ở ngoài đoạn đó. Các cảm biến hoạt động độc lập.
+cau:
+  - buoc: tinh
+    chuong: c2
+    the: c2-mat-do-hang-so
+    de: 'Tính hằng số $k$.'
+    dap_an: '{{d1}}'
+    sai:
+      - chon: '{{s1a}}'
+        loi: khac
+        vi_sao: 'Chỉ lấy tích phân của $x^2 \cdot {{a}}$, quên phần trừ.'
+      - chon: '{{s1b}}'
+        loi: khac
+        vi_sao: 'Chỉ lấy tích phân của $x^3$.'
+      - chon: '{{s1c}}'
+        loi: khac
+        vi_sao: 'Đây là hằng số của mật độ $x^3({{a}}-x)$.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $\int_0^{ {{a}} } x^2({{a}}-x)\,dx = {{a}}^4/12$, mật độ phải có tổng diện tích 1 nên $k = 12/{{a4}} \approx {{d1}}$.
+  - buoc: tinh
+    chuong: c2
+    the: c2-phuong-sai
+    de: Tính phương sai của thời gian đáp ứng.
+    dap_an: '{{d2}}'
+    sai:
+      - chon: '{{s2a}}'
+        loi: khac
+        vi_sao: 'Đây là $E(X^2)$, quên trừ $E(X)^2$.'
+      - chon: '{{s2b}}'
+        loi: khac
+        vi_sao: Đây là kỳ vọng.
+      - chon: '{{s2c}}'
+        loi: nham-tham-so
+        vi_sao: Đây là độ lệch chuẩn.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $E(X) = k \int x^3({{a}}-x)\,dx = 3 \cdot {{a}}/5 = {{EX}}$, $E(X^2) = k\int x^4({{a}}-x)\,dx = 2 \cdot {{a}}^2/5 = {{EX2}}$. $V(X) = {{EX2}} - {{EX}}^2 = {{d2}}$.
+  - buoc: tinh
+    chuong: c1
+    the: c1-co-dieu-kien
+    de: 'Một cảm biến sau {{b}} giây vẫn chưa đáp ứng. Tính xác suất nó cần hơn {{c}} giây.'
+    dap_an: '{{d3}}'
+    sai:
+      - chon: '{{s3a}}'
+        loi: khac
+        vi_sao: 'Đây là $P(X > {{c}})$, chưa dùng điều đã biết.'
+      - chon: '{{s3b}}'
+        loi: khac
+        vi_sao: 'Đây là phần bù: xác suất đáp ứng trước {{c}} giây.'
+      - chon: '{{s3c}}'
+        loi: quen-mat-di-nho
+        vi_sao: Coi phân phối không nhớ; chỉ phân phối mũ mới có tính đó.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $F(x) = 4x^3/{{a}}^3 - 3x^4/{{a}}^4$. $P(X > {{c}} \mid X > {{b}}) = \dfrac{1 - F({{c}})}{1 - F({{b}})}$, với $1-F({{b}}) \approx {{Sb}}$, $1-F({{c}}) \approx {{Sc}}$, được $\approx {{d3}}$.
+  - buoc: tinh
+    chuong: c1
+    the: c1-bernoulli
+    de: 'Kích hoạt {{n}} cảm biến cùng lúc. Tính xác suất có đúng {{j}} cảm biến cần hơn {{b}} giây.'
+    dap_an: '{{d4}}'
+    sai:
+      - chon: '{{s4a}}'
+        loi: khac
+        vi_sao: 'Lấy nhầm $p$ là xác suất đáp ứng trước {{b}} giây.'
+      - chon: '{{s4b}}'
+        loi: khac
+        vi_sao: Quên hệ số tổ hợp.
+      - chon: '{{s4c}}'
+        loi: khac
+        vi_sao: 'Đây là xác suất có ít nhất {{j}} cảm biến.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $p = P(X > {{b}}) = 1 - F({{b}}) \approx {{Sb}}$. Số cảm biến cần hơn {{b}} giây $\sim B({{n}};\ p)$: $C_{ {{n}} }^{ {{j}} } p^{ {{j}} }(1-p)^{ {{n}}-{{j}} } \approx {{d4}}$.

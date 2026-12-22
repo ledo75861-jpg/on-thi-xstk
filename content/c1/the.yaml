@@ -27,12 +27,14 @@
 
         $B$ và $C$ không thể cùng xảy ra: ta gọi là **xung khắc**. Chúng còn phủ đủ 6 mặt, nên cái này không xảy ra thì cái kia phải xảy ra: đó là **đối lập**, viết $C = \bar B$.
 
+        Xung khắc chưa chắc đối lập: "ra mặt 1" và "ra mặt 2" không cùng xảy ra, nhưng ra mặt 3 thì cả hai đều không xảy ra.
+
         $B$ và $D$ cùng chứa mặt 6 nên không xung khắc. Phần chung "vừa chẵn vừa chia hết cho 3" là **tích** $BD = \{6\}$.
     - hinh: hinh/quan-he.svg
       chu_thich: 'Hình 1.2. Ba hàng $B$, $C$, $D$ trên cùng 6 mặt'
     - nho: 'đối lập là xung khắc và phủ hết.'
     - vi_sao: |
-        Xung khắc chỉ đòi hai biến cố không có kết quả chung. Ví dụ "ra mặt 1" và "ra mặt 2" xung khắc, nhưng khi ra mặt 5 thì cả hai đều không xảy ra, nên không đối lập.
+        Xung khắc chỉ đòi hai biến cố không có kết quả chung. Đối lập đòi thêm: gộp lại phải đủ $\Omega$.
 
         "Ít nhất một trong hai xảy ra" gọi là **tổng** $A + B$.
 
@@ -49,7 +51,7 @@
 
         Thử với bốn biến cố: $C$ (lẻ), $A_2$, $A_4$, $D$ (chia hết cho 3). Chúng phủ đủ 6 mặt, nhưng $C$ và $D$ cùng chứa mặt 3, nên không phải hệ đầy đủ.
     - hinh: hinh/he-day-du.svg
-      chu_thich: 'Hình 1.3. Mặt 3 nằm ở cả $C$ và $D$'
+      chu_thich: 'Hình 1.3. Mặt 3 (viền đậm) nằm ở cả $C$ và $D$'
     - nho: 'hệ đầy đủ thì luôn có đúng một biến cố xảy ra.'
 
 - id: c1-xac-suat-co-dien
@@ -118,9 +120,9 @@
         Ta cứ làm thử $n$ lần, đếm được $k$ lần xảy ra. Tỷ số đó gọi là **tần suất**, và khi $n$ lớn nó gần xác suất.
         $$f(A) = \frac{k}{n}$$
 
-        Bốn người gieo đồng xu: gieo càng nhiều, tỷ lệ mặt sấp càng sát 0.5.
+        Ba người, bốn lượt gieo đồng xu (Pearson gieo hai lượt): gieo càng nhiều, tỷ lệ mặt sấp càng sát 0.5.
     - hinh: hinh/tan-suat.svg
-      chu_thich: 'Hình 1.7. Tần suất mặt sấp của bốn người gieo đồng xu'
+      chu_thich: 'Hình 1.7. Tần suất mặt sấp: ba người, bốn lượt gieo'
     - nho: 'đề cho số lần quan sát thì ước lượng xác suất bằng $k/n$.'
 
 - id: c1-xac-suat-hinh-hoc
@@ -214,7 +216,7 @@
         | Khác | 15 | 18 | 33 |
         | Tổng | 24 | 36 | 60 |
 
-        Đã biết là nữ thì chỉ nhìn cột "Nữ": 9 trên 24 người. Ta viết $P(\text{xanh}|\text{nữ})$, đọc là "xác suất áo xanh **khi biết** là nữ".
+        Gọi $A$ là "mặc áo xanh", $B$ là "là nữ". Đã biết là nữ thì chỉ nhìn cột "Nữ": 9 trên 24 người. Ta viết $P(A|B)$, đọc là "xác suất của $A$ **khi biết** $B$".
         $$P(A|B) = \frac{P(AB)}{P(B)} = \frac{9/60}{24/60} = 0.375$$
     - nho: 'sau dấu gạch đứng là điều đã biết, chỉ xét trong nhóm đó.'
     - vi_sao: |
@@ -231,13 +233,13 @@
     - md: |
         Hộp có 5 bi đỏ, 5 bi vàng. Rút hai bi, không bỏ lại. Khả năng cả hai đỏ?
 
-        Đi từng bước rồi nhân. Bi đầu đỏ: $5/10$. Khi đó hộp còn 4 đỏ trong 9 bi, nên bi sau đỏ: $4/9$. Cách tính này là **công thức nhân**:
-        $$P(AB) = P(A)\,P(B|A) = \frac{5}{10} \cdot \frac{4}{9} = \frac29$$
+        Gọi $Đ_1$, $Đ_2$ là bi thứ nhất, thứ hai đỏ. Đi từng bước: $P(Đ_1) = 5/10$. Khi đó hộp còn 4 đỏ trong 9 bi, nên $P(Đ_2|Đ_1) = 4/9$ (đỏ lần hai, biết lần đầu đỏ). Nhân lại, đó là **công thức nhân**:
+        $$P(Đ_1Đ_2) = P(Đ_1)\,P(Đ_2|Đ_1) = \frac{5}{10} \cdot \frac{4}{9} = \frac29$$
     - hinh: hinh/cay-nhan.svg
       chu_thich: 'Hình 1.12. Đ là đỏ, V là vàng, số trên nhánh là xác suất'
     - nho: 'đi dọc một nhánh cây thì nhân các số lại.'
     - vi_sao: |
-        Lấy công thức $P(B|A) = P(AB)/P(A)$ (xác suất của $B$ khi biết $A$) rồi nhân hai vế với $P(A)$.
+        Lấy công thức có điều kiện $P(Đ_2|Đ_1) = P(Đ_1Đ_2)/P(Đ_1)$ rồi nhân hai vế với $P(Đ_1)$.
 
 - id: c1-doc-lap
   muc: "1.4"
@@ -248,14 +250,14 @@
     - md: |
         Vẫn hộp 5 đỏ, 5 vàng, nhưng rút xong thì **bỏ bi lại**. Lúc rút lần hai, hộp y như cũ.
 
-        Biết lần đầu ra đỏ cũng không làm khả năng lần sau đổi. Hai biến cố như vậy gọi là **độc lập**:
-        $$P(B|A) = P(B)$$
+        Gọi $Đ_1$, $Đ_2$ là lần một, lần hai ra đỏ. Biết $Đ_1$ xảy ra cũng không làm khả năng của $Đ_2$ đổi. Hai biến cố như vậy gọi là **độc lập**:
+        $$P(Đ_2|Đ_1) = P(Đ_2)$$
 
         Khi đó chỉ việc nhân thẳng:
-        $$P(AB) = P(A)\,P(B) = \frac{5}{10} \cdot \frac{5}{10} = 0.25$$
+        $$P(Đ_1Đ_2) = P(Đ_1)\,P(Đ_2) = \frac{5}{10} \cdot \frac{5}{10} = 0.25$$
     - hinh: hinh/cay-hoan-lai.svg
       chu_thich: 'Hình 1.13. Có bỏ lại: nhánh nào ở lần hai cũng là 5/10'
-    - nho: 'độc lập thì $P(AB) = P(A)P(B)$.'
+    - nho: 'độc lập thì $P(Đ_1Đ_2) = P(Đ_1)P(Đ_2)$.'
 
 - id: c1-it-nhat-mot-doc-lap
   muc: "1.4"
@@ -361,7 +363,7 @@
     - md: |
         Lô 10 sản phẩm có 3 phế phẩm, lấy cùng lúc 4 cái. Đếm bằng tổ hợp thì xác suất có đúng 1 phế phẩm là:
         $$\frac{C_3^1 C_7^3}{C_{10}^4} = 0.5$$
-    - bay: Áp Bernoulli với $p = 0.3$
+    - bay: Dùng Bernoulli với $p = 0.3$
       md: |
         Công thức "lặp $n$ lần" cho $C_4^1 \cdot 0.3 \cdot 0.7^3 = 0.4116$, sai. Lấy đi một cái là tỷ lệ phế phẩm còn lại đổi ngay, nên các lần lấy không độc lập.
     - nho: 'Bernoulli cần $p$ giữ nguyên qua mọi lần.'
@@ -419,14 +421,14 @@
     - md: |
         Người lúc nãy đi xét nghiệm lần nữa, độc lập với lần đầu, và lại dương tính.
 
-        Giờ xét xem hai lần cùng dương xảy ra dễ đến đâu. Người bệnh: chắc chắn, tức 1. Người khỏe: $0.04 \times 0.04 = 0.0016$. Vẫn lấy nhánh bệnh chia cho tổng:
-        $$P = \frac{0.005}{0.005 + 0.995 \cdot 0.0016} = 0.7585$$
+        Vẫn đếm 10 000 người. Cả 50 người bệnh dương tính hai lần. Người khỏe phải dương oan hai lần, xác suất $0.04 \times 0.04 = 0.0016$, nên có $9950 \times 0.0016 = 15.92$ người (tính trung bình).
+        $$P = \frac{50}{50 + 15.92} = \frac{50}{65.92} = 0.7585$$
         Từ khoảng 11% nhảy lên gần 76%.
     - hinh: hinh/bayes-hai-lan.svg
       chu_thich: 'Hình 1.21. Phần người bệnh giờ chiếm đa số'
     - nho: 'thêm lần thử thì nhân thêm vào từng nhánh, rồi mới chia.'
     - vi_sao: |
-        Trên hình, hai phần tỷ lệ với $0.005 \times 1$ và $0.995 \times 0.0016$: tỷ lệ người trong dân số nhân xác suất hai lần cùng dương.
+        Viết theo tỷ lệ trong dân số cũng ra: $\dfrac{0.005}{0.005 + 0.995 \cdot 0.0016}$, tức tỷ lệ người nhân xác suất hai lần cùng dương.
 
 - id: c1-bay-nham-p-a-b
   muc: "1.6"

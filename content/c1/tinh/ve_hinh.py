@@ -30,12 +30,12 @@ def cham(x, y, r, fill):
     return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" stroke="{INK}" stroke-width="1.2"/>'
 
 
-def hang(y, tap, nhan, mau, h=30):
+def hang(y, tap, nhan, mau, h=30, dam=()):
     """Một hàng sáu mặt xúc xắc, tô các mặt thuộc tập."""
     b = [tx(40, y + h / 2 + 6, nhan, bold=True)]
     for i in range(1, 7):
         x = 80 + (i - 1) * 60
-        b += [rc(x, y, 54, h, mau if i in tap else 'none'), tx(x + 27, y + h / 2 + 6, str(i))]
+        b += [rc(x, y, 54, h, mau if i in tap else 'none', sw=4 if i in dam else 1.2), tx(x + 27, y + h / 2 + 6, str(i))]
     return ''.join(b)
 
 
@@ -48,18 +48,18 @@ def quan_he():
 
 
 def he_day_du():
-    b = hang(4, {1, 3, 5}, 'C', XANH, 26) + hang(36, {2}, 'A₂', YEL, 26) + hang(68, {4}, 'A₄', YEL, 26) + hang(100, {3, 6}, 'D', GREY, 26)
+    b = hang(4, {1, 3, 5}, 'C', XANH, 26, {3}) + hang(36, {2}, 'A₂', YEL, 26) + hang(68, {4}, 'A₄', YEL, 26) + hang(100, {3, 6}, 'D', GREY, 26, {3})
     svg(130, b, 'he-day-du.svg')
 
 
 def luoi_tong_7():
     b, x0, y0, cw, ch = [], 110, 26, 46, 24
-    b += [tx(x0 + 3 * cw, 16, 'con thứ hai', size=15), tx(40, y0 + 3 * ch + 6, 'con 1', size=15)]
+    b += [tx(x0 + 3 * cw, 16, 'con thứ hai', size=15), tx(46, y0 + 3 * ch + 6, 'con thứ nhất', size=15)]
     for r in range(1, 7):
         b.append(tx(x0 - 14, y0 + (r - 1) * ch + 17, str(r), size=15))
         for k in range(1, 7):
             x, y = x0 + (k - 1) * cw, y0 + (r - 1) * ch
-            b += [rc(x, y, cw, ch, YEL if r + k == 7 else 'none'), tx(x + cw / 2, y + 17, f'{r}{k}', size=15)]
+            b += [rc(x, y, cw, ch, YEL if r + k == 7 else 'none'), tx(x + cw / 2, y + 17, f'{r}-{k}', size=15)]
     svg(y0 + 6 * ch + 4, ''.join(b), 'hai-xuc-xac.svg')
 
 
@@ -172,10 +172,11 @@ def hai_may():
 
 
 def xung_khac_doc_lap():
-    b = [cham(70, 50, 36, YEL), cham(166, 50, 40, XANH), tx(70, 56, 'A'), tx(166, 56, 'B'), tx(118, 112, 'xung khắc: P(AB) = 0', size=15),
-         rc(290, 10, 150, 80), rc(290, 10, 150 * 0.3, 80, YEL), rc(290, 10, 150, 80 * 0.4, XANH), rc(290, 10, 150 * 0.3, 80 * 0.4, GREY),
-         tx(312, 75, 'A'), tx(390, 32, 'B'), tx(365, 112, 'độc lập: P(AB) = 0.12', size=15)]
-    svg(122, ''.join(b), 'xung-khac.svg')
+    x, w, h = 232, 240, 80  # hình vuông xác suất: A chiếm 0.3 bề ngang, B chiếm 0.4 bề cao
+    b = [cham(52, 50, 36, YEL), cham(150, 50, 40, XANH), tx(52, 56, 'A'), tx(150, 56, 'B'), tx(100, 110, 'xung khắc: P(AB) = 0', size=15),
+         rc(x, 6, w, h), rc(x, 6, w * 0.3, h, YEL), rc(x, 6, w, h * 0.4, XANH), rc(x, 6, w * 0.3, h * 0.4, GREY),
+         tx(x + 36, 27, 'AB = 0.12', size=14), tx(x + 36, 66, 'A'), tx(x + 156, 30, 'B'), tx(x + w / 2, 110, 'độc lập: P(AB) = 0.12', size=15)]
+    svg(116, ''.join(b), 'xung-khac.svg')
 
 
 def day_bernoulli():
@@ -218,7 +219,7 @@ def bayes():
 def bayes_hai_lan():
     w, a, k = 440, 0.005, 0.995 * 0.0016
     wa = w * a / (a + k)
-    b = [tx(20, 18, 'Dương tính cả hai lần', 'start'), thanh(20, 26, [(wa, YEL, 'bệnh 0.005'), (w - wa, XANH, 'khỏe 0.0016')])]
+    b = [tx(20, 18, 'Dương tính cả hai lần', 'start'), thanh(20, 26, [(wa, YEL, '50 người bệnh'), (w - wa, XANH, '15.92 khỏe')])]
     svg(66, ''.join(b), 'bayes-hai-lan.svg')
 
 

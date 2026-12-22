@@ -2,7 +2,7 @@
 mon: { ma: MT2013, ten: Xác suất và Thống kê, truong: ĐH Bách Khoa TP.HCM }
 bao_loi: { form_url: "", truong_ma_cau: "", github_repo: ledo75861-jpg/on-thi-xstk }
 file_cong_thuc: ""
-luyen_tap: { so_cau_moi_luot: 10, dung_lien_tiep_de_thuoc: 2, sai_so_dien: 0.01 }
+luyen_tap: { so_cau_moi_luot: 10, dung_lien_tiep_de_thuoc: 2, sai_so_dien: 0.0005 }
 thi_thu:
   so_cau: 4
   thoi_gian_phut: 10

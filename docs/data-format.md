@@ -46,10 +46,23 @@ Chuỗi YAML có `{{`, `$...: `, dấu phẩy trong `{ }` thì đặt trong nhá
       md: Chỗ dễ nhầm.
 ```
 
+**Cách viết thẻ mới** (góp ý duyệt 22/12/2026; thẻ có khối `nho` được coi là thẻ mới):
+
+- Một thẻ một ý, khoảng 60–90 chữ (không kể công thức và "Vì sao?"). Người đọc gần như chưa biết gì về XSTK.
+- Thứ tự: tình huống đời thường (1–2 câu) → ý chính bằng lời thường (1 câu) → một ví dụ làm tới kết quả, có hình →
+  một câu để nhớ (`- nho: ...`). Thuật ngữ, ký hiệu chỉ xuất hiện sau khi người đọc hiểu nó chỉ cái gì.
+- Chứng minh, lý do sâu, cách làm tròn: `- vi_sao: |` (bấm mới mở). Số trang slide, cách gọi (2a)…: `ky_hieu_khac`.
+- Hình ngay sau đoạn nói về nó, một ý, cao tối đa ~220 px, viewBox rộng tối đa ~460.
+- Ở màn hình 1366 × 768 phải thấy nút "Đã hiểu, tiếp" mà không cuộn: `npm run build && npm run do-the` (thẻ mới
+  vượt là lỗi, thẻ cũ chỉ nhắc).
+- Mỗi chương một ví dụ xuyên suốt.
+
+Thẻ cũ (chưa viết lại):
+
 - `khai-niem`: khối md đầu có câu hỏi (dấu "?") trong 3 dòng đầu. Mỗi thẻ tối đa một bẫy; `bay` có đúng một.
 - `dieu-kien` ghi `phuong_phap` (khoang-tin-cay, kiem-dinh-trung-binh, kiem-dinh-ty-le, anova, hoi-quy);
   `noi-phan` ghi `chuong_lien_quan: [c1, c3]`.
-- Dài khoảng một màn hình: trên 32 dòng ước tính thì cảnh báo, trên 45 dòng là lỗi.
+- Thẻ cũ dài khoảng một màn hình: trên 32 dòng ước tính thì cảnh báo, trên 45 dòng là lỗi.
 - Hình: SVG có `viewBox`, đặt ngay sau khối md nhắc "Hình <số>"; màu dùng `currentColor`, khối
   `@media (prefers-color-scheme: dark)`, hoặc màu trong `BANG_TOI` (`tools/lib/hinh.mjs`).
   Chữ (`<text>` có `x`, `y`) nằm ngoài `viewBox` là lỗi (trang cắt mất chữ); `kiem-tra` ước lượng bề ngang chữ nên chỉ bắt lỗi lộ rõ.
@@ -59,7 +72,7 @@ Chuỗi YAML có `{{`, `$...: `, dấu phẩy trong `{ }` thì đặt trong nhá
 ```yaml
 - id: c5-z-ty-le
   nhom: luyen-tap        # luyen-tap (mặc định) | thi-thu (để riêng cho đề thi thử, chỉ trắc nghiệm)
-  loai: trac-nghiem      # trac-nghiem (mặc định) | dien (điền số, chỉ ở phần luyện; chấm lệch ≤ 1%)
+  loai: trac-nghiem      # trac-nghiem (mặc định) | dien (điền số, chỉ ở phần luyện; chấm lệch tối đa 0.0005)
   dang: tinh             # nhan-dien | dieu-kien | tinh | ket-luan | ly-thuyet
   the: c5-ty-le-mau      # làm sai thì nút "Xem lại thẻ" mở thẻ này
   muc: "5.2"
@@ -78,6 +91,8 @@ Chuỗi YAML có `{{`, `$...: `, dấu phẩy trong `{ }` thì đặt trong nhá
 ```
 
 - Câu `ly-thuyet` ghi nguồn slide hoặc giáo trình kèm số trang. Câu `tinh` phải có script.
+- Câu `dien`: đáp số làm tròn 4 chữ số thập phân, script không làm tròn ở bước giữa. Trang tự hiện lời nhắc
+  làm tròn dưới đề, không cần ghi lại trong `de`.
 - Cấm phương án dựa vào phương án khác ("Cả A và B đều đúng"); đề không nhắc "câu trên", "câu 14".
 - Độ cân phương án (đếm ký tự, bỏ `$`): mỗi chương, "luôn chọn phương án dài nhất" trúng quá 30% là lỗi;
   đáp án đúng dài lệch quá 30% so với trung bình phương án sai thì cảnh báo.
@@ -100,6 +115,11 @@ cau:                     # 2–4 câu trắc nghiệm, buoc theo thứ tự nhan
 ```
 
 Mã câu con là `<mã bài>-1`, `-2`, … (trang tự đặt).
+
+- `so_lieu` chỉ kể tình huống và số liệu; ký hiệu trong bảng giới thiệu bằng lời, độ lệch chuẩn ghi rõ đã hiệu
+  chỉnh hay chưa. $H_0$, $H_1$, $\alpha$, độ tin cậy ghi trong từng câu cần tới; nhiều nhóm thì tham số mang tên
+  nhóm ($\mu_B$, $p_B$) và câu nói rõ đang xét nhóm nào.
+- Câu sau (kể cả phương án của nó) không được làm lộ đáp án câu trước.
 
 ## 6. Trang, đề thi thử, bảng tra
 

@@ -20,7 +20,7 @@ export const BANG_TOI = {
   '#1e293b': '#ececea', // nét và chữ chính
   '#1d4ed8': '#7db4ff', // mũi tên, chữ nhấn màu xanh
   '#dbeafe': '#1c2f4d', // ô xanh nhạt
-  '#fde68a': '#4a3b12', // ô vàng
+  '#fde68a': '#8a6a00', // ô vàng (phải còn thấy là vàng trên nền tối, chữ sáng vẫn đọc được)
   '#e9d5ff': '#3b2a4d', // ô tím nhạt
   '#bbf7d0': '#173d26', // ô xanh lá nhạt
   '#e2e8f0': '#2a2f36', // ô xám nhạt

@@ -43,7 +43,7 @@
     - md: |
         Lấy 3 bi từ hộp, được mấy bi xanh thì hay gặp nhất?
 
-        Ghi từng giá trị của $X$ kèm xác suất của nó thành **bảng phân phối**. Ví dụ, lấy 3 trong 10 bi có 120 cách, trong đó 35 cách toàn bi trắng, nên $P(X = 0) = 35/120 = 7/24$.
+        Ghi từng giá trị của $X$ kèm xác suất của nó thành **bảng phân phối**. Ví dụ, lấy 3 trong 10 bi có 120 cách, trong đó 35 cách toàn bi trắng, nên $P(X = 0)$, xác suất để $X$ bằng 0, là $35/120 = 7/24$.
 
         | $X$ | 0 | 1 | 2 | 3 |
         |---|--:|--:|--:|--:|
@@ -52,7 +52,7 @@
       chu_thich: 'Hình 2.3. Mỗi cột cao bằng xác suất của một giá trị'
     - nho: 'bảng cho biết $X$ ra được gì và mỗi giá trị hay gặp đến đâu.'
     - vi_sao: |
-        Số cách lấy: toàn bộ $C_{10}^3 = 120$, toàn trắng $C_7^3 = 35$. Một bi xanh: $3 \cdot C_7^2 = 63$ cách. Hai bi xanh: $3 \cdot 7 = 21$ cách. Ba bi xanh: 1 cách.
+        $C_n^k$ là số cách chọn $k$ vật từ $n$ vật. Số cách lấy: toàn bộ $C_{10}^3 = 120$, toàn trắng $C_7^3 = 35$. Một bi xanh: $3 \cdot C_7^2 = 63$ cách. Hai bi xanh: $3 \cdot 7 = 21$ cách. Ba bi xanh: 1 cách.
 
 - id: c2-bang-hang-so
   muc: "2.2"
@@ -122,7 +122,7 @@
         Nhìn chiều cao 2 rồi tưởng đó là xác suất là sai. Phải lấy bề rộng nhân chiều cao.
     - hinh: hinh/bay-mat-do.svg
       chu_thich: 'Hình 2.5. Đoạn 0.1 đến 0.2 rộng 0.1, cao 2, nên diện tích vàng là 0.2'
-    - bay: 'Đọc $f(x_0)$ như $P(X = x_0)$'
+    - bay: 'Đọc $f(0.2)$ như $P(X = 0.2)$'
       md: |
         $f(0.2) = 2$ lớn hơn 1, không thể là xác suất. Xác suất $X$ bằng đúng 0.2 là 0, còn $P(0.1 < X < 0.2) = 0.1 \times 2 = 0.2$.
     - nho: 'muốn ra xác suất phải lấy diện tích, không đọc chiều cao.'
@@ -147,7 +147,7 @@
     - vi_sao: |
         $x$ không cần là giá trị của $X$: $F(2.3) = F(2) = 119/120$, vì giữa 2 và 2.3 không có thêm giá trị nào. $F(-1) = 0$, $F(3) = 1$.
 
-        Tổng quát, với biến rời rạc $F(x)$ cộng mọi $p_i$ có $x_i \le x$. Bước nhảy tại $x_i$ cao đúng bằng $p_i$.
+        Gọi $x_i$ là từng giá trị của $X$, $p_i$ là xác suất của nó. Với biến rời rạc, $F(x)$ cộng mọi $p_i$ có $x_i \le x$. Bước nhảy tại $x_i$ cao đúng bằng $p_i$.
 
 - id: c2-ham-phan-phoi-lien-tuc
   muc: "2.2"
@@ -178,7 +178,7 @@
     - md: |
         Muốn biết khả năng chờ từ 1 đến 3 phút, khi đã có $F(x) = P(X \le x)$?
 
-        Phần dồn đến 3 gồm cả đoạn từ 0 đến 1 mà ta không cần. Vì vậy lấy phần dồn đến 3 **trừ** đi phần dồn đến 1:
+        Phần dồn đến 3 gồm cả đoạn từ 0 đến 1 mà ta không cần. Vì vậy lấy phần dồn đến 3 **trừ** đi phần dồn đến 1. Với hai mốc $a < b$ bất kỳ:
         $$P(a < X \le b) = F(b) - F(a)$$
 
         Với $F(x) = x^2/16$:
@@ -239,11 +239,11 @@
         $$E(X) = \int_0^4 x \cdot \frac{x}{8}\,dx = \frac83$$
 
         Kết quả lớn hơn điểm giữa 2 vì xe dễ đến ở nửa sau.
-    - nho: 'rời rạc thì cộng $x_i p_i$, liên tục thì tích phân $x f(x)$.'
+    - nho: 'rời rạc thì cộng giá trị nhân xác suất, liên tục thì tích phân $x f(x)$.'
     - vi_sao: |
         Công thức chung:
         $$E(X) = \int_{-\infty}^{+\infty} x\,f(x)\,dx$$
-        $f(x)\,dx$ là xác suất rơi vào một đoạn rất hẹp quanh $x$, đóng vai trò của $p_i$.
+        $f(x)\,dx$ là xác suất rơi vào một đoạn rất hẹp quanh $x$, đóng vai trò xác suất của một giá trị.
 
 - id: c2-ky-vong-tinh-chat
   muc: "2.3"
@@ -426,7 +426,7 @@
     - md: |
         Chọn đều $X$ từ 0 đến 2 (mật độ $1/2$), làm cạnh hình vuông. Diện tích $Y = X^2$ phân phối ra sao? Không liệt kê từng giá trị để đổi được như biến rời rạc.
 
-        Chưa biết gì về $Y$ nhưng đã biết $X$. Vì vậy hỏi "$Y$ không quá $y$" rồi đổi câu đó về $X$, với $0 \le y \le 4$:
+        Chưa biết gì về $Y$ nhưng đã biết $X$. Vì vậy hỏi "$Y$ không quá $y$" rồi đổi câu đó về $X$, với $0 \le y \le 4$. Xác suất đó ký hiệu $F_Y(y)$:
         $$F_Y(y) = P(X^2 \le y) = P(X \le \sqrt y) = \frac{\sqrt y}{2}$$
 
         Đạo hàm được mật độ của $Y$:
@@ -446,7 +446,7 @@
     - md: |
         Đề chỉ hỏi trung bình của $Y = g(X)$, ví dụ tiền thưởng bằng bình phương số bi xanh, và hỏi trung bình được thưởng bao nhiêu.
 
-        Không cần lập bảng cho $Y$, vì xác suất của mỗi giá trị $Y$ chính là xác suất của giá trị $X$ sinh ra nó. Đổi từng giá trị rồi cân theo xác suất của $X$:
+        Không cần lập bảng cho $Y$, vì xác suất của mỗi giá trị $Y$ chính là xác suất của giá trị $X$ sinh ra nó. Đổi từng giá trị $x_i$ thành $g(x_i)$ rồi cân theo xác suất $p_i$ của nó:
         $$E[g(X)] = \sum_i g(x_i)\,p_i$$
 
         Với $g(x) = x^2$ ta đã có $E(X^2) = 1.3$.
@@ -519,7 +519,7 @@
     - md: |
         Đã biết đợt này đi sớm 1 lần ($Y = 1$). Khả năng đi trễ bao nhiêu lần?
 
-        Khi đã biết như vậy, các cột khác không còn xảy ra được nữa. Chỉ giữ cột $Y = 1$, rồi chia cho tổng cột để tổng lại bằng 1. Đó là **phân phối có điều kiện**.
+        Khi đã biết như vậy, các cột khác không còn xảy ra được nữa. Chỉ giữ cột $Y = 1$, rồi chia cho tổng cột để tổng lại bằng 1. Đó là **phân phối có điều kiện**. Dấu "$\mid$" đọc là "khi biết".
 
         $$P(X = 0 \mid Y = 1) = \frac{0.2}{0.5} = 0.4$$
 
@@ -528,7 +528,7 @@
       chu_thich: 'Hình 2.14. Cắt cột $Y = 1$ rồi phóng cho tổng bằng 1'
     - nho: 'lấy ô chia cho tổng của hàng hoặc cột đã biết.'
     - vi_sao: |
-        Dấu "$\mid$" đọc là "khi biết". Công thức chung: $P(X = x_i \mid Y = y_j) = p_{ij}/q_j$, với $q_j$ là tổng cột.
+        Công thức chung: $P(X = x_i \mid Y = y_j) = p_{ij}/q_j$, với $q_j$ là tổng cột.
 
         Trung bình của bảng mới gọi là kỳ vọng có điều kiện: $E(X \mid Y = 1) = 0 \cdot 0.4 + 1 \cdot 0.6 = 0.6$.
 
@@ -561,7 +561,7 @@
         **Hiệp phương sai** trả lời bằng dấu: dương là cùng tăng, âm là ngược chiều.
         $$\mathrm{cov}(X,Y) = E(XY) - E(X)E(Y)$$
 
-        Với bảng đi trễ, đi sớm: $E(XY) = 0.5$, $E(X) = 0.6$, $E(Y) = 0.9$, nên
+        Bảng đi trễ, đi sớm có trung bình của tích là $E(XY) = 0.5$, $E(X) = 0.6$, $E(Y) = 0.9$, nên
         $$\mathrm{cov} = 0.5 - 0.6 \cdot 0.9 = -0.04$$
         Số âm: trễ nhiều hơn thì có xu hướng đi sớm ít hơn.
     - hinh: hinh/tuong-quan.svg

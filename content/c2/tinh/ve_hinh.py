@@ -144,7 +144,7 @@ def trung_vi():
         F += p
         x = 20 + i * 75
         pts.append((x, Y(F)))
-        b += [tx(x, 135, str(i)), tx(x - 8, Y(F) - 8, f'{F:g}', 'end')]
+        b += [tx(x, 135, str(i)), tx(x + 8, Y(F) + 18, f'{F:g}', 'start') if i == 2 else tx(x - 8, Y(F) - 8, f'{F:g}', 'end')]
     b += [da(pts, stroke=BLUE)] + [dot(x, y, YEL if i == 2 else BLUE, 5) for i, (x, y) in enumerate(pts)]
     b.append(ln(245, Y(.5), 245, 115, BLUE, 1.5, '4 3'))
     svg(142, b, 'trung-vi.svg')

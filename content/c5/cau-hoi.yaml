@@ -184,7 +184,7 @@
     $n = {{n}}$ lớn: định lý giới hạn trung tâm cho $\bar x$ xấp xỉ chuẩn; $s$ gần $\sigma$ nên dùng $Z$ với $s$.
 - id: c5-tra-z-mot-phia
   dang: tinh
-  the: c5-mot-phia-hai-phia
+  the: c5-chon-z-hay-t
   muc: '5.1'
   nguon:
     loai: slide
@@ -381,7 +381,7 @@
     Sai số chuẩn $\sigma/\sqrt n = {{se}}$, nên $z = ({{xb}} - {{mu0}})/({{sigma}}/\sqrt{ {{n}} }) = {{zqs}}$.
 - id: c5-nguong-xb
   dang: tinh
-  the: c5-mot-phia-hai-phia
+  the: c5-chon-z-hay-t
   muc: '5.2'
   nguon:
     loai: slide

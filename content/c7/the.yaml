@@ -160,7 +160,7 @@
 
         Độ tản đó tách đúng thành hai phần: giữa các nhóm (SSB) và trong nhóm (SSW).
         $$SST = SSB + SSW = 24 + 18 = 42$$
-        Phần 24 đến từ việc khác cách ôn. Phần 18 là mỗi người một khác dù cùng cách ôn.
+        Nhưng kể cả khi ba cách như nhau, SSB thường vẫn lớn hơn 0 do may rủi, nên mới cần thống kê $F$ ở hai thẻ sau.
     - hinh: hinh/chia-tong.svg
       chu_thich: 'Hình 7.3. SST = 42 chia thành SSB = 24 và SSW = 18'
     - nho: 'biết hai trong ba số thì ra số còn lại.'
@@ -303,7 +303,7 @@
   ky_hieu_khac: 'Slide: hệ số xác định $R^2 = SSB/SST \times 100\%$ (tr. 398).'
   khoi:
     - md: |
-        Điểm 12 người tản ra tổng cộng 42. Trong đó 24 là do khác cách ôn.
+        Điểm 12 người tản ra tổng cộng 42. Trong đó 24 là chênh giữa ba nhóm. Kể cả khi ba cách như nhau, SSB thường vẫn lớn hơn 0 do may rủi, nên mới cần $F$.
 
         Tỷ phần đó gọi là **hệ số xác định** $R^2$:
         $$R^2 = \frac{SSB}{SST} = \frac{24}{42} = 0.5714$$
@@ -323,14 +323,14 @@
     - md: |
         Đã biết ba trung bình không bằng nhau. Muốn biết cặp nào khác, tính cho mỗi cặp một "mức chênh tối thiểu đáng kể", gọi là **LSD**. Tra bảng Student ở 9 bậc tự do được $t = t_{0.025}(9) = 2.26$. Cặp cách 1 và 2 (3 người và 4 người):
         $$LSD = 2.26\sqrt{2\left(\tfrac13 + \tfrac14\right)} = 2.4411$$
-        Chênh $8 - 5 = 3$ lớn hơn, nên hai cách này khác nhau. Tương tự, cách 2 khác cách 3, còn cách 1 và 3 không khác.
+        Chênh $8 - 5 = 3$ lớn hơn, nên hai cách này khác nhau. Tương tự, cách 2 khác cách 3, còn cách 1 và 3 chưa đủ bằng chứng là khác.
     - hinh: hinh/lsd.svg
       chu_thich: 'Hình 7.5. Thanh là hiệu trung bình, vạch xanh là LSD của cặp đó'
     - nho: 'hiệu lớn hơn LSD thì khác; mỗi cặp một LSD.'
     - vi_sao: |
         Số 2 dưới căn là MSW. Tra $t$ ở dòng $N - k = 9$, cột 0.025 (chia đôi 5% vì "khác nhau" là hai phía): 2.262, làm tròn 2.26.
 
-        Cặp 2 và 3: $LSD = 2.26\sqrt{2(1/4 + 1/5)} = 2.1440 < 3$, khác nhau. Cặp 1 và 3: hiệu 0, không khác.
+        Cặp 2 và 3: $LSD = 2.26\sqrt{2(1/4 + 1/5)} = 2.1440 < 3$, khác nhau. Cặp 1 và 3: hiệu 0, chưa đủ bằng chứng là khác.
 
 - id: c7-bay-gop-hai-nhom
   muc: "7.4"
@@ -344,7 +344,7 @@
       md: |
         Được phương sai gộp $s_p^2 = (6+8)/5 = 2.8$; bảng Student ở 5 bậc tự do cho $t_{0.025}(5) = 2.57$:
         $$2.57\sqrt{2.8\left(\tfrac13 + \tfrac14\right)} = 3.2845 > 3$$
-        Kết luận đổi thành "không khác". Lỗi này dễ mắc khi còn quen tay với bài hai mẫu.
+        Kết luận đổi thành "chưa đủ bằng chứng là khác". Lỗi này dễ mắc khi còn quen tay với bài hai mẫu.
     - nho: 'trong bài ANOVA, mọi cặp đều dùng MSW và $N - k$.'
     - vi_sao: |
         Mô hình giả sử ba phương sai bằng nhau, nên cả ba nhóm đều cho thông tin về phương sai chung. Dùng đủ cả ba được nhiều bậc tự do hơn.
@@ -359,12 +359,12 @@
         Cách 2 hơn cách 1 ba điểm trong mẫu. Hơn thật khoảng bao nhiêu?
 
         Lấy hiệu trong mẫu, cộng trừ đúng LSD của cặp đó (ký hiệu $\varepsilon$), được khoảng tin cậy 95% cho $\mu_2 - \mu_1$:
-        $$3 \pm 2.4411 = [0.5589;\ 5.4411]$$
+        $$3 \pm 2.4411 = (0.5589;\ 5.4411)$$
     - hinh: hinh/khoang-hieu.svg
       chu_thich: 'Hình 7.6. Khoảng quanh 3, nằm hẳn bên phải số 0'
     - md: |
         Khoảng không chứa 0, nên hai cách khác nhau. Còn hơn bao nhiêu điểm thì mẫu nhỏ chưa cho biết chính xác.
-    - nho: 'khoảng chứa 0 thì chưa kết luận được là khác.'
+    - nho: 'khoảng chứa 0 thì chưa đủ bằng chứng là khác.'
     - vi_sao: |
         "95%" nghĩa là: lấy mẫu và lập khoảng theo cách này nhiều lần thì khoảng 95% số khoảng chứa đúng hiệu thật.
 
@@ -380,7 +380,7 @@
         Sinh viên ôn theo cách 2 có điểm trung bình thật khoảng bao nhiêu?
 
         Trung bình mẫu là 8, từ 4 người. Sai số dùng MSW $= 2$ của cả bài và $t = 2.26$ (bảng Student, 9 bậc tự do):
-        $$8 \pm 2.26\sqrt{\frac{2}{4}} = [6.4019;\ 9.5981]$$
+        $$8 \pm 2.26\sqrt{\frac{2}{4}} = (6.4019;\ 9.5981)$$
         Đây là câu hỏi về riêng một nhóm, không so với nhóm nào, nên chỉ cần số người của nhóm đó.
     - nho: 'một nhóm thì dưới căn là $MSW/n_i$, không có hai phân số.'
     - vi_sao: |

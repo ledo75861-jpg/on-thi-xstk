@@ -83,4 +83,4 @@ def bang(bt):
 
 
 def khoang(a, b):
-    return f'[{so(lam_tron(a))}; {so(lam_tron(b))}]'
+    return f'({so(lam_tron(a))}; {so(lam_tron(b))})'

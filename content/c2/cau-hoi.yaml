@@ -52,7 +52,7 @@
   giai_thich: Biến liên tục có các giá trị lấp đầy ít nhất một khoảng (thời gian, khối lượng, lượng mưa); các đại lượng đếm (0, 1, 2, …) là rời rạc, kể cả khi đếm không có giới hạn trên (slide tr. 103).
 - id: c2-hang-so
   dang: tinh
-  the: c2-bang-phan-phoi
+  the: c2-bang-hang-so
   muc: '2.2'
   nguon:
     loai: slide
@@ -95,7 +95,7 @@
   giai_thich: 'Tổng các xác suất bằng 1: $\dfrac{(1+c) + (2+c) + (3+c)}{ {{d}} } = \dfrac{6 + 3c}{ {{d}} } = 1$ nên $c = ({{d}} - 6)/3 = {{dung}}$.'
 - id: c2-mat-do-k
   dang: tinh
-  the: c2-ham-mat-do
+  the: c2-mat-do-hang-so
   muc: '2.2'
   nguon:
     loai: slide
@@ -198,7 +198,7 @@
     $P(X > {{c}} \mid X > {{b}}) = \dfrac{P(X > {{c}})}{P(X > {{b}})} = \dfrac{1 - ({{c}}/{{a}})^2}{1 - ({{b}}/{{a}})^2} \approx {{dung}}$.
 - id: c2-cdf-co-dieu-kien
   dang: tinh
-  the: c2-ham-phan-phoi
+  the: c2-ham-phan-phoi-khoang
   muc: '2.2'
   nguon:
     loai: slide
@@ -413,7 +413,7 @@
   giai_thich: Hàm mật độ cần $f \ge 0$ và tổng diện tích bằng 1; xác suất là diện tích nên một điểm có xác suất 0, còn $f$ tại một điểm không phải xác suất (slide tr. 107).
 - id: c2-lt-ham-pp
   dang: ly-thuyet
-  the: c2-ham-phan-phoi
+  the: c2-ham-phan-phoi-khoang
   muc: '2.2'
   nguon:
     loai: slide
@@ -538,7 +538,7 @@
   giai_thich: $E(X) = \sum x_i p_i = {{dung}}$; mỗi giá trị nặng theo xác suất của nó.
 - id: c2-phuong-sai-bang
   dang: tinh
-  the: c2-phuong-sai
+  the: c2-phuong-sai-cong-thuc
   muc: '2.3'
   nguon:
     loai: slide
@@ -662,7 +662,7 @@
     $V(X) = {{e2}} - ({{e}})^2 = {{v}}$; $V(aX + b) = a^2 V(X) = {{dung}}$.
 - id: c2-phuong-sai-lien-tuc
   dang: tinh
-  the: c2-phuong-sai
+  the: c2-phuong-sai-cong-thuc
   muc: '2.3'
   nguon:
     loai: slide
@@ -771,7 +771,7 @@
   giai_thich: 'Cộng dồn từ trái sang: giá trị đầu tiên có $F \ge 0.5$ là trung vị, $m_d = {{md}}$.'
 - id: c2-trung-vi-lien-tuc
   dang: tinh
-  the: c2-mot-trung-vi
+  the: c2-trung-vi-bien-lien-tuc
   muc: '2.3'
   nguon:
     loai: slide
@@ -817,7 +817,7 @@
   giai_thich: 'Trung vị $m_d$ thỏa $F(m_d) = 0.5$: $(m_d/{{a}})^{ {{m}} } = 0.5$, nên $m_d = {{a}} \cdot 0.5^{1/{{m}}} = {{dung}}$.'
 - id: c2-phan-vi
   dang: tinh
-  the: c2-mot-trung-vi
+  the: c2-trung-vi-bien-lien-tuc
   muc: '2.3'
   nguon:
     loai: slide
@@ -926,7 +926,7 @@
   giai_thich: '$\{Y = 1\} = \{X = -1\} \cup \{X = 1\}$, nên $P = {{a}} + {{c}} = {{dung}}$.'
 - id: c2-ham-lien-tuc
   dang: tinh
-  the: c2-ham-bnn
+  the: c2-ham-bnn-lien-tuc
   muc: '2.4'
   nguon:
     loai: slide
@@ -972,7 +972,7 @@
   giai_thich: $F_Y({{y0}}) = P(X^2 \le {{y0}}) = P(X \le \sqrt{ {{y0}} })$ (vì $X \ge 0$) $= \sqrt{ {{y0}} }/{{a}} = {{dung}}$.
 - id: c2-nd-ky-vong-ham
   dang: nhan-dien
-  the: c2-ham-bnn
+  the: c2-ky-vong-ham
   muc: '2.4'
   nguon:
     loai: slide
@@ -1235,7 +1235,7 @@
     Tổng các ô bằng 1 nên $c = {{c}}$. $P(Y \ge 1 \mid X = 1) = \dfrac{ {{p11}} + c}{ {{p10}} + {{p11}} + c} \approx {{dk}}$.
 - id: c2-kl-doc-lap
   dang: ket-luan
-  the: c2-co-dieu-kien
+  the: c2-doc-lap
   muc: '2.5'
   nguon:
     loai: slide
@@ -1389,7 +1389,7 @@
     $c = {{c}}$; $E(XY) = {{exy}}$, $E(X)E(Y) = {{exy_tich}}$; $\operatorname{cov} = E(XY) - E(X)E(Y) \approx {{cov}}$.
 - id: c2-tuong-quan
   dang: tinh
-  the: c2-cov-tuong-quan
+  the: c2-he-so-tuong-quan
   muc: '2.6'
   nguon:
     loai: slide
@@ -1438,7 +1438,7 @@
   giai_thich: $R_{XY} = \dfrac{\operatorname{cov}(X,Y)}{\sqrt{V(X)}\sqrt{V(Y)}} = {{dung}}$.
 - id: c2-tong-doc-lap
   dang: tinh
-  the: c2-cov-tuong-quan
+  the: c2-tong-bien
   muc: '2.6'
   nguon:
     loai: slide
@@ -1601,7 +1601,7 @@
 - id: c2-d-hang-so
   loai: dien
   dang: tinh
-  the: c2-ham-mat-do
+  the: c2-mat-do-hang-so
   muc: '2.2'
   nguon:
     loai: slide
@@ -1635,7 +1635,7 @@
 - id: c2-d-xs-f
   loai: dien
   dang: tinh
-  the: c2-ham-phan-phoi
+  the: c2-ham-phan-phoi-khoang
   muc: '2.2'
   nguon:
     loai: slide
@@ -1660,7 +1660,7 @@
 - id: c2-d-cdf-dk
   loai: dien
   dang: tinh
-  the: c2-ham-phan-phoi
+  the: c2-ham-phan-phoi-khoang
   muc: '2.2'
   nguon:
     loai: slide
@@ -1701,7 +1701,7 @@
 - id: c2-d-phuong-sai
   loai: dien
   dang: tinh
-  the: c2-phuong-sai
+  the: c2-phuong-sai-cong-thuc
   muc: '2.3'
   nguon:
     loai: slide
@@ -1796,7 +1796,7 @@
 - id: c2-d-r
   loai: dien
   dang: tinh
-  the: c2-cov-tuong-quan
+  the: c2-he-so-tuong-quan
   muc: '2.6'
   nguon:
     loai: slide
@@ -1907,7 +1907,7 @@
 - id: c2-tt-bang-khuyet
   nhom: thi-thu
   dang: tinh
-  the: c2-cov-tuong-quan
+  the: c2-dong-thoi-tong
   muc: '2.6'
   nguon:
     loai: slide
@@ -1978,7 +1978,7 @@
 - id: c2-tt-chi-phi
   nhom: thi-thu
   dang: tinh
-  the: c2-ham-bnn
+  the: c2-ky-vong-ham
   muc: '2.4'
   nguon:
     loai: slide
@@ -2028,7 +2028,7 @@
 - id: c2-tt-cdf-dem
   nhom: thi-thu
   dang: tinh
-  the: c2-ham-phan-phoi
+  the: c2-ham-phan-phoi-khoang
   muc: '2.2'
   nguon:
     loai: slide

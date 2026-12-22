@@ -1,0 +1,357 @@
+# Thẻ học chương 8, viết theo kiểu thẻ mẫu chương 5. Ví dụ xuyên suốt: số giờ luyện đề x = 1..5 và điểm
+# y = 3; 5; 4; 8; 10. Số trên hình do content/c8/tinh/ve_hinh.py vẽ và kiểm.
+- id: c8-duong-qua-cham
+  muc: "8.1"
+  tieu_de: 'Học thêm một giờ thì điểm tăng bao nhiêu?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 421, 422) gọi đây là đường hồi quy tuyến tính mẫu, viết $\hat y = a + bx$ hoặc $\hat y = \hat\beta_0 + \hat\beta_1 x$; $\beta_0$ còn gọi là hệ số tự do, tung độ gốc. $x$ là biến độc lập, $y$ là biến phụ thuộc.'
+  khoi:
+    - md: |
+        Năm bạn luyện đề 1, 2, 3, 4, 5 giờ, được 3, 5, 4, 8, 10 điểm. Học thêm thì điểm cao hơn cỡ bao nhiêu?
+
+        Đường thẳng đi giữa đám chấm ở đây là $\hat y = 0.9 + 1.7x$, trong đó $x$ là số giờ, $\hat y$ là điểm dự đoán.
+    - hinh: hinh/duong-qua-cham.svg
+      chu_thich: 'Hình 8.1. Năm chấm xanh là năm bạn, đường thẳng là điểm dự đoán'
+    - md: |
+        **Hệ số góc** 1.7: thêm 1 giờ, điểm dự đoán tăng 1.7. **Hệ số chặn** 0.9: điểm dự đoán khi $x = 0$.
+    - nho: 'hệ số góc trả lời "x tăng 1 thì y dự đoán đổi bao nhiêu".'
+    - vi_sao: |
+        Cùng học 3 giờ, hai bạn vẫn có thể được điểm khác nhau. Vì vậy đường thẳng không đoán đúng từng bạn, nó đoán **điểm trung bình** của những bạn học cùng số giờ.
+
+        Đường tính từ 5 bạn chỉ là ước lượng. Đường thật của mọi người học viết là $\beta_0 + \beta_1 x$, còn $\hat\beta_0 = 0.9$ và $\hat\beta_1 = 1.7$ là ước lượng của hai số đó.
+
+- id: c8-phan-du-doc
+  muc: "8.1"
+  tieu_de: 'Đường đoán trượt từng bạn bao nhiêu?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 422): $\varepsilon_i = y_i - \hat y_i$ gọi là phần dư, hay sai số của dự báo. Trang dùng $e_i$ cho phần dư tính được và $\varepsilon_i$ cho sai số ngẫu nhiên trong mô hình.'
+  khoi:
+    - md: |
+        Đường thẳng không đi qua đúng mọi chấm (học 1 đến 5 giờ, thang 10 điểm). Bạn học 3 giờ được 4 điểm, đường lại đoán $0.9 + 1.7 \times 3 = 6$ điểm.
+
+        Khoảng trượt đó, lấy điểm thật trừ điểm đoán, gọi là **phần dư**, ký hiệu $e$:
+        $$e = y - \hat y = 4 - 6 = -2$$
+    - hinh: hinh/phan-du.svg
+      chu_thich: 'Hình 8.2. Mỗi đoạn xanh đứng là phần dư của một bạn'
+    - md: |
+        Phần dư âm là bạn đó thấp hơn đường, dương là cao hơn. Ở hình, bạn học 3 giờ nằm dưới đường, còn bốn bạn kia chỉ cao hơn đường một chút.
+    - nho: 'phần dư = quan sát trừ dự đoán, đo theo phương đứng.'
+    - vi_sao: |
+        Đo theo phương đứng vì ta đang đoán $y$ (điểm) từ $x$ (số giờ). Số giờ đã biết, chỉ điểm là thứ bị đoán trượt.
+
+        Cả năm phần dư là 0.4; 0.7; −2; 0.3; 0.6. Cộng lại đúng bằng 0: với đường chọn theo cách ở thẻ sau, tổng phần dư luôn bằng 0.
+
+- id: c8-tong-nho-nhat
+  muc: "8.2"
+  tieu_de: 'Chọn đường thẳng nào?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 434) gọi là phương pháp tổng bình phương bé nhất (OLS), tổng cần làm nhỏ ký hiệu $Q$.'
+  khoi:
+    - md: |
+        Qua đám chấm kẻ được vô số đường. Cần một cách chấm xem đường nào trượt ít hơn.
+
+        Lấy từng phần dư, bình phương lên rồi cộng lại. Tổng nào nhỏ hơn thì đường đó sát số liệu hơn.
+
+        | Đường | Năm phần dư | Tổng bình phương |
+        |---|---|--:|
+        | $\hat y = 2x$ | 1; 1; −2; 0; 0 | 6 |
+        | $\hat y = 0.9 + 1.7x$ | 0.4; 0.7; −2; 0.3; 0.6 | 5.1 |
+
+        Không đường thẳng nào cho tổng nhỏ hơn 5.1. Cách chọn này gọi là **bình phương bé nhất**.
+    - nho: 'đường hồi quy là đường làm $\sum (y_i - \hat y_i)^2$ nhỏ nhất.'
+    - vi_sao: |
+        Nếu cộng thẳng phần dư thì âm và dương triệt tiêu, đường trượt rất xa vẫn có thể cho tổng bằng 0. Bình phương làm mọi khoảng trượt đều dương, và phạt nặng khoảng trượt lớn.
+
+        Ký hiệu $\sum$ nghĩa là cộng lại qua mọi quan sát.
+
+- id: c8-cac-tong
+  muc: "8.2"
+  tieu_de: 'Gom số liệu thành ba số'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 426, 445) ký hiệu $S_{xx}$, $S_{yy}$, $S_{xy}$. Máy tính ở chế độ thống kê hai biến (A+BX) cho sẵn các tổng.'
+  khoi:
+    - md: |
+        Đề thi thường không cho điểm của từng bạn, chỉ cho vài tổng như tổng số giờ, tổng điểm. Từ các tổng đó ta tính ba số đo độ dao động.
+
+        $S_{xx}$ đo $x$ phân tán cỡ nào, $S_{yy}$ đo $y$, còn $S_{xy}$ đo $x$ và $y$ cùng tăng giảm cỡ nào. Với $n = 5$ bạn:
+
+        | Tổng đã cho | Ba số cần tính |
+        |---|---|
+        | $\sum x = 15$, $\sum x^2 = 55$ | $S_{xx} = 55 - \dfrac{15^2}{5} = 10$ |
+        | $\sum y = 30$, $\sum y^2 = 214$ | $S_{yy} = 214 - \dfrac{30^2}{5} = 34$ |
+        | $\sum xy = 107$ | $S_{xy} = 107 - \dfrac{15 \cdot 30}{5} = 17$ |
+    - nho: 'lấy tổng của tích trừ đi tích hai tổng chia $n$.'
+    - vi_sao: |
+        Gọi $\bar x$, $\bar y$ là trung bình. Theo định nghĩa $S_{xx} = \sum (x_i - \bar x)^2$ và $S_{xy} = \sum (x_i - \bar x)(y_i - \bar y)$. Khai triển ra thì được công thức theo tổng, bấm máy nhanh và không phải làm tròn $\bar x$ giữa chừng.
+
+        $S_{xy}$ dương khi $x$ lớn thường đi với $y$ lớn, âm khi $x$ lớn đi với $y$ nhỏ.
+
+- id: c8-tinh-he-so
+  muc: "8.2"
+  tieu_de: 'Tính hệ số góc và hệ số chặn'
+  loai: vi-du
+  ky_hieu_khac: 'Slide (tr. 435) viết $b = \hat\beta_1$, $a = \hat\beta_0$; máy tính chế độ A+BX cho $A$ là hệ số chặn, $B$ là hệ số góc.'
+  khoi:
+    - md: |
+        Đường thẳng cần hai số. Ta đã có $S_{xx} = 10$, $S_{xy} = 17$, trung bình số giờ $\bar x = 3$ và trung bình điểm $\bar y = 6$.
+
+        Hệ số góc là $S_{xy}$ chia $S_{xx}$. Có hệ số góc rồi mới tính hệ số chặn:
+        $$\hat\beta_1 = \frac{S_{xy}}{S_{xx}} = \frac{17}{10} = 1.7$$
+        $$\hat\beta_0 = \bar y - \hat\beta_1 \bar x = 6 - 1.7 \times 3 = 0.9$$
+
+        Vậy $\hat y = 0.9 + 1.7x$. Bạn học 3.5 giờ được đoán: $\hat y = 0.9 + 1.7 \times 3.5 = 6.85$.
+    - bay: Dự đoán ngoài khoảng số liệu
+      md: |
+        Số liệu chỉ có từ 1 đến 5 giờ. Học 6 giờ thì đường cho $0.9 + 1.7 \times 6 = 11.1$ điểm, vượt thang 10. Ngoài khoảng đó, đường thẳng có thể không còn đúng.
+    - nho: 'đường hồi quy luôn đi qua điểm $(\bar x; \bar y)$.'
+    - vi_sao: |
+        Công thức $\hat\beta_0 = \bar y - \hat\beta_1 \bar x$ viết lại thành $\bar y = \hat\beta_0 + \hat\beta_1 \bar x$, tức điểm $(\bar x; \bar y)$ nằm trên đường.
+
+        Hai công thức trên là nghiệm của bài tìm $\hat\beta_0$, $\hat\beta_1$ làm tổng bình phương phần dư nhỏ nhất (lấy đạo hàm theo từng ẩn rồi cho bằng 0).
+
+- id: c8-he-so-r
+  muc: "8.2"
+  tieu_de: 'Chấm bám đường chặt hay lỏng?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 429) ký hiệu $r_{XY}$, gọi là hệ số tương quan mẫu; $r$ là ước lượng của hệ số tương quan $\rho$.'
+  khoi:
+    - md: |
+        Hệ số góc 1.7 cho biết đường dốc bao nhiêu, chưa cho biết các chấm nằm sát đường hay tản mát.
+
+        Số đo việc đó gọi là **hệ số tương quan** $r$, luôn nằm từ −1 đến 1:
+        $$r = \frac{S_{xy}}{\sqrt{S_{xx} S_{yy}}} = \frac{17}{\sqrt{10 \times 34}} \approx 0.922$$
+    - hinh: hinh/ba-muc-r.svg
+      chu_thich: 'Hình 8.3. Gần 1: bám đường đi lên. Gần 0: không theo đường. Gần −1: bám đường đi xuống'
+    - md: |
+        Mốc của $|r|$: đến 0.3 rất yếu, đến 0.5 yếu, đến 0.8 trung bình, trên 0.8 mạnh. Ở đây mạnh.
+    - nho: '$r$ đo quan hệ **đường thẳng**, không đo quan hệ cong.'
+    - vi_sao: |
+        Chia cho $\sqrt{S_{xx} S_{yy}}$ để bỏ đơn vị: đổi giờ thành phút thì $S_{xy}$ đổi nhưng $r$ giữ nguyên.
+
+        Hai đại lượng có thể phụ thuộc chặt theo đường cong mà $r$ vẫn gần 0.
+
+- id: c8-ba-tong
+  muc: "8.3"
+  tieu_de: 'Điểm khác nhau là do đâu?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 436, 437): SST, SSR, SSE (Sum of Squares Total, Regression, Error).'
+  khoi:
+    - md: |
+        Năm bạn được điểm khác nhau. Một phần do học khác số giờ, phần còn lại do những thứ khác.
+
+        Bạn học 5 giờ được 10, cao hơn trung bình 6 tới 4 điểm. Đường đoán 9.4, tức giải thích được 3.4, còn 0.6 là phần dư.
+    - hinh: hinh/ba-doan.svg
+      chu_thich: 'Hình 8.4. Trên trục điểm, khoảng từ trung bình đến điểm thật tách làm hai đoạn'
+    - md: |
+        Bình phương rồi cộng cả năm bạn: **SST** (toàn bộ) = **SSR** (do đường thẳng) + **SSE** (phần dư).
+        $$SST = S_{yy} = 34,\quad SSR = \hat\beta_1 S_{xy} = 28.9,\quad SSE = 5.1$$
+    - nho: '$SSE = SST - SSR$.'
+    - vi_sao: |
+        $SSR = \sum (\hat y_i - \bar y)^2$. Thay $\hat y_i - \bar y = \hat\beta_1 (x_i - \bar x)$ thì được $SSR = \hat\beta_1^2 S_{xx} = \hat\beta_1 S_{xy}$.
+
+        Hai đoạn cộng được sau khi bình phương vì với đường bình phương bé nhất, tổng các tích chéo bằng 0.
+
+- id: c8-he-so-xac-dinh
+  muc: "8.3"
+  tieu_de: 'Đường thẳng giải thích được mấy phần trăm?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 438): $R^2$ gọi là hệ số xác định; trong hồi quy đơn $R^2 = r_{XY}^2$.'
+  khoi:
+    - md: |
+        Người này được 3 điểm, người kia được 10. Toàn bộ dao động của điểm là $SST = 34$, trong đó đường thẳng theo số giờ lo được $SSR = 28.9$, phần dư giữ $SSE = 5.1$.
+
+        Tỷ lệ đó gọi là **hệ số xác định** $R^2$:
+        $$R^2 = \frac{SSR}{SST} = \frac{28.9}{34} = 0.85$$
+    - hinh: hinh/ty-le-r2.svg
+      chu_thich: 'Hình 8.5. Phần vàng là SSR, chiếm 85% của SST'
+    - md: |
+        Nghĩa là 85% sự khác nhau về điểm được giải thích bằng số giờ luyện đề. 15% còn lại do yếu tố khác và may rủi.
+    - nho: '$R^2$ bằng bình phương của $r$: $0.922^2 \approx 0.85$.'
+    - vi_sao: |
+        Cũng viết được $R^2 = 1 - \dfrac{SSE}{SST}$. $R^2$ nằm từ 0 đến 1: bằng 1 khi mọi chấm nằm đúng trên đường, bằng 0 khi đường nằm ngang.
+
+        $R^2$ cao không chứng tỏ $x$ là **nguyên nhân** làm $y$ đổi.
+
+- id: c8-bay-dau-r
+  muc: "8.3"
+  tieu_de: 'Lấy căn $R^2$ mà quên dấu'
+  loai: bay
+  khoi:
+    - md: |
+        Đảo ngược số liệu: học 1 đến 5 giờ được 10, 8, 4, 5, 3 điểm. Đường hồi quy đi **xuống**, $\hat\beta_1 = -1.7$, còn $R^2$ vẫn là 0.85.
+
+        Đề cho $R^2$ và hỏi $r$: lấy căn rồi gắn **dấu của hệ số góc**.
+        $$r = -\sqrt{0.85} \approx -0.922$$
+    - bay: Trả lời $r = \sqrt{R^2}$ dù đường đi xuống
+      md: |
+        Căn bậc hai luôn ra số dương. Trả lời 0.922 là nói hai đại lượng cùng tăng, ngược với số liệu.
+    - nho: '$r$ cùng dấu với hệ số góc $\hat\beta_1$.'
+    - vi_sao: |
+        Cả $r$ và $\hat\beta_1$ đều có tử số là $S_{xy}$, còn mẫu số luôn dương. Bình phương lên thành $R^2$ thì mất dấu.
+
+- id: c8-do-lech-sai-so
+  muc: "8.3"
+  tieu_de: 'Một lần đoán thường trượt cỡ bao nhiêu?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 424, 438): ước lượng độ lệch chuẩn $\sigma$ của sai số ngẫu nhiên, còn gọi là sai số chuẩn của mô hình.'
+  khoi:
+    - md: |
+        Bạn dùng đường thẳng để đoán điểm thi của mình. Câu đoán đó thường lệch cỡ mấy điểm?
+
+        Lấy SSE chia cho $n - 2$ rồi lấy căn. Kết quả ký hiệu $\hat\sigma$, là **độ lệch chuẩn của sai số**:
+        $$\hat\sigma = \sqrt{\frac{SSE}{n-2}} = \sqrt{\frac{5.1}{3}} = \sqrt{1.7} \approx 1.3038$$
+
+        Vậy điểm thật thường cách điểm đoán khoảng 1.3 điểm. Bình phương của nó, $\hat\sigma^2 = 1.7$, là **phương sai của sai số**.
+    - nho: 'chia cho $n - 2$, không phải $n - 1$.'
+    - vi_sao: |
+        Trước khi tính được phần dư, ta đã dùng số liệu để ước lượng **hai** số là hệ số chặn và hệ số góc. Mỗi số lấy mất một bậc tự do, còn $n - 2$.
+
+        Thử với $n = 2$: đường thẳng đi đúng qua hai chấm, mọi phần dư bằng 0 và không còn gì để đo độ trượt.
+
+- id: c8-ktc-goc
+  muc: "8.4"
+  tieu_de: 'Hệ số góc thật nằm trong khoảng nào?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 439): $\varepsilon_b = t_{\alpha/2;(n-2)} \cdot SE(\hat\beta_1)$, khoảng là $(b - \varepsilon_b;\ b + \varepsilon_b)$.'
+  khoi:
+    - md: |
+        Hỏi năm bạn khác thì hệ số góc sẽ không còn đúng 1.7. Vì vậy thay vì một con số, ta đưa ra cả một khoảng để đoán hệ số góc thật. Mức dao động của ước lượng gọi là **sai số chuẩn** $SE(\hat\beta_1)$:
+        $$SE(\hat\beta_1) = \sqrt{\frac{\hat\sigma^2}{S_{xx}}} = \sqrt{\frac{1.7}{10}} = \sqrt{0.17}$$
+
+        Khoảng tin cậy 95% là ước lượng cộng trừ $t \cdot SE$, với $t = 3.18$ (bảng Student, 3 bậc tự do):
+        $$1.7 \pm 3.18\sqrt{0.17} \;\Rightarrow\; (0.3889;\ 3.0111)$$
+    - hinh: hinh/ktc-goc.svg
+      chu_thich: 'Hình 8.6. Cả khoảng nằm bên phải số 0'
+    - nho: 'bậc tự do là $n - 2$, tra cột $\alpha/2 = 0.025$.'
+    - vi_sao: |
+        Độ tin cậy 95% nghĩa là: làm cùng một cách lấy mẫu và ước lượng 50 lần thì khoảng 47–48 khoảng đoán trúng $\beta_1$ thật.
+
+        $x$ trải càng rộng thì $S_{xx}$ càng lớn, sai số chuẩn càng nhỏ: đường thẳng được "giữ" chắc hơn.
+
+- id: c8-ktc-chan
+  muc: "8.4"
+  tieu_de: 'Khoảng tin cậy cho hệ số chặn'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 439): $SE(\hat\beta_0) = \sqrt{\dfrac{\overline{x^2}}{S_{xx}} \cdot \dfrac{SSE}{n-2}}$, với $\overline{x^2}$ là trung bình của các bình phương.'
+  khoi:
+    - md: |
+        Hệ số chặn 0.9 cũng chỉ là ước lượng từ năm bạn. Muốn biết người không luyện giờ nào thì được khoảng mấy điểm, ta lập một khoảng cho hệ số chặn, giống như với hệ số góc, chỉ khác sai số chuẩn.
+
+        Cần thêm $\overline{x^2}$, là **trung bình của các bình phương**: $55/5 = 11$.
+        $$SE(\hat\beta_0) = \sqrt{\hat\sigma^2 \cdot \frac{\overline{x^2}}{S_{xx}}} = \sqrt{1.7 \times \frac{11}{10}} = \sqrt{1.87}$$
+        $$0.9 \pm 3.18\sqrt{1.87} \;\Rightarrow\; (-3.4486;\ 5.2486)$$
+    - hinh: hinh/ktc-chan.svg
+      chu_thich: 'Hình 8.7. Khoảng chứa số 0 và rất rộng'
+    - nho: 'sai số chuẩn của hệ số chặn có thêm thừa số $\overline{x^2} = \sum x^2 / n$.'
+    - vi_sao: |
+        Hệ số chặn là giá trị của đường tại $x = 0$. Số liệu nằm từ 1 đến 5 giờ, nên tại 0 đường bị kéo dài ra ngoài và kém chắc hơn: khoảng rộng.
+
+- id: c8-bay-tb-binh-phuong
+  muc: "8.4"
+  tieu_de: 'Lấy $\bar x^2$ thay cho $\overline{x^2}$'
+  loai: bay
+  khoi:
+    - md: |
+        Số giờ là 1, 2, 3, 4, 5. Hai số dưới đây nhìn giống nhau nhưng khác nhau:
+
+        | Cách tính | Phép tính | Kết quả |
+        |---|---|--:|
+        | trung bình của các bình phương $\overline{x^2}$ | $(1 + 4 + 9 + 16 + 25)/5$ | 11 |
+        | bình phương của trung bình $\bar x^2$ | $3^2$ | 9 |
+
+        Sai số chuẩn của hệ số chặn dùng số **11**.
+    - bay: Đưa $\bar x^2 = 9$ vào công thức
+      md: |
+        Khi đó khoảng bị hẹp lại thành $0.9 \pm 3.18\sqrt{1.53}$, tức $(-3.0334;\ 4.8334)$, và chọn sai đáp án.
+    - nho: 'đề cho $\sum x^2$ thì chia $n$ là ra $\overline{x^2}$, đừng bình phương $\bar x$.'
+    - vi_sao: |
+        $\overline{x^2} = \bar x^2 + S_{xx}/n$. Ở đây $9 + 10/5 = 11$. Hai số chỉ bằng nhau khi mọi $x$ giống hệt nhau.
+
+- id: c8-kiem-dinh-f
+  muc: "8.4"
+  tieu_de: 'Số giờ học có thật sự ảnh hưởng tới điểm?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 440) viết $H_0: R^2 = 0$ hoặc $H_0: \beta_1 = 0$; miền bác bỏ $RR = (f_{\alpha;(1;n-2)}; +\infty)$; $MSR = SSR$, $MSE = SSE/(n-2)$.'
+  khoi:
+    - md: |
+        Chỉ có năm bạn: đường dốc lên có thể do may rủi. Đặt $H_0: \beta_1 = 0$ (số giờ không ảnh hưởng), $H_1: \beta_1 \ne 0$.
+
+        So phần đường thẳng giải thích được với phương sai của sai số, được tỷ số $F$. Ngưỡng là 10.13 (bảng Fisher 5%, bậc 1 và 3):
+        $$F = \frac{SSR}{SSE/(n-2)} = \frac{28.9}{1.7} = 17$$
+    - hinh: hinh/mien-f.svg
+      chu_thich: 'Hình 8.8. Vùng vàng là miền bác bỏ, chấm xanh ở 17 là mẫu của ta'
+    - md: |
+        Vì $17 > 10.13$ nên bác bỏ $H_0$: số giờ có ảnh hưởng tới điểm.
+    - nho: '$F$ lớn thì bác bỏ; miền bác bỏ chỉ nằm bên phải.'
+    - vi_sao: |
+        Nếu $x$ không ảnh hưởng thì SSR chỉ cỡ một phương sai sai số, $F$ quanh 1. $x$ ảnh hưởng càng mạnh thì SSR càng lớn.
+
+        Bậc tử là 1 vì chỉ có một biến $x$, bậc mẫu là $n - 2 = 3$.
+
+- id: c8-kiem-dinh-t
+  muc: "8.4"
+  tieu_de: 'Kiểm định riêng từng hệ số'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 441): tiêu chuẩn $T = (b - 0)/SE$, miền bác bỏ $|T| > t_{\alpha/2;(n-2)}$, cho cả $\beta_1$ và $\beta_0$.'
+  khoi:
+    - md: |
+        Hệ số góc 1.7 và hệ số chặn 0.9 đều tính từ vỏn vẹn năm bạn. Muốn biết từng hệ số có thật sự khác 0 không, ta đếm xem ước lượng cách 0 mấy lần sai số chuẩn:
+        $$T = \frac{\text{ước lượng}}{\text{sai số chuẩn}}$$
+
+        Bác bỏ $H_0$ (hệ số bằng 0) khi $|T|$ vượt 3.18, ngưỡng Student 3 bậc tự do.
+
+        | Hệ số | $T$ | Kết luận |
+        |---|--:|---|
+        | góc | $1.7/\sqrt{0.17} \approx 4.1231$ | khác 0 |
+        | chặn | $0.9/\sqrt{1.87} \approx 0.6581$ | chưa đủ cơ sở nói khác 0 |
+    - nho: 'với hệ số góc, $T^2 = F$: $4.1231^2 \approx 17$.'
+    - vi_sao: |
+        Kiểm định $F$ và kiểm định $T$ cho hệ số góc là một: cùng kết luận, và $t_{0.025}(3)^2$ cũng bằng ngưỡng $f_{0.05;(1;3)}$ (trước khi làm tròn).
+
+        Hệ số chặn chưa khác 0 không có nghĩa nó bằng 0; chỉ là số liệu chưa đủ để nói.
+
+- id: c8-bay-r2-y-nghia
+  muc: "8.4"
+  tieu_de: 'Nhìn $R^2$ mà kết luận luôn'
+  loai: bay
+  khoi:
+    - md: |
+        Không cần số liệu gốc vẫn tính được $F$ từ $R^2$ và cỡ mẫu $n$:
+        $$F = \frac{R^2 (n-2)}{1 - R^2}$$
+
+        | $R^2$ | $n$ | $F$ | Ngưỡng 5% | Kết luận |
+        |--:|--:|--:|--:|---|
+        | 0.7 | 4 | 4.6667 | 18.51 | chưa bác bỏ |
+        | 0.2 | 32 | 7.5 | 4.17 | bác bỏ |
+    - bay: Thấy $R^2$ cao thì nói có quan hệ, thấy thấp thì nói không
+      md: |
+        Hai dòng trên cho kết luận ngược hẳn với cảm giác đó.
+    - nho: '$R^2$ đo độ sát; còn có ý nghĩa hay không phải xét thêm $n$.'
+    - vi_sao: |
+        Chia cả tử và mẫu của $F = \dfrac{SSR}{SSE/(n-2)}$ cho SST thì được công thức theo $R^2$.
+
+        Ít điểm thì các chấm dễ tình cờ thẳng hàng, nên $R^2$ phải rất cao mới đáng tin.
+
+- id: c8-dieu-kien-hoi-quy
+  muc: "8.4"
+  tieu_de: 'Điều kiện áp dụng hồi quy'
+  loai: dieu-kien
+  phuong_phap: hoi-quy
+  ky_hieu_khac: 'Slide (tr. 421, 422): $Y = \beta_0 + \beta_1 x + \varepsilon$, các $\varepsilon$ độc lập, cùng phân phối $N(0; \sigma^2)$. Slide ghi việc kiểm tra sự phù hợp của mô hình là phần bài tập lớn (mục 7.9).'
+  khoi:
+    - md: |
+        Khoảng tin cậy và kiểm định ở trên chỉ đáng tin khi phần dư trông như nhiễu ngẫu nhiên. Vẽ phần dư theo $x$ rồi nhìn:
+    - hinh: hinh/do-thi-phan-du.svg
+      chu_thich: 'Hình 8.9. Đều: ổn. Phễu: phương sai đổi. Cong: sai dạng đường'
+    - md: |
+        | Điều kiện | Dấu hiệu vi phạm |
+        |---|---|
+        | trung bình của $y$ là đường thẳng theo $x$ | phần dư uốn cong |
+        | phương sai sai số không đổi | phần dư xòe hình phễu |
+        | sai số độc lập | phần dư cùng dấu thành từng đợt |
+        | sai số phân phối chuẩn | phần dư lệch hẳn một phía |
+    - nho: 'điều kiện nói về sai số, không đòi $x$ phải phân phối chuẩn.'
+    - vi_sao: |
+        Gộp lại: tại mỗi $x$, $Y$ có phân phối chuẩn $N(\beta_0 + \beta_1 x;\ \sigma^2)$. Nhờ vậy đề có thể hỏi xác suất, ví dụ $P(Y > c)$ tại một $x$ cho trước: chuẩn hóa $z = (c - \beta_0 - \beta_1 x)/\sigma$ rồi tra bảng.
+
+        Không đủ điều kiện thì ngưỡng Student và Fisher không còn đúng.

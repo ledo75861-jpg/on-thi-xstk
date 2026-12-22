@@ -1,0 +1,3171 @@
+# Câu hỏi chương 8 (hồi quy tuyến tính đơn). Số và bảng số liệu của các biến thể do content/c8/tinh/*.py tính ra.
+- id: c8-gia-dinh-sai
+  dang: ly-thuyet
+  the: c8-dieu-kien-hoi-quy
+  muc: '8.1'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 7, tr. 421-423
+  bien_the:
+  - dung: Trung bình của $Y$ tại mọi $x$ đều bằng $\beta_0$
+    s1: Mỗi sai số $\varepsilon_i$ có phân phối $N(0; \sigma^2)$
+    s2: Sai số của các quan sát khác nhau độc lập với nhau
+    s3: Phương sai của sai số bằng $\sigma^2$ ở mọi giá trị $x$
+    s4: Tại $x$, $Y$ có phân phối $N(\beta_0 + \beta_1 x; \sigma^2)$
+    gt: 'Trung bình của $Y$ thay đổi theo $x$: $E(Y|X = x) = \beta_0 + \beta_1 x$; nó chỉ bằng $\beta_0$ khi $x
+      = 0$ hoặc $\beta_1 = 0$.'
+  - dung: Phương sai của sai số $\varepsilon_i$ tăng dần khi $x_i$ tăng
+    s1: Mỗi sai số $\varepsilon_i$ có phân phối $N(0; \sigma^2)$
+    s2: Sai số của các quan sát khác nhau độc lập với nhau
+    s3: Trung bình của $Y$ tại mỗi $x$ là $\beta_0 + \beta_1 x$
+    s4: Tại $x$, $Y$ có phân phối $N(\beta_0 + \beta_1 x; \sigma^2)$
+    gt: Mô hình giả định phương sai $\sigma^2$ không đổi, không phụ thuộc $x$.
+  - dung: Mọi $y_i$ đều nằm trên đường $\beta_0 + \beta_1 x$
+    s1: Mỗi sai số $\varepsilon_i$ có phân phối $N(0; \sigma^2)$
+    s2: Sai số của các quan sát khác nhau độc lập với nhau
+    s3: Phương sai của sai số bằng $\sigma^2$ ở mọi giá trị $x$
+    s4: Trung bình của $Y$ tại mỗi $x$ là $\beta_0 + \beta_1 x$
+    gt: Mỗi $y_i$ lệch khỏi đường một sai số ngẫu nhiên $\varepsilon_i$; chỉ trung bình của $Y$ tại $x$ nằm trên
+      đường.
+  de: Xét mô hình $Y_i = \beta_0 + \beta_1 x_i + \varepsilon_i$, trong đó $\varepsilon_i$ là sai số ngẫu nhiên của
+    quan sát thứ $i$. Phát biểu nào dưới đây SAI so với giả định của mô hình?
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{s1}}'
+    loi: khac
+    vi_sao: Phát biểu này đúng theo giả định của mô hình.
+  - chon: '{{s2}}'
+    loi: khac
+    vi_sao: Phát biểu này đúng theo giả định của mô hình.
+  - chon: '{{s3}}'
+    loi: khac
+    vi_sao: Phát biểu này đúng theo giả định của mô hình.
+  - chon: '{{s4}}'
+    loi: khac
+    vi_sao: Phát biểu này đúng theo giả định của mô hình.
+  giai_thich: '{{gt}}'
+
+- id: c8-dk-vi-pham
+  dang: dieu-kien
+  the: c8-dieu-kien-hoi-quy
+  muc: '8.1'
+  nguon:
+    loai: moi
+  bien_the:
+  - mo_ta: 'Vẽ $e_i$ theo $x_i$ thì các điểm toả ra hình phễu: $x$ càng lớn, phần dư dao động càng rộng quanh 0.'
+    dung: Phương sai sai số không đổi theo $x$
+    s1: Sai số có phân phối chuẩn
+    s2: Các sai số độc lập với nhau
+    s3: Trung bình của $Y$ là hàm bậc nhất của $x$
+    s4: Biến độc lập $x$ có phân phối chuẩn
+    gt: Độ rộng của đám phần dư cho biết độ phân tán của sai số. Độ rộng tăng theo $x$ nghĩa là phương sai sai số
+      không còn là một hằng số.
+  - mo_ta: Vẽ $e_i$ theo $x_i$ thì phần dư âm ở hai đầu và dương ở giữa, tạo thành một đường cong rõ rệt.
+    dung: Trung bình của $Y$ là hàm bậc nhất của $x$
+    s1: Sai số có phân phối chuẩn
+    s2: Các sai số độc lập với nhau
+    s3: Phương sai sai số không đổi theo $x$
+    s4: Biến độc lập $x$ có phân phối chuẩn
+    gt: Phần dư còn mang một quy luật cong theo $x$, tức đường thẳng chưa mô tả đúng trung bình của $Y$.
+  - mo_ta: Số đo được ghi theo từng giờ; phần dư liên tiếp thường cùng dấu, thành từng đợt dài dương rồi âm.
+    dung: Các sai số độc lập với nhau
+    s1: Sai số có phân phối chuẩn
+    s2: Phương sai sai số không đổi theo $x$
+    s3: Trung bình của $Y$ là hàm bậc nhất của $x$
+    s4: Biến độc lập $x$ có phân phối chuẩn
+    gt: Biết sai số của giờ trước thì đoán được phần nào sai số của giờ sau, nên các sai số không độc lập.
+  - mo_ta: 'Biểu đồ tần số của $e_i$ lệch phải rất mạnh: đa số hơi âm, một số ít dương rất lớn, ở mọi mức $x$ như
+      nhau.'
+    dung: Sai số có phân phối chuẩn
+    s1: Phương sai sai số không đổi theo $x$
+    s2: Các sai số độc lập với nhau
+    s3: Trung bình của $Y$ là hàm bậc nhất của $x$
+    s4: Biến độc lập $x$ có phân phối chuẩn
+    gt: Phân phối chuẩn đối xứng quanh 0; phần dư lệch mạnh như vậy trái với giả định sai số chuẩn.
+  de: Sau khi ước lượng đường hồi quy $\hat y = \hat\beta_0 + \hat\beta_1 x$, người ta xét các phần dư $e_i = y_i
+    - \hat y_i$. {{mo_ta}} Giả định nào của mô hình hồi quy tuyến tính đơn đáng nghi ngờ nhất?
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{s1}}'
+    loi: quen-dieu-kien
+    vi_sao: Mô tả đã cho không cho thấy giả định này bị vi phạm.
+  - chon: '{{s2}}'
+    loi: quen-dieu-kien
+    vi_sao: Mô tả đã cho không cho thấy giả định này bị vi phạm.
+  - chon: '{{s3}}'
+    loi: quen-dieu-kien
+    vi_sao: Mô tả đã cho không cho thấy giả định này bị vi phạm.
+  - chon: '{{s4}}'
+    loi: khac
+    vi_sao: Mô hình không đòi $x$ có phân phối chuẩn.
+  giai_thich: '{{gt}}'
+
+- id: c8-dk-cach-xet
+  dang: dieu-kien
+  the: c8-dieu-kien-hoi-quy
+  muc: '8.1'
+  nguon:
+    loai: moi
+  de: Một kỹ sư đã ước lượng đường hồi quy của độ mòn dao theo tốc độ cắt và muốn xét giả định "phương sai sai số
+    không đổi". Cách làm nào phù hợp?
+  dap_an: Vẽ phần dư theo $x$, xem độ phân tán có đều nhau không
+  sai:
+  - chon: Cộng mọi phần dư lại, xem tổng nhận được có bằng 0 không
+    loi: quen-dieu-kien
+    vi_sao: Với đường bình phương bé nhất, tổng phần dư luôn bằng 0, dù giả định đúng hay sai.
+  - chon: Tính hệ số xác định $R^2$, xem giá trị này có gần 1 không
+    loi: quen-dieu-kien
+    vi_sao: $R^2$ đo phần biến động được giải thích, không cho biết độ phân tán của sai số có đều hay không.
+  - chon: Kiểm định $F$ xem hệ số góc của đường thẳng có khác 0 không
+    loi: quen-dieu-kien
+    vi_sao: Kiểm định $F$ dùng các giả định này làm điều kiện, không kiểm chúng.
+  - chon: Vẽ biểu đồ tần số của $x$, xem nó có dạng hình chuông không
+    loi: khac
+    vi_sao: Giả định nói về sai số, không nói về phân phối của $x$.
+  giai_thich: Phương sai không đổi nghĩa là ở vùng $x$ nhỏ hay lớn, phần dư đều dao động quanh 0 với độ rộng như
+    nhau. Đồ thị phần dư theo $x$ cho thấy trực tiếp điều đó.
+
+- id: c8-gia-thuyet
+  dang: nhan-dien
+  the: c8-kiem-dinh-t
+  muc: '8.4'
+  nguon:
+    loai: moi
+  bien_the:
+  - boi: Một nhà máy ghi nhiệt độ sấy ($x$) và độ ẩm còn lại của gỗ ($y$).
+    x: nhiệt độ sấy
+    y: độ ẩm
+  - boi: Một xưởng in 3D ghi tốc độ in ($x$) và độ nhám bề mặt ($y$) của các mẫu thử.
+    x: tốc độ in
+    y: độ nhám
+  - boi: Một trung tâm dữ liệu ghi số yêu cầu mỗi giây ($x$) và nhiệt độ bộ xử lý ($y$).
+    x: số yêu cầu
+    y: nhiệt độ
+  de: '{{boi}} Gọi $\beta_0$, $\beta_1$ là hệ số chặn và hệ số góc của mô hình tổng thể. Cặp giả thuyết nào dùng
+    để kiểm định xem {{x}} có ảnh hưởng tuyến tính tới {{y}} hay không?'
+  dap_an: '$H_0: \beta_1 = 0$, $H_1: \beta_1 \ne 0$'
+  sai:
+  - chon: '$H_0: \beta_1 \ne 0$, $H_1: \beta_1 = 0$'
+    loi: sai-chieu-h1
+    vi_sao: 'Đảo $H_0$ với $H_1$: $H_0$ là "không có ảnh hưởng".'
+  - chon: '$H_0: \hat\beta_1 = 0$, $H_1: \hat\beta_1 \ne 0$'
+    loi: khac
+    vi_sao: $\hat\beta_1$ tính được từ mẫu; giả thuyết phải nói về tham số tổng thể $\beta_1$.
+  - chon: '$H_0: \beta_0 = 0$, $H_1: \beta_0 \ne 0$'
+    loi: khac
+    vi_sao: Đây là kiểm định hệ số chặn, không cho biết $x$ có ảnh hưởng tới $y$ không.
+  - chon: '$H_0: \beta_1 = 1$, $H_1: \beta_1 \ne 1$'
+    loi: khac
+    vi_sao: Không ảnh hưởng nghĩa là hệ số góc bằng 0, không phải bằng 1.
+  giai_thich: $x$ không ảnh hưởng tuyến tính tới $y$ đúng khi đường tổng thể nằm ngang, tức $\beta_1 = 0$. Câu hỏi
+    "có ảnh hưởng hay không" không nêu chiều nên $H_1$ hai phía.
+
+- id: c8-cong-thuc-se
+  dang: nhan-dien
+  the: c8-ktc-chan
+  muc: '8.4'
+  nguon:
+    loai: moi
+  bien_the:
+  - he_so: hệ số chặn $\beta_0$
+    dung: $\sqrt{\dfrac{SSE}{n-2} \cdot \dfrac{\sum x_i^2}{n S_{xx}}}$
+    s1: $\sqrt{\dfrac{SSE}{n-2} \cdot \dfrac{1}{S_{xx}}}$
+    s2: $\sqrt{\dfrac{SSE}{n-2} \cdot \dfrac{1}{n}}$
+    s3: $\sqrt{\dfrac{SSE}{n-2} \cdot \dfrac{\bar x^2}{S_{xx}}}$
+    s4: $\sqrt{\dfrac{SSE}{n-1} \cdot \dfrac{\sum x_i^2}{n S_{xx}}}$
+    gt: $SE(\hat\beta_0)$ dùng trung bình của các bình phương $\sum x_i^2/n$, không phải bình phương của trung bình
+      $\bar x^2$.
+  - he_so: hệ số góc $\beta_1$
+    dung: $\sqrt{\dfrac{SSE}{n-2} \cdot \dfrac{1}{S_{xx}}}$
+    s1: $\sqrt{\dfrac{SSE}{n-2} \cdot \dfrac{\sum x_i^2}{n S_{xx}}}$
+    s2: $\sqrt{\dfrac{SSE}{n-2} \cdot \dfrac{1}{n}}$
+    s3: $\sqrt{\dfrac{SSE}{n-2} \cdot \dfrac{\bar x^2}{S_{xx}}}$
+    s4: $\sqrt{\dfrac{SSE}{n-1} \cdot \dfrac{1}{S_{xx}}}$
+    gt: $SE(\hat\beta_1) = \sqrt{\hat\sigma^2 / S_{xx}}$ với $\hat\sigma^2 = SSE/(n-2)$.
+  de: Cần lập khoảng tin cậy cho {{he_so}} của mô hình hồi quy từ $n$ cặp số đo, với $S_{xx} = \sum (x_i - \bar
+    x)^2$. Công thức nào là sai số chuẩn của ước lượng đó?
+  dap_an: '{{dung}}'
+  sai:
+  - chon: '{{s1}}'
+    loi: khac
+    vi_sao: Đây không phải công thức của hệ số đang hỏi.
+  - chon: '{{s2}}'
+    loi: khac
+    vi_sao: Đây là kiểu sai số chuẩn của một trung bình, không phải của hệ số hồi quy.
+  - chon: '{{s3}}'
+    loi: khac
+    vi_sao: Công thức này không phải sai số chuẩn của hệ số đang hỏi.
+  - chon: '{{s4}}'
+    loi: sai-bac-tu-do
+    vi_sao: Đã ước lượng hai hệ số nên phương sai sai số chia $n - 2$.
+  giai_thich: '{{gt}}'
+
+- id: c8-binh-phuong-be-nhat
+  dang: ly-thuyet
+  the: c8-tong-nho-nhat
+  muc: '8.2'
+  nguon:
+    loai: slide
+    chi_tiet: Slide chương 7, tr. 434
+  de: Đường hồi quy mẫu $\hat y = a + bx$ theo phương pháp bình phương bé nhất là đường làm cho đại lượng nào nhỏ
+    nhất?
+  dap_an: $\sum (y_i - a - b x_i)^2$
+  sai:
+  - chon: $\sum |y_i - a - b x_i|$
+    loi: khac
+    vi_sao: Phương pháp dùng bình phương, không dùng trị tuyệt đối.
+  - chon: $\sum (y_i - a - b x_i)$
+    loi: khac
+    vi_sao: Tổng không bình phương thì độ lệch âm và dương triệt tiêu nhau.
+  - chon: $\sum (a + b x_i - \bar y)^2$
+    loi: nham-ssr-sse
+    vi_sao: Đây là SSR của đường thẳng, không phải tổng cần làm nhỏ.
+  - chon: $\sum (x_i - (y_i - a)/b)^2$
+    loi: khac
+    vi_sao: Đây là độ lệch theo phương ngang; hồi quy $y$ theo $x$ đo theo phương đứng.
+  giai_thich: Mỗi quan sát lệch khỏi đường một đoạn theo phương đứng $y_i - (a + b x_i)$. Phương pháp chọn $a$,
+    $b$ để tổng bình phương các đoạn này (chính là SSE) nhỏ nhất.
+
+- id: c8-tuong-quan
+  dang: tinh
+  the: c8-he-so-r
+  muc: '8.2'
+  nguon:
+    loai: moi
+  tinh: tinh/tuong_quan.py
+  bien_the:
+  - boi: Đo tỷ lệ nước trên xi măng ($x$, %) và cường độ nén ($y$, MPa) của các mẫu bê tông.
+    n: 14
+    sx: 695
+    sy: 542.8
+    sx2: 35003
+    sy2: 21438.22
+    sxy: 26565.5
+    sxx: 501.2143
+    sxy_c: -380.6429
+    syy: 393.0886
+    bang: |-
+      $$n = 14,\quad \sum x_i = 695,\quad \sum y_i = 542.8,$$
+      $$\sum x_i^2 = 35003,\quad \sum y_i^2 = 21438.22,\quad \sum x_i y_i = 26565.5.$$
+    r: -0.8576
+    muc: mạnh
+    kq: $r \approx -0.8576$, quan hệ tuyến tính mạnh
+    sai_r2: $r \approx 0.7354$, quan hệ tuyến tính trung bình
+    sai_muc: $r \approx -0.8576$, quan hệ tuyến tính trung bình
+    sai_dau: $r \approx 0.8576$, quan hệ tuyến tính mạnh
+    sai_goc: $r \approx 0.9698$, quan hệ tuyến tính mạnh
+  - boi: Ghi số giờ máy chạy trong tuần ($x$) và điện năng tiêu thụ ($y$, kWh) của một xưởng.
+    n: 12
+    sx: 557
+    sy: 2588
+    sx2: 27545
+    sy2: 577810
+    sxy: 123709
+    sxx: 1690.9167
+    sxy_c: 3582.6667
+    syy: 19664.6667
+    bang: |-
+      $$n = 12,\quad \sum x_i = 557,\quad \sum y_i = 2588,$$
+      $$\sum x_i^2 = 27545,\quad \sum y_i^2 = 577810,\quad \sum x_i y_i = 123709.$$
+    r: 0.6213
+    muc: trung bình
+    kq: $r \approx 0.6213$, quan hệ tuyến tính trung bình
+    sai_r2: $r \approx 0.386$, quan hệ tuyến tính yếu
+    sai_muc: $r \approx 0.6213$, quan hệ tuyến tính yếu
+    sai_dau: $r \approx -0.6213$, quan hệ tuyến tính trung bình
+    sai_goc: $r \approx 0.9806$, quan hệ tuyến tính mạnh
+  - boi: Đo độ dày lớp mạ ($x$, micromet) và số giờ chịu được phun muối ($y$) của các chi tiết thép.
+    n: 16
+    sx: 241.4
+    sy: 3903
+    sx2: 4010.34
+    sy2: 967761
+    sxy: 60423.5
+    sxx: 368.2175
+    sxy_c: 1536.9875
+    syy: 15672.9375
+    bang: |-
+      $$n = 16,\quad \sum x_i = 241.4,\quad \sum y_i = 3903,$$
+      $$\sum x_i^2 = 4010.34,\quad \sum y_i^2 = 967761,\quad \sum x_i y_i = 60423.5.$$
+    r: 0.6398
+    muc: trung bình
+    kq: $r \approx 0.6398$, quan hệ tuyến tính trung bình
+    sai_r2: $r \approx 0.4093$, quan hệ tuyến tính yếu
+    sai_muc: $r \approx 0.6398$, quan hệ tuyến tính yếu
+    sai_dau: $r \approx -0.6398$, quan hệ tuyến tính trung bình
+    sai_goc: $r \approx 0.9699$, quan hệ tuyến tính mạnh
+  de: |-
+    {{boi}}
+
+    {{bang}}
+
+    Tính hệ số tương quan mẫu $r$ và nhận xét độ mạnh của quan hệ tuyến tính giữa $x$ và $y$ theo các mốc $|r|$: 0.3; 0.5; 0.8.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_r2}}'
+    loi: khac
+    vi_sao: Đây là $R^2 = r^2$, không phải $r$.
+  - chon: '{{sai_muc}}'
+    loi: khac
+    vi_sao: Giá trị $r$ đúng nhưng xếp sai mức theo mốc 0.3; 0.5; 0.8.
+  - chon: '{{sai_dau}}'
+    loi: khac
+    vi_sao: 'Sai dấu: dấu của $r$ là dấu của $S_{xy}$.'
+  - chon: '{{sai_goc}}'
+    loi: khac
+    vi_sao: Dùng $\sum x_i y_i / \sqrt{\sum x_i^2 \sum y_i^2}$, quên trừ trung bình.
+  giai_thich: '$S_{xx} = \sum x_i^2 - (\sum x_i)^2/n \approx {{sxx}}$, $S_{yy} \approx {{syy}}$, $S_{xy} = \sum
+    x_i y_i - \sum x_i \sum y_i / n \approx {{sxy_c}}$, nên $r = S_{xy}/\sqrt{S_{xx} S_{yy}} \approx {{r}}$: quan
+    hệ tuyến tính {{muc}}. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.'
+
+- id: c8-he-so-goc
+  dang: tinh
+  the: c8-tinh-he-so
+  muc: '8.2'
+  nguon:
+    loai: moi
+  tinh: tinh/he_so.py
+  bien_the:
+  - boi: thời gian sạc ($x$, phút) và dung lượng pin nạp được ($y$, %)
+    x: 18; 25; 33; 44; 47; 48
+    y: 26; 42; 41; 56; 60; 68
+    bang: |-
+      | $x$ | 18 | 25 | 33 | 44 | 47 | 48 |
+      |---|---|---|---|---|---|---|
+      | $y$ | 26 | 42 | 41 | 56 | 60 | 68 |
+    sxx: 782.8333
+    sxy_c: 919.8333
+    syy: 1172.8333
+    xtb: 35.8333
+    ytb: 48.8333
+    b1: 1.175
+    b0: 6.729
+    sai_b1_xy: 0.7843
+    sai_b1_goc: 1.3455
+    sai_b1_r: 0.96
+    sai_b0_dau: 90.9377
+    sai_b0_goc: 0.6207
+    sai_b0_dao: -21.5461
+    sai_b0_tong: 41.8159
+  - boi: nhiệt độ môi trường ($x$, độ C) và thời gian đông kết của keo ($y$, phút)
+    x: 16; 17; 19; 21; 22; 26; 27
+    y: 76; 75; 61; 62; 66; 55; 48
+    bang: |-
+      | $x$ | 16 | 17 | 19 | 21 | 22 | 26 | 27 |
+      |---|---|---|---|---|---|---|---|
+      | $y$ | 76 | 75 | 61 | 62 | 66 | 55 | 48 |
+    sxx: 106.8571
+    sxy_c: -236.2857
+    syy: 615.4286
+    xtb: 21.1429
+    ytb: 63.2857
+    b1: -2.2112
+    b0: 110.0374
+    sai_b1_xy: -0.3839
+    sai_b1_goc: 2.8214
+    sai_b1_r: -0.9214
+    sai_b0_dau: 16.534
+    sai_b0_goc: 3.6336
+    sai_b0_dao: 161.0821
+    sai_b0_tong: 69.9645
+  - boi: lượng phụ gia ($x$, %) và độ giãn dài của cao su ($y$, %)
+    x: 1.5; 2.5; 3.5; 6; 7.5; 7.6
+    y: 224; 257; 248; 289; 328; 327
+    bang: |-
+      | $x$ | 1.5 | 2.5 | 3.5 | 6 | 7.5 | 7.6 |
+      |---|---|---|---|---|---|---|
+      | $y$ | 224 | 257 | 248 | 289 | 328 | 327 |
+    sxx: 34.4333
+    sxy_c: 551.0667
+    syy: 9274.8333
+    xtb: 4.7667
+    ytb: 278.8333
+    b1: 16.0039
+    b0: 202.5482
+    sai_b1_xy: 0.0594
+    sai_b1_goc: 49.928
+    sai_b1_r: 0.9751
+    sai_b0_dau: 355.1185
+    sai_b0_goc: 40.8433
+    sai_b0_dao: -4457.6464
+    sai_b0_tong: 266.1191
+  de: |-
+    Đo {{boi}} được bảng sau.
+
+    {{bang}}
+
+    Tìm ước lượng bình phương bé nhất của hệ số góc $\beta_1$.
+  dap_an: '{{b1}}'
+  sai:
+  - chon: '{{sai_b1_xy}}'
+    loi: khac
+    vi_sao: 'Chia $S_{xy}$ cho $S_{yy}$: đó là hệ số góc khi hồi quy $x$ theo $y$.'
+  - chon: '{{sai_b1_goc}}'
+    loi: khac
+    vi_sao: Dùng $\sum x_i y_i / \sum x_i^2$, quên trừ trung bình.
+  - chon: '{{sai_b1_r}}'
+    loi: khac
+    vi_sao: Đây là hệ số tương quan $r$, không phải hệ số góc.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có một phương án số đúng.
+  giai_thich: $S_{xx} \approx {{sxx}}$, $S_{xy} \approx {{sxy_c}}$, $\bar x \approx {{xtb}}$, $\bar y \approx {{ytb}}$.
+    $\hat\beta_1 = S_{xy}/S_{xx} \approx {{b1}}$ và $\hat\beta_0 = \bar y - \hat\beta_1 \bar x \approx {{b0}}$.
+    Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-he-so-chan
+  dang: tinh
+  the: c8-tinh-he-so
+  muc: '8.2'
+  nguon:
+    loai: moi
+  tinh: tinh/he_so.py
+  bien_the:
+  - boi: Người ta đo tải trọng ($x$, kN) và độ võng ($y$, mm) của các dầm thử.
+    n: 17
+    sx: 803
+    sy: 227.82
+    sx2: 44787
+    sy2: 3201.4462
+    sxy: 11728.03
+    bang: |-
+      $$n = 17,\quad \sum x_i = 803,\quad \sum y_i = 227.82,$$
+      $$\sum x_i^2 = 44787,\quad \sum y_i^2 = 3201.4462,\quad \sum x_i y_i = 11728.03.$$
+    sxx: 6857.0588
+    sxy_c: 966.8853
+    syy: 148.3902
+    xtb: 47.2353
+    ytb: 13.4012
+    b1: 0.141
+    b0: 6.7407
+    sai_b1_xy: 6.5158
+    sai_b1_goc: 0.2619
+    sai_b1_r: 0.9585
+    sai_b0_dau: 20.0616
+    sai_b0_goc: 1.032
+    sai_b0_dao: 45.3457
+    sai_b0_tong: 13.0094
+  - boi: Người ta đo lưu lượng nước làm mát ($x$, lít/phút) và nhiệt độ khuôn ($y$, độ C).
+    n: 15
+    sx: 455
+    sy: 2130.6
+    sx2: 15657
+    sy2: 306332.52
+    sxy: 62110.9
+    bang: |-
+      $$n = 15,\quad \sum x_i = 455,\quad \sum y_i = 2130.6,$$
+      $$\sum x_i^2 = 15657,\quad \sum y_i^2 = 306332.52,\quad \sum x_i y_i = 62110.9.$$
+    sxx: 1855.3333
+    sxy_c: -2517.3
+    syy: 3702.096
+    xtb: 30.3333
+    ytb: 142.04
+    b1: -1.3568
+    b0: 183.196
+    sai_b1_xy: -0.68
+    sai_b1_goc: 3.967
+    sai_b1_r: -0.9605
+    sai_b0_dau: 100.884
+    sai_b0_goc: 21.7085
+    sai_b0_dao: 223.052
+    sai_b0_tong: 144.7837
+  - boi: Người ta đo số tầng mạng ($x$) và thời gian huấn luyện ($y$, phút) của các mô hình nhỏ.
+    n: 18
+    sx: 338
+    sy: 1355.6
+    sx2: 7104
+    sy2: 111416.98
+    sxy: 28010.9
+    bang: |-
+      $$n = 18,\quad \sum x_i = 338,\quad \sum y_i = 1355.6,$$
+      $$\sum x_i^2 = 7104,\quad \sum y_i^2 = 111416.98,\quad \sum x_i y_i = 28010.9.$$
+    sxx: 757.1111
+    sxy_c: 2555.7444
+    syy: 9325.2378
+    xtb: 18.7778
+    ytb: 75.3111
+    b1: 3.3757
+    b0: 11.9238
+    sai_b1_xy: 0.2741
+    sai_b1_goc: 3.943
+    sai_b1_r: 0.9619
+    sai_b0_dau: 138.6984
+    sai_b0_goc: 1.2708
+    sai_b0_dao: -235.4464
+    sai_b0_tong: 71.7896
+  de: |-
+    {{boi}} Số liệu tổng hợp:
+
+    {{bang}}
+
+    Tính hệ số chặn của đường hồi quy mẫu $y$ theo $x$.
+  dap_an: '{{b0}}'
+  sai:
+  - chon: '{{sai_b0_dau}}'
+    loi: khac
+    vi_sao: 'Dùng $\bar y + \hat\beta_1 \bar x$: sai dấu.'
+  - chon: '{{sai_b0_goc}}'
+    loi: khac
+    vi_sao: Hệ số góc tính bằng $\sum x_i y_i / \sum x_i^2$, quên trừ trung bình.
+  - chon: '{{sai_b0_tong}}'
+    loi: khac
+    vi_sao: 'Chỉ chia $\sum y_i$ cho $n$ mà không chia $\bar x$: dùng nhầm $(\sum y_i - \hat\beta_1 \bar x)/n$.'
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có một phương án số đúng.
+  giai_thich: $S_{xx} \approx {{sxx}}$, $S_{xy} \approx {{sxy_c}}$, $\bar x \approx {{xtb}}$, $\bar y \approx {{ytb}}$.
+    $\hat\beta_1 = S_{xy}/S_{xx} \approx {{b1}}$ và $\hat\beta_0 = \bar y - \hat\beta_1 \bar x \approx {{b0}}$.
+    Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-thay-doi-y
+  dang: tinh
+  the: c8-duong-qua-cham
+  muc: '8.2'
+  nguon:
+    loai: moi
+  tinh: tinh/thay_doi.py
+  bien_the:
+  - boi: Khảo sát tốc độ cắt ($x$, m/phút) và tuổi thọ dao ($y$, phút).
+    k: 5
+    n: 16
+    sx: 1936
+    sy: 1048
+    sx2: 240372
+    sy2: 70915.66
+    sxy: 123629.2
+    sxx: 6116
+    sxy_c: -3178.8
+    syy: 2271.66
+    bang: |-
+      $$n = 16,\quad \sum x_i = 1936,\quad \sum y_i = 1048,$$
+      $$\sum x_i^2 = 240372,\quad \sum y_i^2 = 70915.66,\quad \sum x_i y_i = 123629.2.$$
+    b1: -0.5198
+    b0: 128.3899
+    kq: giảm khoảng 2.5988
+    sai_chan: tăng khoảng 125.7912
+    sai_1: giảm khoảng 0.5198
+    sai_dau: tăng khoảng 2.5988
+    sai_xy: giảm khoảng 6.9966
+  - boi: Khảo sát diện tích căn hộ ($x$, m²) và điện dùng trong tháng ($y$, kWh).
+    k: 10
+    n: 14
+    sx: 863
+    sy: 2857
+    sx2: 59419
+    sy2: 618829
+    sxy: 190550
+    sxx: 6221.2143
+    sxy_c: 14436.3571
+    syy: 35796.9286
+    bang: |-
+      $$n = 14,\quad \sum x_i = 863,\quad \sum y_i = 2857,$$
+      $$\sum x_i^2 = 59419,\quad \sum y_i^2 = 618829,\quad \sum x_i y_i = 190550.$$
+    b1: 2.3205
+    b0: 61.0289
+    kq: tăng khoảng 23.205
+    sai_chan: tăng khoảng 84.2339
+    sai_1: tăng khoảng 2.3205
+    sai_dau: giảm khoảng 23.205
+    sai_xy: tăng khoảng 4.0328
+  - boi: Khảo sát số năm sử dụng ($x$) và hiệu suất máy bơm ($y$, %).
+    k: 3
+    n: 12
+    sx: 71
+    sy: 922.4
+    sx2: 525
+    sy2: 71215.62
+    sxy: 5290.1
+    sxx: 104.9167
+    sxy_c: -167.4333
+    syy: 313.8067
+    bang: |-
+      $$n = 12,\quad \sum x_i = 71,\quad \sum y_i = 922.4,$$
+      $$\sum x_i^2 = 525,\quad \sum y_i^2 = 71215.62,\quad \sum x_i y_i = 5290.1.$$
+    b1: -1.5959
+    b0: 86.3089
+    kq: giảm khoảng 4.7876
+    sai_chan: tăng khoảng 81.5213
+    sai_1: giảm khoảng 1.5959
+    sai_dau: tăng khoảng 4.7876
+    sai_xy: giảm khoảng 1.6007
+  de: |-
+    {{boi}} Số liệu tổng hợp:
+
+    {{bang}}
+
+    Theo đường hồi quy mẫu, khi $x$ tăng thêm {{k}} đơn vị thì giá trị dự đoán của $y$ thay đổi thế nào?
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_chan}}'
+    loi: khac
+    vi_sao: Cộng cả hệ số chặn vào độ thay đổi.
+  - chon: '{{sai_1}}'
+    loi: khac
+    vi_sao: Đây là độ thay đổi khi $x$ tăng 1 đơn vị, chưa nhân {{k}}.
+  - chon: '{{sai_dau}}'
+    loi: khac
+    vi_sao: Sai dấu của hệ số góc.
+  - chon: '{{sai_xy}}'
+    loi: khac
+    vi_sao: Dùng $S_{xy}/S_{yy}$ làm hệ số góc.
+  giai_thich: $\hat\beta_1 = S_{xy}/S_{xx} \approx {{b1}}$. Khi $x$ tăng {{k}} đơn vị, $\hat y$ đổi một lượng {{k}}
+    $\times \hat\beta_1$; hệ số chặn triệt tiêu khi lấy hiệu. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy
+    giữ đủ chữ số.
+
+- id: c8-phan-du
+  dang: tinh
+  the: c8-phan-du-doc
+  muc: '8.2'
+  nguon:
+    loai: moi
+  tinh: tinh/phan_du.py
+  bien_the:
+  - boi: Đo khối lượng hàng ($x$, tạ) và quãng đường phanh ($y$, m) của một loại xe tải.
+    x0: 42
+    y0: 35.8
+    n: 19
+    sx: 925
+    sy: 682.7
+    sx2: 49037
+    sy2: 25664.03
+    sxy: 35251.8
+    sxx: 4004.1053
+    sxy_c: 2015.0895
+    syy: 1133.5411
+    bang: |-
+      $$n = 19,\quad \sum x_i = 925,\quad \sum y_i = 682.7,$$
+      $$\sum x_i^2 = 49037,\quad \sum y_i^2 = 25664.03,\quad \sum x_i y_i = 35251.8.$$
+    b1: 0.5033
+    b0: 11.431
+    du_doan: 32.5677
+    kq: 3.2323
+    sai_dau: -3.2323
+    sai_tb: -0.1316
+    sai_chan: 14.6633
+  - boi: Đo áp suất phun ($x$, bar) và độ co ngót ($y$, phần nghìn) của chi tiết nhựa.
+    x0: 95
+    y0: 7.45
+    n: 18
+    sx: 1715
+    sy: 149.3
+    sx2: 176545
+    sy2: 1290.4448
+    sxy: 13427.35
+    sxx: 13143.6111
+    sxy_c: -797.6222
+    syy: 52.0842
+    bang: |-
+      $$n = 18,\quad \sum x_i = 1715,\quad \sum y_i = 149.3,$$
+      $$\sum x_i^2 = 176545,\quad \sum y_i^2 = 1290.4448,\quad \sum x_i y_i = 13427.35.$$
+    b1: -0.0607
+    b0: 14.0764
+    du_doan: 8.3113
+    kq: -0.8613
+    sai_dau: 0.8613
+    sai_tb: -0.8444
+    sai_chan: 13.2151
+  - boi: Đo số người dùng đồng thời ($x$, trăm) và độ trễ ($y$, ms) của một dịch vụ.
+    x0: 33
+    y0: 171.5
+    n: 16
+    sx: 639
+    sy: 2930.1
+    sx2: 28929
+    sy2: 577286.71
+    sxy: 128710.4
+    sxx: 3408.9375
+    sxy_c: 11689.5313
+    syy: 40693.8344
+    bang: |-
+      $$n = 16,\quad \sum x_i = 639,\quad \sum y_i = 2930.1,$$
+      $$\sum x_i^2 = 28929,\quad \sum y_i^2 = 577286.71,\quad \sum x_i y_i = 128710.4.$$
+    b1: 3.4291
+    b0: 46.1822
+    du_doan: 159.342
+    kq: 12.158
+    sai_dau: -12.158
+    sai_tb: -11.6312
+    sai_chan: 58.3402
+  de: |-
+    {{boi}} Số liệu tổng hợp:
+
+    {{bang}}
+
+    Dùng đường hồi quy mẫu, ước lượng phần dư (sai số) của quan sát có $x = {{x0}}$, $y = {{y0}}$.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_dau}}'
+    loi: khac
+    vi_sao: 'Lấy dự đoán trừ quan sát: sai dấu.'
+  - chon: '{{sai_tb}}'
+    loi: khac
+    vi_sao: Lấy quan sát trừ $\bar y$, không dùng đường hồi quy.
+  - chon: '{{sai_chan}}'
+    loi: khac
+    vi_sao: Quên hệ số chặn khi tính giá trị dự đoán.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có một phương án số đúng.
+  giai_thich: '$\hat\beta_1 \approx {{b1}}$, $\hat\beta_0 \approx {{b0}}$, giá trị dự đoán tại $x = {{x0}}$ là $\hat
+    y \approx {{du_doan}}$. Phần dư = quan sát trừ dự đoán: $e = {{y0}} - \hat y \approx {{kq}}$. Số có dấu $\approx$
+    đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.'
+
+- id: c8-qua-diem-trung-binh
+  dang: tinh
+  the: c8-tinh-he-so
+  muc: '8.2'
+  nguon:
+    loai: moi
+  tinh: tinh/qua_tam.py
+  bien_the:
+  - b0: 12
+    b1: 0.8
+    n: 15
+    sx: 330
+    xtb: 22
+    ytb: 29.6
+    kq: 444
+    sai_ytb: 29.6
+    sai_chan: 264
+    sai_a: 276
+    sai_dau: -84
+  - b0: 45.5
+    b1: -0.6
+    n: 18
+    sx: 468
+    xtb: 26
+    ytb: 29.9
+    kq: 538.2
+    sai_ytb: 29.9
+    sai_chan: -280.8
+    sai_a: -235.3
+    sai_dau: 1099.8
+  - b0: 7.2
+    b1: 1.45
+    n: 20
+    sx: 232
+    xtb: 11.6
+    ytb: 24.02
+    kq: 480.4
+    sai_ytb: 24.02
+    sai_chan: 336.4
+    sai_a: 343.6
+    sai_dau: -192.4
+  de: Đường hồi quy mẫu tính từ $n = {{n}}$ cặp số đo là $\hat y = {{b0}} + {{b1}}x$. Biết $\sum x_i = {{sx}}$.
+    Tính $\sum y_i$.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_ytb}}'
+    loi: khac
+    vi_sao: Đây là $\bar y$, chưa nhân $n$.
+  - chon: '{{sai_chan}}'
+    loi: khac
+    vi_sao: Chỉ lấy $\hat\beta_1 \sum x_i$, quên $n\hat\beta_0$.
+  - chon: '{{sai_a}}'
+    loi: khac
+    vi_sao: Quên nhân hệ số chặn với $n$.
+  - chon: '{{sai_dau}}'
+    loi: khac
+    vi_sao: 'Lấy $\hat\beta_0 - \hat\beta_1 \bar x$: sai dấu.'
+  giai_thich: Đường bình phương bé nhất luôn đi qua điểm $(\bar x; \bar y)$. $\bar x = {{sx}}/{{n}} \approx {{xtb}}$,
+    nên $\bar y = {{b0}} + {{b1}}\bar x \approx {{ytb}}$ và $\sum y_i = n\bar y = {{kq}}$.
+
+- id: c8-doi-don-vi
+  dang: tinh
+  the: c8-tinh-he-so
+  muc: '8.3'
+  nguon:
+    loai: moi
+  tinh: tinh/doi_don_vi.py
+  bien_the:
+  - y: khối lượng sản phẩm (kg)
+    x: thời gian phản ứng (phút)
+    dy: gam
+    dx: giờ
+    b0: 1.2
+    b1: 0.05
+    r2: 0.83
+    c: 1000
+    d: 60
+    kq: $\hat\beta_1 = 3000$, $\hat\beta_0 = 1200$, $R^2 = 0.83$
+    sai_x: $\hat\beta_1 = 0.8333$, $\hat\beta_0 = 1200$, $R^2 = 0.83$
+    sai_chan: $\hat\beta_1 = 3000$, $\hat\beta_0 = 1.2$, $R^2 = 0.83$
+    sai_cd: $\hat\beta_1 = 3000$, $\hat\beta_0 = 72000$, $R^2 = 0.83$
+    sai_quen: $\hat\beta_1 = 50$, $\hat\beta_0 = 1200$, $R^2 = 0.83$
+  - y: độ giãn của dây (cm)
+    x: lực kéo (N)
+    dy: milimét
+    dx: trăm newton
+    b0: 0.4
+    b1: 0.012
+    r2: 0.91
+    c: 10
+    d: 100
+    kq: $\hat\beta_1 = 12$, $\hat\beta_0 = 4$, $R^2 = 0.91$
+    sai_x: $\hat\beta_1 = 0.0012$, $\hat\beta_0 = 4$, $R^2 = 0.91$
+    sai_chan: $\hat\beta_1 = 12$, $\hat\beta_0 = 0.4$, $R^2 = 0.91$
+    sai_cd: $\hat\beta_1 = 12$, $\hat\beta_0 = 400$, $R^2 = 0.91$
+    sai_quen: $\hat\beta_1 = 0.12$, $\hat\beta_0 = 4$, $R^2 = 0.91$
+  - y: chiều dài vết nứt (m)
+    x: tải trọng (kg)
+    dy: xentimét
+    dx: tạ
+    b0: 0.03
+    b1: 0.004
+    r2: 0.76
+    c: 100
+    d: 100
+    kq: $\hat\beta_1 = 40$, $\hat\beta_0 = 3$, $R^2 = 0.76$
+    sai_x: $\hat\beta_1 = 0.004$, $\hat\beta_0 = 3$, $R^2 = 0.76$
+    sai_chan: $\hat\beta_1 = 40$, $\hat\beta_0 = 0.03$, $R^2 = 0.76$
+    sai_cd: $\hat\beta_1 = 40$, $\hat\beta_0 = 300$, $R^2 = 0.76$
+    sai_quen: $\hat\beta_1 = 0.4$, $\hat\beta_0 = 3$, $R^2 = 0.76$
+  de: Đường hồi quy của {{y}} theo {{x}} là $\hat y = {{b0}} + {{b1}}x$ với $R^2 = {{r2}}$. Đổi đơn vị của $y$ sang
+    {{dy}} và của $x$ sang {{dx}}. Bộ kết quả nào đúng cho đường hồi quy theo đơn vị mới?
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_x}}'
+    loi: khac
+    vi_sao: 'Chia cho hệ số đổi của $x$ thay vì nhân: một đơn vị mới của $x$ dài hơn nên hệ số góc phải lớn lên.'
+  - chon: '{{sai_chan}}'
+    loi: khac
+    vi_sao: Quên đổi đơn vị cho hệ số chặn, vốn mang đơn vị của $y$.
+  - chon: '{{sai_cd}}'
+    loi: khac
+    vi_sao: Hệ số chặn không phụ thuộc đơn vị của $x$.
+  - chon: '{{sai_quen}}'
+    loi: khac
+    vi_sao: Quên đổi đơn vị của $x$ trong hệ số góc.
+  giai_thich: Hệ số chặn đo bằng đơn vị của $y$ nên chỉ nhân {{c}}. Hệ số góc là "đơn vị $y$ trên một đơn vị $x$"
+    nên nhân {{c}} và nhân {{d}} (một đơn vị $x$ mới bằng {{d}} đơn vị cũ). $R^2$ là tỷ số không đơn vị nên giữ
+    nguyên.
+
+- id: c8-r-tu-r2
+  dang: tinh
+  the: c8-bay-dau-r
+  muc: '8.3'
+  nguon:
+    loai: moi
+  tinh: tinh/r_tu_r2.py
+  bien_the:
+  - b0: 58.4
+    b1: -3.2
+    dau_b1: '- 3.2'
+    r2: 0.81
+    kq: -0.9
+    sai_dau: 0.9
+    sai_r2: -0.81
+    sai_r2d: 0.81
+    sai_mu: -0.6561
+  - b0: 6.1
+    b1: 2.5
+    dau_b1: + 2.5
+    r2: 0.64
+    kq: 0.8
+    sai_dau: -0.8
+    sai_r2: 0.64
+    sai_r2d: -0.64
+    sai_mu: 0.4096
+  - b0: 31
+    b1: -0.75
+    dau_b1: '- 0.75'
+    r2: 0.49
+    kq: -0.7
+    sai_dau: 0.7
+    sai_r2: -0.49
+    sai_r2d: 0.49
+    sai_mu: -0.2401
+  de: Một mô hình hồi quy tuyến tính đơn có đường hồi quy mẫu $\hat y = {{b0}} {{dau_b1}}x$ và hệ số xác định $R^2
+    = {{r2}}$. Hệ số tương quan mẫu $r$ bằng bao nhiêu?
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_dau}}'
+    loi: khac
+    vi_sao: 'Sai dấu: $r$ cùng dấu với hệ số góc.'
+  - chon: '{{sai_r2}}'
+    loi: khac
+    vi_sao: Đây là $R^2$ gắn dấu, chưa lấy căn.
+  - chon: '{{sai_r2d}}'
+    loi: khac
+    vi_sao: Lấy $R^2$ với dấu ngược.
+  - chon: '{{sai_mu}}'
+    loi: khac
+    vi_sao: Bình phương $R^2$ thay vì lấy căn.
+  giai_thich: Trong hồi quy tuyến tính đơn $R^2 = r^2$, và $r$ cùng dấu với $\hat\beta_1$. Vậy $r = {{kq}}$.
+
+- id: c8-r2
+  dang: tinh
+  the: c8-he-so-xac-dinh
+  muc: '8.3'
+  nguon:
+    loai: moi
+  tinh: tinh/r2.py
+  bien_the:
+  - boi: Đo độ cứng ($x$, HRC) và độ mài mòn ($y$, mg) của các mẫu thép.
+    n: 18
+    sx: 819
+    sy: 826.1
+    sx2: 38039
+    sy2: 39778.91
+    sxy: 36741.1
+    sxx: 774.5
+    sxy_c: -846.45
+    syy: 1865.5094
+    bang: |-
+      $$n = 18,\quad \sum x_i = 819,\quad \sum y_i = 826.1,$$
+      $$\sum x_i^2 = 38039,\quad \sum y_i^2 = 39778.91,\quad \sum x_i y_i = 36741.1.$$
+    kq: 0.4959
+    sai_r: 0.7042
+    sai_sse: 0.5041
+    sai_goc: 0.8921
+    sai_sst0: 0.0233
+  - boi: Đo cường độ ánh sáng ($x$, klux) và công suất ra ($y$, W) của một tấm pin mặt trời.
+    n: 16
+    sx: 937
+    sy: 1019.4
+    sx2: 65249
+    sy2: 72528.48
+    sxy: 68198.5
+    sxx: 10375.9375
+    sxy_c: 8499.8875
+    syy: 7579.9575
+    bang: |-
+      $$n = 16,\quad \sum x_i = 937,\quad \sum y_i = 1019.4,$$
+      $$\sum x_i^2 = 65249,\quad \sum y_i^2 = 72528.48,\quad \sum x_i y_i = 68198.5.$$
+    kq: 0.9186
+    sai_r: 0.9584
+    sai_sse: 0.0814
+    sai_goc: 0.9828
+    sai_sst0: 0.096
+  - boi: Đo số lần sạc ($x$, trăm lần) và dung lượng còn lại ($y$, %) của pin.
+    n: 20
+    sx: 166.9
+    sy: 1641.2
+    sx2: 1759.41
+    sy2: 136643.92
+    sxy: 12952.63
+    sxx: 366.6295
+    sxy_c: -743.184
+    syy: 1967.048
+    bang: |-
+      $$n = 20,\quad \sum x_i = 166.9,\quad \sum y_i = 1641.2,$$
+      $$\sum x_i^2 = 1759.41,\quad \sum y_i^2 = 136643.92,\quad \sum x_i y_i = 12952.63.$$
+    kq: 0.7659
+    sai_r: 0.8751
+    sai_sse: 0.2341
+    sai_goc: 0.6978
+    sai_sst0: 0.011
+  de: |-
+    {{boi}} Số liệu tổng hợp:
+
+    {{bang}}
+
+    Tính tỷ lệ biến động của $y$ được giải thích bởi mô hình hồi quy tuyến tính theo $x$.
+  dap_an: Các câu kia sai
+  sai:
+  - chon: '{{sai_r}}'
+    loi: khac
+    vi_sao: Đây là $r$, chưa bình phương.
+  - chon: '{{sai_sse}}'
+    loi: nham-ssr-sse
+    vi_sao: Đây là $SSE/SST$, phần KHÔNG được giải thích.
+  - chon: '{{sai_goc}}'
+    loi: khac
+    vi_sao: Quên trừ trung bình khi tính $S_{xx}$, $S_{yy}$, $S_{xy}$.
+  - chon: '{{sai_sst0}}'
+    loi: khac
+    vi_sao: 'Chia $SSR$ cho $\sum y_i^2$: quên trừ trung bình khi tính $SST$.'
+  ket_qua: '{{kq}}'
+  giai_thich: $S_{xx} \approx {{sxx}}$, $S_{yy} \approx {{syy}}$, $S_{xy} \approx {{sxy_c}}$; $R^2 = S_{xy}^2/(S_{xx}S_{yy})
+    \approx {{kq}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-sse
+  dang: tinh
+  the: c8-ba-tong
+  muc: '8.3'
+  nguon:
+    loai: moi
+  tinh: tinh/tong_binh_phuong.py
+  bien_the:
+  - boi: Đo độ mặn của nước ($x$, phần nghìn) và tốc độ ăn mòn của ống ($y$, micromet/năm).
+    n: 15
+    sx: 290
+    sy: 864.8
+    sx2: 7160
+    sy2: 54819.44
+    sxy: 19422.4
+    sxx: 1553.3333
+    sxy_c: 2702.9333
+    syy: 4960.8373
+    bang: |-
+      $$n = 15,\quad \sum x_i = 290,\quad \sum y_i = 864.8,$$
+      $$\sum x_i^2 = 7160,\quad \sum y_i^2 = 54819.44,\quad \sum x_i y_i = 19422.4.$$
+    sst: 4960.8373
+    ssr: 4703.336
+    sse: 257.5013
+    b1: 1.7401
+    sai_mse: 19.8078
+    sai_bsxx: 2257.904
+    sai_hc: 4389.7803
+    sai_r1: 4830.3711
+  - boi: Đo thời gian ủ ($x$, giờ) và độ cứng của hợp kim ($y$, HB).
+    n: 18
+    sx: 259
+    sy: 2155
+    sx2: 4207
+    sy2: 260373
+    sxy: 30052
+    sxx: 480.2778
+    sxy_c: -956.0556
+    syy: 2371.6111
+    bang: |-
+      $$n = 18,\quad \sum x_i = 259,\quad \sum y_i = 2155,$$
+      $$\sum x_i^2 = 4207,\quad \sum y_i^2 = 260373,\quad \sum x_i y_i = 30052.$$
+    sst: 2371.6111
+    ssr: 1903.1533
+    sse: 468.4578
+    b1: -1.9906
+    sai_mse: 29.2786
+    sai_bsxx: 3327.6667
+    sai_hc: 1797.4225
+    sai_r1: 2124.5092
+  - boi: Đo số dòng mã sửa đổi ($x$, trăm dòng) và thời gian kiểm thử ($y$, phút).
+    n: 14
+    sx: 148
+    sy: 352.3
+    sx2: 1872
+    sy2: 10496.13
+    sxy: 4403
+    sxx: 307.4286
+    sxy_c: 678.6857
+    syy: 1630.7521
+    bang: |-
+      $$n = 14,\quad \sum x_i = 148,\quad \sum y_i = 352.3,$$
+      $$\sum x_i^2 = 1872,\quad \sum y_i^2 = 10496.13,\quad \sum x_i y_i = 4403.$$
+    sst: 1630.7521
+    ssr: 1498.2807
+    sse: 132.4714
+    b1: 2.2076
+    sai_mse: 11.0393
+    sai_bsxx: 952.0664
+    sai_hc: 1391.2607
+    sai_r1: 1563.1137
+  de: |-
+    {{boi}} Số liệu tổng hợp:
+
+    {{bang}}
+
+    Tính tổng bình phương do sai số SSE của mô hình hồi quy $y$ theo $x$.
+  dap_an: '{{sse}}'
+  sai:
+  - chon: '{{ssr}}'
+    loi: nham-ssr-sse
+    vi_sao: Đây là SSR, phần được đường hồi quy giải thích.
+  - chon: '{{sai_mse}}'
+    loi: nham-ss-ms
+    vi_sao: 'Đã chia cho $n - 2$: đó là phương sai sai số, không phải SSE.'
+  - chon: '{{sai_bsxx}}'
+    loi: khac
+    vi_sao: Dùng $S_{yy} - \hat\beta_1 S_{xx}$ thay cho $S_{yy} - \hat\beta_1 S_{xy}$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có một phương án số đúng.
+  giai_thich: $SST = S_{yy} \approx {{syy}}$, $\hat\beta_1 \approx {{b1}}$, $SSR = \hat\beta_1 S_{xy} \approx {{ssr}}$,
+    nên $SSE = SST - SSR \approx {{sse}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-ssr-tom-tat
+  dang: tinh
+  the: c8-ba-tong
+  muc: '8.3'
+  nguon:
+    loai: moi
+  tinh: tinh/tong_binh_phuong.py
+  bien_the:
+  - boi: Khảo sát số giờ tự học ($x$) và điểm cuối kỳ ($y$).
+    n: 25
+    xb: 36.4
+    yb: 6.2
+    sxh: 9.5
+    syh: 1.6
+    r: 0.72
+    sxx: 2256.25
+    sxy_c: 273.6
+    syy: 64
+    bang: 'Cỡ mẫu $n = 25$. Trung bình mẫu: $\bar x = 36.4$, $\bar y = 6.2$. Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia
+      $n$): $\hat s_x = 9.5$, $\hat s_y = 1.6$. Hệ số tương quan mẫu $r = 0.72$.'
+    sst: 64
+    ssr: 33.1776
+    sse: 30.8224
+    b1: 0.1213
+    sai_mse: 1.3401
+    sai_bsxx: -209.6
+    sai_hc: 31.8505
+    sai_r1: 46.08
+  - boi: Khảo sát độ ẩm không khí ($x$, %) và thời gian khô của sơn ($y$, phút).
+    n: 18
+    xb: 64
+    yb: 52.5
+    sxh: 11.2
+    syh: 7.4
+    r: 0.63
+    sxx: 2257.92
+    sxy_c: 939.8592
+    syy: 985.68
+    bang: 'Cỡ mẫu $n = 18$. Trung bình mẫu: $\bar x = 64$, $\bar y = 52.5$. Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia
+      $n$): $\hat s_x = 11.2$, $\hat s_y = 7.4$. Hệ số tương quan mẫu $r = 0.63$.'
+    sst: 985.68
+    ssr: 391.2164
+    sse: 594.4636
+    b1: 0.4162
+    sai_mse: 37.154
+    sai_bsxx: 45.8208
+    sai_hc: 369.4821
+    sai_r1: 620.9784
+  - boi: Khảo sát tuổi xe ($x$, năm) và giá bán lại ($y$, triệu đồng).
+    n: 16
+    xb: 5.5
+    yb: 410
+    sxh: 2.3
+    syh: 74
+    r: -0.81
+    sxx: 84.64
+    sxy_c: -2205.792
+    syy: 87616
+    bang: 'Cỡ mẫu $n = 16$. Trung bình mẫu: $\bar x = 5.5$, $\bar y = 410$. Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia
+      $n$): $\hat s_x = 2.3$, $\hat s_y = 74$. Hệ số tương quan mẫu $r = -0.81$.'
+    sst: 87616
+    ssr: 57484.8576
+    sse: 30131.1424
+    b1: -26.0609
+    sai_mse: 2152.2245
+    sai_bsxx: 89821.792
+    sai_hc: 53892.054
+    sai_r1: 70968.96
+  de: |-
+    {{boi}} {{bang}}
+
+    Tính tổng bình phương do hồi quy SSR.
+  dap_an: '{{ssr}}'
+  sai:
+  - chon: '{{sai_hc}}'
+    loi: khac
+    vi_sao: Lấy $S_{yy} = (n-1)\hat s_y^2$, trong khi $\hat s_y$ chưa hiệu chỉnh nên $S_{yy} = n\hat s_y^2$.
+  - chon: '{{sai_r1}}'
+    loi: khac
+    vi_sao: Nhân $SST$ với $|r|$, quên bình phương.
+  - chon: '{{sse}}'
+    loi: nham-ssr-sse
+    vi_sao: Đây là SSE.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có một phương án số đúng.
+  giai_thich: $\hat s_y$ chưa hiệu chỉnh (chia $n$) nên $SST = n \hat s_y^2 \approx {{sst}}$. Trong hồi quy đơn
+    $R^2 = r^2$, nên $SSR = r^2 \cdot SST \approx {{ssr}}$.
+
+- id: c8-sai-so-chuan
+  dang: tinh
+  the: c8-do-lech-sai-so
+  muc: '8.3'
+  nguon:
+    loai: moi
+  tinh: tinh/sai_so_chuan.py
+  bien_the:
+  - boi: Đo tốc độ gió ($x$, m/s) và công suất một tuabin nhỏ ($y$, kW).
+    n: 14
+    sx: 136.6
+    sy: 258.8
+    sx2: 1437.72
+    sy2: 5567.6
+    sxy: 2795.78
+    sxx: 104.8943
+    sxy_c: 270.6314
+    syy: 783.4971
+    bang: |-
+      $$n = 14,\quad \sum x_i = 136.6,\quad \sum y_i = 258.8,$$
+      $$\sum x_i^2 = 1437.72,\quad \sum y_i^2 = 5567.6,\quad \sum x_i y_i = 2795.78.$$
+    sse: 85.2573
+    kq: 2.6655
+    sai_n1: 2.5609
+    sai_n: 2.4678
+    sai_ps: 7.1048
+    sai_y: 7.7633
+  - boi: Đo nồng độ xúc tác ($x$, %) và hiệu suất phản ứng ($y$, %).
+    n: 12
+    sx: 58
+    sy: 895
+    sx2: 329.3
+    sy2: 67829.14
+    sxy: 4547.65
+    sxx: 48.9667
+    sxy_c: 221.8167
+    syy: 1077.0567
+    bang: |-
+      $$n = 12,\quad \sum x_i = 58,\quad \sum y_i = 895,$$
+      $$\sum x_i^2 = 329.3,\quad \sum y_i^2 = 67829.14,\quad \sum x_i y_i = 4547.65.$$
+    sse: 72.2377
+    kq: 2.6877
+    sai_n1: 2.5626
+    sai_n: 2.4535
+    sai_ps: 7.2238
+    sai_y: 9.8952
+  - boi: Đo kích thước tệp ($x$, MB) và thời gian nén ($y$, ms).
+    n: 16
+    sx: 1609
+    sy: 2053
+    sx2: 205673
+    sy2: 295383
+    sxy: 242967
+    sxx: 43867.9375
+    sxy_c: 36512.1875
+    syy: 31957.4375
+    bang: |-
+      $$n = 16,\quad \sum x_i = 1609,\quad \sum y_i = 2053,$$
+      $$\sum x_i^2 = 205673,\quad \sum y_i^2 = 295383,\quad \sum x_i y_i = 242967.$$
+    sse: 1567.5922
+    kq: 10.5816
+    sai_n1: 10.2228
+    sai_n: 9.8982
+    sai_ps: 111.9709
+    sai_y: 46.1573
+  de: |-
+    {{boi}} Số liệu tổng hợp:
+
+    {{bang}}
+
+    Tính ước lượng $\hat\sigma$ cho độ lệch chuẩn của sai số ngẫu nhiên trong mô hình hồi quy.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_n1}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia $n - 1$; đã ước lượng hai hệ số nên phải chia $n - 2$.
+  - chon: '{{sai_ps}}'
+    loi: nham-ss-ms
+    vi_sao: Đây là phương sai $\hat\sigma^2$, quên lấy căn.
+  - chon: '{{sai_y}}'
+    loi: khac
+    vi_sao: Đây là độ lệch chuẩn của $y$, không phải của phần dư.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có một phương án số đúng.
+  giai_thich: $\hat\beta_1 = S_{xy}/S_{xx}$, $SSE = S_{yy} - \hat\beta_1 S_{xy} \approx {{sse}}$; độ lệch chuẩn
+    mẫu của phần dư là $\hat\sigma = \sqrt{SSE/(n-2)} \approx {{kq}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi
+    bấm máy giữ đủ chữ số.
+
+- id: c8-ktc-he-so-goc
+  dang: tinh
+  the: c8-ktc-goc
+  muc: '8.4'
+  nguon:
+    loai: moi
+  tinh: tinh/ktc_goc.py
+  bien_the:
+  - boi: Đo nhiệt độ hàn ($x$, độ C) và độ bền mối hàn ($y$, MPa).
+    conf: 0.95
+    pt: 95
+    n: 18
+    sx: 4619
+    sy: 3220
+    sx2: 1193119
+    sy2: 579522.22
+    sxy: 830730
+    sxx: 7832.2778
+    sxy_c: 4442.2222
+    syy: 3499.9978
+    bang: |-
+      $$n = 18,\quad \sum x_i = 4619,\quad \sum y_i = 3220,$$
+      $$\sum x_i^2 = 1193119,\quad \sum y_i^2 = 579522.22,\quad \sum x_i y_i = 830730.$$
+    b1: 0.5672
+    sse: 980.5087
+    t: 2.12
+    se: 0.0885
+    kq: '(0.3796; 0.7547)'
+    sai_a: '(0.4124; 0.722)'
+    sai_z: '(0.3938; 0.7405)'
+    sai_n: '(-3.3445; 4.4789)'
+    sai_se0: '(-47.7124; 48.8467)'
+    sai_mse: '(0.0425; 1.0918)'
+  - boi: Đo khoảng cách tới bộ phát ($x$, m) và cường độ tín hiệu ($y$, dBm).
+    conf: 0.9
+    pt: 90
+    n: 17
+    sx: 509
+    sy: -894.2
+    sx2: 16741
+    sy2: 47946.56
+    sxy: -27772.5
+    sxx: 1500.9412
+    sxy_c: -999.1
+    syy: 911.64
+    bang: |-
+      $$n = 17,\quad \sum x_i = 509,\quad \sum y_i = -894.2,$$
+      $$\sum x_i^2 = 16741,\quad \sum y_i^2 = 47946.56,\quad \sum x_i y_i = -27772.5.$$
+    b1: -0.6656
+    sse: 246.5901
+    t: 1.75
+    se: 0.1047
+    kq: '(-0.8488; -0.4825)'
+    sai_a: '(-0.8059; -0.5254)'
+    sai_z: '(-0.8373; -0.494)'
+    sai_n: '(-2.3865; 1.0553)'
+    sai_se0: '(-6.413; 5.0817)'
+    sai_mse: '(-1.0344; -0.2969)'
+  - boi: Đo lượng phân bón ($x$, kg/sào) và năng suất rau ($y$, tạ/sào).
+    conf: 0.99
+    pt: 99
+    n: 20
+    sx: 340.3
+    sy: 364.1
+    sx2: 6833.23
+    sy2: 6797.41
+    sxy: 6588.92
+    sxx: 1043.0255
+    sxy_c: 393.7585
+    syy: 168.9695
+    bang: |-
+      $$n = 20,\quad \sum x_i = 340.3,\quad \sum y_i = 364.1,$$
+      $$\sum x_i^2 = 6833.23,\quad \sum y_i^2 = 6797.41,\quad \sum x_i y_i = 6588.92.$$
+    b1: 0.3775
+    sse: 20.3195
+    t: 2.88
+    se: 0.0329
+    kq: '(0.2828; 0.4723)'
+    sai_a: '(0.2936; 0.4614)'
+    sai_z: '(0.2926; 0.4624)'
+    sai_n: '(-0.3067; 1.0617)'
+    sai_se0: '(-1.3738; 2.1288)'
+    sai_mse: '(0.2799; 0.4752)'
+  de: |-
+    {{boi}} Số liệu tổng hợp:
+
+    {{bang}}
+
+    Tìm khoảng tin cậy {{pt}}% cho hệ số góc $\beta_1$.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_a}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{\alpha}$ cho khoảng hai phía.
+  - chon: '{{sai_z}}'
+    loi: z-khi-n-nho
+    vi_sao: Dùng $z$ trong khi $\sigma$ của sai số chưa biết và $n$ nhỏ.
+  - chon: '{{sai_se0}}'
+    loi: khac
+    vi_sao: Dùng sai số chuẩn của hệ số chặn.
+  - chon: '{{sai_n}}'
+    loi: khac
+    vi_sao: Lấy $SE = \hat\sigma/\sqrt{n}$ như cho một trung bình.
+  giai_thich: $\hat\beta_1 \approx {{b1}}$, $SSE \approx {{sse}}$, $SE(\hat\beta_1) = \sqrt{\dfrac{SSE}{(n-2)S_{xx}}}
+    \approx {{se}}$; $n - 2$ bậc tự do, hai phía nên tra $t_{\alpha/2} = {{t}}$. Khoảng là $\hat\beta_1 \pm t \cdot
+    SE$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-ktc-he-so-chan
+  dang: tinh
+  the: c8-ktc-chan
+  muc: '8.4'
+  nguon:
+    loai: moi
+  tinh: tinh/ktc_chan.py
+  bien_the:
+  - boi: Đo tải trọng ($x$, kg) và dòng điện của động cơ nâng ($y$, A).
+    conf: 0.95
+    pt: 95
+    n: 17
+    sx: 2033
+    sy: 143.28
+    sx2: 278955
+    sy2: 1274.8358
+    sxy: 18652.88
+    sxx: 35832.1176
+    sxy_c: 1518.2776
+    syy: 67.2382
+    bang: |-
+      $$n = 17,\quad \sum x_i = 2033,\quad \sum y_i = 143.28,$$
+      $$\sum x_i^2 = 278955,\quad \sum y_i^2 = 1274.8358,\quad \sum x_i y_i = 18652.88.$$
+    b0_c: 3.361
+    sse_c: 2.9058
+    t: 2.13
+    se: 0.2978
+    eps: 0.6344
+    kq: '(2.7266; 3.9955)'
+    sai_n: '(3.1337; 3.5884)'
+    sai_xb: '(2.7688; 3.9533)'
+    sai_se1: '(3.3561; 3.366)'
+    sai_a: '(2.8398; 3.8823)'
+    sai_z: '(2.7773; 3.9448)'
+  - boi: Đo tuổi bê tông ($x$, ngày) và vận tốc truyền siêu âm ($y$, trăm m/s).
+    conf: 0.9
+    pt: 90
+    n: 15
+    sx: 231
+    sy: 607.6
+    sx2: 4031
+    sy2: 24656.82
+    sxy: 9480.9
+    sxx: 473.6
+    sxy_c: 123.86
+    syy: 44.9693
+    bang: |-
+      $$n = 15,\quad \sum x_i = 231,\quad \sum y_i = 607.6,$$
+      $$\sum x_i^2 = 4031,\quad \sum y_i^2 = 24656.82,\quad \sum x_i y_i = 9480.9.$$
+    b0_c: 36.4791
+    sse_c: 12.5764
+    t: 1.77
+    se: 0.7409
+    eps: 1.3114
+    kq: '(35.1677; 37.7905)'
+    sai_n: '(36.0296; 36.9286)'
+    sai_xb: '(35.2472; 37.7111)'
+    sai_se1: '(36.3991; 36.5591)'
+    sai_a: '(35.4789; 37.4793)'
+    sai_z: '(35.264; 37.6942)'
+  - boi: Đo số trang của báo cáo ($x$) và thời gian đọc duyệt ($y$, phút).
+    conf: 0.99
+    pt: 99
+    n: 18
+    sx: 512
+    sy: 1058
+    sx2: 20370
+    sy2: 80736
+    sxy: 40287
+    sxx: 5806.4444
+    sxy_c: 10192.7778
+    syy: 18549.1111
+    bang: |-
+      $$n = 18,\quad \sum x_i = 512,\quad \sum y_i = 1058,$$
+      $$\sum x_i^2 = 20370,\quad \sum y_i^2 = 80736,\quad \sum x_i y_i = 40287.$$
+    b0_c: 8.8457
+    sse_c: 656.4541
+    t: 2.92
+    se: 2.8278
+    eps: 8.2571
+    kq: '(0.5886; 17.1028)'
+    sai_n: '(4.4372; 13.2542)'
+    sai_xb: '(1.8639; 15.8275)'
+    sai_se1: '(8.6002; 9.0911)'
+    sai_a: '(1.55; 16.1414)'
+    sai_z: '(1.55; 16.1414)'
+  de: |-
+    {{boi}} Số liệu tổng hợp:
+
+    {{bang}}
+
+    Tìm khoảng tin cậy {{pt}}% cho hệ số chặn $\beta_0$.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_n}}'
+    loi: khac
+    vi_sao: Lấy $SE = \hat\sigma/\sqrt{n}$, quên rằng $\beta_0$ là giá trị tại $x = 0$, xa $\bar x$ thì kém chắc.
+  - chon: '{{sai_xb}}'
+    loi: khac
+    vi_sao: Dùng $\bar x^2$ thay cho trung bình các bình phương $\sum x_i^2/n$.
+  - chon: '{{sai_se1}}'
+    loi: khac
+    vi_sao: Đây dùng sai số chuẩn của hệ số góc.
+  - chon: '{{sai_a}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{\alpha}$ cho khoảng hai phía.
+  giai_thich: $S_{xx} \approx {{sxx}}$, $\hat\sigma^2 = SSE/(n-2)$, $SE(\hat\beta_0) = \hat\sigma\sqrt{\dfrac{\sum
+    x_i^2}{n S_{xx}}} \approx {{se}}$; $t_{\alpha/2;(n-2)} = {{t}}$ nên $\varepsilon \approx {{eps}}$ và khoảng
+    là $\hat\beta_0 \pm \varepsilon$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-ktc-chan-tu-sse
+  dang: tinh
+  the: c8-ktc-chan
+  muc: '8.4'
+  nguon:
+    loai: moi
+  tinh: tinh/ktc_chan.py
+  bien_the:
+  - boi: giữa nhiệt độ nước và độ tan của một loại muối
+    n: 12
+    sx: 540
+    sx2: 27300
+    b0: 28.6
+    sse: 42.5
+    conf: 0.95
+    pt: 95
+    t: 2.23
+    sxx: 3000
+    se: 1.7952
+    eps: 4.0034
+    kq: '(24.5966; 32.6034)'
+    sai_n: '(27.2729; 29.9271)'
+    sai_xb: '(24.823; 32.377)'
+    sai_se1: '(28.5161; 28.6839)'
+    sai_a: '(25.3506; 31.8494)'
+    sai_z: '(25.0813; 32.1187)'
+  - boi: giữa số vòng quay và lưu lượng của một máy bơm
+    n: 15
+    sx: 270
+    sx2: 5580
+    b0: 4.35
+    sse: 18.2
+    conf: 0.9
+    pt: 90
+    t: 1.77
+    sxx: 720
+    se: 0.8505
+    eps: 1.5054
+    kq: '(2.8446; 5.8554)'
+    sai_n: '(3.8093; 4.8907)'
+    sai_xb: '(2.9451; 5.7549)'
+    sai_se1: '(4.272; 4.428)'
+    sai_a: '(3.2018; 5.4982)'
+    sai_z: '(2.9552; 5.7448)'
+  - boi: giữa chiều dài cáp và điện trở đo được
+    n: 20
+    sx: 610
+    sx2: 22450
+    b0: 1.18
+    sse: 3.96
+    conf: 0.99
+    pt: 99
+    t: 2.88
+    sxx: 3845
+    se: 0.2534
+    eps: 0.7299
+    kq: '(0.4501; 1.9099)'
+    sai_n: '(0.8779; 1.4821)'
+    sai_xb: '(0.5156; 1.8444)'
+    sai_se1: '(1.1582; 1.2018)'
+    sai_a: '(0.5338; 1.8262)'
+    sai_z: '(0.5262; 1.8338)'
+  de: Với $n = {{n}}$ cặp số đo {{boi}}, người ta đã tính được $\sum x_i = {{sx}}$, $\sum x_i^2 = {{sx2}}$, hệ số
+    chặn $\hat\beta_0 = {{b0}}$ và tổng bình phương sai số $SSE = {{sse}}$. Tìm khoảng tin cậy {{pt}}% cho $\beta_0$.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_n}}'
+    loi: khac
+    vi_sao: Lấy $SE = \hat\sigma/\sqrt{n}$, quên rằng $\beta_0$ là giá trị tại $x = 0$, xa $\bar x$ thì kém chắc.
+  - chon: '{{sai_xb}}'
+    loi: khac
+    vi_sao: Dùng $\bar x^2$ thay cho trung bình các bình phương $\sum x_i^2/n$.
+  - chon: '{{sai_se1}}'
+    loi: khac
+    vi_sao: Đây dùng sai số chuẩn của hệ số góc.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có một khoảng đúng.
+  giai_thich: $S_{xx} \approx {{sxx}}$, $\hat\sigma^2 = SSE/(n-2)$, $SE(\hat\beta_0) = \hat\sigma\sqrt{\dfrac{\sum
+    x_i^2}{n S_{xx}}} \approx {{se}}$; $t_{\alpha/2;(n-2)} = {{t}}$ nên $\varepsilon \approx {{eps}}$ và khoảng
+    là $\hat\beta_0 \pm \varepsilon$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-ktc-tu-bang
+  dang: tinh
+  the: c8-ktc-goc
+  muc: '8.4'
+  nguon:
+    loai: moi
+  tinh: tinh/bang_he_so.py
+  bien_the:
+  - boi: của thời gian giao hàng (giờ) theo quãng đường (trăm km)
+    n: 18
+    b0: 2.14
+    se0: 0.86
+    b1: 1.735
+    se1: 0.214
+    conf: 0.95
+    pt: 95
+    t: 2.12
+    kq: '(1.2813; 2.1887)'
+    sai_se0: '(-0.0882; 3.5582)'
+    sai_a: '(1.3605; 2.1095)'
+    sai_z: '(1.3156; 2.1544)'
+    sai_can: '(1.6281; 1.8419)'
+  - boi: của độ rung (mm/s) theo tốc độ trục (nghìn vòng/phút)
+    n: 12
+    b0: 0.92
+    se0: 0.33
+    b1: 0.468
+    se1: 0.097
+    conf: 0.99
+    pt: 99
+    t: 3.17
+    kq: '(0.1605; 0.7755)'
+    sai_se0: '(-0.5781; 1.5141)'
+    sai_a: '(0.2003; 0.7357)'
+    sai_z: '(0.2177; 0.7183)'
+    sai_can: '(0.3792; 0.5568)'
+  - boi: của hao hụt nhiên liệu (lít) theo tải (tấn)
+    n: 25
+    b0: 11.6
+    se0: 2.45
+    b1: 2.28
+    se1: 0.405
+    conf: 0.9
+    pt: 90
+    t: 1.71
+    kq: '(1.5874; 2.9726)'
+    sai_se0: '(-1.9095; 6.4695)'
+    sai_a: '(1.7454; 2.8146)'
+    sai_z: '(1.6158; 2.9442)'
+    sai_can: '(2.1415; 2.4185)'
+  de: |-
+    Kết quả chạy hồi quy {{boi}} với $n = {{n}}$ quan sát:
+
+    | Hệ số | Ước lượng | Sai số chuẩn |
+    |---|---|---|
+    | Chặn | {{b0}} | {{se0}} |
+    | Góc | {{b1}} | {{se1}} |
+
+    Tìm khoảng tin cậy {{pt}}% cho hệ số góc.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_se0}}'
+    loi: khac
+    vi_sao: Lấy sai số chuẩn ở dòng hệ số chặn.
+  - chon: '{{sai_a}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{\alpha}$ cho khoảng hai phía.
+  - chon: '{{sai_z}}'
+    loi: z-khi-n-nho
+    vi_sao: Dùng $z$ thay cho Student với $n - 2$ bậc tự do.
+  - chon: '{{sai_can}}'
+    loi: khac
+    vi_sao: 'Chia thêm $\sqrt{n}$: sai số chuẩn trong bảng đã là của hệ số.'
+  giai_thich: Khoảng là $\hat\beta_1 \pm t_{\alpha/2;(n-2)} \cdot SE(\hat\beta_1)$ với $t = {{t}}$, dùng dòng "Góc"
+    của bảng.
+
+- id: c8-thong-ke-f
+  dang: tinh
+  the: c8-kiem-dinh-f
+  muc: '8.4'
+  nguon:
+    loai: moi
+  tinh: tinh/thong_ke_f.py
+  bien_the:
+  - boi: Đo độ pH ($x$) và lượng phèn cần dùng ($y$, mg/lít) của nước thô.
+    n: 15
+    sx: 102
+    sy: 618.4
+    sx2: 700.8
+    sy2: 26308.96
+    sxy: 4144.94
+    sxx: 7.2
+    sxy_c: -60.18
+    syy: 814.3893
+    bang: |-
+      $$n = 15,\quad \sum x_i = 102,\quad \sum y_i = 618.4,$$
+      $$\sum x_i^2 = 700.8,\quad \sum y_i^2 = 26308.96,\quad \sum x_i y_i = 4144.94.$$
+    ssr: 503.0045
+    sse: 311.3848
+    kq: 20.9999
+    sai_ti: 1.6154
+    sai_n1: 22.6153
+    sai_can: 4.5826
+    sai_sst: 33.9999
+  - boi: Đo chiều cao rơi ($x$, cm) và độ sâu vết lõm ($y$, mm) trên tấm thử.
+    n: 12
+    sx: 943
+    sy: 39.66
+    sx2: 81013
+    sy2: 145.7984
+    sxy: 3420.29
+    sxx: 6908.9167
+    sxy_c: 303.675
+    syy: 14.7221
+    bang: |-
+      $$n = 12,\quad \sum x_i = 943,\quad \sum y_i = 39.66,$$
+      $$\sum x_i^2 = 81013,\quad \sum y_i^2 = 145.7984,\quad \sum x_i y_i = 3420.29.$$
+    ssr: 13.3478
+    sse: 1.3743
+    kq: 97.1206
+    sai_ti: 9.7121
+    sai_n1: 106.8327
+    sai_can: 9.855
+    sai_sst: 107.1206
+  - boi: Đo thời gian trộn ($x$, phút) và độ đồng đều ($y$, điểm) của mẻ sơn.
+    n: 18
+    sx: 204
+    sy: 1336.3
+    sx2: 2756
+    sy2: 101526.55
+    sxy: 16055.2
+    sxx: 444
+    sxy_c: 910.4667
+    syy: 2321.1228
+    bang: |-
+      $$n = 18,\quad \sum x_i = 204,\quad \sum y_i = 1336.3,$$
+      $$\sum x_i^2 = 2756,\quad \sum y_i^2 = 101526.55,\quad \sum x_i y_i = 16055.2.$$
+    ssr: 1867.0035
+    sse: 454.1193
+    kq: 65.7802
+    sai_ti: 4.1113
+    sai_n1: 69.8915
+    sai_can: 8.1105
+    sai_sst: 81.7802
+  de: |-
+    {{boi}} Số liệu tổng hợp:
+
+    {{bang}}
+
+    Kiểm định $H_0: \beta_1 = 0$, $H_1: \beta_1 \ne 0$ bằng phân tích phương sai. Tính giá trị thống kê $F$.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_ti}}'
+    loi: nham-ss-ms
+    vi_sao: Lấy $SSR/SSE$, quên chia $SSE$ cho $n - 2$.
+  - chon: '{{sai_n1}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia $SSE$ cho $n - 1$.
+  - chon: '{{sai_can}}'
+    loi: khac
+    vi_sao: Đây là $|T| = \sqrt{F}$, thống kê của kiểm định $t$.
+  - chon: '{{sai_sst}}'
+    loi: nham-ssr-sse
+    vi_sao: Đặt SST ở tử thay cho SSR.
+  giai_thich: $SSR \approx {{ssr}}$, $SSE \approx {{sse}}$; $F = \dfrac{SSR/1}{SSE/(n-2)} \approx {{kq}}$. Số có
+    dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-f-ket-luan
+  dang: ket-luan
+  the: c8-bay-r2-y-nghia
+  muc: '8.4'
+  nguon:
+    loai: moi
+  tinh: tinh/ket_luan_f.py
+  bien_the:
+  - boi: doanh thu theo chi phí quảng cáo
+    n: 12
+    r2: 0.25
+    f: 3.3333
+    c: 4.96
+    kq: '$F \approx 3.3333 < 4.96$: chưa bác bỏ $H_0$'
+    sai_dao: '$F \approx 3.3333 < 4.96$: bác bỏ $H_0$'
+    sai_ti: '$F \approx 0.3333 < 4.96$: chưa bác bỏ $H_0$'
+    sai_bang: '$F \approx 3.3333 < 241.9$: chưa bác bỏ $H_0$'
+    sai_t: '$F \approx 3.3333 > 2.23$: bác bỏ $H_0$'
+  - boi: thời gian sấy theo độ dày tấm gỗ
+    n: 17
+    r2: 0.3
+    f: 6.4286
+    c: 4.54
+    kq: '$F \approx 6.4286 > 4.54$: bác bỏ $H_0$'
+    sai_dao: '$F \approx 6.4286 > 4.54$: chưa bác bỏ $H_0$'
+    sai_ti: '$F \approx 0.4286 < 4.54$: chưa bác bỏ $H_0$'
+    sai_bang: '$F \approx 6.4286 < 245.9$: chưa bác bỏ $H_0$'
+    sai_t: '$F \approx 6.4286 > 2.13$: bác bỏ $H_0$'
+  - boi: điểm đánh giá theo số năm kinh nghiệm
+    n: 26
+    r2: 0.14
+    f: 3.907
+    c: 4.26
+    kq: '$F \approx 3.907 < 4.26$: chưa bác bỏ $H_0$'
+    sai_dao: '$F \approx 3.907 < 4.26$: bác bỏ $H_0$'
+    sai_ti: '$F \approx 0.1628 < 4.26$: chưa bác bỏ $H_0$'
+    sai_bang: '$F \approx 3.907 < 249.1$: chưa bác bỏ $H_0$'
+    sai_t: '$F \approx 3.907 > 2.06$: bác bỏ $H_0$'
+  - boi: độ nhớt của dầu theo nhiệt độ
+    n: 10
+    r2: 0.41
+    f: 5.5593
+    c: 5.32
+    kq: '$F \approx 5.5593 > 5.32$: bác bỏ $H_0$'
+    sai_dao: '$F \approx 5.5593 > 5.32$: chưa bác bỏ $H_0$'
+    sai_ti: '$F \approx 0.6949 < 5.32$: chưa bác bỏ $H_0$'
+    sai_bang: '$F \approx 5.5593 < 238.9$: chưa bác bỏ $H_0$'
+    sai_t: '$F \approx 5.5593 > 2.31$: bác bỏ $H_0$'
+  de: 'Hồi quy {{boi}} từ $n = {{n}}$ cặp số đo cho $R^2 = {{r2}}$. Ở mức ý nghĩa 5%, kiểm định $H_0: \beta_1 =
+    0$, $H_1: \beta_1 \ne 0$. Phương án nào đúng?'
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_dao}}'
+    loi: nham-ket-luan
+    vi_sao: So sánh đúng nhưng kết luận ngược.
+  - chon: '{{sai_ti}}'
+    loi: sai-bac-tu-do
+    vi_sao: Tính $F = R^2/(1 - R^2)$, quên nhân $n - 2$.
+  - chon: '{{sai_bang}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Đảo hai bậc tự do khi tra bảng Fisher.
+  - chon: '{{sai_t}}'
+    loi: khac
+    vi_sao: So $F$ với phân vị Student.
+  giai_thich: $F = \dfrac{R^2 (n-2)}{1 - R^2} \approx {{f}}$, so với $f_{0.05;(1; n-2)} = {{c}}$. Miền bác bỏ là
+    $F > {{c}}$. $R^2$ nhỏ hay lớn chưa đủ để kết luận, còn phải xét cỡ mẫu.
+
+- id: c8-kiem-dinh-he-so-chan
+  dang: ket-luan
+  the: c8-kiem-dinh-t
+  muc: '8.4'
+  nguon:
+    loai: moi
+  tinh: tinh/kiem_dinh_chan.py
+  bien_the:
+  - boi: Đo điện áp ($x$, V) và dòng rò ($y$, microampe) của linh kiện.
+    n: 12
+    sx: 205
+    sy: 168.8
+    sx2: 3837
+    sy2: 2607
+    sxy: 3153.6
+    sxx: 334.9167
+    sxy_c: 269.9333
+    syy: 232.5467
+    bang: |-
+      $$n = 12,\quad \sum x_i = 205,\quad \sum y_i = 168.8,$$
+      $$\sum x_i^2 = 3837,\quad \sum y_i^2 = 2607,\quad \sum x_i y_i = 3153.6.$$
+    b0: 0.298
+    se: 1.1962
+    tqs: 0.2491
+    c: 2.23
+    kq: '$|T| \approx 0.2491 < 2.23$: chưa bác bỏ $H_0$'
+    sai_dao: '$|T| \approx 0.2491 < 2.23$: bác bỏ $H_0$'
+    sai_se1: '$|T| \approx 4.4544 > 2.23$: bác bỏ $H_0$'
+    sai_n: '$|T| \approx 0.8432 < 2.23$: chưa bác bỏ $H_0$'
+    sai_t1: '$|T| \approx 12.048 > 2.23$: bác bỏ $H_0$'
+  - boi: Đo số công nhân ($x$) và sản lượng ca ($y$, sản phẩm).
+    n: 15
+    sx: 314
+    sy: 4116
+    sx2: 6950
+    sy2: 1185164
+    sxy: 90615
+    sxx: 376.9333
+    sxy_c: 4453.4
+    syy: 55733.6
+    bang: |-
+      $$n = 15,\quad \sum x_i = 314,\quad \sum y_i = 4116,$$
+      $$\sum x_i^2 = 6950,\quad \sum y_i^2 = 1185164,\quad \sum x_i y_i = 90615.$$
+    b0: 27.0764
+    se: 17.169
+    tqs: 1.5771
+    c: 2.16
+    kq: '$|T| \approx 1.5771 < 2.16$: chưa bác bỏ $H_0$'
+    sai_dao: '$|T| \approx 1.5771 < 2.16$: bác bỏ $H_0$'
+    sai_se1: '$|T| \approx 33.9464 > 2.16$: bác bỏ $H_0$'
+    sai_n: '$|T| \approx 6.7718 > 2.16$: bác bỏ $H_0$'
+    sai_t1: '$|T| \approx 14.8125 > 2.16$: bác bỏ $H_0$'
+  - boi: Đo khối lượng gói hàng ($x$, kg) và thời gian đóng gói ($y$, giây).
+    n: 18
+    sx: 124
+    sy: 511.2
+    sx2: 1311.42
+    sy2: 17760.18
+    sxy: 4648.82
+    sxx: 457.1978
+    sxy_c: 1127.22
+    syy: 3242.1
+    bang: |-
+      $$n = 18,\quad \sum x_i = 124,\quad \sum y_i = 511.2,$$
+      $$\sum x_i^2 = 1311.42,\quad \sum y_i^2 = 17760.18,\quad \sum x_i y_i = 4648.82.$$
+    b0: 11.4155
+    se: 2.1473
+    tqs: 5.3163
+    c: 2.12
+    kq: '$|T| \approx 5.3163 > 2.12$: bác bỏ $H_0$'
+    sai_dao: '$|T| \approx 5.3163 > 2.12$: chưa bác bỏ $H_0$'
+    sai_se1: '$|T| \approx 45.3777 > 2.12$: bác bỏ $H_0$'
+    sai_n: '$|T| \approx 9.0038 > 2.12$: bác bỏ $H_0$'
+    sai_t1: '$|T| \approx 9.8006 > 2.12$: bác bỏ $H_0$'
+  - boi: Đo diện tích tản nhiệt ($x$, cm²) và công suất thoát nhiệt ($y$, W).
+    n: 17
+    sx: 546
+    sy: 565.9
+    sx2: 22122
+    sy2: 21366.65
+    sxy: 21443.2
+    sxx: 4585.7647
+    sxy_c: 3267.8235
+    syy: 2528.8376
+    bang: |-
+      $$n = 17,\quad \sum x_i = 546,\quad \sum y_i = 565.9,$$
+      $$\sum x_i^2 = 22122,\quad \sum y_i^2 = 21366.65,\quad \sum x_i y_i = 21443.2.$$
+    b0: 10.4011
+    se: 1.946
+    tqs: 5.3448
+    c: 2.13
+    kq: '$|T| \approx 5.3448 > 2.13$: bác bỏ $H_0$'
+    sai_dao: '$|T| \approx 5.3448 > 2.13$: chưa bác bỏ $H_0$'
+    sai_se1: '$|T| \approx 192.8063 > 2.13$: bác bỏ $H_0$'
+    sai_n: '$|T| \approx 11.7392 > 2.13$: bác bỏ $H_0$'
+    sai_t1: '$|T| \approx 13.2095 > 2.13$: bác bỏ $H_0$'
+  de: |-
+    {{boi}} Số liệu tổng hợp:
+
+    {{bang}}
+
+    Ở mức ý nghĩa 5%, kiểm định $H_0: \beta_0 = 0$, $H_1: \beta_0 \ne 0$. Phương án nào đúng?
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_dao}}'
+    loi: nham-ket-luan
+    vi_sao: So sánh đúng nhưng kết luận ngược.
+  - chon: '{{sai_se1}}'
+    loi: khac
+    vi_sao: Chia $\hat\beta_0$ cho sai số chuẩn của hệ số góc.
+  - chon: '{{sai_n}}'
+    loi: khac
+    vi_sao: Lấy $SE = \hat\sigma/\sqrt{n}$.
+  - chon: '{{sai_t1}}'
+    loi: khac
+    vi_sao: Đây là kiểm định hệ số góc, không phải hệ số chặn.
+  giai_thich: $\hat\beta_0 \approx {{b0}}$, $SE(\hat\beta_0) \approx {{se}}$, $T = \hat\beta_0/SE \approx {{tqs}}$;
+    $t_{0.025;(n-2)} = {{c}}$. Miền bác bỏ là $|T| > {{c}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy
+    giữ đủ chữ số.
+
+- id: c8-bang-khuyet
+  dang: tinh
+  the: c8-ba-tong
+  muc: '8.3'
+  nguon:
+    loai: moi
+  tinh: tinh/bang_khuyet.py
+  bien_the:
+  - n: 18
+    sst: 486.5
+    f_qs: 24.6
+    kq: 191.7241
+    ssr: 294.7759
+    sai_nhan: 19.0039
+    sai_n1: 198.8101
+    sai_chia: 19.7764
+    r2: 0.6059
+  - n: 12
+    sst: 1520
+    f_qs: 8.35
+    kq: 828.3379
+    ssr: 691.6621
+    sai_nhan: 162.5668
+    sai_n1: 864.0827
+    sai_chia: 182.0359
+    r2: 0.455
+  - n: 27
+    sst: 92.4
+    f_qs: 41.2
+    kq: 34.8943
+    ssr: 57.5057
+    sai_nhan: 2.1896
+    sai_n1: 35.75
+    sai_chia: 2.2427
+    r2: 0.6224
+  de: Bảng phân tích phương sai của một mô hình hồi quy tuyến tính đơn với $n = {{n}}$ quan sát bị mất nhiều ô,
+    chỉ còn $SST = {{sst}}$ và thống kê $F = {{f_qs}}$. Tính SSE.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{ssr}}'
+    loi: nham-ssr-sse
+    vi_sao: Đây là SSR.
+  - chon: '{{sai_nhan}}'
+    loi: sai-bac-tu-do
+    vi_sao: Lấy $F = SSR/SSE$, quên bậc tự do $n - 2$.
+  - chon: '{{sai_n1}}'
+    loi: sai-bac-tu-do
+    vi_sao: Dùng $n - 1$ bậc tự do cho sai số.
+  - chon: '{{sai_chia}}'
+    loi: khac
+    vi_sao: Lấy $SSE = SST/F$.
+  giai_thich: $F = \dfrac{SSR}{SSE/(n-2)}$ nên $SSR = F \cdot SSE/(n-2)$. Thay vào $SST = SSR + SSE$ được $SSE =
+    \dfrac{SST}{1 + F/(n-2)} \approx {{kq}}$.
+
+- id: c8-phan-phoi-y
+  dang: tinh
+  the: c8-dieu-kien-hoi-quy
+  muc: '8.1'
+  nguon:
+    loai: moi
+  tinh: tinh/phan_phoi_y.py
+  bien_the:
+  - boi: Độ bền $Y$ của một sợi theo hàm lượng phụ gia $x$
+    b0: 5
+    b1: 0.8
+    dau_b1: + 0.8
+    ps: 4
+    x0: 20
+    c: 23.5
+    mu: 21
+    sd: 2
+    zc: 1.25
+    kq: 0.1056
+    sai_duoi: 0.8944
+    sai_ps: 0.2643
+    sai_nua: 0.3944
+    sai_hai: 0.2112
+  - boi: Thời gian xử lý $Y$ theo kích thước đơn hàng $x$
+    b0: 12
+    b1: 1.5
+    dau_b1: + 1.5
+    ps: 9
+    x0: 10
+    c: 30.9
+    mu: 27
+    sd: 3
+    zc: 1.3
+    kq: 0.0968
+    sai_duoi: 0.9032
+    sai_ps: 0.3336
+    sai_nua: 0.4032
+    sai_hai: 0.1936
+  - boi: Độ ẩm $Y$ của hạt theo thời gian sấy $x$
+    b0: 40
+    b1: -0.6
+    dau_b1: '- 0.6'
+    ps: 16
+    x0: 30
+    c: 19
+    mu: 22
+    sd: 4
+    zc: -0.75
+    kq: 0.7734
+    sai_duoi: 0.2266
+    sai_ps: 0.5753
+    sai_nua: 0.2734
+    sai_hai: 0.4532
+  de: '{{boi}} tuân theo mô hình $Y = {{b0}} {{dau_b1}}x + \varepsilon$ với $\varepsilon \sim N(0; {{ps}})$ (số
+    thứ hai là phương sai). Tính xác suất $Y > {{c}}$ khi $x = {{x0}}$.'
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_duoi}}'
+    loi: khac
+    vi_sao: Đây là $P(Y < c)$, phía ngược lại.
+  - chon: '{{sai_ps}}'
+    loi: nham-tham-so
+    vi_sao: Chia cho phương sai thay vì độ lệch chuẩn.
+  - chon: '{{sai_nua}}'
+    loi: khac
+    vi_sao: Chỉ lấy phần diện tích giữa trung bình và mốc.
+  - chon: '{{sai_hai}}'
+    loi: khac
+    vi_sao: Lấy cả hai đuôi.
+  giai_thich: Tại $x = {{x0}}$, $Y \sim N({{mu}}; {{ps}})$ nên độ lệch chuẩn là {{sd}}. $z = ({{c}} - {{mu}})/{{sd}}
+    = {{zc}}$ và $P(Y > {{c}}) = 1 - \Phi({{zc}}) = {{kq}}$.
+
+- id: c8-bang-tan-so
+  dang: tinh
+  the: c8-cac-tong
+  muc: '8.2'
+  nguon:
+    loai: moi
+  tinh: tinh/he_so.py
+  bien_the:
+  - boi: thời gian ngâm $x$ (giờ) và độ trương nở $y$ (%)
+    x: 2; 2; 4; 4; 4; 6; 6; 8; 8
+    y: 10; 15; 10; 15; 20; 15; 20; 20; 25
+    f: 5; 2; 2; 7; 3; 4; 6; 3; 4
+    bang: |-
+      | $x$ \ $y$ | 10 | 15 | 20 | 25 |
+      |---|---|---|---|---|
+      | 2 | 5 | 2 |  |  |
+      | 4 | 2 | 7 | 3 |  |
+      | 6 |  | 4 | 6 |  |
+      | 8 |  |  | 3 | 4 |
+    sxx: 147.8889
+    sxy_c: 268.6111
+    syy: 757.6389
+    xtb: 4.9444
+    ytb: 16.8056
+    b1: 1.8163
+    b0: 7.8249
+    sai_b1_xy: 0.3545
+    sai_b1_goc: 3.1712
+    sai_b1_r: 0.8025
+    sai_b0_dau: 25.7862
+    sai_b0_goc: 1.1257
+    sai_b0_dao: -25.5795
+    sai_b0_tong: 16.5561
+  - boi: tốc độ quay $x$ (trăm vòng/phút) và nhiệt độ ổ trục $y$ (độ C)
+    x: 5; 5; 10; 10; 15; 15; 20; 20
+    y: 40; 45; 45; 50; 50; 55; 55; 60
+    f: 6; 3; 4; 5; 7; 2; 3; 6
+    bang: |-
+      | $x$ \ $y$ | 40 | 45 | 50 | 55 | 60 |
+      |---|---|---|---|---|---|
+      | 5 | 6 | 3 |  |  |  |
+      | 10 |  | 4 | 5 |  |  |
+      | 15 |  |  | 7 | 2 |  |
+      | 20 |  |  |  | 3 | 6 |
+    sxx: 1125
+    sxy_c: 1200
+    syy: 1497.2222
+    xtb: 12.5
+    ytb: 49.7222
+    b1: 1.0667
+    b0: 36.3889
+    sai_b1_xy: 0.8015
+    sai_b1_goc: 3.4926
+    sai_b1_r: 0.9246
+    sai_b0_dau: 63.0556
+    sai_b0_goc: 6.0648
+    sai_b0_dao: -40.537
+    sai_b0_tong: 49.3519
+  - boi: số lớp sơn $x$ và thời gian chống gỉ $y$ (tháng)
+    x: 1; 1; 2; 2; 3; 3; 4
+    y: 12; 18; 18; 24; 24; 30; 30
+    f: 8; 3; 5; 6; 4; 7; 5
+    bang: |-
+      | $x$ \ $y$ | 12 | 18 | 24 | 30 |
+      |---|---|---|---|---|
+      | 1 | 8 | 3 |  |  |
+      | 2 |  | 5 | 6 |  |
+      | 3 |  |  | 4 | 7 |
+      | 4 |  |  |  | 5 |
+    sxx: 39.3684
+    sxy_c: 234.9474
+    syy: 1735.5789
+    xtb: 2.2632
+    ytb: 22.1053
+    b1: 5.9679
+    b0: 8.5989
+    sai_b1_xy: 0.1354
+    sai_b1_goc: 9.1282
+    sai_b1_r: 0.8988
+    sai_b0_dau: 35.6116
+    sai_b0_goc: 1.4467
+    sai_b0_dao: -129.6592
+    sai_b0_tong: 21.7498
+  de: |-
+    Bảng tương quan sau ghi số mẫu thử theo {{boi}} (ô là số mẫu).
+
+    {{bang}}
+
+    Tính hệ số góc của đường hồi quy mẫu $y$ theo $x$.
+  dap_an: '{{b1}}'
+  sai:
+  - chon: '{{sai_b1_xy}}'
+    loi: khac
+    vi_sao: 'Chia $S_{xy}$ cho $S_{yy}$: đó là hồi quy $x$ theo $y$.'
+  - chon: '{{sai_b1_goc}}'
+    loi: khac
+    vi_sao: Dùng $\sum x_i y_i / \sum x_i^2$, quên trừ trung bình.
+  - chon: '{{sai_b1_r}}'
+    loi: khac
+    vi_sao: Đây là hệ số tương quan $r$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có một phương án số đúng.
+  giai_thich: Mỗi ô là một cặp $(x; y)$ lặp lại đúng số lần ghi trong ô, nên mọi tổng đều nhân với số mẫu. $S_{xx}
+    \approx {{sxx}}$, $S_{xy} \approx {{sxy_c}}$, $\bar x \approx {{xtb}}$, $\bar y \approx {{ytb}}$. $\hat\beta_1
+    = S_{xy}/S_{xx} \approx {{b1}}$ và $\hat\beta_0 = \bar y - \hat\beta_1 \bar x \approx {{b0}}$. Số có dấu $\approx$
+    đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-dien-r
+  loai: dien
+  dang: tinh
+  the: c8-he-so-r
+  muc: '8.2'
+  nguon:
+    loai: moi
+  tinh: tinh/tuong_quan.py
+  bien_the:
+  - boi: thời gian khuấy ($x$, phút) và độ hòa tan ($y$, %)
+    x: 5; 10; 14; 25; 28; 30; 37
+    y: 31; 55; 47; 72; 72; 73; 77
+    sxx: 827.4286
+    sxy_c: 1129
+    syy: 1774
+    bang: |-
+      | $x$ | 5 | 10 | 14 | 25 | 28 | 30 | 37 |
+      |---|---|---|---|---|---|---|---|
+      | $y$ | 31 | 55 | 47 | 72 | 72 | 73 | 77 |
+    r: 0.9319
+    muc: mạnh
+    kq: $r \approx 0.9319$, quan hệ tuyến tính mạnh
+    sai_r2: $r \approx 0.8684$, quan hệ tuyến tính mạnh
+    sai_muc: $r \approx 0.9319$, quan hệ tuyến tính trung bình
+    sai_dau: $r \approx -0.9319$, quan hệ tuyến tính mạnh
+    sai_goc: $r \approx 0.9687$, quan hệ tuyến tính mạnh
+  - boi: tuổi của máy ($x$, năm) và số lần dừng máy trong quý ($y$)
+    x: 1; 3; 5; 7; 12; 14; 15
+    y: 7; 8; 8; 7; 14; 18; 17
+    sxx: 184.8571
+    sxy_c: 151.7143
+    syy: 143.4286
+    bang: |-
+      | $x$ | 1 | 3 | 5 | 7 | 12 | 14 | 15 |
+      |---|---|---|---|---|---|---|---|
+      | $y$ | 7 | 8 | 8 | 7 | 14 | 18 | 17 |
+    r: 0.9317
+    muc: mạnh
+    kq: $r \approx 0.9317$, quan hệ tuyến tính mạnh
+    sai_r2: $r \approx 0.8681$, quan hệ tuyến tính mạnh
+    sai_muc: $r \approx 0.9317$, quan hệ tuyến tính trung bình
+    sai_dau: $r \approx -0.9317$, quan hệ tuyến tính mạnh
+    sai_goc: $r \approx 0.97$, quan hệ tuyến tính mạnh
+  - boi: độ cao đặt cảm biến ($x$, m) và nhiệt độ đo được ($y$, độ C)
+    x: 11; 12; 16; 18; 20; 25; 27; 30
+    y: 27.1; 25.3; 26.8; 25.7; 26.5; 24.6; 26.9; 20.7
+    sxx: 338.875
+    sxy_c: -61.15
+    syy: 31.12
+    bang: |-
+      | $x$ | 11 | 12 | 16 | 18 | 20 | 25 | 27 | 30 |
+      |---|---|---|---|---|---|---|---|---|
+      | $y$ | 27.1 | 25.3 | 26.8 | 25.7 | 26.5 | 24.6 | 26.9 | 20.7 |
+    r: -0.5955
+    muc: trung bình
+    kq: $r \approx -0.5955$, quan hệ tuyến tính trung bình
+    sai_r2: $r \approx 0.3546$, quan hệ tuyến tính yếu
+    sai_muc: $r \approx -0.5955$, quan hệ tuyến tính yếu
+    sai_dau: $r \approx 0.5955$, quan hệ tuyến tính trung bình
+    sai_goc: $r \approx 0.9332$, quan hệ tuyến tính mạnh
+  de: |-
+    Số liệu về {{boi}}:
+
+    {{bang}}
+
+    Tính hệ số tương quan mẫu $r$. Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{r}}'
+  giai_thich: $r = S_{xy}/\sqrt{S_{xx}S_{yy}}$ với $S_{xx} \approx {{sxx}}$, $S_{yy} \approx {{syy}}$, $S_{xy} \approx
+    {{sxy_c}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-dien-he-so-chan
+  loai: dien
+  dang: tinh
+  the: c8-tinh-he-so
+  muc: '8.2'
+  nguon:
+    loai: moi
+  tinh: tinh/he_so.py
+  bien_the:
+  - boi: độ sâu khoan ($x$, m) và thời gian khoan ($y$, phút)
+    x: 2; 7; 17; 18; 20; 26; 27
+    y: 7; 16; 32; 38; 35; 42; 48
+    bang: |-
+      | $x$ | 2 | 7 | 17 | 18 | 20 | 26 | 27 |
+      |---|---|---|---|---|---|---|---|
+      | $y$ | 7 | 16 | 32 | 38 | 35 | 42 | 48 |
+    sxx: 515.4286
+    sxy_c: 798.2857
+    syy: 1276.8571
+    xtb: 16.7143
+    ytb: 31.1429
+    b1: 1.5488
+    b0: 5.2561
+    sai_b1_xy: 0.6252
+    sai_b1_goc: 1.7977
+    sai_b1_r: 0.984
+    sai_b0_dau: 57.0296
+    sai_b0_goc: 1.0964
+    sai_b0_dao: -31.5192
+    sai_b0_tong: 27.4447
+  - boi: số người trong nhóm ($x$) và số ngày hoàn thành ($y$)
+    x: 4; 8; 9; 10; 11; 12
+    y: 28; 24; 20; 17; 12; 10
+    bang: |-
+      | $x$ | 4 | 8 | 9 | 10 | 11 | 12 |
+      |---|---|---|---|---|---|---|
+      | $y$ | 28 | 24 | 20 | 17 | 12 | 10 |
+    sxx: 40
+    sxy_c: -93
+    syy: 239.5
+    xtb: 9
+    ytb: 18.5
+    b1: -2.325
+    b0: 39.425
+    sai_b1_xy: -0.3883
+    sai_b1_goc: 1.7224
+    sai_b1_r: -0.9502
+    sai_b0_dau: -2.425
+    sai_b0_goc: 2.9981
+    sai_b0_dao: 52.0125
+    sai_b0_tong: 21.9875
+  - boi: khối lượng quả nặng ($x$, kg) và chiều dài lò xo ($y$, cm)
+    x: 1.2; 1.5; 2.8; 3.3; 3.8; 11.8
+    y: 15.7; 17; 17; 18.5; 19.2; 29.1
+    bang: |-
+      | $x$ | 1.2 | 1.5 | 2.8 | 3.3 | 3.8 | 11.8 |
+      |---|---|---|---|---|---|---|
+      | $y$ | 15.7 | 17 | 17 | 18.5 | 19.2 | 29.1 |
+    sxx: 76.8733
+    sxy_c: 95.5633
+    syy: 120.1483
+    xtb: 4.0667
+    ytb: 19.4167
+    b1: 1.2431
+    b0: 14.3613
+    sai_b1_xy: 0.7954
+    sai_b1_goc: 3.233
+    sai_b1_r: 0.9944
+    sai_b0_dau: 24.4721
+    sai_b0_goc: 6.2692
+    sai_b0_dao: -20.0707
+    sai_b0_tong: 18.5741
+  de: |-
+    Số liệu về {{boi}}:
+
+    {{bang}}
+
+    Tính hệ số chặn $\hat\beta_0$ của đường hồi quy mẫu $y$ theo $x$. Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{b0}}'
+  giai_thich: $S_{xx} \approx {{sxx}}$, $S_{xy} \approx {{sxy_c}}$, $\bar x \approx {{xtb}}$, $\bar y \approx {{ytb}}$.
+    $\hat\beta_1 = S_{xy}/S_{xx} \approx {{b1}}$ và $\hat\beta_0 = \bar y - \hat\beta_1 \bar x \approx {{b0}}$.
+    Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-dien-r2
+  loai: dien
+  dang: tinh
+  the: c8-he-so-xac-dinh
+  muc: '8.3'
+  nguon:
+    loai: moi
+  tinh: tinh/r2.py
+  bien_the:
+  - boi: nhiệt độ bảo quản ($x$) và thời hạn dùng ($y$, ngày)
+    n: 14
+    sx: 199
+    sy: 264
+    sx2: 3039
+    sy2: 5328
+    sxy: 3529
+    sxx: 210.3571
+    sxy_c: -223.5714
+    syy: 349.7143
+    bang: |-
+      $$n = 14,\quad \sum x_i = 199,\quad \sum y_i = 264,$$
+      $$\sum x_i^2 = 3039,\quad \sum y_i^2 = 5328,\quad \sum x_i y_i = 3529.$$
+    kq: 0.6795
+    sai_r: 0.8243
+    sai_sse: 0.3205
+    sai_goc: 0.7691
+    sai_sst0: 0.0446
+  - boi: số xe qua trạm ($x$, trăm xe) và nồng độ bụi ($y$)
+    n: 17
+    sx: 446
+    sy: 996.9
+    sx2: 13588
+    sy2: 64721.37
+    sxy: 29278.2
+    sxx: 1887.0588
+    sxy_c: 3124.2353
+    syy: 6261.9812
+    bang: |-
+      $$n = 17,\quad \sum x_i = 446,\quad \sum y_i = 996.9,$$
+      $$\sum x_i^2 = 13588,\quad \sum y_i^2 = 64721.37,\quad \sum x_i y_i = 29278.2.$$
+    kq: 0.826
+    sai_r: 0.9089
+    sai_sse: 0.174
+    sai_goc: 0.9747
+    sai_sst0: 0.0799
+  - boi: độ dày cách nhiệt ($x$, cm) và nhiệt thất thoát ($y$)
+    n: 15
+    sx: 131.6
+    sy: 719.6
+    sx2: 1265.78
+    sy2: 37212.74
+    sxy: 5841.72
+    sxx: 111.2093
+    sxy_c: -471.5707
+    syy: 2691.1293
+    bang: |-
+      $$n = 15,\quad \sum x_i = 131.6,\quad \sum y_i = 719.6,$$
+      $$\sum x_i^2 = 1265.78,\quad \sum y_i^2 = 37212.74,\quad \sum x_i y_i = 5841.72.$$
+    kq: 0.743
+    sai_r: 0.862
+    sai_sse: 0.257
+    sai_goc: 0.7245
+    sai_sst0: 0.0537
+  de: |-
+    Số liệu tổng hợp về {{boi}}:
+
+    {{bang}}
+
+    Tính hệ số xác định $R^2$. Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{kq}}'
+  giai_thich: $S_{xx} \approx {{sxx}}$, $S_{yy} \approx {{syy}}$, $S_{xy} \approx {{sxy_c}}$; $R^2 = S_{xy}^2/(S_{xx}S_{yy})
+    \approx {{kq}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-dien-sai-so
+  loai: dien
+  dang: tinh
+  the: c8-do-lech-sai-so
+  muc: '8.3'
+  nguon:
+    loai: moi
+  tinh: tinh/sai_so_chuan.py
+  bien_the:
+  - boi: tải mạng ($x$, %) và thời gian phản hồi ($y$, ms)
+    n: 13
+    sx: 719
+    sy: 972
+    sx2: 44257
+    sy2: 78446
+    sxy: 58468
+    sxx: 4490.7692
+    sxy_c: 4708.9231
+    syy: 5770.3077
+    bang: |-
+      $$n = 13,\quad \sum x_i = 719,\quad \sum y_i = 972,$$
+      $$\sum x_i^2 = 44257,\quad \sum y_i^2 = 78446,\quad \sum x_i y_i = 58468.$$
+    sse: 832.6332
+    kq: 8.7002
+    sai_n1: 8.3298
+    sai_n: 8.003
+    sai_ps: 75.6939
+    sai_y: 21.9285
+  - boi: lượng mưa ($x$, mm) và mực nước hồ dâng ($y$, cm)
+    n: 16
+    sx: 630
+    sy: 295.8
+    sx2: 32286
+    sy2: 7023.36
+    sxy: 14806.2
+    sxx: 7479.75
+    sxy_c: 3159.075
+    syy: 1554.7575
+    bang: |-
+      $$n = 16,\quad \sum x_i = 630,\quad \sum y_i = 295.8,$$
+      $$\sum x_i^2 = 32286,\quad \sum y_i^2 = 7023.36,\quad \sum x_i y_i = 14806.2.$$
+    sse: 220.5211
+    kq: 3.9688
+    sai_n1: 3.8342
+    sai_n: 3.7125
+    sai_ps: 15.7515
+    sai_y: 10.1809
+  - boi: hàm lượng carbon ($x$, %) và độ cứng ($y$)
+    n: 18
+    sx: 10.22
+    sy: 4103
+    sx2: 7.5354
+    sy2: 996767
+    sxy: 2652.67
+    sxx: 1.7327
+    sxy_c: 323.0778
+    syy: 61510.9444
+    bang: |-
+      $$n = 18,\quad \sum x_i = 10.22,\quad \sum y_i = 4103,$$
+      $$\sum x_i^2 = 7.5354,\quad \sum y_i^2 = 996767,\quad \sum x_i y_i = 2652.67.$$
+    sse: 1270.5213
+    kq: 8.9111
+    sai_n1: 8.645
+    sai_n: 8.4015
+    sai_ps: 79.4076
+    sai_y: 60.1522
+  de: |-
+    Số liệu tổng hợp về {{boi}}:
+
+    {{bang}}
+
+    Tính phương sai mẫu của sai số ngẫu nhiên $\hat\sigma^2$. Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{sai_ps}}'
+  giai_thich: $\hat\sigma^2 = SSE/(n-2)$ với $SSE = S_{yy} - S_{xy}^2/S_{xx} \approx {{sse}}$, được $\approx {{sai_ps}}$.
+    Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-dien-f
+  loai: dien
+  dang: tinh
+  the: c8-kiem-dinh-f
+  muc: '8.4'
+  nguon:
+    loai: moi
+  tinh: tinh/thong_ke_f.py
+  bien_the:
+  - boi: áp lực ép ($x$) và khối lượng riêng của viên nén ($y$)
+    n: 14
+    sx: 786
+    sy: 30.95
+    sx2: 49964
+    sy2: 69.8223
+    sxy: 1822.47
+    sxx: 5835.7143
+    sxy_c: 84.8486
+    syy: 1.4007
+    bang: |-
+      $$n = 14,\quad \sum x_i = 786,\quad \sum y_i = 30.95,$$
+      $$\sum x_i^2 = 49964,\quad \sum y_i^2 = 69.8223,\quad \sum x_i y_i = 1822.47.$$
+    ssr: 1.2337
+    sse: 0.167
+    kq: 88.628
+    sai_ti: 7.3857
+    sai_n1: 96.0137
+    sai_can: 9.4142
+    sai_sst: 100.628
+  - boi: thời gian phơi sáng ($x$, giây) và độ đậm bản in ($y$)
+    n: 12
+    sx: 225
+    sy: 576.8
+    sx2: 5005
+    sy2: 29709.14
+    sxy: 11843.6
+    sxx: 786.25
+    sxy_c: 1028.6
+    syy: 1984.2867
+    bang: |-
+      $$n = 12,\quad \sum x_i = 225,\quad \sum y_i = 576.8,$$
+      $$\sum x_i^2 = 5005,\quad \sum y_i^2 = 29709.14,\quad \sum x_i y_i = 11843.6.$$
+    ssr: 1345.6508
+    sse: 638.6358
+    kq: 21.0707
+    sai_ti: 2.1071
+    sai_n1: 23.1778
+    sai_can: 4.5903
+    sai_sst: 31.0707
+  - boi: độ ẩm đất ($x$, %) và tốc độ nảy mầm ($y$)
+    n: 17
+    sx: 481
+    sy: 421.6
+    sx2: 14967
+    sy2: 10942.34
+    sxy: 12511
+    sxx: 1357.5294
+    sxy_c: 582.2
+    syy: 486.66
+    bang: |-
+      $$n = 17,\quad \sum x_i = 481,\quad \sum y_i = 421.6,$$
+      $$\sum x_i^2 = 14967,\quad \sum y_i^2 = 10942.34,\quad \sum x_i y_i = 12511.$$
+    ssr: 249.6866
+    sse: 236.9734
+    kq: 15.8047
+    sai_ti: 1.0536
+    sai_n1: 16.8584
+    sai_can: 3.9755
+    sai_sst: 30.8047
+  de: |-
+    Số liệu tổng hợp về {{boi}}:
+
+    {{bang}}
+
+    Kiểm định $H_0: \beta_1 = 0$, $H_1: \beta_1 \ne 0$. Tính thống kê $F$. Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{kq}}'
+  giai_thich: $F = SSR/[SSE/(n-2)]$ với $SSR \approx {{ssr}}$, $SSE \approx {{sse}}$. Số có dấu $\approx$ đã làm
+    tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-dien-ban-kinh-chan
+  loai: dien
+  dang: tinh
+  the: c8-ktc-chan
+  muc: '8.4'
+  nguon:
+    loai: moi
+  tinh: tinh/ktc_chan.py
+  bien_the:
+  - boi: công suất đèn ($x$, W) và độ rọi tại bàn ($y$, lux)
+    conf: 0.95
+    pt: 95
+    n: 12
+    sx: 314
+    sy: 2894
+    sx2: 9288
+    sy2: 760800
+    sxy: 83812
+    sxx: 1071.6667
+    sxy_c: 8085.6667
+    syy: 62863.6667
+    bang: |-
+      $$n = 12,\quad \sum x_i = 314,\quad \sum y_i = 2894,$$
+      $$\sum x_i^2 = 9288,\quad \sum y_i^2 = 760800,\quad \sum x_i y_i = 83812.$$
+    b0_c: 43.7406
+    sse_c: 1857.7518
+    t: 2.23
+    se: 11.5834
+    eps: 25.8309
+    kq: '(17.9097; 69.5715)'
+    sai_n: '(34.9664; 52.5148)'
+    sai_xb: '(19.4456; 68.0356)'
+    sai_se1: '(42.8121; 44.6691)'
+    sai_a: '(22.7747; 64.7065)'
+    sai_z: '(21.0372; 66.444)'
+  - boi: thời gian lên men ($x$, giờ) và độ chua ($y$)
+    conf: 0.9
+    pt: 90
+    n: 15
+    sx: 388
+    sy: 67.3
+    sx2: 12198
+    sy2: 320.8522
+    sxy: 1938
+    sxx: 2161.7333
+    sxy_c: 197.1733
+    syy: 18.8995
+    bang: |-
+      $$n = 15,\quad \sum x_i = 388,\quad \sum y_i = 67.3,$$
+      $$\sum x_i^2 = 12198,\quad \sum y_i^2 = 320.8522,\quad \sum x_i y_i = 1938.$$
+    b0_c: 2.1273
+    sse_c: 0.9152
+    t: 1.77
+    se: 0.1627
+    eps: 0.288
+    kq: '(1.8393; 2.4154)'
+    sai_n: '(2.0061; 2.2486)'
+    sai_xb: '(1.8661; 2.3886)'
+    sai_se1: '(2.1172; 2.1374)'
+    sai_a: '(1.9077; 2.347)'
+    sai_z: '(1.8605; 2.3942)'
+  - boi: vận tốc dòng khí ($x$, m/s) và độ giảm áp ($y$, Pa)
+    conf: 0.99
+    pt: 99
+    n: 17
+    sx: 171.9
+    sy: 1179.9
+    sx2: 2281.77
+    sy2: 103701.91
+    sxy: 15345.72
+    sxx: 543.5576
+    sxy_c: 3414.8488
+    syy: 21809.9094
+    bang: |-
+      $$n = 17,\quad \sum x_i = 171.9,\quad \sum y_i = 1179.9,$$
+      $$\sum x_i^2 = 2281.77,\quad \sum y_i^2 = 103701.91,\quad \sum x_i y_i = 15345.72.$$
+    b0_c: 5.8797
+    sse_c: 356.449
+    t: 2.95
+    se: 2.4224
+    eps: 7.146
+    kq: '(-1.2663; 13.0257)'
+    sai_n: '(2.3919; 9.3675)'
+    sai_xb: '(-0.3574; 12.1167)'
+    sai_se1: '(5.2629; 6.4965)'
+    sai_a: '(-0.4185; 12.1779)'
+    sai_z: '(-0.37; 12.1294)'
+  de: |-
+    Số liệu tổng hợp về {{boi}}:
+
+    {{bang}}
+
+    Lập khoảng tin cậy {{pt}}% cho hệ số chặn $\beta_0$. Tính độ chính xác $\varepsilon$ (nửa chiều dài khoảng). Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{eps}}'
+  giai_thich: $S_{xx} \approx {{sxx}}$, $\hat\sigma^2 = SSE/(n-2)$, $SE(\hat\beta_0) = \hat\sigma\sqrt{\dfrac{\sum
+    x_i^2}{n S_{xx}}} \approx {{se}}$; $t_{\alpha/2;(n-2)} = {{t}}$ nên $\varepsilon \approx {{eps}}$ và khoảng
+    là $\hat\beta_0 \pm \varepsilon$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-dien-phan-du
+  loai: dien
+  dang: tinh
+  the: c8-phan-du-doc
+  muc: '8.2'
+  nguon:
+    loai: moi
+  tinh: tinh/phan_du.py
+  bien_the:
+  - boi: độ dốc đường ($x$, %) và mức tiêu thụ nhiên liệu ($y$, lít/100 km)
+    x0: 7
+    y0: 11.4
+    n: 15
+    sx: 109.8
+    sy: 154.95
+    sx2: 882.3
+    sy2: 1627.0709
+    sxy: 1174.641
+    sxx: 78.564
+    sxy_c: 40.407
+    syy: 26.4374
+    bang: |-
+      $$n = 15,\quad \sum x_i = 109.8,\quad \sum y_i = 154.95,$$
+      $$\sum x_i^2 = 882.3,\quad \sum y_i^2 = 1627.0709,\quad \sum x_i y_i = 1174.641.$$
+    b1: 0.5143
+    b0: 6.5652
+    du_doan: 10.1654
+    kq: 1.2346
+    sai_dau: -1.2346
+    sai_tb: 1.07
+    sai_chan: 7.7998
+  - boi: số lượt tải ($x$, nghìn) và dung lượng băng thông ($y$, GB)
+    x0: 24
+    y0: 88
+    n: 14
+    sx: 394
+    sy: 1324
+    sx2: 12916
+    sy2: 139368
+    sxy: 42191
+    sxx: 1827.7143
+    sxy_c: 4929.8571
+    syy: 14155.4286
+    bang: |-
+      $$n = 14,\quad \sum x_i = 394,\quad \sum y_i = 1324,$$
+      $$\sum x_i^2 = 12916,\quad \sum y_i^2 = 139368,\quad \sum x_i y_i = 42191.$$
+    b1: 2.6973
+    b0: 18.6623
+    du_doan: 83.397
+    kq: 4.603
+    sai_dau: -4.603
+    sai_tb: -6.5714
+    sai_chan: 23.2653
+  - boi: nhiệt độ ngoài trời ($x$) và điện dùng cho máy lạnh ($y$, kWh)
+    x0: 31
+    y0: 23.5
+    n: 18
+    sx: 581
+    sy: 531.3
+    sx2: 19033
+    sy2: 16925.27
+    sxy: 17723.4
+    sxx: 279.6111
+    sxy_c: 574.2167
+    syy: 1243.065
+    bang: |-
+      $$n = 18,\quad \sum x_i = 581,\quad \sum y_i = 531.3,$$
+      $$\sum x_i^2 = 19033,\quad \sum y_i^2 = 16925.27,\quad \sum x_i y_i = 17723.4.$$
+    b1: 2.0536
+    b0: -36.7698
+    du_doan: 26.8926
+    kq: -3.3926
+    sai_dau: 3.3926
+    sai_tb: -6.0167
+    sai_chan: -40.1624
+  de: |-
+    Số liệu tổng hợp về {{boi}}:
+
+    {{bang}}
+
+    Tính phần dư của quan sát có $x = {{x0}}$, $y = {{y0}}$. Không làm tròn ở bước giữa; làm tròn kết quả cuối 4 chữ số thập phân.
+  dap_an: '{{kq}}'
+  giai_thich: '$\hat\beta_1 \approx {{b1}}$, $\hat\beta_0 \approx {{b0}}$, giá trị dự đoán tại $x = {{x0}}$ là $\hat
+    y \approx {{du_doan}}$. Phần dư = quan sát trừ dự đoán: $e = {{y0}} - \hat y \approx {{kq}}$. Số có dấu $\approx$
+    đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.'
+
+- id: c8-thi-ktc-he-so-chan
+  nhom: thi-thu
+  dang: tinh
+  the: c8-ktc-chan
+  muc: '8.4'
+  nguon:
+    loai: moi
+  tinh: tinh/ktc_chan.py
+  bien_the:
+  - boi: quan hệ giữa nhiệt độ nung ($x$, trăm độ C) và độ xốp ($y$, %) của gạch gốm
+    conf: 0.95
+    pt: 95
+    n: 19
+    sx: 185.7
+    sy: 510.5
+    sx2: 1833.29
+    sy2: 14317.63
+    sxy: 4888.1
+    sxx: 18.3168
+    sxy_c: -101.3658
+    syy: 601.3011
+    bang: |-
+      $$n = 19,\quad \sum x_i = 185.7,\quad \sum y_i = 510.5,$$
+      $$\sum x_i^2 = 1833.29,\quad \sum y_i^2 = 14317.63,\quad \sum x_i y_i = 4888.1.$$
+    b0_c: 80.9562
+    sse_c: 40.3406
+    t: 2.11
+    se: 3.5356
+    eps: 7.4601
+    kq: '(73.4961; 88.4163)'
+    sai_n: '(80.2105; 81.7019)'
+    sai_xb: '(73.5335; 88.3789)'
+    sai_se1: '(80.1967; 81.7157)'
+    sai_a: '(74.8043; 87.1081)'
+    sai_z: '(74.0265; 87.8859)'
+  - boi: quan hệ giữa mật độ xe ($x$, xe/km) và vận tốc trung bình ($y$, km/h)
+    conf: 0.99
+    pt: 99
+    n: 17
+    sx: 922
+    sy: 744.9
+    sx2: 57284
+    sy2: 34459.63
+    sxy: 36933.6
+    sxx: 7279.0588
+    sxy_c: -3466.2706
+    syy: 1819.8647
+    bang: |-
+      $$n = 17,\quad \sum x_i = 922,\quad \sum y_i = 744.9,$$
+      $$\sum x_i^2 = 57284,\quad \sum y_i^2 = 34459.63,\quad \sum x_i y_i = 36933.6.$$
+    b0_c: 69.6444
+    sse_c: 169.2349
+    t: 2.95
+    se: 2.2854
+    eps: 6.7418
+    kq: '(62.9026; 76.3862)'
+    sai_n: '(67.2411; 72.0476)'
+    sai_xb: '(63.3455; 75.9433)'
+    sai_se1: '(69.5282; 69.7605)'
+    sai_a: '(63.7024; 75.5863)'
+    sai_z: '(63.7481; 75.5406)'
+  - boi: quan hệ giữa thời gian ngâm ($x$, giờ) và độ nảy mầm ($y$, %) của hạt giống
+    conf: 0.9
+    pt: 90
+    n: 15
+    sx: 176
+    sy: 1011
+    sx2: 2438
+    sy2: 69953
+    sxy: 12650
+    sxx: 372.9333
+    sxy_c: 787.6
+    syy: 1811.6
+    bang: |-
+      $$n = 15,\quad \sum x_i = 176,\quad \sum y_i = 1011,$$
+      $$\sum x_i^2 = 2438,\quad \sum y_i^2 = 69953,\quad \sum x_i y_i = 12650.$$
+    b0_c: 42.6203
+    sse_c: 148.2631
+    t: 1.77
+    se: 2.2295
+    eps: 3.9462
+    kq: '(38.6742; 46.5665)'
+    sai_n: '(41.0769; 44.1637)'
+    sai_xb: '(38.9885; 46.2521)'
+    sai_se1: '(42.3108; 42.9298)'
+    sai_a: '(39.6105; 45.6301)'
+    sai_z: '(38.964; 46.2766)'
+  de: |-
+    Một nhóm nghiên cứu khảo sát {{boi}} và có các số liệu:
+
+    {{bang}}
+
+    Tìm khoảng tin cậy {{pt}}% cho hệ số chặn của mô hình hồi quy tuyến tính $y$ theo $x$.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_n}}'
+    loi: khac
+    vi_sao: Lấy $SE = \hat\sigma/\sqrt{n}$, quên rằng $\beta_0$ là giá trị tại $x = 0$, xa $\bar x$ thì kém chắc.
+  - chon: '{{sai_xb}}'
+    loi: khac
+    vi_sao: Dùng $\bar x^2$ thay cho trung bình các bình phương $\sum x_i^2/n$.
+  - chon: '{{sai_se1}}'
+    loi: khac
+    vi_sao: Đây dùng sai số chuẩn của hệ số góc.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có một khoảng đúng.
+  giai_thich: $S_{xx} \approx {{sxx}}$, $\hat\sigma^2 = SSE/(n-2)$, $SE(\hat\beta_0) = \hat\sigma\sqrt{\dfrac{\sum
+    x_i^2}{n S_{xx}}} \approx {{se}}$; $t_{\alpha/2;(n-2)} = {{t}}$ nên $\varepsilon \approx {{eps}}$ và khoảng
+    là $\hat\beta_0 \pm \varepsilon$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+
+- id: c8-thi-phan-du
+  nhom: thi-thu
+  dang: tinh
+  the: c8-phan-du-doc
+  muc: '8.2'
+  nguon:
+    loai: moi
+  tinh: tinh/phan_du.py
+  bien_the:
+  - boi: thời gian chiếu tia ($x$, phút) và tỷ lệ vi khuẩn bị diệt ($y$, %)
+    x0: 26
+    y0: 71.3
+    n: 18
+    sx: 547
+    sy: 1299.4
+    sx2: 18265
+    sy2: 98312.18
+    sxy: 42098.3
+    sxx: 1642.2778
+    sxy_c: 2610.9778
+    syy: 4509.9378
+    bang: |-
+      $$n = 18,\quad \sum x_i = 547,\quad \sum y_i = 1299.4,$$
+      $$\sum x_i^2 = 18265,\quad \sum y_i^2 = 98312.18,\quad \sum x_i y_i = 42098.3.$$
+    b1: 1.5899
+    b0: 23.8751
+    du_doan: 65.2112
+    kq: 6.0888
+    sai_dau: -6.0888
+    sai_tb: -0.8889
+    sai_chan: 29.9639
+  - boi: chiều dài ống ($x$, m) và độ sụt áp ($y$, kPa)
+    x0: 64
+    y0: 29.45
+    n: 19
+    sx: 1062
+    sy: 461.43
+    sx2: 83018
+    sy2: 14609.1931
+    sxy: 34699.54
+    sxx: 23657.7895
+    sxy_c: 8908.0316
+    syy: 3403.0013
+    bang: |-
+      $$n = 19,\quad \sum x_i = 1062,\quad \sum y_i = 461.43,$$
+      $$\sum x_i^2 = 83018,\quad \sum y_i^2 = 14609.1931,\quad \sum x_i y_i = 34699.54.$$
+    b1: 0.3765
+    b0: 3.2394
+    du_doan: 27.3377
+    kq: 2.1123
+    sai_dau: -2.1123
+    sai_tb: 5.1642
+    sai_chan: 5.3516
+  - boi: số giờ vận hành ($x$, trăm giờ) và độ mòn ổ trục ($y$, micromet)
+    x0: 17
+    y0: 52.8
+    n: 17
+    sx: 329
+    sy: 922.9
+    sx2: 7367
+    sy2: 55868.79
+    sxy: 20206
+    sxx: 999.8824
+    sxy_c: 2345.1706
+    syy: 5766.1776
+    bang: |-
+      $$n = 17,\quad \sum x_i = 329,\quad \sum y_i = 922.9,$$
+      $$\sum x_i^2 = 7367,\quad \sum y_i^2 = 55868.79,\quad \sum x_i y_i = 20206.$$
+    b1: 2.3454
+    b0: 8.8969
+    du_doan: 48.7695
+    kq: 4.0305
+    sai_dau: -4.0305
+    sai_tb: -1.4882
+    sai_chan: 12.9274
+  de: |-
+    Một nhóm nghiên cứu khảo sát {{boi}} và có các số liệu:
+
+    {{bang}}
+
+    Sử dụng đường hồi quy, ước tính phần dư cho quan sát $y = {{y0}}$ tại $x = {{x0}}$.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_dau}}'
+    loi: khac
+    vi_sao: 'Lấy dự đoán trừ quan sát: sai dấu.'
+  - chon: '{{sai_tb}}'
+    loi: khac
+    vi_sao: Lấy quan sát trừ $\bar y$, không dùng đường hồi quy.
+  - chon: '{{sai_chan}}'
+    loi: khac
+    vi_sao: Quên hệ số chặn khi tính giá trị dự đoán.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có một phương án số đúng.
+  giai_thich: '$\hat\beta_1 \approx {{b1}}$, $\hat\beta_0 \approx {{b0}}$, giá trị dự đoán tại $x = {{x0}}$ là $\hat
+    y \approx {{du_doan}}$. Phần dư = quan sát trừ dự đoán: $e = {{y0}} - \hat y \approx {{kq}}$. Số có dấu $\approx$
+    đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.'
+
+- id: c8-thi-sai-so-chuan
+  nhom: thi-thu
+  dang: tinh
+  the: c8-do-lech-sai-so
+  muc: '8.3'
+  nguon:
+    loai: moi
+  tinh: tinh/sai_so_chuan.py
+  bien_the:
+  - boi: lượng chất hấp phụ ($x$, g/lít) và nồng độ kim loại còn lại ($y$, mg/lít)
+    n: 16
+    sx: 48
+    sy: 473
+    sx2: 178.5
+    sy2: 15023.58
+    sxy: 1238.64
+    sxx: 34.5
+    sxy_c: -180.36
+    syy: 1040.5175
+    bang: |-
+      $$n = 16,\quad \sum x_i = 48,\quad \sum y_i = 473,$$
+      $$\sum x_i^2 = 178.5,\quad \sum y_i^2 = 15023.58,\quad \sum x_i y_i = 1238.64.$$
+    sse: 97.6268
+    kq: 2.6407
+    sai_n1: 2.5512
+    sai_n: 2.4702
+    sai_ps: 6.9733
+    sai_y: 8.3287
+  - boi: số tham số mô hình ($x$, triệu) và bộ nhớ sử dụng ($y$, GB)
+    n: 17
+    sx: 492
+    sy: 138.09
+    sx2: 19108
+    sy2: 1381.0995
+    sxy: 5088.63
+    sxx: 4868.9412
+    sxy_c: 1092.1429
+    syy: 259.4026
+    bang: |-
+      $$n = 17,\quad \sum x_i = 492,\quad \sum y_i = 138.09,$$
+      $$\sum x_i^2 = 19108,\quad \sum y_i^2 = 1381.0995,\quad \sum x_i y_i = 5088.63.$$
+    sse: 14.426
+    kq: 0.9807
+    sai_n1: 0.9495
+    sai_n: 0.9212
+    sai_ps: 0.9617
+    sai_y: 4.0265
+  - boi: độ sâu đo ($x$, m) và nhiệt độ nước hồ ($y$, độ C)
+    n: 19
+    sx: 414
+    sy: 402.5
+    sx2: 10600
+    sy2: 8714.43
+    sxy: 8271.9
+    sxx: 1579.1579
+    sxy_c: -498.3632
+    syy: 187.7853
+    bang: |-
+      $$n = 19,\quad \sum x_i = 414,\quad \sum y_i = 402.5,$$
+      $$\sum x_i^2 = 10600,\quad \sum y_i^2 = 8714.43,\quad \sum x_i y_i = 8271.9.$$
+    sse: 30.5079
+    kq: 1.3396
+    sai_n1: 1.3019
+    sai_n: 1.2672
+    sai_ps: 1.7946
+    sai_y: 3.2299
+  de: |-
+    Một nhóm nghiên cứu khảo sát {{boi}} và có các số liệu:
+
+    {{bang}}
+
+    Xét mô hình hồi quy tuyến tính $y$ theo $x$, và $\hat\sigma^2$ là ước lượng không chệch của phương sai $\sigma^2$ của sai số ngẫu nhiên. Tính $\hat\sigma$.
+  dap_an: Các câu kia sai
+  sai:
+  - chon: '{{sai_n1}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia $n - 1$ thay vì $n - 2$.
+  - chon: '{{sai_n}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia $n$ thay vì $n - 2$.
+  - chon: '{{sai_ps}}'
+    loi: nham-ss-ms
+    vi_sao: Quên lấy căn.
+  - chon: '{{sai_y}}'
+    loi: khac
+    vi_sao: Độ lệch chuẩn của $y$, không phải của phần dư.
+  ket_qua: '{{kq}}'
+  giai_thich: $\hat\beta_1 = S_{xy}/S_{xx}$, $SSE = S_{yy} - \hat\beta_1 S_{xy} \approx {{sse}}$; độ lệch chuẩn
+    mẫu của phần dư là $\hat\sigma = \sqrt{SSE/(n-2)} \approx {{kq}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi
+    bấm máy giữ đủ chữ số.
+
+- id: c8-thi-f-ket-luan
+  nhom: thi-thu
+  dang: ket-luan
+  the: c8-kiem-dinh-f
+  muc: '8.4'
+  nguon:
+    loai: moi
+  tinh: tinh/ket_luan_f.py
+  bien_the:
+  - boi: độ hài lòng theo thời gian chờ của khách
+    n: 12
+    r2: 0.36
+    f: 5.625
+    c: 4.96
+    kq: '$F \approx 5.625 > 4.96$: bác bỏ $H_0$'
+    sai_dao: '$F \approx 5.625 > 4.96$: chưa bác bỏ $H_0$'
+    sai_ti: '$F \approx 0.5625 < 4.96$: chưa bác bỏ $H_0$'
+    sai_bang: '$F \approx 5.625 < 241.9$: chưa bác bỏ $H_0$'
+    sai_t: '$F \approx 5.625 > 2.23$: bác bỏ $H_0$'
+  - boi: tỷ lệ phế phẩm theo tốc độ dây chuyền
+    n: 22
+    r2: 0.17
+    f: 4.0964
+    c: 4.35
+    kq: '$F \approx 4.0964 < 4.35$: chưa bác bỏ $H_0$'
+    sai_dao: '$F \approx 4.0964 < 4.35$: bác bỏ $H_0$'
+    sai_ti: '$F \approx 0.2048 < 4.35$: chưa bác bỏ $H_0$'
+    sai_bang: '$F \approx 4.0964 < 248$: chưa bác bỏ $H_0$'
+    sai_t: '$F \approx 4.0964 > 2.09$: bác bỏ $H_0$'
+  - boi: lượng điện tiêu thụ theo số ca làm việc
+    n: 17
+    r2: 0.24
+    f: 4.7368
+    c: 4.54
+    kq: '$F \approx 4.7368 > 4.54$: bác bỏ $H_0$'
+    sai_dao: '$F \approx 4.7368 > 4.54$: chưa bác bỏ $H_0$'
+    sai_ti: '$F \approx 0.3158 < 4.54$: chưa bác bỏ $H_0$'
+    sai_bang: '$F \approx 4.7368 < 245.9$: chưa bác bỏ $H_0$'
+    sai_t: '$F \approx 4.7368 > 2.13$: bác bỏ $H_0$'
+  de: 'Một nhóm nghiên cứu hồi quy {{boi}} trên $n = {{n}}$ quan sát và được $R^2 = {{r2}}$. Với mức ý nghĩa 5%,
+    có đủ cơ sở kết luận có quan hệ tuyến tính hay không? Xét $H_0: \beta_1 = 0$, $H_1: \beta_1 \ne 0$.'
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_dao}}'
+    loi: nham-ket-luan
+    vi_sao: So sánh đúng nhưng kết luận ngược.
+  - chon: '{{sai_ti}}'
+    loi: sai-bac-tu-do
+    vi_sao: Tính $F = R^2/(1 - R^2)$, quên nhân $n - 2$.
+  - chon: '{{sai_bang}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Đảo hai bậc tự do khi tra bảng Fisher.
+  - chon: '{{sai_t}}'
+    loi: khac
+    vi_sao: So $F$ với phân vị Student.
+  giai_thich: $F = \dfrac{R^2 (n-2)}{1 - R^2} \approx {{f}}$, so với $f_{0.05;(1; n-2)} = {{c}}$. Miền bác bỏ là
+    $F > {{c}}$. $R^2$ nhỏ hay lớn chưa đủ để kết luận, còn phải xét cỡ mẫu.
+
+- id: c8-thi-ktc-he-so-goc
+  nhom: thi-thu
+  dang: tinh
+  the: c8-ktc-goc
+  muc: '8.4'
+  nguon:
+    loai: moi
+  tinh: tinh/ktc_goc.py
+  bien_the:
+  - boi: độ dày tấm ($x$, mm) và thời gian cắt laser ($y$, giây)
+    conf: 0.9
+    pt: 90
+    n: 19
+    sx: 195.1
+    sy: 490.1
+    sx2: 2373.17
+    sy2: 14830.29
+    sxy: 5901.29
+    sxx: 369.8011
+    sxy_c: 868.7368
+    syy: 2188.2895
+    bang: |-
+      $$n = 19,\quad \sum x_i = 195.1,\quad \sum y_i = 490.1,$$
+      $$\sum x_i^2 = 2373.17,\quad \sum y_i^2 = 14830.29,\quad \sum x_i y_i = 5901.29.$$
+    b1: 2.3492
+    sse: 147.4524
+    t: 1.74
+    se: 0.1532
+    kq: '(2.0827; 2.6157)'
+    sai_a: '(2.1455; 2.5529)'
+    sai_z: '(2.098; 2.6004)'
+    sai_n: '(1.1736; 3.5248)'
+    sai_se0: '(-0.629; 5.3274)'
+    sai_mse: '(1.8919; 2.8065)'
+  - boi: hàm lượng tro bay ($x$, %) và cường độ kéo uốn ($y$, MPa)
+    conf: 0.95
+    pt: 95
+    n: 18
+    sx: 337
+    sy: 123.16
+    sx2: 7775
+    sy2: 850.2586
+    sxy: 2224.04
+    sxx: 1465.6111
+    sxy_c: -81.7889
+    syy: 7.5705
+    bang: |-
+      $$n = 18,\quad \sum x_i = 337,\quad \sum y_i = 123.16,$$
+      $$\sum x_i^2 = 7775,\quad \sum y_i^2 = 850.2586,\quad \sum x_i y_i = 2224.04.$$
+    b1: -0.0558
+    sse: 3.0063
+    t: 2.12
+    se: 0.0113
+    kq: '(-0.0798; -0.0318)'
+    sai_a: '(-0.0756; -0.036)'
+    sai_z: '(-0.078; -0.0336)'
+    sai_n: '(-0.2724; 0.1608)'
+    sai_se0: '(-0.5547; 0.4431)'
+    sai_mse: '(-0.0716; -0.04)'
+  - boi: cỡ hạt cốt liệu ($x$, mm) và độ rỗng của lớp thấm ($y$, %)
+    conf: 0.99
+    pt: 99
+    n: 15
+    sx: 239
+    sy: 292.5
+    sx2: 4229
+    sy2: 5960.33
+    sxy: 4950.9
+    sxx: 420.9333
+    sxy_c: 290.4
+    syy: 256.58
+    bang: |-
+      $$n = 15,\quad \sum x_i = 239,\quad \sum y_i = 292.5,$$
+      $$\sum x_i^2 = 4229,\quad \sum y_i^2 = 5960.33,\quad \sum x_i y_i = 4950.9.$$
+    b1: 0.6899
+    sse: 56.2344
+    t: 3.01
+    se: 0.1014
+    kq: '(0.3848; 0.995)'
+    sai_a: '(0.4213; 0.9585)'
+    sai_z: '(0.4284; 0.9514)'
+    sai_n: '(-0.9265; 2.3063)'
+    sai_se0: '(-4.4336; 5.8133)'
+    sai_mse: '(0.2498; 1.1299)'
+  de: |-
+    Một nhóm nghiên cứu khảo sát {{boi}} và có các số liệu:
+
+    {{bang}}
+
+    Tìm khoảng tin cậy {{pt}}% cho hệ số góc của mô hình hồi quy tuyến tính $y$ theo $x$.
+  dap_an: '{{kq}}'
+  sai:
+  - chon: '{{sai_a}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{\alpha}$ cho khoảng hai phía.
+  - chon: '{{sai_z}}'
+    loi: z-khi-n-nho
+    vi_sao: Dùng $z$ thay cho Student.
+  - chon: '{{sai_n}}'
+    loi: khac
+    vi_sao: Lấy $SE = \hat\sigma/\sqrt{n}$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có một khoảng đúng.
+  giai_thich: $\hat\beta_1 \approx {{b1}}$, $SSE \approx {{sse}}$, $SE(\hat\beta_1) = \sqrt{\dfrac{SSE}{(n-2)S_{xx}}}
+    \approx {{se}}$; $n - 2$ bậc tự do, hai phía nên tra $t_{\alpha/2} = {{t}}$. Khoảng là $\hat\beta_1 \pm t \cdot
+    SE$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.

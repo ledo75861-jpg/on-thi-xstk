@@ -1,0 +1,251 @@
+# Bài gộp bg-kd-may-quet. Số của biến thể do tinh/bg_may_quet.py tính.
+id: bg-kd-may-quet
+khoi: kiem-dinh
+chuong: [c6]
+nhom: thi-thu
+tieu_de: Giao diện mới cho máy quét mã trong kho
+nguon: { loai: moi }
+tinh: tinh/bg_may_quet.py
+bien_the:
+- cu:
+  - 42
+  - 38
+  - 45
+  - 40
+  - 36
+  - 44
+  - 39
+  moi:
+  - 39
+  - 37
+  - 40
+  - 41
+  - 33
+  - 40
+  - 36
+  n1: 400
+  m1: 36
+  n2: 350
+  m2: 18
+  cap: (42; 39), (38; 37), (45; 40), (40; 41), (36; 33), (44; 40), (39; 36)
+  so_nv: 7
+  bac: 6
+  db: 2.5714
+  sd: 1.9881
+  cd: 0.0022
+  ct: 0.0749
+  w_cd: -0.0126
+  w_ct: 0.0898
+  a_cd: 0.0081
+  a_ct: 0.069
+  r_cd: -0.0749
+  r_ct: -0.0022
+  tqs: 3.4221
+  t_dl: 1.5767
+  t_s: 1.2934
+  t_hc: 3.6963
+  t_can: 9.0541
+  tc: 1.94
+  tc_df: 1.78
+  bac2: 12
+  zc: 1.64
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_df: bác bỏ
+  kq_trai: chưa bác bỏ
+  kq_z: bác bỏ
+  dau: '>'
+- cu:
+  - 55
+  - 49
+  - 61
+  - 52
+  - 47
+  - 58
+  - 50
+  - 54
+  - 46
+  moi:
+  - 52
+  - 50
+  - 58
+  - 53
+  - 44
+  - 57
+  - 51
+  - 52
+  - 47
+  n1: 500
+  m1: 40
+  n2: 450
+  m2: 27
+  cap: (55; 52), (49; 50), (61; 58), (52; 53), (47; 44), (58; 57), (50; 51), (54; 52), (46; 47)
+  so_nv: 9
+  bac: 8
+  db: 0.8889
+  sd: 1.9003
+  cd: -0.0124
+  ct: 0.0524
+  w_cd: -0.0257
+  w_ct: 0.0657
+  a_cd: -0.0071
+  a_ct: 0.0471
+  r_cd: -0.0524
+  r_ct: 0.0124
+  tqs: 1.4033
+  t_dl: 0.3995
+  t_s: 0.4678
+  t_hc: 1.4884
+  t_can: 4.2099
+  tc: 1.86
+  tc_df: 1.75
+  bac2: 16
+  zc: 1.64
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_df: chưa bác bỏ
+  kq_trai: chưa bác bỏ
+  kq_z: chưa bác bỏ
+  dau: <
+- cu:
+  - 28
+  - 33
+  - 30
+  - 27
+  - 35
+  - 31
+  - 29
+  - 34
+  - 32
+  - 26
+  moi:
+  - 26
+  - 30
+  - 31
+  - 25
+  - 32
+  - 28
+  - 29
+  - 30
+  - 30
+  - 24
+  n1: 300
+  m1: 33
+  n2: 320
+  m2: 19
+  cap: (28; 26), (33; 30), (30; 31), (27; 25), (35; 32), (31; 28), (29; 29), (34; 30), (32; 30), (26; 24)
+  so_nv: 10
+  bac: 9
+  db: 2.0
+  sd: 1.4907
+  cd: 0.0068
+  ct: 0.0945
+  w_cd: -0.0107
+  w_ct: 0.1119
+  a_cd: 0.0139
+  a_ct: 0.0873
+  r_cd: -0.0945
+  r_ct: -0.0068
+  tqs: 4.2426
+  t_dl: 1.5649
+  t_s: 1.3416
+  t_hc: 4.4721
+  t_can: 13.4164
+  tc: 1.83
+  tc_df: 1.73
+  bac2: 18
+  zc: 1.64
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_df: bác bỏ
+  kq_trai: chưa bác bỏ
+  kq_z: bác bỏ
+  dau: '>'
+so_lieu: |
+  Một công ty kho vận thử giao diện mới cho máy quét mã. {{so_nv}} nhân viên, mỗi người xử lý cùng một khối lượng hàng bằng giao diện cũ rồi bằng giao diện mới. Thời gian của từng người (cũ; mới), tính bằng phút: {{cap}}. Hiệu $D$ = thời gian cũ − thời gian mới có phân phối chuẩn.
+
+  Ngoài ra, công ty kiểm riêng hai mẫu độc lập các lượt quét: trong {{n1}} lượt dùng giao diện cũ có {{m1}} lượt quét sai; trong {{n2}} lượt dùng giao diện mới có {{m2}} lượt quét sai.
+
+  Công ty cho rằng giao diện mới giúp nhân viên làm **nhanh hơn** và kiểm định nhận định này ở mức ý nghĩa 5%.
+cau:
+  - buoc: nhan-dien
+    chuong: c6
+    the: c6-lay-hieu
+    de: 'Gọi $\mu_D$ là trung bình của hiệu $D$ = thời gian cũ − thời gian mới. Xác định giả thuyết không và giả thuyết đối.'
+    dap_an: '$H_0: \mu_D = 0$, $H_1: \mu_D > 0$'
+    sai:
+      - chon: '$H_0: \mu_D = 0$, $H_1: \mu_D < 0$'
+        loi: sai-chieu-h1
+        vi_sao: 'Làm nhanh hơn thì thời gian cũ lớn hơn, nên $D$ dương.'
+      - chon: '$H_0: \mu_D = 0$, $H_1: \mu_D \ne 0$'
+        loi: khac
+        vi_sao: Nhận định nêu rõ một chiều.
+      - chon: '$H_0: \mu_D > 0$, $H_1: \mu_D = 0$'
+        loi: khac
+        vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+      - chon: '$H_0: \bar d \le 0$, $H_1: \bar d > 0$'
+        loi: nham-tham-so
+        vi_sao: Giả thuyết nói về trung bình tổng thể của hiệu.
+    giai_thich: |
+      Mỗi người được đo hai lần nên đây là mẫu theo cặp. "Nhanh hơn" nghĩa là $D$ dương: $H_1: \mu_D > 0$.
+  - buoc: tinh
+    chuong: c6
+    the: c6-ktc-hai-ty-le
+    de: 'Gọi $p_1$, $p_2$ là tỷ lệ lượt quét sai với giao diện cũ và mới. Khoảng tin cậy 95% cho $p_1 - p_2$ là'
+    dap_an: '({{cd}}; {{ct}})'
+    sai:
+      - chon: '({{a_cd}}; {{a_ct}})'
+        loi: alpha-mot-phia-hai-phia
+        vi_sao: 'Tra $z_{0.05}$ thay cho $z_{0.025}$.'
+      - chon: '({{w_cd}}; {{w_ct}})'
+        loi: khac
+        vi_sao: 'Cộng hai sai số chuẩn; phải cộng hai phương sai rồi mới lấy căn.'
+      - chon: '({{r_cd}}; {{r_ct}})'
+        loi: khac
+        vi_sao: 'Đó là khoảng cho $p_2 - p_1$.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $(f_1 - f_2) \pm z_{0.025}\sqrt{f_1(1-f_1)/n_1 + f_2(1-f_2)/n_2}$, không gộp tỷ lệ khi ước lượng: $({{cd}}; {{ct}})$.
+  - buoc: tinh
+    chuong: c6
+    the: c6-theo-cap
+    de: Giá trị thống kê kiểm định cho nhận định về thời gian làm việc bằng
+    dap_an: Các câu kia sai
+    ket_qua: '{{tqs}}'
+    sai:
+      - chon: '{{t_dl}}'
+        loi: khac
+        vi_sao: Coi hai dãy thời gian là hai mẫu độc lập.
+      - chon: '{{t_s}}'
+        loi: s-thay-se
+        vi_sao: 'Chia cho $s_D$, quên $\sqrt n$.'
+      - chon: '{{t_hc}}'
+        loi: khac
+        vi_sao: 'Tính độ lệch chuẩn của hiệu với mẫu số $n$ thay vì $n - 1$.'
+      - chon: '{{t_can}}'
+        loi: khac
+        vi_sao: 'Chia $s_D$ cho $n$ thay vì cho $\sqrt n$.'
+    giai_thich: |
+      Lấy hiệu từng người: $\bar d \approx {{db}}$, $s_D \approx {{sd}}$, $t = \bar d\sqrt n / s_D \approx {{tqs}}$. Giá trị này không có trong bốn phương án số. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: ket-luan
+    chuong: c6
+    the: c6-theo-cap-chon
+    de: Miền bác bỏ và kết luận đúng cho nhận định về thời gian làm việc là
+    dap_an: '$({{tc}}; +\infty)$, {{kq}} $H_0$'
+    sai:
+      - chon: '$({{tc_df}}; +\infty)$, {{kq_df}} $H_0$'
+        loi: sai-bac-tu-do
+        vi_sao: 'Theo cặp có $n - 1$ bậc tự do, không phải $2n - 2$.'
+      - chon: '$(-\infty; -{{tc}})$, {{kq_trai}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: '$H_1: \mu_D > 0$ có miền bác bỏ bên phải.'
+      - chon: '$({{zc}}; +\infty)$, {{kq_z}} $H_0$'
+        loi: z-khi-n-nho
+        vi_sao: 'Số cặp ít, chưa biết $\sigma_D$: tra Student.'
+      - chon: '$({{tc}}; +\infty)$, {{kq_sai}} $H_0$'
+        loi: nham-ket-luan
+        vi_sao: 'So $t \approx {{tqs}}$ với {{tc}} cho kết luận ngược lại.'
+    giai_thich: |
+      Một phía phải, {{bac}} bậc tự do: miền bác bỏ $({{tc}}; +\infty)$. $t \approx {{tqs}} {{dau}} {{tc}}$ nên {{kq}} $H_0$.

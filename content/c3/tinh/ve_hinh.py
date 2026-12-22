@@ -150,7 +150,7 @@ def _chuong(ten, vung=None, moc=(), them=(), h=136):
 def chuong():
     _chuong('chuong.svg', moc=[(490, '490'), (500, 'μ = 500'), (510, '510')],
             them=[lambda X, Y, f: [ln(X(500), 108, X(500), Y(f(500)), dash='5 4'),
-                                   ln(X(500), Y(f(510)), X(510), Y(f(510)), BLUE, 3), tx(X(510) + 8, Y(f(510)) + 4, 'σ = 10', 'start', BLUE)]])
+                                   ln(X(500), Y(f(510)), X(510), Y(f(510)), BLUE, 3), tx(X(510) + 24, Y(f(510)) - 4, 'σ = 10', 'start', BLUE)]])
 
 
 def chuan_hoa():
@@ -169,7 +169,7 @@ def phan_vi():
 
 def phuong_sai():
     _chuong('phuong-sai.svg', moc=[(480, '480'), (490, '490'), (500, '500'), (510, '510'), (520, '520')],
-            them=[lambda X, Y, f: [ln(X(500), Y(f(510)), X(510), Y(f(510)), BLUE, 3), tx(X(510) + 8, Y(f(510)) + 4, 'σ = 10', 'start', BLUE)]])
+            them=[lambda X, Y, f: [ln(X(500), Y(f(510)), X(510), Y(f(510)), BLUE, 3), tx(X(510) + 24, Y(f(510)) - 4, 'σ = 10', 'start', BLUE)]])
 
 
 def hieu():

@@ -50,17 +50,17 @@
     - md: |
         Ngày nào cũng lấy 10 gói. Số gói lỗi mỗi ngày một khác, vậy trung bình là bao nhiêu và lệch cỡ nào?
 
-        Mỗi gói góp 0.2 vào trung bình, nên trung bình là $np = 10 \cdot 0.2 = 2$ gói. Mức lệch thường gặp là
+        Gọi $n = 10$ là số gói, $p = 0.2$ là xác suất một gói lỗi, $q = 1 - p = 0.8$. Trung bình là $np = 10 \cdot 0.2 = 2$ gói. Mức lệch thường gặp gọi là độ lệch chuẩn $\sigma$:
         $$\sigma = \sqrt{npq} = \sqrt{10 \cdot 0.2 \cdot 0.8} = 1.2649$$
     - hinh: hinh/nhi-thuc-tb.svg
       chu_thich: 'Hình 3.3. Quanh 2 gói, lệch cỡ 1.26'
     - md: |
-        $\sigma$ gọi là độ lệch chuẩn. Cột cao nhất, tức số gói lỗi dễ xảy ra nhất, gọi là **mốt**: ở đây là 2.
+        Cột cao nhất, tức số gói lỗi dễ xảy ra nhất, gọi là **mốt**: ở đây là 2.
     - nho: 'nhị thức: trung bình $np$, phương sai $npq$.'
     - vi_sao: |
-        $X$ là tổng của 10 biến Bernoulli, mỗi biến có kỳ vọng $p$, phương sai $pq$. Cộng lại được $np$; các gói độc lập nên phương sai cũng cộng được, ra $npq$.
+        Gọi $X$ là số gói lỗi. $X$ là tổng của 10 biến Bernoulli, mỗi biến có kỳ vọng $p$, phương sai $pq$. Cộng lại được $np$; các gói độc lập nên phương sai cũng cộng được, ra $npq$.
 
-        Mốt nằm trong đoạn dài đúng 1:
+        Mốt, ký hiệu $\text{Mod}X$, nằm trong đoạn dài đúng 1:
         $$np - q \le \text{Mod}X \le np - q + 1$$
         Ở đây $1.2 \le \text{Mod}X \le 2.2$ nên mốt là 2. Nếu $np - q$ là số nguyên thì có hai mốt.
 
@@ -70,7 +70,7 @@
   loai: bay
   khoi:
     - md: |
-        Trong 10 gói, xác suất có **ít nhất 2** gói lỗi là bao nhiêu? Cộng từ 2 đến 10 thì dài, nên lấy 1 trừ phần còn lại.
+        Gọi $X$ là số gói lỗi trong 10 gói, mỗi gói lỗi với xác suất 0.2. Xác suất có **ít nhất 2** gói lỗi là bao nhiêu? Cộng từ 2 đến 10 thì dài, nên lấy 1 trừ phần còn lại.
     - hinh: hinh/it-nhat.svg
       chu_thich: 'Hình 3.4. Phần bù chỉ gồm 0 và 1'
     - md: |
@@ -92,7 +92,7 @@
   ky_hieu_khac: 'Slide: phân phối siêu bội $X \sim H(N, M, n)$ (tr. 213).'
   khoi:
     - md: |
-        Một thùng có 20 gói, trong đó 5 gói lỗi. Bốc cùng lúc 4 gói. Được đúng 1 gói lỗi dễ cỡ nào?
+        Một thùng có 20 gói, trong đó 5 gói lỗi. Bốc cùng lúc 4 gói. Gọi $X$ là số gói lỗi bốc được. Được đúng 1 gói lỗi dễ cỡ nào?
     - hinh: hinh/sieu-boi.svg
       chu_thich: 'Hình 3.5. Thùng có sẵn số gói lỗi'
     - md: |
@@ -103,7 +103,7 @@
     - vi_sao: |
         Công thức chung, lô $N$ phần tử có $M$ phần tử cần đếm, lấy $n$:
         $$P(X = k) = \frac{C_M^k\, C_{N-M}^{n-k}}{C_N^n}$$
-        Đặt $p = M/N$ thì $E(X) = np$ và
+        Đặt $p = M/N$, $q = 1 - p$ thì trung bình là $E(X) = np$ và phương sai là
         $$V(X) = npq\,\frac{N-n}{N-1}$$
         Thừa số cuối nhỏ hơn 1: đã bốc trúng gói lỗi thì lần sau khó trúng tiếp, nên số gói lỗi ít dao động hơn. Ở đây $E(X) = 1$, $V(X) = 4 \cdot 0.25 \cdot 0.75 \cdot 16/19 = 0.6316$.
 
@@ -135,14 +135,14 @@
   ky_hieu_khac: 'Slide: phân phối Poisson $X \sim P(\lambda)$ (tr. 218, 219).'
   khoi:
     - md: |
-        Máy đóng gói trung bình kẹt 3 lần mỗi giờ, lúc nào cũng có thể kẹt. Giờ tới kẹt đúng 2 lần với xác suất bao nhiêu?
+        Máy đóng gói trung bình kẹt 3 lần mỗi giờ, lúc nào cũng có thể kẹt. Gọi $X$ là số lần kẹt trong giờ tới. Kẹt đúng 2 lần với xác suất bao nhiêu?
 
         Lần này không có "$n$ lần thử" để đếm, chỉ có số lần trung bình, gọi là $\lambda = 3$:
         $$P(X = 2) = e^{-3}\,\frac{3^2}{2!} = 0.2240$$
     - hinh: hinh/poisson.svg
       chu_thich: 'Hình 3.7. Xác suất của từng số lần kẹt trong một giờ'
     - md: |
-        $X$ là số lần kẹt trong giờ đó. Nó có thể là 0, 1, 2 hay nhiều hơn, không có mức trần. Cách tính này là **phân phối Poisson**.
+        $X$ có thể là 0, 1, 2 hay nhiều hơn, không có mức trần. Cách tính này là **phân phối Poisson**.
     - nho: 'đếm số lần trong một khoảng, biết trung bình, là Poisson.'
     - vi_sao: |
         Công thức chung:
@@ -159,7 +159,7 @@
   loai: bay
   khoi:
     - md: |
-        Máy kẹt trung bình 3 lần mỗi giờ. Hỏi xác suất cả ca **3 giờ** kẹt không quá 1 lần.
+        Máy kẹt trung bình 3 lần mỗi giờ. Gọi $X$ là số lần kẹt trong cả ca **3 giờ**. Hỏi xác suất kẹt không quá 1 lần.
 
         Khoảng hỏi dài gấp 3 nên số lần trung bình cũng gấp 3: $\lambda = 9$.
     - hinh: hinh/khoang.svg
@@ -192,7 +192,7 @@
         Đây là **phân phối đều** trên đoạn từ 0 đến 15, viết $U(0, 15)$.
     - nho: 'phân phối đều: lấy độ dài phần hỏi chia độ dài cả đoạn.'
     - vi_sao: |
-        Với $U(a, b)$, mật độ (độ dày xác suất) là $f(x) = 1/(b-a)$ trên đoạn, bằng 0 ở ngoài, để diện tích bằng 1.
+        Với $U(a, b)$, phân phối đều trên đoạn từ $a$ đến $b$, mật độ (độ dày xác suất) là $f(x) = 1/(b-a)$ trên đoạn, bằng 0 ở ngoài, để diện tích bằng 1.
         $$E(X) = \frac{a+b}{2}, \qquad V(X) = \frac{(b-a)^2}{12}$$
         Ở đây $E(X) = 7.5$ phút và $V(X) = 225/12 = 18.75$.
 
@@ -207,11 +207,11 @@
     - md: |
         Máy đặt ở 500 g, nhưng gói nặng hơn, gói nhẹ hơn. Phần lớn gần 500 g, lệch càng xa càng hiếm.
 
-        Vẽ độ hay gặp của từng khối lượng thì được đường hình chuông.
+        Vẽ độ hay gặp của từng khối lượng thì được đường hình chuông. Tâm chuông là trung bình, ký hiệu $\mu = 500$. Mức lệch thường gặp là độ lệch chuẩn, ký hiệu $\sigma = 10$.
     - hinh: hinh/chuong.svg
       chu_thich: 'Hình 3.10. Tâm ở $\mu$, bề rộng theo $\sigma$'
     - md: |
-        Tâm chuông là trung bình $\mu = 500$. Mức lệch thường gặp là độ lệch chuẩn $\sigma = 10$. Ta viết khối lượng $X \sim N(500;\ 10^2)$: **phân phối chuẩn**. Xác suất là **diện tích** dưới đường cong.
+        Ta viết khối lượng $X \sim N(500;\ 10^2)$: **phân phối chuẩn**. Xác suất là **diện tích** dưới đường cong.
     - nho: '$\mu$ cho biết tâm, $\sigma$ cho biết chuông rộng hay hẹp.'
     - vi_sao: |
         Mật độ:
@@ -237,7 +237,7 @@
         $$P = \Phi(1.5) - \Phi(-1) = 0.9332 - 0.1587 = 0.7745$$
     - nho: 'trừ trung bình, chia độ lệch chuẩn, rồi tra bảng.'
     - vi_sao: |
-        Công thức chung, với $Z = \dfrac{X - \mu}{\sigma} \sim N(0, 1)$:
+        Công thức chung cho hai mốc $a < b$, với $Z = \dfrac{X - \mu}{\sigma} \sim N(0, 1)$:
         $$P(a < X < b) = \Phi\!\left(\frac{b-\mu}{\sigma}\right) - \Phi\!\left(\frac{a-\mu}{\sigma}\right)$$
         Nhờ đổi về $z$ mà một bảng dùng được cho mọi $\mu$, $\sigma$.
 
@@ -254,7 +254,7 @@
     - md: |
         Gói đạt yêu cầu nếu lệch 500 g không quá 15 g, tức từ 485 đến 515 g. Bao nhiêu phần gói đạt?
 
-        Hai mốc cách tâm bằng nhau: một mốc bên trái, một mốc bên phải, cùng cách 1.5 lần độ lệch chuẩn ($z = \pm 1.5$). Nhờ đối xứng nên chỉ cần tra bảng một lần:
+        Hai mốc cách tâm bằng nhau: một mốc bên trái, một mốc bên phải, cùng cách 1.5 lần độ lệch chuẩn ($z = \pm 1.5$). Nhờ đối xứng nên chỉ cần tra một lần $\Phi(1.5)$, tức diện tích bên trái 1.5:
     - hinh: hinh/doi-xung.svg
       chu_thich: 'Hình 3.12. Vùng tô màu cân hai bên tâm'
     - md: |
@@ -278,7 +278,7 @@
     - hinh: hinh/phan-vi.svg
       chu_thich: 'Hình 3.13. Đuôi phải rộng đúng 5%'
     - md: |
-        Đổi $z$ về gam: đi từ tâm sang phải 1.64 lần độ lệch chuẩn.
+        Đổi $z$ về gam: đi từ tâm $\mu = 500$ sang phải 1.64 lần độ lệch chuẩn $\sigma = 10$.
         $$x = \mu + z\,\sigma = 500 + 1.64 \cdot 10 = 516.4$$
     - nho: 'hỏi xác suất thì tính $z$; hỏi mốc thì tra ngược ra $z$ rồi tính $x$.'
     - vi_sao: |
@@ -296,7 +296,7 @@
     - hinh: hinh/phuong-sai.svg
       chu_thich: 'Hình 3.14. Mỗi vạch cách nhau một độ lệch chuẩn'
     - md: |
-        $$z = \frac{515 - 500}{10} = 1.5, \quad P = 1 - 0.9332 = 0.0668$$
+        $$z = \frac{515 - 500}{10} = 1.5, \quad P = 1 - \Phi(1.5) = 1 - 0.9332 = 0.0668$$
     - bay: Chia cho 100
       md: |
         Được $z = 0.15$, xác suất 0.4404: quá lớn cho một mốc xa tâm.
@@ -333,14 +333,14 @@
   ky_hieu_khac: 'Slide: phân phối mũ (lũy thừa) $X \sim E(\lambda)$ (tr. 233).'
   khoi:
     - md: |
-        Bộ phận dán bao bền trung bình 4 năm, hỏng bất ngờ chứ không do mòn dần. Hỏng trong 2 năm đầu dễ cỡ nào?
+        Bộ phận dán bao bền trung bình 4 năm, hỏng bất ngờ chứ không do mòn dần. Gọi $X$ là số năm chạy được đến khi hỏng. Hỏng trong 2 năm đầu dễ cỡ nào?
 
         Mỗi năm trung bình hỏng $\lambda = 1/4 = 0.25$ lần. Xác suất **còn chạy** sau $x$ năm là $e^{-\lambda x}$, nên
         $$P(X < 2) = 1 - e^{-0.25 \cdot 2} = 0.3935$$
     - hinh: hinh/mu.svg
       chu_thich: 'Hình 3.16. Hỏng sớm hay gặp hơn hỏng muộn'
     - md: |
-        Tức khoảng 39% bộ phận hỏng ngay trong 2 năm đầu. Thời gian chờ $X$ như vậy có **phân phối mũ** $E(0.25)$.
+        Tức khoảng 39% bộ phận hỏng ngay trong 2 năm đầu. Thời gian chờ như vậy có **phân phối mũ** $E(0.25)$.
     - nho: '$P(X > x) = e^{-\lambda x}$, còn $P(X < x)$ là phần bù.'
     - vi_sao: |
         Mật độ là $f(x) = \lambda e^{-\lambda x}$ khi $x \ge 0$, bằng 0 khi $x < 0$.
@@ -353,7 +353,7 @@
   loai: bay
   khoi:
     - md: |
-        Đề: "tuổi thọ có phân phối mũ, trung bình 4 năm". Hỏi xác suất chạy được quá 2 năm.
+        Đề: "tuổi thọ có phân phối mũ, trung bình 4 năm". Gọi $X$ là tuổi thọ (năm). Hỏi $P(X > 2)$, xác suất chạy được quá 2 năm.
 
         Số 4 là trung bình, còn công thức cần $\lambda$, là **nghịch đảo** của nó:
         $$\lambda = \frac{1}{4} = 0.25, \qquad P(X > 2) = e^{-0.25 \cdot 2} = 0.6065$$
@@ -375,12 +375,12 @@
     - md: |
         Bộ phận dán bao đã chạy tốt 2 năm. Chạy thêm hơn 4 năm nữa dễ cỡ nào?
 
-        Hỏng do cú sốc bất ngờ, không do mòn, nên máy đã chạy 2 năm **không khác** máy mới:
+        Gọi $X$ là tuổi thọ (năm), dấu $\mid$ đọc là "khi đã biết". Hỏng do cú sốc bất ngờ, không do mòn, nên máy đã chạy 2 năm **không khác** máy mới:
         $$P(X > 6 \mid X > 2) = P(X > 4) = e^{-1} = 0.3679$$
     - hinh: hinh/khong-nho.svg
       chu_thich: 'Hình 3.17. Tính từ lúc nào cũng cho cùng xác suất chạy thêm 4 năm'
     - md: |
-        Đó là **tính không nhớ** của phân phối mũ. Dấu $\mid$ đọc là "khi đã biết".
+        Đó là **tính không nhớ** của phân phối mũ.
     - nho: 'phân phối mũ: chỉ tính phần thời gian còn phải chờ.'
     - vi_sao: |
         Theo xác suất có điều kiện:
@@ -396,11 +396,11 @@
     - md: |
         Máy kẹt trung bình 3 lần mỗi giờ. Vừa gỡ xong, chạy êm quá nửa giờ dễ cỡ nào?
 
-        Lần này không đếm số lần kẹt mà đo thời gian chờ đến lần kế tiếp. Hai việc nối với nhau: "chờ quá 0.5 giờ" cũng là "0.5 giờ không kẹt lần nào".
+        Lần này không đếm số lần kẹt mà đo thời gian $T$ (giờ) chờ đến lần kế tiếp. Hai việc nối với nhau: "chờ quá 0.5 giờ" cũng là "0.5 giờ không kẹt lần nào".
     - hinh: hinh/poisson-mu.svg
       chu_thich: 'Hình 3.18. Chấm là lần kẹt, $T$ là khoảng giữa hai chấm'
     - md: |
-        Thời gian chờ $T$ có phân phối mũ, cùng $\lambda = 3$ (tính theo giờ):
+        $T$ có phân phối mũ, cùng $\lambda = 3$ (tính theo giờ):
         $$P(T > 0.5) = e^{-3 \cdot 0.5} = 0.2231$$
     - nho: 'số lần là Poisson, thời gian giữa hai lần là mũ.'
     - vi_sao: |
@@ -416,7 +416,7 @@
     - md: |
         **Đề:** tuổi thọ mỗi máy có phân phối mũ, trung bình 4 năm; 5 máy hỏng độc lập. Xác suất còn ít nhất 1 máy chạy sau 4 năm?
 
-        Đề hỏi về 5 máy, nhưng phải làm hai bước. Tầng một, chỉ xét một máy, tính xác suất nó sống quá 4 năm:
+        Đề hỏi về 5 máy, nhưng phải làm hai bước. Tầng một, chỉ xét một máy, gọi tuổi thọ của nó là $X$, tính xác suất sống quá 4 năm:
         $$p = P(X > 4) = e^{-1} = 0.3679$$
     - hinh: hinh/hai-tang.svg
       chu_thich: 'Hình 3.19. Kết quả tầng một làm $p$ cho tầng hai'
@@ -458,7 +458,7 @@
     - md: |
         Một gói nhẹ dưới 495 g là chuyện thường. Nhưng cân 16 gói rồi lấy trung bình mà vẫn dưới 495 g thì có còn là chuyện thường không?
 
-        Gói nặng bù gói nhẹ, nên trung bình $\bar X$ dao động ít hơn: độ lệch chuẩn chỉ còn $\sigma/\sqrt n = 10/\sqrt{16} = 2.5$ g.
+        Gói nặng bù gói nhẹ, nên trung bình $\bar X$ dao động ít hơn: độ lệch chuẩn chỉ còn $\sigma/\sqrt n = 10/\sqrt{16} = 2.5$ g, với $\sigma = 10$ là độ lệch chuẩn một gói, $n = 16$ là số gói.
     - hinh: hinh/trung-binh.svg
       chu_thich: 'Hình 3.21. Đứt nét: một gói. Liền nét: trung bình 16 gói'
     - md: |
@@ -478,9 +478,9 @@
   ky_hieu_khac: 'Slide gọi là công thức Moivre – Laplace; điều kiện $np > 5$, $nq > 5$ (tr. 206, 207).'
   khoi:
     - md: |
-        Mỗi gói nặng hơn 500 g với xác suất 0.5. Trong 100 gói, ít nhất 60 gói nặng hơn thì sao? Cộng 41 số hạng quá lâu.
+        Mỗi gói nặng hơn 500 g với xác suất 0.5. Trong $n = 100$ gói, gọi $X$ là số gói nặng hơn. Ít nhất 60 gói thì sao? Cộng 41 số hạng quá lâu.
 
-        Dùng chuông có tâm $np = 50$, độ lệch chuẩn $\sqrt{npq} = 5$. Cột số 60 bắt đầu từ 59.5:
+        Đặt $p = 0.5$, $q = 1 - p$. Dùng chuông có tâm $np = 50$, độ lệch chuẩn $\sqrt{npq} = 5$. Cột số 60 bắt đầu từ 59.5:
     - hinh: hinh/hieu-chinh.svg
       chu_thich: 'Hình 3.22. Phần cần tính lấy trọn cột 60'
     - md: |
@@ -502,9 +502,9 @@
   ky_hieu_khac: 'Slide: xấp xỉ $B(n, p)$ bằng $P(np)$ khi $n > 20$, $p < 0.05$ (tr. 206, 207).'
   khoi:
     - md: |
-        Chỉ 1% gói bị hở mép. Trong 200 gói, không gói nào hở dễ cỡ nào?
+        Chỉ 1% gói bị hở mép. Trong $n = 200$ gói, gọi $X$ là số gói hở. Không gói nào hở ($X = 0$) dễ cỡ nào?
 
-        Lỗi hiếm, lần thử nhiều: số gói hở gần như đếm kiểu Poisson, với trung bình $\lambda = np = 200 \cdot 0.01 = 2$.
+        Lỗi hiếm, lần thử nhiều: số gói hở gần như đếm kiểu Poisson, với $p = 0.01$ và trung bình $\lambda = np = 200 \cdot 0.01 = 2$.
         $$P(X = 0) \approx e^{-2} = 0.1353$$
         Tính đúng bằng nhị thức được $0.99^{200} = 0.1340$. Hai kết quả rất sát nhau, mà cách Poisson đỡ tính hơn nhiều khi hỏi vài giá trị.
     - nho: '$n$ lớn, $p$ rất nhỏ thì thay nhị thức bằng Poisson với $\lambda = np$.'
@@ -520,7 +520,7 @@
   ky_hieu_khac: 'Slide: $P(\lambda) \approx N(\lambda, \lambda)$ khi $\lambda > 20$ (tr. 220).'
   khoi:
     - md: |
-        Cả tuần máy kẹt trung bình 25 lần. Xác suất không quá 30 lần?
+        Cả tuần máy kẹt trung bình 25 lần. Gọi $X$ là số lần kẹt trong tuần. Xác suất không quá 30 lần?
 
         Cộng 31 số hạng Poisson thì dài. Khi $\lambda > 20$, dùng chuông có tâm $\lambda = 25$, phương sai cũng bằng 25, tức $\sigma = 5$.
 
@@ -536,7 +536,7 @@
   loai: tom-tat
   khoi:
     - md: |
-        Hỏi trước: $X$ **đếm** số lần hay **đo** một đại lượng?
+        Hỏi trước: đại lượng đề hỏi (gọi là $X$) **đếm** số lần hay **đo** một đại lượng?
 
         - $n$ lần độc lập, cùng $p$: **nhị thức**
         - bốc không trả lại từ một lô: **siêu bội**

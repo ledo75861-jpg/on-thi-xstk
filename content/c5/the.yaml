@@ -24,9 +24,8 @@
     - md: |
         Mẫu 16 gói nhẹ hơn nhãn 3 g. Nhiều hay ít còn tùy trung bình của 16 gói thường dao động bao nhiêu.
 
-        Mức dao động đó gọi là **sai số chuẩn**, bằng $s/\sqrt n$, với $s$ là độ lệch chuẩn của 16 gói đã cân. Ở đây $s = 6$ g nên sai số chuẩn là $6/\sqrt{16} = 1.5$ g.
+        Mức dao động đó gọi là **sai số chuẩn**, bằng $s/\sqrt n$, với $s$ là độ lệch chuẩn của 16 gói đã cân. Ở đây $s = 6$ g nên sai số chuẩn là $6/\sqrt{16} = 1.5$ g. $\bar x$ là trung bình mẫu, $\mu_0$ là số ghi trên nhãn.
         $$t = \frac{\bar x - \mu_0}{s/\sqrt n} = \frac{497 - 500}{1.5} = -2$$
-        $\bar x$ là trung bình mẫu, $\mu_0$ là số ghi trên nhãn.
     - hinh: hinh/lech-sai-so.svg
       chu_thich: 'Hình 5.1. Từ 500 g đến 497 g là hai ô, mỗi ô 1.5 g'
     - md: |
@@ -45,7 +44,7 @@
     - md: |
         Mẫu 16 gói lệch $-2$ lần sai số chuẩn ($t = -2$). Đủ để nói máy đóng thiếu chưa?
 
-        Ta vạch sẵn ngưỡng $-1.75$: nếu máy đóng đúng, chỉ 5% số mẫu lệch quá ngưỡng này.
+        Ta vạch sẵn ngưỡng $-1.75$ (tra bảng Student, 15 bậc tự do): nếu máy đóng đúng, chỉ 5% số mẫu lệch quá ngưỡng này.
     - hinh: hinh/nguong-mot-phia.svg
       chu_thich: 'Hình 5.2. Vùng vàng bên trái $-1.75$, chấm xanh ở $-2$ là mẫu của ta'
     - md: |
@@ -78,52 +77,21 @@
 
         Khi dùng bảng chuẩn, hai ngưỡng tương ứng ở $\alpha = 0.05$ là 1.64 (một phía) và 1.96 (hai phía).
 
-- id: c5-chon-z-hay-t
-  muc: "5.2"
-  tieu_de: 'Tra bảng $Z$ hay $T$'
-  loai: khai-niem
-  ky_hieu_khac: 'Slide gọi ba dạng là (2a), (2b), (2c) theo thứ tự trong bảng (Bảng 6, tr. 343) và dùng $t_{\alpha;(n-1)}$ (tr. 353). Bảng Student không có dòng $n - 1$ thì slide chương 4 (tr. 313) cho tra gần đúng bảng chuẩn.'
+- id: c5-bay-alpha-mot-phia
+  muc: "5.1"
+  tieu_de: 'Tra $\alpha/2$ cho kiểm định một phía'
+  loai: bay
   khoi:
     - md: |
-        Máy đóng gói dùng bảng Student ($T$). Bài khác có khi dùng bảng chuẩn ($Z$). Hãy hỏi:
-
-        1. Đề có nói tổng thể phân phối chuẩn không? **Không** thì cần $n \ge 30$, rồi dùng $Z$.
-        2. **Có**: đã biết $\sigma$ (độ lệch chuẩn của cả tổng thể) chưa? Biết thì $Z$, chưa thì $T$.
-
-        | Tổng thể | $\sigma$ | Thống kê | Ngưỡng một phía |
-        |---|---|---|---|
-        | chuẩn | đã biết | $Z = \frac{\bar x - \mu_0}{\sigma/\sqrt n}$ | $z_\alpha$ |
-        | chuẩn | chưa biết | $T = \frac{\bar x - \mu_0}{s/\sqrt n}$ | $t_\alpha(n-1)$ |
-        | không nói, $n \ge 30$ | bất kỳ | $Z$, không có $\sigma$ thì dùng $s$ | $z_\alpha$ |
-
-        $z_\alpha$ và $t_\alpha(n-1)$ là ngưỡng chừa lại phần $\alpha$ ở một đuôi. Ở $\alpha = 0.05$ thì $z_{0.05} = 1.64$.
-    - nho: 'tổng thể chuẩn mà chưa biết $\sigma$ thì dùng $T$, kể cả $n$ lớn.'
+        Đề nghi trung bình **lớn hơn** $\mu_0$ ($H_1: \mu > \mu_0$), $\alpha = 0.05$. Đã biết $\sigma$ nên thống kê gọi là $z$, tra bảng chuẩn, ở đây $z = 1.80$. Một phía thì cả 5% nằm bên phải, ngưỡng là $z_\alpha = 1.64$. Vì $1.80 > 1.64$ nên bác bỏ $H_0$. Trên hình còn vạch 1.96, là ngưỡng khi chia 5% cho hai bên.
+    - hinh: hinh/bay-alpha.svg
+      chu_thich: 'Hình 5.4. $z = 1.80$ đã vượt $1.64$ nhưng chưa vượt $1.96$'
+    - bay: Tra $z_{\alpha/2}$ khi $H_1$ chỉ một phía
+      md: |
+        Lấy ngưỡng 1.96 sẽ thấy $1.80 < 1.96$ rồi kết luận "chưa bác bỏ", ngược với đáp án đúng.
+    - nho: 'một phía dùng $z_\alpha$, chỉ hai phía mới dùng $z_{\alpha/2}$.'
     - vi_sao: |
-        Chưa biết $\sigma$ thì ta thay bằng $s$, mà mỗi mẫu cho một $s$ khác nhau. Thêm nguồn may rủi này nên bảng Student đặt ngưỡng xa hơn: với $n = 16$ là 1.75, còn bảng chuẩn là $z_{0.05} = 1.64$.
-
-        Số $n - 1$ gọi là bậc tự do, là dòng cần tra. Trừ 1 vì 16 độ lệch $x_i - \bar x$ cộng lại luôn bằng 0, nên chỉ 15 số được tự do.
-
-        Đề không nói tổng thể chuẩn mà $n \ge 30$: định lý giới hạn trung tâm làm $\bar x$ gần chuẩn và $s$ gần $\sigma$, nên dùng $Z$.
-
-        Hai phía thì thay $z_\alpha$ bằng $z_{\alpha/2}$, thay $t_\alpha$ bằng $t_{\alpha/2}$.
-
-- id: c5-lam-tron-bai
-  muc: "5.2"
-  tieu_de: 'Làm trọn một bài'
-  loai: vi-du
-  ky_hieu_khac: 'Slide viết kết quả tính từ mẫu là $T_{qs}$, miền bác bỏ $RR = (-\infty; -t_{\alpha;(n-1)})$ (tr. 342, 343).'
-  khoi:
-    - md: |
-        **Đề:** gói ghi 500 g, khối lượng có phân phối chuẩn. Cân ngẫu nhiên 16 gói được trung bình 497 g, độ lệch chuẩn 6 g. Ở mức ý nghĩa 5%, máy có đóng thiếu không?
-
-        1. Giả thuyết: $H_0: \mu = 500$, $H_1: \mu < 500$.
-        2. Điều kiện: tổng thể chuẩn, chưa biết $\sigma$, nên dùng $T$.
-        3. Tính: $t = \dfrac{497 - 500}{6/\sqrt{16}} = -2$.
-        4. Ngưỡng: $-t_{0.05}(15) = -1.75$.
-        5. Kết luận: $-2 < -1.75$ nên bác bỏ $H_0$. Có bằng chứng máy đóng thiếu.
-    - nho: 'câu kết luận phải trả lời đúng câu đề hỏi.'
-    - vi_sao: |
-        Vì sao đặt giả thuyết trước khi tính? Chiều của $H_1$ quyết định ngưỡng nằm bên nào. Nếu chọn sau khi đã nhìn số liệu, ta dễ chọn theo phía mẫu lệch.
+        $z_{0.05}$ là số chừa lại đúng 5% ở đuôi phải: giá trị 1.6449, chữ số thập phân thứ ba là 4 nên làm tròn thành 1.64. Hai phía thì mỗi đuôi còn 2.5%, ngưỡng là $z_{0.025} = 1.96$.
 
 - id: c5-sai-lam-loai-1-2
   muc: "5.1"
@@ -148,21 +116,52 @@
 
         Ta chọn trước $\alpha$ vì giả sử máy đóng đúng ($\mu = 500$) thì tính được xác suất. Còn $\beta$ tùy máy đóng thiếu bao nhiêu, điều ta không biết.
 
-- id: c5-bay-alpha-mot-phia
-  muc: "5.1"
-  tieu_de: 'Tra $\alpha/2$ cho kiểm định một phía'
-  loai: bay
+- id: c5-chon-z-hay-t
+  muc: "5.2"
+  tieu_de: 'Tra bảng $Z$ hay $T$'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide gọi ba dạng là (2a), (2b), (2c) theo thứ tự trong bảng (Bảng 6, tr. 343) và dùng $t_{\alpha;(n-1)}$ (tr. 353). Bảng Student không có dòng $n - 1$ thì slide chương 4 (tr. 313) cho tra gần đúng bảng chuẩn.'
   khoi:
     - md: |
-        Đề nghi trung bình **lớn hơn** $\mu_0$ ($H_1: \mu > \mu_0$), $\alpha = 0.05$, tính được $z = 1.80$. Một phía thì cả 5% nằm bên phải, ngưỡng là 1.64. Vì $1.80 > 1.64$ nên bác bỏ $H_0$. Trên hình còn vạch 1.96, là ngưỡng khi chia 5% cho hai bên.
-    - hinh: hinh/bay-alpha.svg
-      chu_thich: 'Hình 5.4. $z = 1.80$ đã vượt $1.64$ nhưng chưa vượt $1.96$'
-    - bay: Tra $z_{\alpha/2}$ khi $H_1$ chỉ một phía
-      md: |
-        Lấy ngưỡng 1.96 sẽ thấy $1.80 < 1.96$ rồi kết luận "chưa bác bỏ", ngược với đáp án đúng.
-    - nho: 'một phía dùng $z_\alpha$, chỉ hai phía mới dùng $z_{\alpha/2}$.'
+        Máy đóng gói dùng bảng Student ($T$). Bài khác có khi dùng bảng chuẩn ($Z$). Hãy hỏi:
+
+        1. Đề có nói tổng thể phân phối chuẩn không? **Không** thì cần $n \ge 30$, rồi dùng $Z$.
+        2. **Có**: đã biết $\sigma$ (độ lệch chuẩn của cả tổng thể) chưa? Biết thì $Z$, chưa thì $T$.
+
+        | Tổng thể | $\sigma$ | Thống kê | Ngưỡng một phía |
+        |---|---|---|---|
+        | chuẩn | đã biết | $Z = \dfrac{\bar x - \mu_0}{\sigma/\sqrt n}$ | $z_\alpha$ |
+        | chuẩn | chưa biết | $T = \dfrac{\bar x - \mu_0}{s/\sqrt n}$ | $t_\alpha(n-1)$ |
+        | không nói, $n \ge 30$ | bất kỳ | $Z$, không có $\sigma$ thì dùng $s$ | $z_\alpha$ |
+
+        $z_\alpha$ và $t_\alpha(n-1)$ là ngưỡng chừa lại phần $\alpha$ ở một đuôi. Ở $\alpha = 0.05$ thì $z_{0.05} = 1.64$.
+    - nho: 'tổng thể chuẩn mà chưa biết $\sigma$ thì dùng $T$, kể cả $n$ lớn.'
     - vi_sao: |
-        $z_{0.05}$ là số chừa lại đúng 5% ở đuôi phải: giá trị 1.6449, chữ số thập phân thứ ba là 4 nên làm tròn thành 1.64. Hai phía thì mỗi đuôi còn 2.5%, ngưỡng là $z_{0.025} = 1.96$.
+        Chưa biết $\sigma$ thì ta thay bằng $s$, mà mỗi mẫu cho một $s$ khác nhau. Thêm nguồn may rủi này nên bảng Student đặt ngưỡng xa hơn: với $n = 16$ là 1.75, còn bảng chuẩn là $z_{0.05} = 1.64$.
+
+        Số $n - 1$ gọi là bậc tự do, là dòng cần tra. Trừ 1 vì 16 độ lệch $x_i - \bar x$ cộng lại luôn bằng 0, nên chỉ 15 số được tự do.
+
+        Đề không nói tổng thể chuẩn mà $n \ge 30$: định lý giới hạn trung tâm làm $\bar x$ gần chuẩn và $s$ gần $\sigma$, nên dùng $Z$.
+
+        Hai phía thì thay $z_\alpha$ bằng $z_{\alpha/2}$, thay $t_\alpha$ bằng $t_{\alpha/2}$.
+
+- id: c5-lam-tron-bai
+  muc: "5.2"
+  tieu_de: 'Làm trọn một bài'
+  loai: vi-du
+  ky_hieu_khac: 'Slide viết kết quả tính từ mẫu là $T_{qs}$, miền bác bỏ $RR = (-\infty; -t_{\alpha;(n-1)})$ (tr. 342, 343).'
+  khoi:
+    - md: |
+        **Đề:** gói ghi 500 g, khối lượng có phân phối chuẩn. Cân ngẫu nhiên 16 gói được trung bình 497 g, độ lệch chuẩn mẫu $s = 6$ g. Ở mức ý nghĩa 5%, máy có đóng thiếu không?
+
+        1. Giả thuyết: $H_0: \mu = 500$, $H_1: \mu < 500$.
+        2. Điều kiện: tổng thể chuẩn, chưa biết $\sigma$, nên dùng $T$.
+        3. Tính: $t = \dfrac{497 - 500}{6/\sqrt{16}} = -2$.
+        4. Ngưỡng: $-t_{0.05}(15) = -1.75$.
+        5. Kết luận: $-2 < -1.75$ nên bác bỏ $H_0$. Có bằng chứng máy đóng thiếu.
+    - nho: 'câu kết luận phải trả lời đúng câu đề hỏi.'
+    - vi_sao: |
+        Vì sao đặt giả thuyết trước khi tính? Chiều của $H_1$ quyết định ngưỡng nằm bên nào. Nếu chọn sau khi đã nhìn số liệu, ta dễ chọn theo phía mẫu lệch.
 
 - id: c5-bay-z-khi-n-nho
   muc: "5.2"
@@ -170,12 +169,12 @@
   loai: bay
   khoi:
     - md: |
-        Tổng thể chuẩn, đề không cho $\sigma$, $H_1: \mu > 50$, $\alpha = 0.05$. Đo một mẫu 16 quan sát được $\bar x = 51.7$, $s = 4$, nên thống kê là $\dfrac{51.7 - 50}{4/\sqrt{16}} = 1.70$. So với ngưỡng nào: 1.64 của bảng chuẩn hay 1.75 của bảng Student?
+        Máy đóng gói, lần cân khác: 16 gói được $\bar x = 497.45$ g, $s = 6$ g. Tổng thể chuẩn, đề không cho $\sigma$, $H_1: \mu < 500$, $\alpha = 0.05$. Tính được thống kê là $\dfrac{497.45 - 500}{6/\sqrt{16}} = -1.70$. So với ngưỡng $-1.64$ (bảng chuẩn) hay ngưỡng $-1.75$ (bảng Student)?
     - hinh: hinh/bay-z-n-nho.svg
-      chu_thich: 'Hình 5.5. Cùng thống kê $1.70$, hai ngưỡng cho hai kết luận'
+      chu_thich: 'Hình 5.5. Cùng thống kê $-1.70$, hai ngưỡng cho hai kết luận'
     - bay: Dùng $z_\alpha$ thay cho $t_\alpha(n-1)$
       md: |
-        Lấy 1.64 thì bác bỏ, và sai. Đúng là $t_{0.05}(15) = 1.75$, mà $1.70 < 1.75$ nên chưa bác bỏ.
+        Lấy $-1.64$ thì bác bỏ, và sai. Đúng là $-t_{0.05}(15) = -1.75$, mà $-1.70 > -1.75$ nên chưa bác bỏ.
     - nho: 'chưa biết $\sigma$, tổng thể chuẩn thì tra bảng Student, không tra bảng chuẩn.'
     - vi_sao: |
         $s$ thay cho $\sigma$ mang thêm may rủi, nên đuôi của phân phối Student dày hơn chuẩn và ngưỡng nằm xa hơn.
@@ -186,30 +185,30 @@
   loai: bay
   khoi:
     - md: |
-        16 quan sát có trung bình $\bar x = 52.4$, độ lệch chuẩn $s = 4.8$. Lệch 2.4 so với $\mu_0 = 50$ là nhiều hay ít? Trung bình của 16 số dao động ít hơn từng số, chỉ cỡ $s/\sqrt n = 1.2$. Vậy phải chia cho 1.2:
-        $$t = \frac{52.4 - 50}{4.8/\sqrt{16}} = 2$$
+        Máy đóng gói: 16 gói được trung bình $\bar x = 497$ g, $s = 6$ g. Lệch 3 g so với nhãn 500 g là nhiều hay ít? Trung bình của 16 gói dao động ít hơn từng gói, chỉ cỡ $s/\sqrt n = 1.5$. Vậy phải chia cho 1.5:
+        $$t = \frac{497 - 500}{6/\sqrt{16}} = -2$$
     - bay: Mẫu số là $s$
       md: |
-        Chia cho $s = 4.8$ chỉ được $2.4/4.8 = 0.5$, tưởng mẫu gần $\mu_0$ trong khi nó lệch tới 2 lần sai số chuẩn.
+        Chia cho $s = 6$ chỉ được $-3/6 = -0.5$, chưa vượt ngưỡng $-1.75$ nên tưởng máy đóng đúng. Thật ra mẫu lệch tới 2 lần sai số chuẩn.
     - nho: 'mẫu số là $s/\sqrt n$, không phải $s$.'
     - vi_sao: |
-        $s$ đo độ phân tán của từng quan sát, còn $\bar x$ chỉ dao động $s/\sqrt n$. Chia cho $s$ làm thống kê nhỏ đi $\sqrt n$ lần, nên hầu như không bao giờ bác bỏ được.
+        $s$ đo độ phân tán của từng gói, còn $\bar x$ chỉ dao động $s/\sqrt n$. Chia cho $s$ làm thống kê nhỏ đi $\sqrt n$ lần, nên rất khó bác bỏ.
 
 - id: c5-bay-sd-chua-hieu-chinh
   muc: "5.2"
   tieu_de: 'Đề cho độ lệch chuẩn mẫu chưa hiệu chỉnh'
   loai: bay
-  ky_hieu_khac: 'Slide chương 4 (tr. 277) viết $s^2 = S_{xx}/(n-1)$ và $\hat s^2 = S_{xx}/n$ ("phương sai mẫu theo công thức XS"). Máy tính bỏ túi thường ghi $\hat s$ là $\sigma_n$ và $s$ là $s_{n-1}$.'
+  ky_hieu_khac: 'Slide chương 4 (tr. 277) viết $s^2 = S_{xx}/(n-1)$ và $\hat s^2 = S_{xx}/n$ ("phương sai mẫu theo công thức XS"). Máy fx-580VN X ghi $\sigma x$ (chia $n$) và $sx$ (chia $n - 1$); máy đời cũ ghi $x\sigma_n$ và $x\sigma_{n-1}$.'
   khoi:
     - md: |
-        Tổng thể chuẩn, $H_1: \mu > 50$, $\alpha = 0.05$. Đề cho mẫu 16 quan sát có $\bar x = 51.76$ và độ lệch chuẩn **chưa hiệu chỉnh** $\hat s = 4$ (chia cho $n$). Công thức $t$ cần $s$ (chia cho $n - 1$), nên đổi trước:
-        $$s = \hat s\sqrt{\frac{n}{n-1}} = 4\sqrt{\frac{16}{15}} = 4.1312$$
-        $$t = \frac{51.76 - 50}{4.1312/\sqrt{16}} = 1.7041 < 1.75$$
+        Máy đóng gói, $H_1: \mu < 500$, $\alpha = 0.05$, tổng thể chuẩn. 16 gói được 497 g, nhưng đề cho độ lệch chuẩn **chưa hiệu chỉnh** $\hat s = 6.75$ g (chia cho $n$). Công thức $t$ cần $s$ (chia cho $n - 1$), nên đổi trước:
+        $$s = \hat s\sqrt{\frac{n}{n-1}} = 6.75\sqrt{\frac{16}{15}} = 6.9714$$
+        $$t = \frac{497 - 500}{6.9714/\sqrt{16}} = -1.7213 > -1.75$$
         Thống kê chưa vượt ngưỡng nên chưa bác bỏ $H_0$.
     - bay: Đưa $\hat s$ thẳng vào công thức của $t$
       md: |
-        Lấy $\hat s = 4$ thay cho $s$ thì được $t = 1.7600 > 1.75$, kết luận đổi ngược thành bác bỏ.
-    - nho: 'đề ghi "chưa hiệu chỉnh" hay $\sigma_n$ thì đổi sang $s$.'
+        Lấy $\hat s = 6.75$ thay cho $s$ thì được $t = -1.7778 < -1.75$, kết luận đổi ngược thành bác bỏ.
+    - nho: 'đề ghi "chưa hiệu chỉnh" (chia $n$) thì đổi sang $s$.'
     - vi_sao: |
         Gọi $S_{xx} = \sum (x_i - \bar x)^2$. Vì $\hat s^2 = S_{xx}/n$ và $s^2 = S_{xx}/(n-1)$ nên $s^2 = \frac{n}{n-1}\hat s^2$. $\hat s$ luôn nhỏ hơn $s$, đặt ở mẫu số thì $t$ bị phình lên. Bảng Student chỉ đúng khi dựng bằng $s$.
 
@@ -226,7 +225,7 @@
         |---|---|
         | $n = 64$, dữ liệu lệch, chưa biết $\sigma$ | dùng $Z$ với $s$ |
         | $n = 12$, tổng thể chuẩn, chưa biết $\sigma$ | dùng $T$, 11 bậc tự do |
-        | $n = 50$, tổng thể chuẩn, chưa biết $\sigma$ | dùng $T$, 49 bậc tự do |
+        | $n = 25$, tổng thể chuẩn, chưa biết $\sigma$ | dùng $T$, 24 bậc tự do |
         | $n = 12$, dữ liệu lệch rõ | không đủ điều kiện |
     - nho: '$n$ nhỏ thì phải có giả thiết tổng thể chuẩn.'
     - vi_sao: |
@@ -282,7 +281,7 @@
         Kiểm định tỷ lệ dùng bảng chuẩn, chỉ đúng khi mẫu đủ lớn. Cần mẫu ngẫu nhiên, mỗi phần tử chỉ "có" hoặc "không", và $n \ge 30$.
 
         | $n$ | $p_0$ | $np_0$ | $n(1-p_0)$ | Kết luận |
-        |---|---|---|---|---|
+        |--:|--:|--:|--:|---|
         | 250 | 0.06 | 15 | 235 | dùng $Z$ |
         | 20 | 0.06 | 1.2 | 18.8 | không dùng $Z$ |
 
@@ -296,7 +295,7 @@
         Không đủ điều kiện thì bảng chuẩn cho ngưỡng sai, phải tính trực tiếp bằng nhị thức.
 
 - id: c5-noi-xac-suat-kiem-dinh
-  muc: "5.1"
+  muc: "5.4"
   tieu_de: 'Từ phân phối chuẩn đến kiểm định'
   loai: noi-phan
   chuong_lien_quan: [c3, c4, c5]

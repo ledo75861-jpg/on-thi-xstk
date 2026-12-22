@@ -12,6 +12,8 @@
 
 export const MAU_CHU_SANG = '#0f0f0f';
 export const MAU_CHU_TOI = '#f5f5f5';
+const MAU_VANG = '#fde68a';
+const MAU_CHU_TREN_VANG = '#1c1c1a';
 
 // Màu cứng ở bản sáng -> màu ở bản tối. Nền sáng thành nền tối, chữ tối thành chữ sáng,
 // ô tô màu nhạt thành cùng tông nhưng tối để chữ sáng vẫn đọc rõ.
@@ -20,7 +22,7 @@ export const BANG_TOI = {
   '#1e293b': '#ececea', // nét và chữ chính
   '#1d4ed8': '#7db4ff', // mũi tên, chữ nhấn màu xanh
   '#dbeafe': '#1c2f4d', // ô xanh nhạt
-  '#fde68a': '#8a6a00', // ô vàng (phải còn thấy là vàng trên nền tối, chữ sáng vẫn đọc được)
+  '#fde68a': '#d9a900', // ô vàng: giữ vàng đậm để khớp chữ "vùng vàng"; chữ nằm trên ô đổi sang màu tối
   '#e9d5ff': '#3b2a4d', // ô tím nhạt
   '#bbf7d0': '#173d26', // ô xanh lá nhạt
   '#e2e8f0': '#2a2f36', // ô xám nhạt
@@ -85,6 +87,37 @@ export function banSang(svg) {
   return datMauChu(thayKhoi(svg, khoi, () => ''), MAU_CHU_SANG);
 }
 
+// Chữ nằm trên ô vàng (rect, circle, polygon) phải tối thì mới đọc được trên vàng đậm ở bản tối.
+function chuTrenVang(svg) {
+  const so = (a, ten) => parseFloat(thuocTinh(a, ten) ?? '0');
+  const hinh = [...svg.matchAll(/<(rect|circle|polygon)\b([^>]*?)\/?>/g)]
+    .map(([, loai, a]) => ({ loai, a, mau: thuocTinh(a, 'fill')?.toLowerCase() }))
+    .filter((h) => h.mau && h.mau !== 'none');
+  if (!hinh.some((h) => h.mau === MAU_VANG)) return svg;
+  // Điểm nằm trong đa giác: đếm số cạnh cắt tia đi sang phải (lẻ là trong).
+  const trongDaGiac = (a, x, y) => {
+    const d = (thuocTinh(a, 'points') ?? '').trim().split(/\s+/).map((c) => c.split(',').map(Number));
+    return d.reduce((trong, [x1, y1], i) => {
+      const [x2, y2] = d[(i + 1) % d.length];
+      return y1 > y !== y2 > y && x < x1 + ((y - y1) / (y2 - y1)) * (x2 - x1) ? !trong : trong;
+    }, false);
+  };
+  const chua = ({ loai, a }, x, y) =>
+    loai === 'polygon'
+      ? trongDaGiac(a, x, y)
+      : loai === 'circle'
+      ? Math.hypot(x - so(a, 'cx'), y - so(a, 'cy')) <= so(a, 'r')
+      : x >= so(a, 'x') && x <= so(a, 'x') + so(a, 'width') && y >= so(a, 'y') && y <= so(a, 'y') + so(a, 'height');
+  return svg.replace(/<text\b([^>]*)>/g, (all, a) => {
+    const x = so(a, 'x');
+    // Tâm chữ nằm trên đường chân chữ khoảng 0.3 cỡ chữ.
+    const y = so(a, 'y') - 0.3 * (parseFloat(thuocTinh(a, 'font-size') ?? '') || 16);
+    // Hình vẽ sau nằm trên: chỉ đổi màu khi hình trên cùng tại chỗ đó là màu vàng.
+    if (hinh.findLast((h) => chua(h, x, y))?.mau !== MAU_VANG) return all;
+    return /\sfill="/.test(a) ? all.replace(/\sfill="[^"]*"/, ` fill="${MAU_CHU_TREN_VANG}"`) : `<text fill="${MAU_CHU_TREN_VANG}"${a}>`;
+  });
+}
+
 export function banToi(svg) {
   const khoi = timKhoiMediaToi(svg);
   let out;
@@ -92,9 +125,9 @@ export function banToi(svg) {
     // Quy tắc trong khối @media đứng sau quy tắc thường nên vẫn thắng khi bỏ vỏ @media.
     out = thayKhoi(svg, khoi, (k) => k.trong);
   } else {
-    out = svg.replace(RE_MAU_CUNG, (all, thuocTinh, mau) => {
+    out = chuTrenVang(svg).replace(RE_MAU_CUNG, (all, ten, mau) => {
       const moi = BANG_TOI[chuanHoa(mau)];
-      return moi ? `${thuocTinh}="${moi}"` : all;
+      return moi ? `${ten}="${moi}"` : all;
     });
   }
   return datMauChu(out, MAU_CHU_TOI);

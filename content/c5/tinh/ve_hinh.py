@@ -97,21 +97,22 @@ def h53():
 
 
 def h55():
-    """Hình 5.5: thống kê 1.70 nằm giữa z_0.05 = 1.64 và t_0.05(15) = 1.75."""
+    """Hình 5.5: thống kê -1.70 nằm giữa -t_0.05(15) = -1.75 và -z_0.05 = -1.64 (miền bác bỏ bên trái)."""
     x0, x1 = 20, 460
-    X = lambda v: x0 + (v - 1.5) / 0.4 * (x1 - x0)
-    zc, tc, st = zq(0.05), tq(0.05, 15), 1.70
+    X = lambda v: x0 + (v + 1.9) / 0.4 * (x1 - x0)
+    zc, tc, st = zq(0.05), tq(0.05, 15), (497.45 - MU0) / SE
+    assert round(st, 4) == -1.7 and -tc < st < -zc
     b = []
-    for y, nhan, a in ((24, 'Dùng Z (sai): bác bỏ', zc), (72, 'Dùng T (đúng): chưa bác bỏ', tc)):
+    for y, nhan, a in ((22, 'Dùng Z (sai): bác bỏ', zc), (66, 'Dùng T (đúng): chưa bác bỏ', tc)):
         b.append(f'<rect x="{x0}" y="{y}" width="{x1 - x0}" height="22" fill="{GREY}"/>')
-        b.append(f'<rect x="{X(a):.1f}" y="{y}" width="{x1 - X(a):.1f}" height="22" fill="{YEL}"/>')
-        b.append(line(X(a), y - 4, X(a), y + 26, INK, 2))
-        b.append(text(x0, y - 8, nhan, 'start', size=16))
-    b.append(line(X(st), 18, X(st), 98, BLUE, 3))
-    b.append(text(X(zc) - 4, 116, f'{zc}', 'end'))
-    b.append(text(X(tc) + 4, 116, f'{tc}', 'start'))
-    b.append(text(X(st), 136, f'thống kê = {st:.2f}', fill=BLUE, weight='bold'))
-    svg(480, 144, ''.join(b), 'bay-z-n-nho.svg')
+        b.append(f'<rect x="{x0}" y="{y}" width="{X(-a) - x0:.1f}" height="22" fill="{YEL}"/>')
+        b.append(line(X(-a), y - 4, X(-a), y + 26, INK, 2))
+        b.append(text(x1, y - 8, nhan, 'end', size=16))
+    b.append(line(X(st), 16, X(st), 90, BLUE, 3))
+    b.append(text(X(-tc) - 4, 106, f'−{tc}', 'end'))
+    b.append(text(X(-zc) + 4, 106, f'−{zc}', 'start'))
+    b.append(text(X(st), 124, f'thống kê = −{-st:.2f}', fill=BLUE, weight='bold'))
+    svg(480, 130, ''.join(b), 'bay-z-n-nho.svg')
 
 
 def h57():
@@ -137,6 +138,10 @@ SE = S / math.sqrt(N)
 T_QS = (XB - MU0) / SE
 T_TH = tq(ALPHA, N - 1)
 assert (SE, T_QS, T_TH) == (1.5, -2.0, 1.75) and T_QS < -T_TH  # số viết trong ba thẻ đầu
+# Thẻ bẫy đề cho độ lệch chuẩn chưa hiệu chỉnh 6.75 g: đổi sang s thì chưa bác bỏ, không đổi thì bác bỏ.
+S_HC = 6.75 * math.sqrt(N / (N - 1))
+T_HC, T_SAI = (XB - MU0) / (S_HC / math.sqrt(N)), (XB - MU0) / (6.75 / math.sqrt(N))
+assert (round(S_HC, 4), round(T_HC, 4), round(T_SAI, 4)) == (6.9714, -1.7213, -1.7778) and T_SAI < -T_TH < T_HC
 
 
 def the2():

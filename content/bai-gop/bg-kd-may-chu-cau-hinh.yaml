@@ -1,0 +1,214 @@
+# Bài gộp bg-kd-may-chu-cau-hinh. Số của biến thể do tinh/bg_may_chu_cau_hinh.py tính.
+id: bg-kd-may-chu-cau-hinh
+khoi: kiem-dinh
+chuong: [c6]
+nhom: thi-thu
+tieu_de: Thời gian phản hồi của ba cấu hình máy chủ
+nguon: { loai: moi }
+tinh: tinh/bg_may_chu_cau_hinh.py
+bien_the:
+- nA: 10
+  xbA: 212
+  sA: 36
+  NA: 400
+  mA: 30
+  nB: 15
+  xbB: 205
+  sB: 22
+  NB: 500
+  mB: 28
+  nC: 16
+  xbC: 190
+  sC: 16
+  NC: 450
+  mC: 18
+  ti_so: 2.25
+  ub: 0.0614
+  ub_a2: 0.0665
+  ub_w: 0.0717
+  ub_lb: 0.0086
+  se: 12.0665
+  nu_le: 11.2565
+  nu: 11
+  gop: 24
+  tqs: 1.8232
+  t_g: 2.1472
+  t_s: 0.5584
+  t_dau: -1.8232
+  t_var: 0.1511
+  tc: 2.2
+  tc1: 1.8
+  tg: 2.06
+  zc: 1.96
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_g: chưa bác bỏ
+  kq_1: bác bỏ
+  kq_z: chưa bác bỏ
+- nA: 12
+  xbA: 148
+  sA: 9
+  NA: 300
+  mA: 27
+  nB: 14
+  xbB: 160
+  sB: 19
+  NB: 350
+  mB: 20
+  nC: 9
+  xbC: 175
+  sC: 28
+  NC: 320
+  mC: 14
+  ti_so: 0.3214
+  ub: 0.0792
+  ub_a2: 0.0856
+  ub_w: 0.0921
+  ub_lb: 0.0133
+  se: 9.6882
+  nu_le: 9.2474
+  nu: 9
+  gop: 19
+  tqs: -2.7869
+  t_g: -3.1535
+  t_s: -0.918
+  t_dau: 2.7869
+  t_var: -0.2877
+  tc: 2.26
+  tc1: 1.83
+  tg: 2.09
+  zc: 1.96
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_g: bác bỏ
+  kq_1: chưa bác bỏ
+  kq_z: bác bỏ
+- nA: 9
+  xbA: 324
+  sA: 45
+  NA: 250
+  mA: 15
+  nB: 20
+  xbB: 310
+  sB: 30
+  NB: 420
+  mB: 33
+  nC: 18
+  xbC: 305
+  sC: 18
+  NC: 380
+  mC: 30
+  ti_so: 2.5
+  ub: 0.0145
+  ub_a2: 0.0211
+  ub_w: 0.0284
+  ub_lb: -0.0524
+  se: 15.5885
+  nu_le: 9.3032
+  nu: 9
+  gop: 25
+  tqs: 1.2189
+  t_g: 1.5794
+  t_s: 0.392
+  t_dau: -1.2189
+  t_var: 0.0782
+  tc: 2.26
+  tc1: 1.83
+  tg: 2.06
+  zc: 1.96
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_g: chưa bác bỏ
+  kq_1: chưa bác bỏ
+  kq_z: chưa bác bỏ
+so_lieu: |
+  Một đội vận hành so sánh ba cấu hình máy chủ A, B, C bằng các mẫu yêu cầu ngẫu nhiên, độc lập. Thời gian phản hồi có phân phối chuẩn, chưa biết độ lệch chuẩn của tổng thể và không giả thiết phương sai bằng nhau. Trong bảng, $n$ là số yêu cầu được đo thời gian, $\bar x$ là thời gian phản hồi trung bình mẫu, $s$ là độ lệch chuẩn mẫu đã hiệu chỉnh. Đội theo dõi riêng $N$ yêu cầu khác của mỗi cấu hình và đếm được $m$ yêu cầu quá hạn.
+
+  | Cấu hình | $n$ | $\bar x$ (ms) | $s$ (ms) | $N$ | $m$ |
+  |---|---|---|---|---|---|
+  | A | {{nA}} | {{xbA}} | {{sA}} | {{NA}} | {{mA}} |
+  | B | {{nB}} | {{xbB}} | {{sB}} | {{NB}} | {{mB}} |
+  | C | {{nC}} | {{xbC}} | {{sC}} | {{NC}} | {{mC}} |
+
+  Đội cho rằng thời gian phản hồi trung bình của cấu hình A **khác** cấu hình C và kiểm định nhận định này ở mức ý nghĩa 5%.
+cau:
+  - buoc: nhan-dien
+    chuong: c6
+    the: c6-gia-thuyet-hai-mau
+    de: 'Gọi $\mu_A$, $\mu_C$ là thời gian phản hồi trung bình của cấu hình A và C. Xác định giả thuyết không và giả thuyết đối.'
+    dap_an: '$H_0: \mu_A = \mu_C$, $H_1: \mu_A \ne \mu_C$'
+    sai:
+      - chon: '$H_0: \mu_A = \mu_C$, $H_1: \mu_A > \mu_C$'
+        loi: sai-chieu-h1
+        vi_sao: Nhận định "khác" không chỉ chiều nào.
+      - chon: '$H_0: \mu_A = \mu_C$, $H_1: \mu_A < \mu_C$'
+        loi: sai-chieu-h1
+        vi_sao: 'Nhận định chỉ nói "khác", không nói nhỏ hơn.'
+      - chon: '$H_0: \mu_A \ne \mu_C$, $H_1: \mu_A = \mu_C$'
+        loi: khac
+        vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+      - chon: '$H_0: \bar x_A = \bar x_C$, $H_1: \bar x_A \ne \bar x_C$'
+        loi: nham-tham-so
+        vi_sao: Giả thuyết nói về trung bình tổng thể.
+    giai_thich: |
+      "Khác" nên $H_1: \mu_A \ne \mu_C$.
+  - buoc: tinh
+    chuong: c6
+    the: c6-ktc-mot-phia
+    de: 'Gọi $p_A$, $p_C$ là tỷ lệ yêu cầu quá hạn của cấu hình A và C. Cận trên $b$ của khoảng tin cậy một phía 95% $(-1; b)$ cho $p_A - p_C$ bằng'
+    dap_an: '{{ub}}'
+    sai:
+      - chon: '{{ub_a2}}'
+        loi: alpha-2-mot-phia
+        vi_sao: 'Khoảng một phía tra $z_{0.05}$, không tra $z_{0.025}$.'
+      - chon: '{{ub_w}}'
+        loi: khac
+        vi_sao: 'Cộng hai sai số chuẩn; phải cộng hai phương sai rồi mới lấy căn.'
+      - chon: '{{ub_lb}}'
+        loi: sai-chieu-h1
+        vi_sao: 'Đó là hiệu trừ đi $\varepsilon_1$, cận dưới của khoảng phía kia.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $f_A = {{mA}}/{{NA}}$, $f_C = {{mC}}/{{NC}}$; $b = f_A - f_C + z_{0.05}\sqrt{f_A(1-f_A)/N_A + f_C(1-f_C)/N_C} \approx {{ub}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: tinh
+    chuong: c6
+    the: c6-khong-gop
+    de: Giá trị thống kê kiểm định cho nhận định về thời gian phản hồi bằng
+    dap_an: '{{tqs}}'
+    sai:
+      - chon: '{{t_g}}'
+        loi: khac
+        vi_sao: 'Gộp phương sai dù $s_A/s_C$ nằm ngoài đoạn $[1/2; 2]$.'
+      - chon: '{{t_s}}'
+        loi: s-thay-se
+        vi_sao: 'Quên chia mỗi phương sai cho cỡ mẫu.'
+      - chon: '{{t_dau}}'
+        loi: sai-chieu-h1
+        vi_sao: 'Lấy $\bar x_C - \bar x_A$.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $s_A/s_C \approx {{ti_so}}$ nằm ngoài $[1/2; 2]$ nên không gộp: $t = (\bar x_A - \bar x_C)/\sqrt{s_A^2/n_A + s_C^2/n_C} \approx {{tqs}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: ket-luan
+    chuong: c6
+    the: c6-khong-gop
+    de: Miền bác bỏ và kết luận đúng cho nhận định về thời gian phản hồi là
+    dap_an: '$|t| > {{tc}}$, {{kq}} $H_0$'
+    sai:
+      - chon: '$|t| > {{tg}}$, {{kq_g}} $H_0$'
+        loi: sai-bac-tu-do
+        vi_sao: 'Lấy $n_A + n_C - 2$ bậc tự do là của trường hợp gộp phương sai.'
+      - chon: '$t > {{tc1}}$, {{kq_1}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: 'Đó là miền một phía; $H_1$ có dấu $\ne$ nên bác bỏ ở cả hai đuôi.'
+      - chon: '$|t| > {{zc}}$, {{kq_z}} $H_0$'
+        loi: z-khi-n-nho
+        vi_sao: 'Mẫu nhỏ, chưa biết $\sigma$: tra Student.'
+      - chon: '$|t| > {{tc}}$, {{kq_sai}} $H_0$'
+        loi: nham-ket-luan
+        vi_sao: 'So $t \approx {{tqs}}$ với ngưỡng cho kết luận ngược lại.'
+    giai_thich: |
+      Bậc tự do $\nu = (a+c)^2 / \left(\dfrac{a^2}{n_A-1} + \dfrac{c^2}{n_C-1}\right)$ với $a = s_A^2/n_A$, $c = s_C^2/n_C$: $\nu \approx {{nu_le}}$, làm tròn {{nu}}. Miền bác bỏ $|t| > t_{0.025} = {{tc}}$; $t \approx {{tqs}}$ nên {{kq}} $H_0$.

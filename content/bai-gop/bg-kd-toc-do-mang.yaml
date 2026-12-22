@@ -1,0 +1,205 @@
+# Bài gộp bg-kd-toc-do-mang. Số của biến thể do tinh/bg_toc_do_mang.py tính.
+id: bg-kd-toc-do-mang
+khoi: kiem-dinh
+chuong: [c4, c5]
+nhom: thi-thu
+tieu_de: Tốc độ tải xuống ở ba khu vực
+nguon: { loai: moi }
+tinh: tinh/bg_toc_do_mang.py
+bien_the:
+- mu0: 60
+  conf: 0.95
+  e: 0.03
+  nA: 50
+  xbA: 61.2
+  sA: 9.5
+  mA: 4
+  nB: 64
+  xbB: 57.3
+  sB: 9.2
+  mB: 6
+  nC: 80
+  xbC: 58.9
+  sC: 10.4
+  mC: 12
+  fA: 0.08
+  fB: 0.0938
+  fC: 0.15
+  pct: 95
+  za2: 1.96
+  n_tong: 545
+  them: 465
+  them_14: 988
+  them_za: 302
+  them_dai: 2097
+  se: 1.15
+  zqs: -2.3478
+  z_s: -0.2935
+  z_can: -18.7826
+  z_dau: 2.3478
+  z025: 1.96
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_s: chưa bác bỏ
+  kq_can: bác bỏ
+- mu0: 45
+  conf: 0.9
+  e: 0.025
+  nA: 60
+  xbA: 44.1
+  sA: 7.8
+  mA: 5
+  nB: 49
+  xbB: 46.9
+  sB: 7.4
+  mB: 3
+  nC: 100
+  xbC: 45.8
+  sC: 8.1
+  mC: 18
+  fA: 0.0833
+  fB: 0.0612
+  fC: 0.18
+  pct: 90
+  za2: 1.64
+  n_tong: 636
+  them: 536
+  them_14: 976
+  them_za: 287
+  them_dai: 2441
+  se: 1.0571
+  zqs: 1.7973
+  z_s: 0.2568
+  z_can: 12.5811
+  z_dau: -1.7973
+  z025: 1.96
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_s: chưa bác bỏ
+  kq_can: bác bỏ
+- mu0: 80
+  conf: 0.99
+  e: 0.05
+  nA: 55
+  xbA: 82.5
+  sA: 13.0
+  mA: 6
+  nB: 81
+  xbB: 77.6
+  sB: 12.6
+  mB: 9
+  nC: 90
+  xbC: 79.4
+  sC: 11.8
+  mC: 27
+  fA: 0.1091
+  fB: 0.1111
+  fC: 0.3
+  pct: 99
+  za2: 2.58
+  n_tong: 560
+  them: 470
+  them_14: 576
+  them_za: 367
+  them_dai: 2147
+  se: 1.4
+  zqs: -1.7143
+  z_s: -0.1905
+  z_can: -15.4286
+  z_dau: 1.7143
+  z025: 1.96
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_s: chưa bác bỏ
+  kq_can: bác bỏ
+so_lieu: |
+  Một nhà mạng công bố tốc độ tải xuống trung bình là {{mu0}} Mbps. Ở mỗi khu vực A, B, C, người ta đo một mẫu ngẫu nhiên các lượt tải. Không biết phân phối của tốc độ tải và độ lệch chuẩn của tổng thể. Lượt lỗi là lượt tải bị ngắt giữa chừng. Trong bảng, $n$ là số lượt đo, $\bar x$ là tốc độ trung bình mẫu, $s$ là độ lệch chuẩn mẫu đã hiệu chỉnh của tốc độ, $f$ là tỷ lệ lượt lỗi trong mẫu.
+
+  | Khu vực | $n$ | $\bar x$ (Mbps) | $s$ (Mbps) | số lượt lỗi | $f$ |
+  |---|---|---|---|---|---|
+  | A | {{nA}} | {{xbA}} | {{sA}} | {{mA}} | {{fA}} |
+  | B | {{nB}} | {{xbB}} | {{sB}} | {{mB}} | {{fB}} |
+  | C | {{nC}} | {{xbC}} | {{sC}} | {{mC}} | {{fC}} |
+
+  Một kỹ sư cho rằng tốc độ tải trung bình ở khu vực B **khác** con số công bố và kiểm định nhận định này ở mức ý nghĩa 5%.
+cau:
+  - buoc: nhan-dien
+    chuong: c5
+    the: c5-mot-phia-hai-phia
+    de: 'Gọi $\mu_B$ là tốc độ tải trung bình ở khu vực B. Xác định giả thuyết không và giả thuyết đối.'
+    dap_an: '$H_0: \mu_B = {{mu0}}$, $H_1: \mu_B \ne {{mu0}}$'
+    sai:
+      - chon: '$H_0: \mu_B = {{mu0}}$, $H_1: \mu_B > {{mu0}}$'
+        loi: sai-chieu-h1
+        vi_sao: Nhận định "khác" không chỉ chiều nào.
+      - chon: '$H_0: \mu_B = {{mu0}}$, $H_1: \mu_B < {{mu0}}$'
+        loi: sai-chieu-h1
+        vi_sao: 'Nhận định chỉ nói "khác", không nói nhỏ hơn.'
+      - chon: '$H_0: \mu_B \ne {{mu0}}$, $H_1: \mu_B = {{mu0}}$'
+        loi: khac
+        vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+      - chon: '$H_0: \bar x_B = {{mu0}}$, $H_1: \bar x_B \ne {{mu0}}$'
+        loi: nham-tham-so
+        vi_sao: Giả thuyết nói về trung bình tổng thể, không phải trung bình mẫu.
+    giai_thich: |
+      "Khác" gồm cả lớn hơn và nhỏ hơn nên $H_1: \mu_B \ne {{mu0}}$.
+  - buoc: dieu-kien
+    chuong: c5
+    the: c5-dieu-kien-trung-binh
+    de: Phát biểu đúng về cách kiểm định nhận định của kỹ sư là
+    dap_an: 'Dùng $Z$ với $s$ thay $\sigma$, vì $n_B = {{nB}} \ge 30$'
+    sai:
+      - chon: 'Không kiểm định được vì chưa biết dạng phân phối'
+        loi: quen-dieu-kien
+        vi_sao: 'Cỡ mẫu lớn $n_B \ge 30$ cho phép dùng xấp xỉ chuẩn.'
+      - chon: 'Dùng $Z$ với $s$ thay $\sigma$, vì tổng thể chuẩn'
+        loi: khac
+        vi_sao: 'Đề không cho tổng thể chuẩn; lý do đúng là cỡ mẫu lớn.'
+      - chon: 'Dùng $T$ với {{nB}} bậc tự do, vì chưa biết $\sigma$'
+        loi: sai-bac-tu-do
+        vi_sao: 'Bậc tự do của $T$ là $n - 1$, và $T$ còn đòi tổng thể chuẩn.'
+      - chon: 'Dùng $Z$ được chỉ khi $nf \ge 5$ và $n(1-f) \ge 5$'
+        loi: khac
+        vi_sao: Đó là điều kiện cho bài toán về tỷ lệ, không phải trung bình.
+    giai_thich: |
+      Không biết phân phối, chưa biết $\sigma$ nhưng $n_B = {{nB}} \ge 30$: dùng $Z = (\bar X - \mu_0)\sqrt n / S$ (dạng 2c).
+  - buoc: tinh
+    chuong: c4
+    the: c4-co-mau-ty-le
+    de: 'Coi mẫu khu vực C là mẫu sơ bộ. Cần đo **thêm** ít nhất bao nhiêu lượt ở khu vực C để khoảng tin cậy {{pct}}% cho tỷ lệ lượt lỗi có độ chính xác không quá {{e}}?'
+    dap_an: '{{them}}'
+    sai:
+      - chon: '{{n_tong}}'
+        loi: khac
+        vi_sao: 'Đó là tổng cỡ mẫu cần có, chưa trừ {{nC}} lượt đã đo.'
+      - chon: '{{them_14}}'
+        loi: khac
+        vi_sao: 'Thay $f(1-f)$ bằng $1/4$ dù đã có mẫu sơ bộ.'
+      - chon: '{{them_za}}'
+        loi: alpha-mot-phia-hai-phia
+        vi_sao: 'Tra $z_\alpha$ thay cho $z_{\alpha/2}$.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $n \ge z_{\alpha/2}^2 f(1-f)/\varepsilon^2$ với $f = {{fC}}$, làm tròn lên được {{n_tong}}; cần đo thêm ${{n_tong}} - {{nC}} = {{them}}$ lượt.
+  - buoc: ket-luan
+    chuong: c5
+    the: c5-mien-bac-bo
+    de: 'Giá trị quan sát $g_{qs}$ của thống kê kiểm định và kết luận đúng cho nhận định về khu vực B là'
+    dap_an: '$g_{qs} \approx {{zqs}}$, {{kq}} $H_0$'
+    sai:
+      - chon: '$g_{qs} \approx {{z_s}}$, {{kq_s}} $H_0$'
+        loi: s-thay-se
+        vi_sao: 'Chia cho $s$ thay vì $s/\sqrt n$.'
+      - chon: '$g_{qs} \approx {{z_can}}$, {{kq_can}} $H_0$'
+        loi: khac
+        vi_sao: 'Quên căn, chia $s$ cho $n$.'
+      - chon: '$g_{qs} \approx {{z_dau}}$, {{kq}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: 'Lấy $\mu_0 - \bar x$, ngược dấu.'
+      - chon: '$g_{qs} \approx {{zqs}}$, {{kq_sai}} $H_0$'
+        loi: nham-ket-luan
+        vi_sao: 'So sai $|z|$ với $z_{0.025} = {{z025}}$.'
+    giai_thich: |
+      $z = (\bar x_B - \mu_0)/(s/\sqrt n) \approx {{zqs}}$; miền bác bỏ $|z| > {{z025}}$ nên {{kq}} $H_0$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.

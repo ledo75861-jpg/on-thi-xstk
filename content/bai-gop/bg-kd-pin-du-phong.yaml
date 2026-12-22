@@ -1,0 +1,218 @@
+# Bài gộp bg-kd-pin-du-phong. Số của biến thể do tinh/bg_pin_du_phong.py tính.
+id: bg-kd-pin-du-phong
+khoi: kiem-dinh
+chuong: [c4, c5]
+nhom: thi-thu
+tieu_de: Dung lượng và độ an toàn của pin sạc dự phòng
+nguon: { loai: moi }
+tinh: tinh/bg_pin_du_phong.py
+bien_the:
+- mu0: 10000
+  nA: 40
+  xbA: 10050
+  shA: 210
+  mA: 3
+  nB: 16
+  xbB: 9880
+  shB: 240
+  mB: 2
+  nC: 80
+  xbC: 10020
+  shC: 195
+  mC: 10
+  fA: 0.075
+  fB: 0.125
+  fC: 0.125
+  za: 1.64
+  seC: 0.037
+  ub: 0.1856
+  ub_a2: 0.1975
+  ub_lb: 0.0644
+  ub_can: 0.1318
+  sB: 247.8709
+  se: 61.9677
+  bac: 15
+  tqs: -1.9365
+  t_hc: -2.0
+  t_s: -0.4841
+  t_dau: 1.9365
+  t_var: -0.0078
+  tc: 1.75
+  tc2: 2.13
+  zc: 1.64
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_z: bác bỏ
+  kq_2: chưa bác bỏ
+  kq_phai: chưa bác bỏ
+  dau: <
+- mu0: 20000
+  nA: 50
+  xbA: 20110
+  shA: 420
+  mA: 4
+  nB: 10
+  xbB: 19760
+  shB: 450
+  mB: 1
+  nC: 60
+  xbC: 19950
+  shC: 380
+  mC: 9
+  fA: 0.08
+  fB: 0.1
+  fC: 0.15
+  za: 1.64
+  seC: 0.0461
+  ub: 0.2256
+  ub_a2: 0.2404
+  ub_lb: 0.0744
+  ub_can: 0.1598
+  sB: 474.3416
+  se: 150.0
+  bac: 9
+  tqs: -1.6
+  t_hc: -1.6865
+  t_s: -0.506
+  t_dau: 1.6
+  t_var: -0.0034
+  tc: 1.83
+  tc2: 2.26
+  zc: 1.64
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_z: chưa bác bỏ
+  kq_2: chưa bác bỏ
+  kq_phai: chưa bác bỏ
+  dau: '>'
+- mu0: 5000
+  nA: 45
+  xbA: 5030
+  shA: 130
+  mA: 5
+  nB: 13
+  xbB: 4925
+  shB: 118
+  mB: 2
+  nC: 90
+  xbC: 5010
+  shC: 125
+  mC: 18
+  fA: 0.1111
+  fB: 0.1538
+  fC: 0.2
+  za: 1.64
+  seC: 0.0422
+  ub: 0.2691
+  ub_a2: 0.2826
+  ub_lb: 0.1309
+  ub_can: 0.2073
+  sB: 122.8183
+  se: 34.0637
+  bac: 12
+  tqs: -2.2018
+  t_hc: -2.2917
+  t_s: -0.6107
+  t_dau: 2.2018
+  t_var: -0.0179
+  tc: 1.78
+  tc2: 2.18
+  zc: 1.64
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_z: bác bỏ
+  kq_2: bác bỏ
+  kq_phai: chưa bác bỏ
+  dau: <
+so_lieu: |
+  Một nhà sản xuất pin sạc dự phòng tuyên bố dung lượng trung bình của mỗi lô **không thấp hơn** {{mu0}} mAh. Kiểm tra viên lấy ở mỗi lô A, B, C một mẫu ngẫu nhiên. Dung lượng pin có phân phối chuẩn, chưa biết độ lệch chuẩn của tổng thể. Pin không đạt an toàn là pin nóng quá ngưỡng khi sạc (không tính chuyện dung lượng). Trong bảng, $n$ là số pin được lấy, $\bar x$ là dung lượng trung bình mẫu, $\hat s$ là độ lệch chuẩn mẫu **chưa hiệu chỉnh** của dung lượng, $f$ là tỷ lệ pin không đạt an toàn trong mẫu.
+
+  | Lô | $n$ | $\bar x$ (mAh) | $\hat s$ (mAh) | số pin không đạt an toàn | $f$ |
+  |---|---|---|---|---|---|
+  | A | {{nA}} | {{xbA}} | {{shA}} | {{mA}} | {{fA}} |
+  | B | {{nB}} | {{xbB}} | {{shB}} | {{mB}} | {{fB}} |
+  | C | {{nC}} | {{xbC}} | {{shC}} | {{mC}} | {{fC}} |
+
+  Kiểm tra viên nghi ngờ lô B không đạt tuyên bố và kiểm định nghi ngờ này ở mức ý nghĩa 5%.
+cau:
+  - buoc: nhan-dien
+    chuong: c5
+    the: c5-gia-thuyet
+    de: 'Gọi $\mu_B$ là dung lượng trung bình của lô B. Xác định giả thuyết không và giả thuyết đối.'
+    dap_an: '$H_0: \mu_B = {{mu0}}$, $H_1: \mu_B < {{mu0}}$'
+    sai:
+      - chon: '$H_0: \mu_B = {{mu0}}$, $H_1: \mu_B > {{mu0}}$'
+        loi: sai-chieu-h1
+        vi_sao: Ngược chiều với điều nghi ngờ là lô B thiếu dung lượng.
+      - chon: '$H_0: \mu_B = {{mu0}}$, $H_1: \mu_B \ne {{mu0}}$'
+        loi: khac
+        vi_sao: 'Chỉ dung lượng thấp hơn mới trái với tuyên bố, nên $H_1$ một phía.'
+      - chon: '$H_0: \mu_B < {{mu0}}$, $H_1: \mu_B = {{mu0}}$'
+        loi: khac
+        vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+      - chon: '$H_0: \bar x_B = {{mu0}}$, $H_1: \bar x_B < {{mu0}}$'
+        loi: nham-tham-so
+        vi_sao: Giả thuyết nói về trung bình tổng thể, không phải trung bình mẫu.
+    giai_thich: |
+      Tuyên bố "không thấp hơn {{mu0}}" nằm ở $H_0$ (viết $\mu_B = {{mu0}}$ hoặc $\mu_B \ge {{mu0}}$). Điều nghi ngờ là $H_1: \mu_B < {{mu0}}$.
+  - buoc: tinh
+    chuong: c4
+    the: c4-khoang-tin-cay-mot-phia
+    de: 'Với độ tin cậy 95%, tỷ lệ pin không đạt an toàn của lô C nhiều nhất là bao nhiêu? Tức là tìm $b$ trong khoảng tin cậy một phía $(0; b)$.'
+    dap_an: '{{ub}}'
+    sai:
+      - chon: '{{ub_a2}}'
+        loi: alpha-2-mot-phia
+        vi_sao: 'Khoảng một phía tra $z_{0.05}$, không tra $z_{0.025}$.'
+      - chon: '{{ub_lb}}'
+        loi: sai-chieu-h1
+        vi_sao: 'Đó là $f - \varepsilon_1$, cận dưới của khoảng phía kia.'
+      - chon: '{{ub_can}}'
+        loi: khac
+        vi_sao: 'Để $n$ ngoài dấu căn: sai số chuẩn là $\sqrt{f(1-f)/n}$.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $f = {{mC}}/{{nC}}$, $b = f + z_{0.05}\sqrt{f(1-f)/n_C} \approx {{ub}}$ (đủ điều kiện vì $n_C = {{nC}} \ge 30$). Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: tinh
+    chuong: c5
+    the: c5-bay-sd-chua-hieu-chinh
+    de: Giá trị thống kê kiểm định cho nghi ngờ về lô B bằng
+    dap_an: Các câu kia sai
+    ket_qua: '{{tqs}}'
+    sai:
+      - chon: '{{t_hc}}'
+        loi: khac
+        vi_sao: 'Dùng thẳng $\hat s$: phải đổi $s = \hat s\sqrt{n/(n-1)}$ trước.'
+      - chon: '{{t_s}}'
+        loi: s-thay-se
+        vi_sao: 'Chia cho $s$ thay vì $s/\sqrt n$.'
+      - chon: '{{t_dau}}'
+        loi: sai-chieu-h1
+        vi_sao: 'Lấy $\mu_0 - \bar x$, ngược dấu.'
+      - chon: '{{t_var}}'
+        loi: nham-tham-so
+        vi_sao: 'Dùng phương sai $s^2$ ở chỗ của $s$.'
+    giai_thich: |
+      $s = \hat s\sqrt{n/(n-1)} \approx {{sB}}$, $t = (\bar x_B - \mu_0)/(s/\sqrt{n_B}) \approx {{tqs}}$. Giá trị này không có trong bốn phương án số. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: ket-luan
+    chuong: c5
+    the: c5-mien-bac-bo
+    de: Miền bác bỏ và kết luận đúng cho nghi ngờ về lô B là
+    dap_an: '$(-\infty; -{{tc}})$, {{kq}} $H_0$'
+    sai:
+      - chon: '$(-\infty; -{{zc}})$, {{kq_z}} $H_0$'
+        loi: z-khi-n-nho
+        vi_sao: '$n_B$ nhỏ, chưa biết $\sigma$: tra Student.'
+      - chon: '$(-\infty; -{{tc2}})$, {{kq_2}} $H_0$'
+        loi: alpha-2-mot-phia
+        vi_sao: 'Một phía dồn cả $\alpha$ vào một đuôi nên tra $t_{0.05}$.'
+      - chon: '$({{tc}}; +\infty)$, {{kq_phai}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: '$H_1: \mu_B < \mu_0$ có miền bác bỏ bên trái.'
+      - chon: '$(-\infty; -{{tc}})$, {{kq_sai}} $H_0$'
+        loi: nham-ket-luan
+        vi_sao: 'So $t \approx {{tqs}}$ với $-{{tc}}$ cho kết luận ngược lại.'
+    giai_thich: |
+      Phía trái, $n_B - 1 = {{bac}}$ bậc tự do: miền bác bỏ $(-\infty; -{{tc}})$. $t \approx {{tqs}} {{dau}} -{{tc}}$ nên {{kq}} $H_0$.

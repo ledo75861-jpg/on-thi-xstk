@@ -1,0 +1,220 @@
+# Bài gộp bg-kd-lop-xe. Số của biến thể do tinh/bg_lop_xe.py tính.
+id: bg-kd-lop-xe
+khoi: kiem-dinh
+chuong: [c6]
+nhom: thi-thu
+tieu_de: Quãng đường phanh của hai loại lốp
+nguon: { loai: moi }
+tinh: tinh/bg_lop_xe.py
+bien_the:
+- a:
+  - 38.2
+  - 36.5
+  - 39.1
+  - 37.4
+  - 35.8
+  - 37.0
+  n2: 9
+  x2: 39.6
+  s2: 1.6
+  NA: 120
+  mA: 18
+  NB: 150
+  mB: 36
+  ds: 38.2; 36.5; 39.1; 37.4; 35.8; 37
+  n1: 6
+  x1: 37.3333
+  s1: 1.186
+  sp: 1.4548
+  bac: 13
+  ti_so: 0.7413
+  se: 0.7667
+  se_kg: 0.7203
+  se_sp: 1.4548
+  se_var: 1.1154
+  se_hc: 0.7502
+  dai: 0.1871
+  dai_nua: 0.0936
+  dai_w: 0.2645
+  dai_a: 0.1566
+  tqs: -2.9562
+  tc: 1.77
+  tc2: 2.16
+  zc: 1.64
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_z: bác bỏ
+  kq_2: bác bỏ
+  kq_phai: chưa bác bỏ
+  dau: <
+- a:
+  - 44.3
+  - 42.1
+  - 45.6
+  - 43.0
+  - 41.8
+  - 44.9
+  - 42.7
+  - 43.6
+  n2: 10
+  x2: 44.1
+  s2: 1.9
+  NA: 160
+  mA: 20
+  NB: 140
+  mB: 28
+  ds: 44.3; 42.1; 45.6; 43; 41.8; 44.9; 42.7; 43.6
+  n1: 8
+  x1: 43.5
+  s1: 1.3501
+  sp: 1.6817
+  bac: 16
+  ti_so: 0.7106
+  se: 0.7977
+  se_kg: 0.7674
+  se_sp: 1.6817
+  se_var: 1.3415
+  se_hc: 0.7835
+  dai: 0.1675
+  dai_nua: 0.0838
+  dai_w: 0.235
+  dai_a: 0.1402
+  tqs: -0.7522
+  tc: 1.75
+  tc2: 2.12
+  zc: 1.64
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_z: chưa bác bỏ
+  kq_2: chưa bác bỏ
+  kq_phai: chưa bác bỏ
+  dau: '>'
+- a:
+  - 31.5
+  - 33.2
+  - 30.8
+  - 32.6
+  - 31.9
+  - 33.8
+  - 32.1
+  n2: 12
+  x2: 32.9
+  s2: 1.4
+  NA: 200
+  mA: 22
+  NB: 180
+  mB: 30
+  ds: 31.5; 33.2; 30.8; 32.6; 31.9; 33.8; 32.1
+  n1: 7
+  x1: 32.2714
+  s1: 1.0193
+  sp: 1.2787
+  bac: 17
+  ti_so: 0.7281
+  se: 0.6081
+  se_kg: 0.5584
+  se_sp: 1.2787
+  se_var: 0.7776
+  se_hc: 0.5983
+  dai: 0.1392
+  dai_nua: 0.0696
+  dai_w: 0.1956
+  dai_a: 0.1165
+  tqs: -1.0336
+  tc: 1.74
+  tc2: 2.11
+  zc: 1.64
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_z: chưa bác bỏ
+  kq_2: chưa bác bỏ
+  kq_phai: chưa bác bỏ
+  dau: '>'
+so_lieu: |
+  Một trung tâm thử nghiệm so sánh hai loại lốp A và B. Quãng đường phanh trên đường khô của {{n1}} lốp loại A (mét): {{ds}}. Đo {{n2}} lốp loại B được quãng đường phanh trung bình {{x2}} m, độ lệch chuẩn mẫu đã hiệu chỉnh {{s2}} m. Quãng đường phanh có phân phối chuẩn, phương sai của hai loại bằng nhau, hai mẫu độc lập.
+
+  Trên đường ướt, trong {{NA}} lần phanh với lốp A có {{mA}} lần trượt bánh; trong {{NB}} lần phanh với lốp B có {{mB}} lần trượt bánh.
+
+  Hãng sản xuất cho rằng lốp A có quãng đường phanh trên đường khô trung bình **ngắn hơn** lốp B và kiểm định nhận định này ở mức ý nghĩa 5%.
+cau:
+  - buoc: nhan-dien
+    chuong: c6
+    the: c6-gia-thuyet-hai-mau
+    de: 'Gọi $\mu_A$, $\mu_B$ là quãng đường phanh trung bình trên đường khô của lốp A và B. Xác định giả thuyết không và giả thuyết đối.'
+    dap_an: '$H_0: \mu_A = \mu_B$, $H_1: \mu_A < \mu_B$'
+    sai:
+      - chon: '$H_0: \mu_A = \mu_B$, $H_1: \mu_A > \mu_B$'
+        loi: sai-chieu-h1
+        vi_sao: Ngắn hơn nghĩa là trung bình của A nhỏ hơn.
+      - chon: '$H_0: \mu_A = \mu_B$, $H_1: \mu_A \ne \mu_B$'
+        loi: khac
+        vi_sao: Nhận định nêu rõ một chiều.
+      - chon: '$H_0: \mu_A < \mu_B$, $H_1: \mu_A = \mu_B$'
+        loi: khac
+        vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+      - chon: '$H_0: \bar x_A = \bar x_B$, $H_1: \bar x_A < \bar x_B$'
+        loi: nham-tham-so
+        vi_sao: Giả thuyết nói về trung bình tổng thể.
+    giai_thich: |
+      "Ngắn hơn" là điều cần chứng minh: $H_1: \mu_A < \mu_B$.
+  - buoc: tinh
+    chuong: c6
+    the: c6-phuong-sai-gop
+    de: Sai số chuẩn của chênh lệch hai quãng đường phanh trung bình trên đường khô bằng
+    dap_an: Các câu kia sai
+    ket_qua: '{{se}}'
+    sai:
+      - chon: '{{se_kg}}'
+        loi: khac
+        vi_sao: Không gộp phương sai trong khi đề cho phương sai bằng nhau.
+      - chon: '{{se_sp}}'
+        loi: s-thay-se
+        vi_sao: 'Dừng ở $s_p$, quên nhân $\sqrt{1/n_A + 1/n_B}$.'
+      - chon: '{{se_var}}'
+        loi: nham-tham-so
+        vi_sao: 'Nhân $s_p^2$ thay vì $s_p$.'
+      - chon: '{{se_hc}}'
+        loi: khac
+        vi_sao: 'Tính độ lệch chuẩn của mẫu A với mẫu số $n$ thay vì $n - 1$.'
+    giai_thich: |
+      Từ dữ liệu: $s_A \approx {{s1}}$; $s_p \approx {{sp}}$ với {{bac}} bậc tự do; sai số chuẩn $s_p\sqrt{1/n_A + 1/n_B} \approx {{se}}$, không có trong bốn phương án số. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: tinh
+    chuong: c6
+    the: c6-ktc-hai-ty-le
+    de: Chiều dài khoảng tin cậy 95% cho hiệu hai tỷ lệ trượt bánh trên đường ướt bằng
+    dap_an: '{{dai}}'
+    sai:
+      - chon: '{{dai_nua}}'
+        loi: khac
+        vi_sao: 'Đó là $\varepsilon$; chiều dài khoảng là $2\varepsilon$.'
+      - chon: '{{dai_w}}'
+        loi: khac
+        vi_sao: 'Cộng hai sai số chuẩn; phải cộng hai phương sai rồi mới lấy căn.'
+      - chon: '{{dai_a}}'
+        loi: alpha-mot-phia-hai-phia
+        vi_sao: 'Tra $z_{0.05}$ thay cho $z_{0.025}$.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Chiều dài $= 2 z_{0.025}\sqrt{f_A(1-f_A)/n + f_B(1-f_B)/m}$ với $n = {{NA}}$, $m = {{NB}}$, $f_A = {{mA}}/{{NA}}$, $f_B = {{mB}}/{{NB}}$, được {{dai}}.
+  - buoc: ket-luan
+    chuong: c6
+    the: c6-thong-ke-gop
+    de: Miền bác bỏ và kết luận đúng cho nhận định của hãng là
+    dap_an: '$(-\infty; -{{tc}})$, {{kq}} $H_0$'
+    sai:
+      - chon: '$(-\infty; -{{zc}})$, {{kq_z}} $H_0$'
+        loi: z-khi-n-nho
+        vi_sao: 'Mẫu nhỏ, chưa biết $\sigma$: tra Student.'
+      - chon: '$(-\infty; -{{tc2}})$, {{kq_2}} $H_0$'
+        loi: alpha-2-mot-phia
+        vi_sao: 'Kiểm định một phía tra $t_{0.05}$.'
+      - chon: '$({{tc}}; +\infty)$, {{kq_phai}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: '$H_1: \mu_A < \mu_B$ có miền bác bỏ bên trái.'
+      - chon: '$(-\infty; -{{tc}})$, {{kq_sai}} $H_0$'
+        loi: nham-ket-luan
+        vi_sao: 'So $t \approx {{tqs}}$ với $-{{tc}}$ cho kết luận ngược lại.'
+    giai_thich: |
+      $t = (\bar x_A - \bar x_B)/SE \approx {{tqs}}$ với {{bac}} bậc tự do; miền bác bỏ $(-\infty; -{{tc}})$. $t \approx {{tqs}} {{dau}} -{{tc}}$ nên {{kq}} $H_0$.

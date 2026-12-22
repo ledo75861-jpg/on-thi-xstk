@@ -1,0 +1,178 @@
+# Bài gộp bg-kd-goi-xe. Số của biến thể do tinh/bg_goi_xe.py tính.
+id: bg-kd-goi-xe
+khoi: kiem-dinh
+chuong: [c6]
+nhom: luyen-tap
+tieu_de: Thời gian chờ xe ở ba ứng dụng gọi xe
+nguon: { loai: moi }
+tinh: tinh/bg_goi_xe.py
+bien_the:
+- nA: 60
+  xbA: 6.8
+  sA: 2.4
+  mA: 9
+  nB: 70
+  xbB: 6.3
+  sB: 2.1
+  mB: 7
+  nC: 80
+  xbC: 6.5
+  sC: 2.0
+  mC: 5
+  lb: -0.0002
+  lb_a2: -0.0173
+  lb_w: -0.0325
+  ub: 0.1752
+  zqs: -1.2539
+  z_s: -0.1568
+  z_w: -0.8915
+  z_dau: 1.2539
+  za: 1.64
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_s: chưa bác bỏ
+  kq_w: chưa bác bỏ
+  kq_dau: chưa bác bỏ
+- nA: 100
+  xbA: 8.4
+  sA: 3.0
+  mA: 18
+  nB: 90
+  xbB: 7.2
+  sB: 2.6
+  mB: 10
+  nC: 110
+  xbC: 7.9
+  sC: 2.8
+  mC: 8
+  lb: 0.0323
+  lb_a2: 0.0177
+  lb_w: 0.0037
+  ub: 0.1822
+  zqs: -2.9532
+  z_s: -0.3023
+  z_w: -2.0904
+  z_dau: 2.9532
+  za: 1.64
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_s: chưa bác bỏ
+  kq_w: bác bỏ
+  kq_dau: chưa bác bỏ
+- nA: 120
+  xbA: 5.9
+  sA: 1.8
+  mA: 20
+  nB: 150
+  xbB: 5.4
+  sB: 1.6
+  mB: 22
+  nC: 100
+  xbC: 5.6
+  sC: 1.7
+  mC: 7
+  lb: 0.0269
+  lb_a2: 0.0133
+  lb_w: -0.001
+  ub: 0.1664
+  zqs: -2.3819
+  z_s: -0.2076
+  z_w: -1.6952
+  z_dau: 2.3819
+  za: 1.64
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_s: chưa bác bỏ
+  kq_w: bác bỏ
+  kq_dau: chưa bác bỏ
+so_lieu: |
+  Một nhóm khảo sát đặt xe qua ba ứng dụng A, B, C. Mỗi ứng dụng được đặt một mẫu ngẫu nhiên các chuyến, độc lập với nhau. Không biết phân phối của thời gian chờ xe. Trong bảng, $n$ là số chuyến đã đặt, $\bar x$ là thời gian chờ trung bình mẫu (phút), $s$ là độ lệch chuẩn mẫu đã hiệu chỉnh (phút), $m$ là số chuyến bị tài xế hủy.
+
+  | App | $n$ | $\bar x$ | $s$ | $m$ |
+  |---|---|---|---|---|
+  | A | {{nA}} | {{xbA}} | {{sA}} | {{mA}} |
+  | B | {{nB}} | {{xbB}} | {{sB}} | {{mB}} |
+  | C | {{nC}} | {{xbC}} | {{sC}} | {{mC}} |
+
+  Nhóm khảo sát cho rằng ứng dụng B có thời gian chờ trung bình **ngắn hơn** ứng dụng A và kiểm định nhận định này ở mức ý nghĩa 5%.
+cau:
+  - buoc: nhan-dien
+    chuong: c6
+    the: c6-gia-thuyet-hai-mau
+    de: 'Gọi $\mu_A$, $\mu_B$ là thời gian chờ trung bình của ứng dụng A và B. Xác định giả thuyết không và giả thuyết đối.'
+    dap_an: '$H_0: \mu_B = \mu_A$, $H_1: \mu_B < \mu_A$'
+    sai:
+      - chon: '$H_0: \mu_B = \mu_A$, $H_1: \mu_B > \mu_A$'
+        loi: sai-chieu-h1
+        vi_sao: Ngắn hơn nghĩa là trung bình của B nhỏ hơn.
+      - chon: '$H_0: \mu_B = \mu_A$, $H_1: \mu_B \ne \mu_A$'
+        loi: khac
+        vi_sao: Nhận định nêu rõ một chiều.
+      - chon: '$H_0: \mu_B < \mu_A$, $H_1: \mu_B = \mu_A$'
+        loi: khac
+        vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+      - chon: '$H_0: \bar x_B = \bar x_A$, $H_1: \bar x_B < \bar x_A$'
+        loi: nham-tham-so
+        vi_sao: Giả thuyết nói về trung bình tổng thể.
+    giai_thich: |
+      "B chờ ngắn hơn A" là điều cần chứng minh: $H_1: \mu_B < \mu_A$.
+  - buoc: dieu-kien
+    chuong: c6
+    the: c6-chon-dang
+    de: Cách kiểm định phù hợp cho nhận định về thời gian chờ là
+    dap_an: 'Dùng $Z$, vì hai mẫu độc lập và $n_A$, $n_B \ge 30$'
+    sai:
+      - chon: 'Dùng $T$ gộp phương sai, vì $s_A/s_B$ gần bằng 1'
+        loi: khac
+        vi_sao: 'Gộp phương sai cần hai tổng thể chuẩn; đề không biết phân phối.'
+      - chon: 'Dùng $T$ theo cặp, vì cùng đo thời gian chờ xe'
+        loi: khac
+        vi_sao: 'Theo cặp khi cùng một đối tượng được đo hai lần; đây là hai mẫu độc lập.'
+      - chon: 'Không kiểm định được, vì chưa biết phân phối'
+        loi: quen-dieu-kien
+        vi_sao: 'Hai mẫu lớn, $n \ge 30$, cho phép dùng xấp xỉ chuẩn.'
+      - chon: 'Dùng $Z$, vì phương sai hai tổng thể đã biết'
+        loi: nham-tham-so
+        vi_sao: 'Đề chỉ cho độ lệch chuẩn mẫu $s$, không cho $\sigma$.'
+    giai_thich: |
+      Phân phối tùy ý, hai mẫu độc lập, $n_A = {{nA}}$ và $n_B = {{nB}}$ đều $\ge 30$: dùng $Z$ với $s_A$, $s_B$ (dạng 4d).
+  - buoc: tinh
+    chuong: c6
+    the: c6-ktc-mot-phia
+    de: 'Gọi $p_A$, $p_C$ là tỷ lệ chuyến bị hủy của ứng dụng A và C. Cận dưới $a$ của khoảng tin cậy một phía 95% $(a; 1)$ cho $p_A - p_C$ bằng'
+    dap_an: '{{lb}}'
+    sai:
+      - chon: '{{lb_a2}}'
+        loi: alpha-2-mot-phia
+        vi_sao: 'Khoảng một phía tra $z_{0.05}$, không tra $z_{0.025}$.'
+      - chon: '{{lb_w}}'
+        loi: khac
+        vi_sao: 'Cộng hai sai số chuẩn; phải cộng hai phương sai rồi mới lấy căn.'
+      - chon: '{{ub}}'
+        loi: sai-chieu-h1
+        vi_sao: 'Đó là hiệu cộng $\varepsilon_1$, cận trên của khoảng phía kia.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $f_A = {{mA}}/{{nA}}$, $f_C = {{mC}}/{{nC}}$; $a = f_A - f_C - z_{0.05}\sqrt{f_A(1-f_A)/n_A + f_C(1-f_C)/n_C} \approx {{lb}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: ket-luan
+    chuong: c6
+    the: c6-lam-tron-bai
+    de: 'Tính thống kê kiểm định theo $\bar x_B - \bar x_A$. Giá trị quan sát $g_{qs}$ và kết luận đúng cho nhận định về thời gian chờ là'
+    dap_an: '$g_{qs} \approx {{zqs}}$, {{kq}} $H_0$'
+    sai:
+      - chon: '$g_{qs} \approx {{z_s}}$, {{kq_s}} $H_0$'
+        loi: s-thay-se
+        vi_sao: 'Quên chia mỗi phương sai cho cỡ mẫu.'
+      - chon: '$g_{qs} \approx {{z_w}}$, {{kq_w}} $H_0$'
+        loi: khac
+        vi_sao: 'Cộng hai sai số chuẩn thay vì cộng hai phương sai rồi lấy căn.'
+      - chon: '$g_{qs} \approx {{z_dau}}$, {{kq_dau}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: 'Lấy $\bar x_A - \bar x_B$, ngược dấu với cách tính đề yêu cầu.'
+      - chon: '$g_{qs} \approx {{zqs}}$, {{kq_sai}} $H_0$'
+        loi: nham-ket-luan
+        vi_sao: 'So $g_{qs}$ với $-{{za}}$ cho kết luận ngược lại.'
+    giai_thich: |
+      $g_{qs} = (\bar x_B - \bar x_A)/\sqrt{s_A^2/n_A + s_B^2/n_B} \approx {{zqs}}$; miền bác bỏ $(-\infty; -{{za}})$ nên {{kq}} $H_0$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.

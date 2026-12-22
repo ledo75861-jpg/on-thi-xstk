@@ -1,0 +1,251 @@
+# Bài gộp bg-kd-say-go. Số của biến thể do tinh/bg_say_go.py tính.
+id: bg-kd-say-go
+khoi: kiem-dinh
+chuong: [c6]
+nhom: luyen-tap
+tieu_de: Hai quy trình sấy gỗ
+nguon: { loai: moi }
+tinh: tinh/bg_say_go.py
+bien_the:
+- a:
+  - 12.4
+  - 11.8
+  - 13.1
+  - 12.0
+  - 12.7
+  - 11.5
+  b:
+  - 13.2
+  - 13.9
+  - 12.6
+  - 14.1
+  - 13.5
+  - 12.9
+  - 13.8
+  NA: 200
+  mA: 14
+  NB: 220
+  mB: 31
+  dsA: 12.4; 11.8; 13.1; 12; 12.7; 11.5
+  dsB: 13.2; 13.9; 12.6; 14.1; 13.5; 12.9; 13.8
+  n1: 6
+  n2: 7
+  bac: 11
+  bac_cap: 5
+  bac_n: 13
+  x1: 12.25
+  x2: 13.4286
+  sp: 0.5728
+  cd: -1.8797
+  ct: -0.4775
+  z_cd: -1.8032
+  z_ct: -0.5539
+  a_cd: -1.7522
+  a_ct: -0.6049
+  k_cd: -2.4388
+  k_ct: 0.0816
+  fA: 0.07
+  fB: 0.1409
+  fg: 0.1071
+  zqs: -2.3466
+  za: 1.64
+  za2: 1.96
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_2: bác bỏ
+  kq_phai: chưa bác bỏ
+  kq_hp: bác bỏ
+  dau: <
+- a:
+  - 10.2
+  - 11.1
+  - 9.8
+  - 10.7
+  - 11.4
+  - 10.0
+  - 10.9
+  b:
+  - 10.8
+  - 11.6
+  - 10.1
+  - 11.9
+  - 11.2
+  - 10.5
+  - 11.3
+  NA: 180
+  mA: 16
+  NB: 160
+  mB: 18
+  dsA: 10.2; 11.1; 9.8; 10.7; 11.4; 10; 10.9
+  dsB: 10.8; 11.6; 10.1; 11.9; 11.2; 10.5; 11.3
+  n1: 7
+  n2: 7
+  bac: 12
+  bac_cap: 6
+  bac_n: 14
+  x1: 10.5857
+  x2: 11.0571
+  sp: 0.6141
+  cd: -1.187
+  ct: 0.2442
+  z_cd: -1.1148
+  z_ct: 0.172
+  a_cd: -1.0557
+  a_ct: 0.1129
+  k_cd: -1.8102
+  k_ct: 0.8674
+  fA: 0.0889
+  fB: 0.1125
+  fg: 0.1
+  zqs: -0.7244
+  za: 1.64
+  za2: 1.96
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_2: chưa bác bỏ
+  kq_phai: chưa bác bỏ
+  kq_hp: chưa bác bỏ
+  dau: '>'
+- a:
+  - 14.6
+  - 13.9
+  - 15.2
+  - 14.1
+  - 14.8
+  - 13.5
+  - 15.0
+  - 14.3
+  b:
+  - 14.0
+  - 13.2
+  - 14.5
+  - 13.0
+  - 13.8
+  - 14.2
+  - 13.4
+  NA: 250
+  mA: 27
+  NB: 240
+  mB: 33
+  dsA: 14.6; 13.9; 15.2; 14.1; 14.8; 13.5; 15; 14.3
+  dsB: 14; 13.2; 14.5; 13; 13.8; 14.2; 13.4
+  n1: 8
+  n2: 7
+  bac: 13
+  bac_cap: 6
+  bac_n: 15
+  x1: 14.425
+  x2: 13.7286
+  sp: 0.5663
+  cd: 0.0633
+  ct: 1.3295
+  z_cd: 0.122
+  z_ct: 1.2709
+  a_cd: 0.1776
+  a_ct: 1.2152
+  k_cd: -0.5268
+  k_ct: 1.9197
+  fA: 0.108
+  fB: 0.1375
+  fg: 0.1224
+  zqs: -0.9958
+  za: 1.64
+  za2: 1.96
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_2: chưa bác bỏ
+  kq_phai: chưa bác bỏ
+  kq_hp: chưa bác bỏ
+  dau: '>'
+so_lieu: |
+  Một xưởng gỗ so sánh hai quy trình sấy A và B. Độ ẩm còn lại (%) của các tấm gỗ lấy ngẫu nhiên sau khi sấy:
+
+  - Quy trình A: {{dsA}}.
+  - Quy trình B: {{dsB}}.
+
+  Độ ẩm còn lại có phân phối chuẩn, phương sai của hai quy trình bằng nhau, hai mẫu độc lập.
+
+  Xưởng kiểm riêng các tấm gỗ để đếm vết nứt: quy trình A có {{mA}} tấm nứt trong {{NA}} tấm; quy trình B có {{mB}} tấm nứt trong {{NB}} tấm.
+
+  Quản đốc muốn kiểm định hai nhận định, mỗi nhận định ở mức ý nghĩa 5%: (1) độ ẩm còn lại trung bình của hai quy trình **khác nhau**; (2) quy trình A có tỷ lệ tấm nứt **thấp hơn** quy trình B.
+cau:
+  - buoc: nhan-dien
+    chuong: c6
+    the: c6-gia-thuyet-hai-mau
+    de: 'Gọi $\mu_A$, $\mu_B$ là độ ẩm còn lại trung bình của hai quy trình. Giả thuyết không và giả thuyết đối của nhận định (1) là'
+    dap_an: '$H_0: \mu_A = \mu_B$, $H_1: \mu_A \ne \mu_B$'
+    sai:
+      - chon: '$H_0: \mu_A = \mu_B$, $H_1: \mu_A < \mu_B$'
+        loi: sai-chieu-h1
+        vi_sao: 'Đặt chiều theo số liệu mẫu chứ không theo nhận định "khác nhau".'
+      - chon: '$H_0: \mu_A = \mu_B$, $H_1: \mu_A > \mu_B$'
+        loi: sai-chieu-h1
+        vi_sao: Nhận định "khác nhau" không chỉ chiều nào.
+      - chon: '$H_0: \mu_A \ne \mu_B$, $H_1: \mu_A = \mu_B$'
+        loi: khac
+        vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+      - chon: '$H_0: \bar x_A = \bar x_B$, $H_1: \bar x_A \ne \bar x_B$'
+        loi: nham-tham-so
+        vi_sao: Giả thuyết nói về trung bình tổng thể.
+    giai_thich: |
+      "Khác nhau" nên $H_1: \mu_A \ne \mu_B$.
+  - buoc: dieu-kien
+    chuong: c6
+    the: c6-chon-dang
+    de: Thống kê phù hợp để kiểm định nhận định (1) là
+    dap_an: '$T$ gộp phương sai, bậc tự do bằng {{bac}}'
+    sai:
+      - chon: '$T$ gộp phương sai, bậc tự do bằng {{bac_n}}'
+        loi: sai-bac-tu-do
+        vi_sao: 'Bậc tự do khi gộp là $n_A + n_B - 2$.'
+      - chon: '$T$ theo từng cặp, bậc tự do bằng {{bac_cap}}'
+        loi: khac
+        vi_sao: 'Hai mẫu độc lập, không ghép được thành cặp.'
+      - chon: '$T$ không gộp, bậc tự do theo Welch'
+        loi: khac
+        vi_sao: 'Đề cho hai phương sai bằng nhau nên gộp.'
+      - chon: '$Z$, vì hai tổng thể có phân phối chuẩn'
+        loi: z-khi-n-nho
+        vi_sao: 'Mẫu nhỏ và chưa biết $\sigma$: tra Student.'
+    giai_thich: |
+      Chuẩn, chưa biết $\sigma$, phương sai bằng nhau, hai mẫu độc lập: gộp phương sai, $n_A + n_B - 2 = {{bac}}$ bậc tự do.
+  - buoc: tinh
+    chuong: c6
+    the: c6-ktc-hai-tb
+    de: 'Khoảng tin cậy 95% cho $\mu_A - \mu_B$ là'
+    dap_an: '({{cd}}; {{ct}})'
+    sai:
+      - chon: '({{z_cd}}; {{z_ct}})'
+        loi: z-khi-n-nho
+        vi_sao: 'Mẫu nhỏ, chưa biết $\sigma$: tra Student.'
+      - chon: '({{a_cd}}; {{a_ct}})'
+        loi: alpha-mot-phia-hai-phia
+        vi_sao: 'Khoảng hai phía tra $t_{0.025}$, không tra $t_{0.05}$.'
+      - chon: '({{k_cd}}; {{k_ct}})'
+        loi: s-thay-se
+        vi_sao: 'Dùng $s_p$, quên nhân $\sqrt{1/n_A + 1/n_B}$.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $\bar x_A \approx {{x1}}$, $\bar x_B \approx {{x2}}$, $s_p \approx {{sp}}$; khoảng $(\bar x_A - \bar x_B) \pm t_{0.025}\, s_p\sqrt{1/n_A + 1/n_B}$ với {{bac}} bậc tự do: $({{cd}}; {{ct}})$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: ket-luan
+    chuong: c6
+    the: c6-ty-le-gop
+    de: 'Với thống kê tính theo $f_A - f_B$, miền bác bỏ và kết luận đúng cho nhận định (2) là'
+    dap_an: '$(-\infty; -{{za}})$, {{kq}} $H_0$'
+    sai:
+      - chon: '$(-\infty; -{{za2}})$, {{kq_2}} $H_0$'
+        loi: alpha-2-mot-phia
+        vi_sao: 'Một phía tra $z_{0.05}$, không tra $z_{0.025}$.'
+      - chon: '$({{za}}; +\infty)$, {{kq_phai}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: '"Thấp hơn" với hiệu $f_A - f_B$ nghĩa là bác bỏ bên trái.'
+      - chon: '$(-\infty; -{{za2}}) \cup ({{za2}}; +\infty)$, {{kq_hp}} $H_0$'
+        loi: khac
+        vi_sao: Đó là miền của kiểm định hai phía.
+      - chon: '$(-\infty; -{{za}})$, {{kq_sai}} $H_0$'
+        loi: nham-ket-luan
+        vi_sao: 'So $g_{qs} \approx {{zqs}}$ với $-{{za}}$ cho kết luận ngược lại.'
+    giai_thich: |
+      $\bar f = (m_A + m_B)/(n + m) \approx {{fg}}$ với $n = {{NA}}$, $m = {{NB}}$; $g_{qs} = (f_A - f_B)/\sqrt{\bar f(1-\bar f)(1/n + 1/m)} \approx {{zqs}} {{dau}} -{{za}}$ nên {{kq}} $H_0$.

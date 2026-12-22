@@ -1,0 +1,177 @@
+# Bài gộp bg-hq-bao-cao, theo phong cách đề cũ. Số của biến thể do tinh/bg_hq_bao_cao.py tính.
+id: bg-hq-bao-cao
+khoi: hoi-quy
+chuong:
+- c8
+nhom: thi-thu
+tieu_de: Đọc báo cáo hồi quy của cảm biến
+nguon:
+  loai: moi
+tinh: tinh/bg_hq_bao_cao.py
+bien_the:
+- n: 12
+  r2: 0.2908
+  sse: 91.21
+  chieu: 1
+  chu_chieu: lên
+  ssr_d: 37.3997
+  ssr_d_sst: 128.6097
+  ssr_d_tich: 26.5239
+  ssr_d_r: 106.7536
+  sigd: 3.0201
+  sigd_n1: 2.8796
+  sigd_var: 9.121
+  sigd_sst: 3.5862
+  nu: 10
+  rd: 0.5393
+  rd_dau: -0.5393
+  rd_r2: 0.2908
+  rd_bu: 0.8421
+  fk: $F \approx 4.1004$, chưa bác bỏ $H_0$
+  fk_nguoc: $F \approx 4.1004$, bác bỏ $H_0$
+  fk_df: $F \approx 4.5104$, chưa bác bỏ $H_0$
+  fk_ms: $F \approx 0.41$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 14.1004$, bác bỏ $H_0$
+  f: 4.1004
+  ng: 4.96
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+- n: 15
+  r2: 0.7952
+  sse: 355.94
+  chieu: 1
+  chu_chieu: lên
+  ssr_d: 1382.0483
+  ssr_d_sst: 1737.9883
+  ssr_d_tich: 283.0435
+  ssr_d_r: 2931.8817
+  sigd: 5.2326
+  sigd_n1: 5.0423
+  sigd_var: 27.38
+  sigd_sst: 11.5625
+  nu: 13
+  rd: 0.8917
+  rd_dau: -0.8917
+  rd_r2: 0.7952
+  rd_bu: 0.4525
+  fk: $F \approx 50.4766$, bác bỏ $H_0$
+  fk_nguoc: $F \approx 50.4766$, chưa bác bỏ $H_0$
+  fk_df: $F \approx 54.3594$, bác bỏ $H_0$
+  fk_ms: $F \approx 3.8828$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 63.4766$, bác bỏ $H_0$
+  f: 50.4766
+  ng: 4.67
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+- n: 10
+  r2: 0.2487
+  sse: 257.4
+  chieu: 1
+  chu_chieu: lên
+  ssr_d: 85.2061
+  ssr_d_sst: 342.6061
+  ssr_d_tich: 64.0154
+  ssr_d_r: 256.0633
+  sigd: 5.6723
+  sigd_n1: 5.3479
+  sigd_var: 32.175
+  sigd_sst: 6.5441
+  nu: 8
+  rd: 0.4987
+  rd_dau: -0.4987
+  rd_r2: 0.2487
+  rd_bu: 0.8668
+  fk: $F \approx 2.6482$, chưa bác bỏ $H_0$
+  fk_nguoc: $F \approx 2.6482$, bác bỏ $H_0$
+  fk_df: $F \approx 2.9792$, chưa bác bỏ $H_0$
+  fk_ms: $F \approx 0.331$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 10.6482$, bác bỏ $H_0$
+  f: 2.6482
+  ng: 5.32
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+so_lieu: |-
+  Một kỹ sư khảo sát tần số lấy mẫu ($x$) và sai số đo ($y$) của một loại cảm biến qua {{n}} lần thử chọn ngẫu nhiên. Phần mềm báo cáo đường hồi quy mẫu đi {{chu_chieu}} theo $x$, hệ số xác định $R^2 = {{r2}}$ và tổng bình phương sai số $SSE = {{sse}}$.
+
+  Giả sử quan hệ giữa hai đại lượng theo mô hình hồi quy tuyến tính đơn với sai số độc lập, phân phối chuẩn, phương sai không đổi. Cần kiểm định ở mức ý nghĩa 5% xem tần số lấy mẫu có ảnh hưởng tuyến tính tới sai số đo hay không.
+cau:
+- buoc: tinh
+  chuong: c8
+  the: c8-he-so-xac-dinh
+  de: Tính tổng bình phương hồi quy $SSR$.
+  dap_an: '{{ssr_d}}'
+  sai:
+  - chon: '{{ssr_d_sst}}'
+    loi: khac
+    vi_sao: Đây là SST = SSR + SSE.
+  - chon: '{{ssr_d_tich}}'
+    loi: khac
+    vi_sao: 'Lấy $R^2 \cdot SSE$: $R^2$ là tỷ phần của SST, không phải của SSE.'
+  - chon: '{{ssr_d_r}}'
+    loi: khac
+    vi_sao: Dùng $|r|$ thay cho $R^2$ trong công thức.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $R^2 = SSR/(SSR + SSE)$ nên $SSR = SSE \cdot R^2/(1 - R^2) \approx {{ssr_d}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-do-lech-sai-so
+  de: Tính độ lệch chuẩn mẫu của phần dư, tức ước lượng $\hat\sigma$ của độ lệch chuẩn sai số.
+  dap_an: '{{sigd}}'
+  sai:
+  - chon: '{{sigd_n1}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia SSE cho $n - 1$ thay vì $n - 2$.
+  - chon: '{{sigd_var}}'
+    loi: khac
+    vi_sao: Đây là $\hat\sigma^2$, quên lấy căn.
+  - chon: '{{sigd_sst}}'
+    loi: nham-ssr-sse
+    vi_sao: Dùng SST thay cho SSE.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $SSE \approx {{sse}}$, $\hat\sigma = \sqrt{SSE/(n-2)} \approx {{sigd}}$ với $n - 2 = {{nu}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-bay-dau-r
+  de: Tính hệ số tương quan mẫu $r$ giữa $x$ và $y$.
+  dap_an: '{{rd}}'
+  sai:
+  - chon: '{{rd_dau}}'
+    loi: khac
+    vi_sao: 'Sai dấu: $r$ cùng dấu với hệ số góc.'
+  - chon: '{{rd_r2}}'
+    loi: khac
+    vi_sao: Đây là $R^2$, chưa lấy căn.
+  - chon: '{{rd_bu}}'
+    loi: nham-ssr-sse
+    vi_sao: Lấy căn của $1 - R^2$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $|r| = \sqrt{R^2}$ và $r$ cùng dấu với hệ số góc, nên $r \approx {{rd}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: ket-luan
+  chuong: c8
+  the: c8-kiem-dinh-f
+  de: 'Kiểm định $F$ cho hệ số góc ở mức ý nghĩa 5%: giá trị thống kê và kết luận là'
+  dap_an: '{{fk}}'
+  sai:
+  - chon: '{{fk_nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: So sai $F$ với giá trị tới hạn $f_{0.05}(1; n-2)$.
+  - chon: '{{fk_df}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia SSE cho $n - 1$ thay vì $n - 2$.
+  - chon: '{{fk_ms}}'
+    loi: khac
+    vi_sao: Lấy SSR chia SSE, quên chia bậc tự do.
+  - chon: '{{fk_sst}}'
+    loi: nham-ssr-sse
+    vi_sao: Đưa SST vào tử số thay cho SSR.
+  giai_thich: |-
+    $F = \dfrac{SSR}{SSE/(n-2)} \approx {{f}}$; $f_{0.05}(1; {{nu}}) = {{ng}}$. Vì $F {{dau}} {{ng}}$ nên {{ketluan}}. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.

@@ -1,0 +1,203 @@
+# Bài gộp bg-hq-luu-luong, theo phong cách đề cũ. Số của biến thể do tinh/bg_hq_luu_luong.py tính.
+id: bg-hq-luu-luong
+khoi: hoi-quy
+chuong:
+- c8
+nhom: luyen-tap
+tieu_de: Công suất bơm và lưu lượng nước
+nguon:
+  loai: moi
+tinh: tinh/bg_hq_luu_luong.py
+bien_the:
+- n: 12
+  sx: 287
+  sy: 696.4
+  sx2: 7203
+  sy2: 41118.04
+  sxy: 17063.5
+  x0: 25
+  y0: 57.1
+  x1: 19
+  c: 51
+  bang: |-
+    $$n = 12,\quad \sum x_i = 287,\quad \sum y_i = 696.4,$$
+    $$\sum x_i^2 = 7203,\quad \sum y_i^2 = 41118.04,\quad \sum x_i y_i = 17063.5.$$
+  b0: 29.2463
+  b0_dau: 86.8204
+  b0_goc: 1.3761
+  b0_nguoc: -45.9345
+  b1c: 1.2036
+  xtb: 23.9167
+  ytb: 58.0333
+  du: -2.2373
+  yh0: 59.3373
+  b0c: 29.2463
+  du_dau: 2.2373
+  du_tb: -0.9333
+  du_chan: 27.009
+  du_dd: 59.3373
+  ps: 0.5948
+  ps_bu: 0.4052
+  ps_var: 0.5199
+  ps_tb: 0.937
+  m1: 52.1154
+  zz: -0.24
+  phz: 0.4052
+  sig: 4.6111
+- n: 12
+  sx: 227
+  sy: 639.8
+  sx2: 4759
+  sy2: 35193.68
+  sxy: 12730.9
+  x0: 30
+  y0: 73.2
+  x1: 17
+  c: 48
+  bang: |-
+    $$n = 12,\quad \sum x_i = 227,\quad \sum y_i = 639.8,$$
+    $$\sum x_i^2 = 4759,\quad \sum y_i^2 = 35193.68,\quad \sum x_i y_i = 12730.9.$$
+  b0: 27.7637
+  b0_dau: 78.8696
+  b0_goc: 2.7123
+  b0_nguoc: -53.1043
+  b1c: 1.3508
+  xtb: 18.9167
+  ytb: 53.3167
+  du: 4.9118
+  yh0: 68.2882
+  b0c: 27.7637
+  du_dau: -4.9118
+  du_tb: 19.8833
+  du_chan: 32.6755
+  du_dd: 68.2882
+  ps: 0.7123
+  ps_bu: 0.2877
+  ps_var: 0.5478
+  ps_tb: 0.8643
+  m1: 50.7276
+  zz: -0.56
+  phz: 0.2877
+  sig: 4.8305
+- n: 12
+  sx: 236
+  sy: 531.8
+  sx2: 5120
+  sy2: 24872.32
+  sxy: 11156.4
+  x0: 27
+  y0: 53.1
+  x1: 17
+  c: 44
+  bang: |-
+    $$n = 12,\quad \sum x_i = 236,\quad \sum y_i = 531.8,$$
+    $$\sum x_i^2 = 5120,\quad \sum y_i^2 = 24872.32,\quad \sum x_i y_i = 11156.4.$$
+  b0: 15.6521
+  b0_dau: 72.9812
+  b0_goc: 1.4633
+  b0_nguoc: -44.9258
+  b1c: 1.4575
+  xtb: 19.6667
+  ytb: 44.3167
+  du: -1.9052
+  yh0: 55.0052
+  b0c: 15.6521
+  du_dau: 1.9052
+  du_tb: 8.7833
+  du_chan: 13.7469
+  du_dd: 55.0052
+  ps: 0.2514
+  ps_bu: 0.7486
+  ps_var: 0.4522
+  ps_tb: 0.5239
+  m1: 40.4299
+  zz: 0.67
+  phz: 0.7486
+  sig: 5.3652
+so_lieu: |-
+  Một trạm cấp nước ghi công suất điện của bơm ($x$, kW) và lưu lượng nước bơm được ($y$, m³/giờ) ở các lần đo chọn ngẫu nhiên. Số liệu tổng hợp:
+
+  {{bang}}
+cau:
+- buoc: dieu-kien
+  chuong: c8
+  the: c8-dieu-kien-hoi-quy
+  de: |-
+    Vẽ phần dư theo $x$ thấy các điểm toả ra hình phễu: $x$ càng lớn, phần dư dao động càng rộng quanh 0. Giả định nào đáng nghi ngờ nhất?
+  dap_an: Phương sai của sai số không đổi theo x
+  sai:
+  - chon: Trung bình của Y là hàm bậc nhất theo x
+    loi: quen-dieu-kien
+    vi_sao: Phần dư vẫn quanh 0 ở mọi x, không uốn cong.
+  - chon: Các sai số của quan sát độc lập với nhau
+    loi: quen-dieu-kien
+    vi_sao: Hình phễu nói về độ phân tán, không nói về sự phụ thuộc giữa các sai số.
+  - chon: Biến độc lập x có phân phối chuẩn trong mẫu
+    loi: quen-dieu-kien
+    vi_sao: Mô hình không đòi x có phân phối chuẩn.
+  - chon: Tổng các phần dư của đường hồi quy bằng 0
+    loi: quen-dieu-kien
+    vi_sao: Đây là tính chất luôn đúng của đường bình phương bé nhất, không phải giả định.
+  giai_thich: Độ rộng của đám phần dư tăng theo x nghĩa là phương sai sai số không còn là một hằng số.
+- buoc: tinh
+  chuong: c8
+  the: c8-tinh-he-so
+  de: Tính hệ số chặn của đường hồi quy mẫu $y$ theo $x$.
+  dap_an: '{{b0}}'
+  sai:
+  - chon: '{{b0_dau}}'
+    loi: khac
+    vi_sao: 'Lấy $\bar y + \hat\beta_1 \bar x$: sai dấu.'
+  - chon: '{{b0_goc}}'
+    loi: khac
+    vi_sao: Hệ số góc tính bằng $\sum x_i y_i / \sum x_i^2$, quên trừ trung bình.
+  - chon: '{{b0_nguoc}}'
+    loi: khac
+    vi_sao: Đổi chỗ $\bar x$ và $\bar y$ trong công thức hệ số chặn.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $\hat\beta_1 \approx {{b1c}}$, $\bar x \approx {{xtb}}$, $\bar y \approx {{ytb}}$, $\hat\beta_0 = \bar y - \hat\beta_1 \bar x \approx {{b0}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-phan-du-doc
+  de: Dùng đường hồi quy mẫu, tính phần dư của quan sát có $x = {{x0}}$, $y = {{y0}}$.
+  dap_an: Các câu kia sai
+  sai:
+  - chon: '{{du_dau}}'
+    loi: khac
+    vi_sao: 'Lấy giá trị dự đoán trừ quan sát: sai dấu.'
+  - chon: '{{du_tb}}'
+    loi: khac
+    vi_sao: Lấy quan sát trừ $\bar y$, không dùng đường hồi quy.
+  - chon: '{{du_chan}}'
+    loi: khac
+    vi_sao: Quên hệ số chặn khi tính giá trị dự đoán.
+  - chon: '{{du_dd}}'
+    loi: khac
+    vi_sao: Đây là giá trị dự đoán, không phải phần dư.
+  giai_thich: |-
+    $\hat\beta_0 \approx {{b0c}}$, $\hat\beta_1 \approx {{b1c}}$, $\hat y \approx {{yh0}}$; phần dư $e = y - \hat y \approx {{du}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số. Kết quả {{du}} không có trong bốn phương án số.
+  ket_qua: '{{du}}'
+- buoc: tinh
+  chuong: c8
+  the: c8-dieu-kien-hoi-quy
+  de: |-
+    Giả sử mô hình đúng, sai số có phân phối chuẩn và lấy $\hat\beta_0$, $\hat\beta_1$, $\hat\sigma$ làm giá trị thật. Xác suất một quan sát mới tại $x = {{x1}}$ có $y > {{c}}$ là
+  dap_an: '{{ps}}'
+  sai:
+  - chon: '{{ps_bu}}'
+    loi: khac
+    vi_sao: Đây là $P(Y < c)$, quên lấy phần bù.
+  - chon: '{{ps_var}}'
+    loi: nham-tham-so
+    vi_sao: Chuẩn hóa bằng $\hat\sigma^2$ thay vì $\hat\sigma$.
+  - chon: '{{ps_tb}}'
+    loi: khac
+    vi_sao: Lấy trung bình là $\bar y$ thay vì giá trị của đường tại $x$ đang xét.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    Tại $x = {{x1}}$, $Y$ có phân phối chuẩn với trung bình $\hat\beta_0 + \hat\beta_1 x \approx {{m1}}$ và độ lệch chuẩn $\hat\sigma \approx {{sig}}$. $z = (c - \text{trung bình})/\hat\sigma \approx {{zz}}$, $P(Y > c) = 1 - \Phi(z) \approx {{ps}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.

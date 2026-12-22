@@ -1,0 +1,194 @@
+# Bài gộp bg-hq-bo-nho, theo phong cách đề cũ. Số của biến thể do tinh/bg_hq_bo_nho.py tính.
+id: bg-hq-bo-nho
+khoi: hoi-quy
+chuong:
+- c8
+nhom: luyen-tap
+tieu_de: Dung lượng dữ liệu và bộ nhớ sử dụng
+nguon:
+  loai: moi
+tinh: tinh/bg_hq_bo_nho.py
+bien_the:
+- n: 12
+  xb: 10.58
+  yb: 18.58
+  sxh: 4.112
+  syh: 3.655
+  r: 0.5945
+  bang: |-
+    Cỡ mẫu $n = 12$. Trung bình mẫu: $\bar x = 10.58$, $\bar y = 18.58$. Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia $n$): $\hat s_x = 4.112$, $\hat s_y = 3.655$. Hệ số tương quan mẫu $r = 0.5945$.
+  ssr_d: 56.6578
+  ssr_d_sst: 160.3083
+  ssr_d_sse: 103.6505
+  ssr_d_sxy: 107.2195
+  syy: 160.3083
+  k0: (7.2681; 18.7103)
+  b0c: 12.9892
+  se0: 2.5655
+  t0: 2.23
+  e0: 5.7211
+  x2tb: 128.8449
+  nu: 10
+  k0_1p: (8.3456; 17.6328)
+  k0_tb2: (7.6567; 18.3217)
+  k0_se1: (12.4852; 13.4932)
+  fk: $F \approx 5.4662$, bác bỏ $H_0$
+  fk_nguoc: $F \approx 5.4662$, chưa bác bỏ $H_0$
+  fk_df: $F \approx 6.0129$, bác bỏ $H_0$
+  fk_ms: $F \approx 0.5466$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 15.4662$, bác bỏ $H_0$
+  f: 5.4662
+  ng: 4.96
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+- n: 10
+  xb: 7.6
+  yb: 13.86
+  sxh: 3.929
+  syh: 4.947
+  r: 0.8964
+  bang: |-
+    Cỡ mẫu $n = 10$. Trung bình mẫu: $\bar x = 7.6$, $\bar y = 13.86$. Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia $n$): $\hat s_x = 3.929$, $\hat s_y = 4.947$. Hệ số tương quan mẫu $r = 0.8964$.
+  ssr_d: 196.6471
+  ssr_d_sst: 244.7281
+  ssr_d_sse: 48.081
+  ssr_d_sxy: 174.2311
+  syy: 244.7281
+  k0: (1.3826; 9.1818)
+  b0c: 5.2822
+  se0: 1.6881
+  t0: 2.31
+  e0: 3.8996
+  x2tb: 73.197
+  nu: 8
+  k0_1p: (2.1423; 8.4221)
+  k0_tb2: (1.8182; 8.7463)
+  k0_se1: (4.8264; 5.738)
+  fk: $F \approx 32.7193$, bác bỏ $H_0$
+  fk_nguoc: $F \approx 32.7193$, chưa bác bỏ $H_0$
+  fk_df: $F \approx 36.8092$, bác bỏ $H_0$
+  fk_ms: $F \approx 4.0899$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 40.7193$, bác bỏ $H_0$
+  f: 32.7193
+  ng: 5.32
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+- n: 10
+  xb: 7.1
+  yb: 6.32
+  sxh: 4.46
+  syh: 1.8
+  r: 0.5093
+  bang: |-
+    Cỡ mẫu $n = 10$. Trung bình mẫu: $\bar x = 7.1$, $\bar y = 6.32$. Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia $n$): $\hat s_x = 4.46$, $\hat s_y = 1.8$. Hệ số tương quan mẫu $r = 0.5093$.
+  ssr_d: 8.4041
+  ssr_d_sst: 32.4
+  ssr_d_sse: 23.9959
+  ssr_d_sxy: 40.8866
+  syy: 32.4
+  k0: (2.4822; 7.239)
+  b0c: 4.8606
+  se0: 1.0296
+  t0: 2.31
+  e0: 2.3784
+  x2tb: 70.3016
+  nu: 8
+  k0_1p: (2.9455; 6.7757)
+  k0_tb2: (2.8466; 6.8746)
+  k0_se1: (4.577; 5.1443)
+  fk: $F \approx 2.8019$, chưa bác bỏ $H_0$
+  fk_nguoc: $F \approx 2.8019$, bác bỏ $H_0$
+  fk_df: $F \approx 3.1521$, chưa bác bỏ $H_0$
+  fk_ms: $F \approx 0.3502$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 10.8019$, bác bỏ $H_0$
+  f: 2.8019
+  ng: 5.32
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+so_lieu: |-
+  Một kỹ sư ghi dung lượng dữ liệu đầu vào ($x$, GB) và lượng bộ nhớ chương trình dùng ($y$, trăm MB) ở các lần chạy độc lập. Số liệu được tóm tắt như sau.
+
+  {{bang}}
+
+  Cần kiểm định ở mức ý nghĩa 5% xem dung lượng dữ liệu có ảnh hưởng tuyến tính tới bộ nhớ sử dụng hay không.
+cau:
+- buoc: dieu-kien
+  chuong: c8
+  the: c8-dieu-kien-hoi-quy
+  de: Theo mô hình hồi quy tuyến tính đơn, tại một giá trị $x = x_0$ cho trước, $Y$ có phân phối gì?
+  dap_an: Phân phối chuẩn, trung bình $\beta_0 + \beta_1 x_0$, phương sai $\sigma^2$
+  sai:
+  - chon: Phân phối chuẩn, trung bình $\beta_0 + \beta_1 x_0$, phương sai $\sigma^2 x_0$
+    loi: quen-dieu-kien
+    vi_sao: Phương sai sai số không đổi, không tỷ lệ với x.
+  - chon: Phân phối chuẩn, trung bình $\beta_1 x_0$, phương sai bằng $\sigma^2 + \beta_0^2$
+    loi: quen-dieu-kien
+    vi_sao: Hệ số chặn làm dịch trung bình, không làm tăng phương sai.
+  - chon: Phân phối Student, trung bình $\beta_0 + \beta_1 x_0$, bậc tự do $n - 2$
+    loi: quen-dieu-kien
+    vi_sao: Student xuất hiện khi ước lượng phương sai, không phải phân phối của Y trong mô hình.
+  - chon: Phân phối đều, có tâm tại $\beta_0 + \beta_1 x_0$, độ rộng $2\sigma$
+    loi: quen-dieu-kien
+    vi_sao: Mô hình giả định sai số có phân phối chuẩn.
+  giai_thich: |-
+    $Y = \beta_0 + \beta_1 x_0 + \varepsilon$ với $\varepsilon \sim N(0; \sigma^2)$ nên $Y \sim N(\beta_0 + \beta_1 x_0; \sigma^2)$.
+- buoc: tinh
+  chuong: c8
+  the: c8-ba-tong
+  de: Tính tổng bình phương hồi quy $SSR$.
+  dap_an: '{{ssr_d}}'
+  sai:
+  - chon: '{{ssr_d_sst}}'
+    loi: khac
+    vi_sao: Đây là SST, biến thiên toàn phần của y.
+  - chon: '{{ssr_d_sse}}'
+    loi: nham-ssr-sse
+    vi_sao: Đây là SSE, phần dư.
+  - chon: '{{ssr_d_sxy}}'
+    loi: khac
+    vi_sao: Đây mới là $S_{xy}$, chưa nhân với $\hat\beta_1$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $SSR = S_{xy}^2/S_{xx} \approx {{ssr_d}}$ (bằng $\hat\beta_1 S_{xy}$). Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-ktc-chan
+  de: Tìm khoảng tin cậy 95% cho hệ số chặn $\beta_0$.
+  dap_an: '{{k0}}'
+  sai:
+  - chon: '{{k0_1p}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.05}$ thay cho $t_{0.025}$.
+  - chon: '{{k0_tb2}}'
+    loi: khac
+    vi_sao: Dùng $\bar x^2$ thay cho $\overline{x^2} = \sum x^2/n$.
+  - chon: '{{k0_se1}}'
+    loi: khac
+    vi_sao: Dùng sai số chuẩn của hệ số góc cho hệ số chặn.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $\hat\beta_0 \approx {{b0c}}$, $\overline{x^2} \approx {{x2tb}}$, $SE(\hat\beta_0) = \hat\sigma\sqrt{\overline{x^2}/S_{xx}} \approx {{se0}}$, $t_{0.025}({{nu}}) = {{t0}}$, $\varepsilon \approx {{e0}}$; khoảng {{k0}}. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: ket-luan
+  chuong: c8
+  the: c8-kiem-dinh-f
+  de: 'Kiểm định $F$ cho hệ số góc ở mức ý nghĩa 5%: giá trị thống kê và kết luận là'
+  dap_an: '{{fk}}'
+  sai:
+  - chon: '{{fk_nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: So sai $F$ với giá trị tới hạn $f_{0.05}(1; n-2)$.
+  - chon: '{{fk_df}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia SSE cho $n - 1$ thay vì $n - 2$.
+  - chon: '{{fk_ms}}'
+    loi: khac
+    vi_sao: Lấy SSR chia SSE, quên chia bậc tự do.
+  - chon: '{{fk_sst}}'
+    loi: nham-ssr-sse
+    vi_sao: Đưa SST vào tử số thay cho SSR.
+  giai_thich: |-
+    $F = \dfrac{SSR}{SSE/(n-2)} \approx {{f}}$; $f_{0.05}(1; {{nu}}) = {{ng}}$. Vì $F {{dau}} {{ng}}$ nên {{ketluan}}. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.

@@ -1,0 +1,183 @@
+# Bài gộp bg-hq-may-nen, theo phong cách đề cũ. Số của biến thể do tinh/bg_hq_may_nen.py tính.
+id: bg-hq-may-nen
+khoi: hoi-quy
+chuong:
+- c8
+nhom: thi-thu
+tieu_de: Tuổi máy nén và chi phí bảo trì
+nguon:
+  loai: moi
+tinh: tinh/bg_hq_may_nen.py
+bien_the:
+- x: 3; 4; 5; 6; 7; 7; 9; 12
+  y: 21; 11; 19; 17; 15; 18; 17; 23
+  bang: |-
+    | $x$ | 3 | 4 | 5 | 6 | 7 | 7 | 9 | 12 |
+    |---|---|---|---|---|---|---|---|---|
+    | $y$ | 21 | 11 | 19 | 17 | 15 | 18 | 17 | 23 |
+  b0: 14.2052
+  b0_dau: 21.0448
+  b0_goc: 2.0101
+  b0_nguoc: -2.473
+  b1c: 0.5162
+  xtb: 6.625
+  ytb: 17.625
+  ssr_d: 15.4214
+  ssr_d_sst: 93.875
+  ssr_d_sse: 78.4536
+  ssr_d_sxy: 29.875
+  syy: 93.875
+  fk: $F \approx 1.1794$, chưa bác bỏ $H_0$
+  fk_nguoc: $F \approx 1.1794$, bác bỏ $H_0$
+  fk_df: $F \approx 1.376$, chưa bác bỏ $H_0$
+  fk_ms: $F \approx 0.1966$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 7.1794$, bác bỏ $H_0$
+  f: 1.1794
+  ng: 5.99
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+  nu: 6
+- x: 4; 5; 5; 7; 7; 9; 9; 10
+  y: 13; 28; 28; 24; 31; 29; 33; 31
+  bang: |-
+    | $x$ | 4 | 5 | 5 | 7 | 7 | 9 | 9 | 10 |
+    |---|---|---|---|---|---|---|---|---|
+    | $y$ | 13 | 28 | 28 | 24 | 31 | 29 | 33 | 31 |
+  b0: 13.5368
+  b0_dau: 40.7132
+  b0_goc: 1.0804
+  b0_nguoc: -45.6544
+  b1c: 1.9412
+  xtb: 7.0
+  ytb: 27.125
+  ssr_d: 128.1176
+  ssr_d_sst: 278.875
+  ssr_d_sse: 150.7574
+  ssr_d_sxy: 66.0
+  syy: 278.875
+  fk: $F \approx 5.099$, chưa bác bỏ $H_0$
+  fk_nguoc: $F \approx 5.099$, bác bỏ $H_0$
+  fk_df: $F \approx 5.9488$, chưa bác bỏ $H_0$
+  fk_ms: $F \approx 0.8498$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 11.099$, bác bỏ $H_0$
+  f: 5.099
+  ng: 5.99
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+  nu: 6
+- x: 1; 5; 6; 7; 8; 8; 9; 12
+  y: 10; 18; 18; 18; 24; 24; 31; 28
+  bang: |-
+    | $x$ | 1 | 5 | 6 | 7 | 8 | 8 | 9 | 12 |
+    |---|---|---|---|---|---|---|---|---|
+    | $y$ | 10 | 18 | 18 | 18 | 24 | 24 | 31 | 28 |
+  b0: 8.1528
+  b0_dau: 34.5972
+  b0_goc: 1.2651
+  b0_nguoc: -33.375
+  b1c: 1.8889
+  xtb: 7.0
+  ytb: 21.375
+  ssr_d: 256.8889
+  ssr_d_sst: 313.875
+  ssr_d_sse: 56.9861
+  ssr_d_sxy: 136.0
+  syy: 313.875
+  fk: $F \approx 27.0475$, bác bỏ $H_0$
+  fk_nguoc: $F \approx 27.0475$, chưa bác bỏ $H_0$
+  fk_df: $F \approx 31.5554$, bác bỏ $H_0$
+  fk_ms: $F \approx 4.5079$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 33.0475$, bác bỏ $H_0$
+  f: 27.0475
+  ng: 5.99
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+  nu: 6
+so_lieu: |-
+  Một nhà máy ghi tuổi ($x$, năm) và chi phí bảo trì trong năm ($y$, triệu đồng) của một số máy nén chọn ngẫu nhiên.
+
+  {{bang}}
+
+  Giả sử quan hệ giữa hai đại lượng theo mô hình hồi quy tuyến tính đơn với sai số độc lập, phân phối chuẩn, phương sai không đổi. Cần kiểm định ở mức ý nghĩa 5% xem tuổi máy có ảnh hưởng tuyến tính tới chi phí bảo trì hay không.
+cau:
+- buoc: nhan-dien
+  chuong: c8
+  the: c8-kiem-dinh-f
+  de: |-
+    Gọi $\beta_0$, $\beta_1$ là hệ số chặn và hệ số góc của mô hình tổng thể. Xác định giả thuyết không và giả thuyết đối của bài toán.
+  dap_an: '$H_0: \beta_1 = 0$; $H_1: \beta_1 \ne 0$'
+  sai:
+  - chon: '$H_0: \beta_1 \ne 0$; $H_1: \beta_1 = 0$'
+    loi: sai-chieu-h1
+    vi_sao: 'Đảo $H_0$ với $H_1$: $H_0$ là "không có ảnh hưởng".'
+  - chon: '$H_0: \hat\beta_1 = 0$; $H_1: \hat\beta_1 \ne 0$'
+    loi: nham-tham-so
+    vi_sao: $\hat\beta_1$ tính được từ mẫu; giả thuyết phải nói về $\beta_1$.
+  - chon: '$H_0: \beta_0 = 0$; $H_1: \beta_0 \ne 0$'
+    loi: khac
+    vi_sao: Đây là kiểm định hệ số chặn, không cho biết x có ảnh hưởng tới y hay không.
+  - chon: '$H_0: \beta_1 = 1$; $H_1: \beta_1 \ne 1$'
+    loi: khac
+    vi_sao: Không có ảnh hưởng tuyến tính nghĩa là hệ số góc bằng 0.
+  giai_thich: |-
+    x không ảnh hưởng tuyến tính tới y đúng khi $\beta_1 = 0$; câu hỏi "có ảnh hưởng hay không" không nêu chiều nên $H_1$ hai phía.
+- buoc: tinh
+  chuong: c8
+  the: c8-tinh-he-so
+  de: Tính hệ số chặn của đường hồi quy mẫu $y$ theo $x$.
+  dap_an: '{{b0}}'
+  sai:
+  - chon: '{{b0_dau}}'
+    loi: khac
+    vi_sao: 'Lấy $\bar y + \hat\beta_1 \bar x$: sai dấu.'
+  - chon: '{{b0_goc}}'
+    loi: khac
+    vi_sao: Hệ số góc tính bằng $\sum x_i y_i / \sum x_i^2$, quên trừ trung bình.
+  - chon: '{{b0_nguoc}}'
+    loi: khac
+    vi_sao: Đổi chỗ $\bar x$ và $\bar y$ trong công thức hệ số chặn.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $\hat\beta_1 \approx {{b1c}}$, $\bar x \approx {{xtb}}$, $\bar y \approx {{ytb}}$, $\hat\beta_0 = \bar y - \hat\beta_1 \bar x \approx {{b0}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-ba-tong
+  de: Tính tổng bình phương hồi quy $SSR$.
+  dap_an: '{{ssr_d}}'
+  sai:
+  - chon: '{{ssr_d_sst}}'
+    loi: khac
+    vi_sao: Đây là SST, biến thiên toàn phần của y.
+  - chon: '{{ssr_d_sse}}'
+    loi: nham-ssr-sse
+    vi_sao: Đây là SSE, phần dư.
+  - chon: '{{ssr_d_sxy}}'
+    loi: khac
+    vi_sao: Đây mới là $S_{xy}$, chưa nhân với $\hat\beta_1$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $SSR = S_{xy}^2/S_{xx} \approx {{ssr_d}}$ (bằng $\hat\beta_1 S_{xy}$). Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: ket-luan
+  chuong: c8
+  the: c8-kiem-dinh-f
+  de: 'Kiểm định $F$ cho hệ số góc ở mức ý nghĩa 5%: giá trị thống kê và kết luận là'
+  dap_an: '{{fk}}'
+  sai:
+  - chon: '{{fk_nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: So sai $F$ với giá trị tới hạn $f_{0.05}(1; n-2)$.
+  - chon: '{{fk_df}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia SSE cho $n - 1$ thay vì $n - 2$.
+  - chon: '{{fk_ms}}'
+    loi: khac
+    vi_sao: Lấy SSR chia SSE, quên chia bậc tự do.
+  - chon: '{{fk_sst}}'
+    loi: nham-ssr-sse
+    vi_sao: Đưa SST vào tử số thay cho SSR.
+  giai_thich: |-
+    $F = \dfrac{SSR}{SSE/(n-2)} \approx {{f}}$; $f_{0.05}(1; {{nu}}) = {{ng}}$. Vì $F {{dau}} {{ng}}$ nên {{ketluan}}. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.

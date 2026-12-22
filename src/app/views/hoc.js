@@ -31,16 +31,20 @@ export async function hoc(main, { maChuong }, viTri) {
     ? h('a.nut.nut-chinh.nut-to', { href: `#/${maChuong}/luyen` }, 'Luyện tập chương này')
     : h('button.nut.nut-chinh.nut-to', { type: 'button', onclick: () => di(i + 1) }, i === ch.the.length - 1 ? 'Đã hiểu, xong chương' : 'Đã hiểu, tiếp', h('kbd.an-tren-dt', { 'aria-hidden': 'true', style: { marginLeft: '4px' } }, 'Enter'));
   const nutLui = h('button.nut.nut-to', { type: 'button', disabled: i === 0, onclick: () => di(i - 1), 'aria-label': 'Thẻ trước' }, '←');
+  const the = het ? null : veThe(ch.the[i], { tenMuc: ch.muc[ch.the[i].muc] });
+  // Thẻ viết theo cách mới: ghi chú slide nằm dưới nút, để nút "Đã hiểu" hiện được mà không cần cuộn.
+  const ghiChu = the?.querySelector('.de-nho') ? the.querySelector('.so-cu') : null;
   them(main,
     h(
-      'div.doc',
-      h('div.hang-nut', { style: { justifyContent: 'space-between' } }, h('span.phu.nho', `Chương ${ch.so}. ${ch.ten}`), chonMuc),
+      'div.doc.hoc',
+      // Tên chương đã có ở ô chọn trên thanh đầu trang; hàng này chỉ còn chọn mục và tiến độ.
+      h('div.hoc-dau', chonMuc, thanhTienDo(Math.min(i + 1, ch.the.length), ch.the.length, het ? 'Xong chương' : `Thẻ ${i + 1}/${ch.the.length}`)),
       ghiChuSlide(ch),
-      thanhTienDo(Math.min(i + 1, ch.the.length), ch.the.length, het ? 'Xong chương' : `Thẻ ${i + 1}/${ch.the.length}`),
       het
         ? h('div', h('h2', 'Bạn đã đi hết các thẻ của chương'), h('p', 'Làm một lượt luyện tập để kiểm tra lại. Câu nào sai sẽ có nút mở lại đúng thẻ cần xem.'))
-        : veThe(ch.the[i], { tenMuc: ch.muc[ch.the[i].muc] }),
+        : the,
       h('div.day-hanh-dong', nutLui, nutTiep),
+      ghiChu,
     ),
   );
   const phim = (e) => {

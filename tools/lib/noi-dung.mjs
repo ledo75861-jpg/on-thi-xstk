@@ -103,6 +103,14 @@ const dongChu = (s) =>
     .trim()
     .split('\n')
     .reduce((a, l) => a + (/^\s*\$\$/.test(l) ? 2 : Math.max(1, Math.ceil(chuNhinThay(l).length / 70))), 0);
+/** Thẻ viết theo cách mới (góp ý duyệt 22/12/2026) là thẻ có khối "nho" (câu để nhớ). */
+export const laTheMoi = (t) => Array.isArray(t?.khoi) && t.khoi.some((k) => k?.nho !== undefined);
+const CHU_THE_MOI = [60, 90];
+/** Số chữ người đọc phải đọc: bỏ công thức, mục "Vì sao?", chú thích hình và ghi chú cuối thẻ. */
+export function demChu(t) {
+  const van = (t.khoi ?? []).map((k) => [k?.bay, k?.md, k?.nho].filter(Boolean).join(' ')).join(' ');
+  return van.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, ' ').split(/\s+/).filter((x) => /[\p{L}\p{N}]/u.test(x)).length;
+}
 export function uocDoDaiThe(t) {
   let n = 3;
   for (const k of t.khoi ?? []) {
@@ -142,12 +150,18 @@ function kiemThe(t, noi, ch, loi, ctx) {
   if (!LOAI_THE.includes(t.loai)) loi.them(noi, `loai phải là một trong: ${LOAI_THE.join(', ')}`);
   if (!Array.isArray(t.khoi) || !t.khoi.length) return loi.them(noi, '"khoi" phải là danh sách khối nội dung, không rỗng');
   const soBay = t.khoi.filter((k) => k?.bay !== undefined).length;
+  const moi = laTheMoi(t);
   if (soBay > 1) loi.them(noi, `thẻ có ${soBay} bẫy; mỗi bẫy một thẻ riêng`);
   if (t.loai === 'bay' && soBay !== 1) loi.them(noi, 'thẻ loại bay phải có đúng một khối "bay"');
-  const dai = uocDoDaiThe(t);
+  // Thẻ kiểu mới đo chiều cao thật trên trình duyệt (npm run do-the), ở đây chỉ đếm chữ.
+  const dai = moi ? 0 : uocDoDaiThe(t);
+  if (moi) {
+    const chu = demChu(t);
+    if (chu > CHU_THE_MOI[1] || chu < CHU_THE_MOI[0]) loi.canh(noi, `thẻ có ${chu} chữ (không kể công thức và "Vì sao?"), nên khoảng ${CHU_THE_MOI.join('–')}`);
+  }
   if (dai > DAI_THE_TOI_DA) loi.them(noi, `thẻ quá dài (khoảng ${dai} dòng, tối đa ${DAI_THE_TOI_DA}); tách thành nhiều thẻ, mỗi thẻ một ý`);
   else if (dai > DAI_THE_NEN) loi.canh(noi, `thẻ hơi dài (khoảng ${dai} dòng, nên dưới ${DAI_THE_NEN})`);
-  if (t.loai === 'khai-niem') {
+  if (t.loai === 'khai-niem' && !moi) {
     // Thứ tự: định nghĩa một câu -> câu hỏi đời thường mà khái niệm trả lời -> ví dụ có số ...
     const dong = String(t.khoi[0]?.md ?? '').split('\n').filter((x) => x.trim());
     if (!dong.slice(0, 3).some((x) => /\?/.test(x))) loi.them(noi, 'thẻ khái niệm: khối md đầu tiên mở đầu bằng định nghĩa một câu rồi câu hỏi đời thường (có dấu "?") trong 3 dòng đầu');
@@ -159,9 +173,9 @@ function kiemThe(t, noi, ch, loi, ctx) {
   if (t.phuong_phap !== undefined && t.loai !== 'dieu-kien') loi.them(noi, 'phuong_phap chỉ dùng cho thẻ loai: dieu-kien');
   t.khoi.forEach((k, i) => {
     const nk = `${noi} > khoi[${i}]`;
-    const loai = ['bay', 'hinh', 'md'].filter((x) => k && k[x] !== undefined)[0];
-    if (!loai) return loi.them(nk, 'mỗi khối phải có một trong các khóa: md, hinh, bay');
-    if (loai === 'md') kiemTruong(k, ['md'], [], nk, loi);
+    const loai = ['bay', 'hinh', 'md', 'vi_sao', 'nho'].filter((x) => k && k[x] !== undefined)[0];
+    if (!loai) return loi.them(nk, 'mỗi khối phải có một trong các khóa: md, hinh, bay, vi_sao, nho');
+    if (loai === 'md' || loai === 'vi_sao' || loai === 'nho') kiemTruong(k, [loai], [], nk, loi);
     else if (loai === 'bay') kiemTruong(k, ['bay', 'md'], [], nk, loi);
     else if (loai === 'hinh') kiemHinh(k, nk, ch.dir, loi, t.khoi[i - 1]);
   });

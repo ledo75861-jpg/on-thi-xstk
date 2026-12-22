@@ -1,0 +1,172 @@
+# Bài gộp bg-kd-hai-phu-gia. Số của biến thể do tinh/bg_hai_phu_gia.py tính.
+id: bg-kd-hai-phu-gia
+khoi: kiem-dinh
+chuong:
+  - c6
+nhom: thi-thu
+tieu_de: Cường độ nén của bê tông với hai loại phụ gia
+nguon:
+  loai: moi
+tinh: tinh/bg_hai_phu_gia.py
+bien_the:
+  - n1: 12
+    x1: 36.8
+    s1: 2.4
+    n2: 9
+    x2: 34.6
+    s2: 2.9
+    bac: 19
+    sp2: 6.8758
+    se: 1.1563
+    se_kg: 1.1893
+    se_sp: 2.6222
+    se_var: 1.337
+    se_tho: 3.7643
+    tqs: 1.9027
+    t_kg: 1.8498
+    t_sp: 0.839
+    t_dau: -1.9027
+    tc: 1.73
+    zc: 1.64
+    tc2: 2.09
+    kq: bác bỏ
+    kq_sai: chưa bác bỏ
+    kq_z: bác bỏ
+    kq_2: chưa bác bỏ
+    kq_trai: chưa bác bỏ
+    dau: '>'
+  - n1: 10
+    x1: 42.1
+    s1: 3.5
+    n2: 14
+    x2: 40.3
+    s2: 3.0
+    bac: 22
+    sp2: 10.3295
+    se: 1.3307
+    se_kg: 1.3667
+    se_sp: 3.214
+    se_var: 1.7708
+    se_tho: 4.6098
+    tqs: 1.3527
+    t_kg: 1.317
+    t_sp: 0.5601
+    t_dau: -1.3527
+    tc: 1.72
+    zc: 1.64
+    tc2: 2.07
+    kq: chưa bác bỏ
+    kq_sai: bác bỏ
+    kq_z: chưa bác bỏ
+    kq_2: chưa bác bỏ
+    kq_trai: chưa bác bỏ
+    dau: <
+  - n1: 8
+    x1: 29.7
+    s1: 1.8
+    n2: 11
+    x2: 27.4
+    s2: 2.2
+    bac: 17
+    sp2: 4.1812
+    se: 0.9501
+    se_kg: 0.9192
+    se_sp: 2.0448
+    se_var: 0.9028
+    se_tho: 2.8425
+    tqs: 2.4207
+    t_kg: 2.5021
+    t_sp: 1.1248
+    t_dau: -2.4207
+    tc: 1.74
+    zc: 1.64
+    tc2: 2.11
+    kq: bác bỏ
+    kq_sai: chưa bác bỏ
+    kq_z: bác bỏ
+    kq_2: bác bỏ
+    kq_trai: chưa bác bỏ
+    dau: '>'
+so_lieu: |
+  Một phòng thí nghiệm vật liệu cho rằng phụ gia 1 cho bê tông có cường độ nén trung bình **cao hơn** phụ gia 2. Đúc {{n1}} mẫu với phụ gia 1, cường độ nén trung bình là {{x1}} MPa, độ lệch chuẩn mẫu (đã hiệu chỉnh) {{s1}} MPa; đúc {{n2}} mẫu với phụ gia 2, trung bình {{x2}} MPa, độ lệch chuẩn mẫu {{s2}} MPa. Giả sử cường độ nén ở cả hai trường hợp có phân phối chuẩn, phương sai bằng nhau và hai mẫu độc lập. Kiểm định nhận định trên ở mức ý nghĩa 5%.
+cau:
+  - buoc: nhan-dien
+    chuong: c6
+    the: c6-gia-thuyet-hai-mau
+    de: 'Gọi $\mu_1$, $\mu_2$ là cường độ nén trung bình với phụ gia 1 và phụ gia 2. Xác định giả thuyết không và giả thuyết đối.'
+    dap_an: '$H_0: \mu_1 = \mu_2$, $H_1: \mu_1 > \mu_2$'
+    sai:
+      - chon: '$H_0: \mu_1 = \mu_2$, $H_1: \mu_1 < \mu_2$'
+        loi: sai-chieu-h1
+        vi_sao: Ngược chiều với nhận định phụ gia 1 cao hơn.
+      - chon: '$H_0: \mu_1 = \mu_2$, $H_1: \mu_1 \ne \mu_2$'
+        loi: khac
+        vi_sao: 'Nhận định nêu rõ một chiều nên $H_1$ là một phía.'
+      - chon: '$H_0: \mu_1 > \mu_2$, $H_1: \mu_1 = \mu_2$'
+        loi: khac
+        vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+      - chon: '$H_0: \bar x_1 = \bar x_2$, $H_1: \bar x_1 > \bar x_2$'
+        loi: nham-tham-so
+        vi_sao: Giả thuyết nói về trung bình tổng thể.
+    giai_thich: |
+      Nhận định "cao hơn" là điều cần chứng minh nên $H_1: \mu_1 > \mu_2$.
+  - buoc: tinh
+    chuong: c6
+    the: c6-sai-so-chuan-hieu
+    de: Sai số chuẩn của chênh lệch hai cường độ nén trung bình là
+    dap_an: '{{se}}'
+    sai:
+      - chon: '{{se_kg}}'
+        loi: khac
+        vi_sao: Đó là sai số chuẩn khi không gộp phương sai.
+      - chon: '{{se_sp}}'
+        loi: s-thay-se
+        vi_sao: 'Dừng ở $s_p$, quên nhân $\sqrt{1/n_1 + 1/n_2}$.'
+      - chon: '{{se_var}}'
+        loi: nham-tham-so
+        vi_sao: 'Nhân $s_p^2$ thay vì $s_p$.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $s_p^2 \approx {{sp2}}$ với {{bac}} bậc tự do; sai số chuẩn $= s_p\sqrt{1/n_1 + 1/n_2} \approx {{se}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: tinh
+    chuong: c6
+    the: c6-phuong-sai-gop
+    de: Giá trị thống kê kiểm định bằng
+    dap_an: '{{tqs}}'
+    sai:
+      - chon: '{{t_kg}}'
+        loi: khac
+        vi_sao: Không gộp phương sai trong khi đề cho phương sai bằng nhau.
+      - chon: '{{t_sp}}'
+        loi: s-thay-se
+        vi_sao: 'Chia cho $s_p$, quên $\sqrt{1/n_1 + 1/n_2}$.'
+      - chon: '{{t_dau}}'
+        loi: sai-chieu-h1
+        vi_sao: 'Lấy $\bar x_2 - \bar x_1$.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $t = (\bar x_1 - \bar x_2)/SE \approx {{tqs}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: ket-luan
+    chuong: c6
+    the: c6-phuong-sai-gop
+    de: Miền bác bỏ và kết luận đúng là
+    dap_an: '$({{tc}}; +\infty)$, {{kq}} $H_0$'
+    sai:
+      - chon: '$({{zc}}; +\infty)$, {{kq_z}} $H_0$'
+        loi: z-khi-n-nho
+        vi_sao: 'Mẫu nhỏ, chưa biết $\sigma$: tra Student.'
+      - chon: '$({{tc2}}; +\infty)$, {{kq_2}} $H_0$'
+        loi: alpha-2-mot-phia
+        vi_sao: 'Kiểm định một phía tra $t_\alpha$, không tra $t_{\alpha/2}$.'
+      - chon: '$(-\infty; -{{tc}})$, {{kq_trai}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: '$H_1: \mu_1 > \mu_2$ có miền bác bỏ bên phải.'
+      - chon: '$({{tc}}; +\infty)$, {{kq_sai}} $H_0$'
+        loi: nham-ket-luan
+        vi_sao: '$t \approx {{tqs}}$ cho kết luận ngược lại.'
+    giai_thich: |
+      Một phía phải, {{bac}} bậc tự do: miền bác bỏ $({{tc}}; +\infty)$; $t \approx {{tqs}} {{dau}} {{tc}}$ nên {{kq}} $H_0$.

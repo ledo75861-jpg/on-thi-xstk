@@ -144,7 +144,7 @@ cau:
         loi: khac
         vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
       - chon: '$H_0: \bar x_B = {{mu0}}$, $H_1: \bar x_B < {{mu0}}$'
-        loi: nham-tham-so
+        loi: gia-thuyet-mau
         vi_sao: Giả thuyết nói về tham số của tổng thể, không phải số đo của mẫu.
     giai_thich: |
       Điều cần chứng minh là xưởng B đóng thiếu nên $H_1: \mu_B < {{mu0}}$, $H_0: \mu_B = {{mu0}}$.

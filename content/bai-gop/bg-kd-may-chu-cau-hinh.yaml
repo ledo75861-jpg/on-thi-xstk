@@ -148,7 +148,7 @@ cau:
         loi: khac
         vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
       - chon: '$H_0: \bar x_A = \bar x_C$, $H_1: \bar x_A \ne \bar x_C$'
-        loi: nham-tham-so
+        loi: gia-thuyet-mau
         vi_sao: Giả thuyết nói về trung bình tổng thể.
     giai_thich: |
       "Khác" nên $H_1: \mu_A \ne \mu_C$.

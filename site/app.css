@@ -169,6 +169,15 @@ kbd { font: 500 12px var(--font-mono); border: 1px solid var(--line); border-bot
   display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
 }
 .day-hanh-dong .nut-chinh { flex: 1; }
+/* Màn hình rộng: tên trang, ô chọn chương và các phần nằm chung một hàng cho đỡ tốn chiều cao. */
+@media (min-width: 1100px) {
+  .dau { display: flex; align-items: center; justify-content: center; }
+  .dau-trong { margin: 0; flex-wrap: nowrap; }
+  .logo { flex: none; white-space: nowrap; }
+  .chon-chuong { flex: 0 1 430px; }
+  .tab-chuong { margin: 0; padding: 0 16px 0 0; }
+  main { padding-top: 12px; }
+}
 @media (min-width: 760px) {
   .dau { position: sticky; top: 0; }
   .day-hanh-dong .nut-chinh { flex: 0 0 auto; min-width: 220px; }
@@ -183,14 +192,32 @@ kbd { font: 500 12px var(--font-mono); border: 1px solid var(--line); border-bot
 .the { background: var(--bg); }
 .the-nhan { display: inline-flex; gap: 8px; align-items: center; font: 500 13px var(--font-text); color: var(--muted); text-transform: none; }
 .the-nhan b { color: var(--ink); background: var(--accent); color: var(--accent-ink); padding: 2px 8px; border-radius: 99px; font-weight: 600; }
-.khoi { margin: 0 0 18px; }
-figure { margin: 0 0 18px; }
-figure img { max-width: 100%; height: auto; display: block; border-radius: var(--r-m); background: var(--surface); padding: 12px; color: var(--ink); }
+.khoi { margin: 0 0 14px; }
+/* Phần Học phải gọn: ở 1366 × 768 thẻ và nút "Đã hiểu, tiếp" nằm trọn một màn hình. */
+.the-dau { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; margin: 0 0 8px; }
+.the-dau h2 { margin: 0; }
+.hoc-dau { display: flex; align-items: center; gap: 14px; margin: 0 0 8px; }
+.hoc-dau .tien-do { flex: 1; margin: 0; }
+.hoc .the p, .hoc .the .khoi { margin-bottom: 10px; }
+.hoc .the .khoi > :last-child { margin-bottom: 0; }
+.hoc .the .katex-display { margin: 6px 0; }
+.hoc .day-hanh-dong { margin-top: 12px; }
+.hoc > .so-cu { margin-top: 16px; }
+@media (max-width: 600px) { .hoc-dau { flex-wrap: wrap; } .hoc-dau .tien-do { flex: 1 1 100%; } }
+/* Hình ở đúng cỡ gốc (rộng tối đa khoảng 460 px + đệm) để chữ trong hình bằng chữ bài; điện thoại thì rộng hết khung. */
+figure { margin: 0 auto 12px; max-width: 476px; }
+figure img { width: 100%; height: auto; display: block; border-radius: var(--r-m); background: var(--surface); padding: 8px; color: var(--ink); }
 /* Mỗi hình SVG có hai bản; chỉ hiện bản khớp giao diện (nút đổi giao diện đặt data-theme). */
 figure img.hinh-toi { display: none; }
 :root[data-theme='dark'] figure img.hinh-sang { display: none; }
 :root[data-theme='dark'] figure img.hinh-toi { display: block; }
 figcaption { font-size: 15px; color: var(--muted); margin-top: 6px; }
+/* Thẻ kiểu mới: câu để nhớ và mục "Vì sao?" bấm mới mở. */
+.de-nho { border-left: 4px solid var(--hl-line); padding: 4px 12px; font-weight: 600; }
+.vi-sao-the { margin: 0 0 10px; border: 1px solid var(--line); border-radius: var(--r-m); padding: 4px 14px; }
+.vi-sao-the summary { cursor: pointer; font-weight: 600; }
+.vi-sao-the[open] summary { margin-bottom: 10px; }
+.vi-sao-the > div > :last-child { margin-bottom: 0; }
 
 .bay {
   border: 1px solid var(--line); border-left: 4px solid var(--warn); background: var(--warn-bg);

@@ -102,7 +102,7 @@
     loi: khac
     vi_sao: Khoảng tin cậy không đo độ phân tán của từng quan sát trong mẫu.
   giai_thich: |
-    Độ tin cậy là tỷ lệ khoảng đoán trúng khi lặp lại cùng một cách làm nhiều lần: làm 50 lần thì khoảng 47 đến 48 khoảng chứa giá trị thật (Hình 5.7).
+    Độ tin cậy là tỷ lệ khoảng đoán trúng khi lặp lại cùng một cách làm nhiều lần: làm 50 lần thì khoảng 47 đến 48 khoảng chứa giá trị thật (Hình 4.1, chương 4).
 - id: c5-dk-ty-le
   dang: dieu-kien
   the: c5-dieu-kien-ty-le
@@ -136,9 +136,9 @@
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   bien_the:
-  - {n: 12, bac: 11, mo_ta: 'lệch phải rõ, có vài giá trị rất lớn'}
-  - {n: 15, bac: 14, mo_ta: có hai đỉnh tách biệt}
-  - {n: 10, bac: 9, mo_ta: 'lệch trái rõ, có vài giá trị rất nhỏ'}
+  - {n: 12, bac: 11, mo_ta: 'lệch phải rõ, có vài giá trị rất lớn', vd: dữ liệu lệch phải rõ}
+  - {n: 15, bac: 14, mo_ta: có hai đỉnh tách biệt, vd: dữ liệu có hai đỉnh}
+  - {n: 10, bac: 9, mo_ta: 'lệch trái rõ, có vài giá trị rất nhỏ', vd: dữ liệu lệch trái rõ}
   de: 'Kiểm định $H_0: \mu = \mu_0$ với $H_1: \mu \ne \mu_0$ về trung bình, với $n = {{n}}$ quan sát, chưa biết $\sigma$. Biểu đồ của mẫu {{mo_ta}}. Phát biểu đúng là'
   dap_an: 'Chưa đủ điều kiện: $n$ nhỏ, dữ liệu không giống chuẩn'
   sai:
@@ -147,15 +147,15 @@
     vi_sao: $n$ nhỏ và chưa biết $\sigma$ không dùng $Z$ được.
   - chon: Dùng $T$ với {{bac}} bậc tự do, vì chưa biết $\sigma$ của tổng thể
     loi: quen-dieu-kien
-    vi_sao: $T$ cũng cần tổng thể chuẩn khi $n$ nhỏ; dữ liệu lệch rõ nên không thỏa.
-  - chon: Dùng $T$ với {{n}} bậc tự do, vì dữ liệu lệch nên cần bảng Student
+    vi_sao: $T$ cũng cần tổng thể chuẩn khi $n$ nhỏ; {{vd}} nên không thỏa.
+  - chon: Dùng $T$ với {{n}} bậc tự do, vì {{vd}} nên cần bảng Student
     loi: sai-bac-tu-do
     vi_sao: Bậc tự do là $n - 1$, và điều kiện chuẩn vẫn chưa thỏa.
   - chon: Dùng kiểm định tỷ lệ thay cho kiểm định trung bình của mẫu
     loi: khac
     vi_sao: Đề xét trung bình của biến số liệu, không phải tỷ lệ.
   giai_thich: |
-    Cả hai thống kê $Z$ và $T$ đều cần $\bar x$ gần chuẩn; $n = {{n}}$ nhỏ mà dữ liệu lệch rõ thì điều đó không đảm bảo.
+    Cả hai thống kê $Z$ và $T$ đều cần $\bar x$ gần chuẩn; $n = {{n}}$ nhỏ mà {{vd}} thì điều đó không đảm bảo.
 - id: c5-dk-tb-n-lon
   dang: dieu-kien
   the: c5-dieu-kien-trung-binh
@@ -184,7 +184,7 @@
     $n = {{n}}$ lớn: định lý giới hạn trung tâm cho $\bar x$ xấp xỉ chuẩn; $s$ gần $\sigma$ nên dùng $Z$ với $s$.
 - id: c5-tra-z-mot-phia
   dang: tinh
-  the: c5-mien-bac-bo
+  the: c5-mot-phia-hai-phia
   muc: '5.1'
   nguon:
     loai: slide
@@ -307,7 +307,7 @@
   - {n: 300, x: 12, p0: 0.07, f: 0.04, se0: 0.0147, zqs: -2.0365, sai_f: -2.6517, sai_khong_can: -0.1176, sai_dau: 2.0365, sai_hieu: -0.03}
   - {n: 200, x: 9, p0: 0.08, f: 0.045, se0: 0.0192, zqs: -1.8245, sai_f: -2.3877, sai_khong_can: -0.129, sai_dau: 1.8245, sai_hieu: -0.035}
   - {n: 500, x: 36, p0: 0.1, f: 0.072, se0: 0.0134, zqs: -2.087, sai_f: -2.4222, sai_khong_can: -0.0933, sai_dau: 2.087, sai_hieu: -0.028}
-  de: 'Một hãng tuyên bố tỷ lệ khách hài lòng là {{p0}}; nghi ngờ tỷ lệ thật thấp hơn, nên kiểm định $H_0: p = {{p0}}$ với $H_1: p < {{p0}}$. Khảo sát {{n}} khách thấy {{x}} người hài lòng, thống kê kiểm định $z$ bằng'
+  de: 'Một hãng cho biết tỷ lệ khách trả hàng là {{p0}}; một người nghi ngờ tỷ lệ thật thấp hơn, nên kiểm định $H_0: p = {{p0}}$ với $H_1: p < {{p0}}$. Khảo sát {{n}} khách thấy {{x}} người trả hàng, thống kê kiểm định $z$ bằng'
   dap_an: '{{zqs}}'
   sai:
   - chon: '{{sai_f}}'
@@ -381,7 +381,7 @@
     Sai số chuẩn $\sigma/\sqrt n = {{se}}$, nên $z = ({{xb}} - {{mu0}})/({{sigma}}/\sqrt{ {{n}} }) = {{zqs}}$.
 - id: c5-nguong-xb
   dang: tinh
-  the: c5-mien-bac-bo
+  the: c5-mot-phia-hai-phia
   muc: '5.2'
   nguon:
     loai: slide
@@ -559,7 +559,7 @@
       loi: khac
       vi_sao: Có phương án đúng.
   giai_thich: |
-    $\bar x \pm z_{\alpha/2}\,\sigma/\sqrt n$ với $z_{\alpha/2} = {{za2}}$, tức $({{can_duoi}}; {{can_tren}})$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+    $\bar x \pm z_{\alpha/2}\,\sigma/\sqrt n$ với $z_{\alpha/2} = {{za2}}$, tức $({{can_duoi}}; {{can_tren}})$.
 - id: c5-ktc-mot-phia-tb
   dang: tinh
   the: c4-khoang-tin-cay-mot-phia
@@ -752,7 +752,7 @@
     $z = {{zqs}} > z_{0.05} = {{z1}}$ nên bác bỏ $H_0$. Chọn nhầm $z_{0.025} = {{z2}}$ hoặc mẫu số $f$ sẽ cho kết luận ngược.
 - id: c5-kl-hai-phia-tb
   dang: ket-luan
-  the: c5-mien-bac-bo
+  the: c5-mot-phia-hai-phia
   muc: '5.1'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 342'}
   tinh: tinh/kl_hai_tb.py
@@ -984,29 +984,29 @@
   muc: '5.4'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
   bien_the:
-  - {ten: bên phải, dung: '$(-\infty;\ \bar x + \varepsilon_1)$', nguoc: '$(\bar x - \varepsilon_1;\ +\infty)$', chan: trên, chan_nguoc: dưới}
-  - {ten: bên trái, dung: '$(\bar x - \varepsilon_1;\ +\infty)$', nguoc: '$(-\infty;\ \bar x + \varepsilon_1)$', chan: dưới, chan_nguoc: trên}
-  - {ten: bên phải, dung: '$(-\infty;\ \bar x + \varepsilon_1)$', nguoc: '$(\bar x - \varepsilon_1;\ +\infty)$', chan: trên, chan_nguoc: dưới}
-  de: 'Biết $\sigma$, mẫu lớn, độ tin cậy 95%. Slide đặt tên khoảng một phía theo vị trí của cận hữu hạn so với $\bar x$ (cận nằm bên phải $\bar x$ thì gọi là khoảng bên phải, cận nằm bên trái $\bar x$ thì gọi là khoảng bên trái). Khoảng tin cậy {{ten}} cho trung bình $\mu$ có dạng ($\varepsilon_1 = z_\alpha\,\sigma/\sqrt n$)'
-  dap_an: 'Khoảng {{dung}}, chỉ chặn {{chan}} cho $\mu$'
+  - {ten: bên phải, dung: '$(-\infty;\ \bar x + \varepsilon_1)$', nguoc: '$(\bar x - \varepsilon_1;\ +\infty)$', chan: trên, chan_nguoc: dưới, gt: 'Biết $\sigma$, mẫu lớn', ts: 'trung bình $\mu$', kh: '$\mu$', tam: '$\bar x$', ct: '$\varepsilon_1 = z_\alpha\,\sigma/\sqrt n$', hai: '$(\bar x - \varepsilon;\ \bar x + \varepsilon)$', mot: '$(\bar x - \varepsilon_1;\ \bar x + \varepsilon_1)$'}
+  - {ten: bên trái, dung: '$(\bar x - \varepsilon_1;\ +\infty)$', nguoc: '$(-\infty;\ \bar x + \varepsilon_1)$', chan: dưới, chan_nguoc: trên, gt: 'Biết $\sigma$, mẫu lớn', ts: 'trung bình $\mu$', kh: '$\mu$', tam: '$\bar x$', ct: '$\varepsilon_1 = z_\alpha\,\sigma/\sqrt n$', hai: '$(\bar x - \varepsilon;\ \bar x + \varepsilon)$', mot: '$(\bar x - \varepsilon_1;\ \bar x + \varepsilon_1)$'}
+  - {ten: bên trái, dung: '$(f - \varepsilon_1;\ 1)$', nguoc: '$(0;\ f + \varepsilon_1)$', chan: dưới, chan_nguoc: trên, gt: 'Mẫu lớn', ts: 'tỷ lệ $p$', kh: '$p$', tam: '$f$', ct: '$\varepsilon_1 = z_\alpha\sqrt{f(1-f)/n}$', hai: '$(f - \varepsilon;\ f + \varepsilon)$', mot: '$(f - \varepsilon_1;\ f + \varepsilon_1)$'}
+  de: '{{gt}}, độ tin cậy 95%. Slide đặt tên khoảng một phía theo vị trí của cận hữu hạn so với {{tam}} (cận nằm bên phải {{tam}} thì gọi là khoảng bên phải, cận nằm bên trái {{tam}} thì gọi là khoảng bên trái). Khoảng tin cậy {{ten}} cho {{ts}} có dạng ({{ct}})'
+  dap_an: 'Khoảng {{dung}}, chỉ chặn {{chan}} cho {{kh}}'
   sai:
-  - chon: 'Khoảng {{nguoc}}, chỉ chặn {{chan_nguoc}} cho $\mu$'
+  - chon: 'Khoảng {{nguoc}}, chỉ chặn {{chan_nguoc}} cho {{kh}}'
     loi: khac
-    vi_sao: Đã đổi tên hai khoảng; slide gọi theo vị trí cận hữu hạn so với $\bar x$ (cận bên trái $\bar x$ là khoảng bên trái).
-  - chon: Khoảng $(\bar x - \varepsilon;\ \bar x + \varepsilon)$ chặn cả hai phía
+    vi_sao: Đã đổi tên hai khoảng; slide gọi theo vị trí cận hữu hạn so với {{tam}} (cận bên trái {{tam}} là khoảng bên trái).
+  - chon: 'Khoảng {{hai}} chặn cả hai phía'
     loi: khac
     vi_sao: Đây là khoảng hai phía, không phải khoảng một phía mà đề hỏi.
-  - chon: Khoảng $(\bar x - \varepsilon_1;\ \bar x + \varepsilon_1)$ tra theo $z_\alpha$
+  - chon: 'Khoảng {{mot}} tra theo $z_\alpha$'
     loi: alpha-mot-phia-hai-phia
     vi_sao: Khoảng một phía chỉ có một cận hữu hạn; dùng $z_\alpha$ cho khoảng hai phía là sai.
   - chon: Không lập được, vì khoảng tin cậy luôn phải có hai cận
     loi: khac
     vi_sao: Khoảng một phía hợp lệ, có một đầu bỏ ngỏ (slide ch4 tr. 299).
   giai_thich: |
-    Slide đặt tên theo cận hữu hạn: cận nằm bên trái $\bar x$ là khoảng bên trái $(\bar x - \varepsilon_1;\ +\infty)$, cận nằm bên phải $\bar x$ là khoảng bên phải $(-\infty;\ \bar x + \varepsilon_1)$ (slide ch4 tr. 299).
+    Slide đặt tên theo cận hữu hạn: cận nằm bên trái {{tam}} là khoảng bên trái, cận nằm bên phải {{tam}} là khoảng bên phải. Khoảng {{ten}} ở đây là {{dung}} (slide ch4 tr. 299).
 - id: c5-kl-bac-bo-ro-tb
   dang: ket-luan
-  the: c5-mien-bac-bo
+  the: c5-mot-phia-hai-phia
   muc: '5.1'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 342'}
   tinh: tinh/kl_ro_tb.py
@@ -1058,7 +1058,7 @@
   giai_thich: 'Miền bác bỏ của $H_1: p > {{p0}}$ là $z > {{z1}}$. Mẫu có $f = {{f}} < p_0$, lệch ngược chiều $H_1$, nên $z = {{zqs}}$ âm, ở rất xa miền bác bỏ: chưa bác bỏ $H_0$.'
 - id: c5-kl-gan-gia-tri-ty
   dang: ket-luan
-  the: c5-mien-bac-bo
+  the: c5-mot-phia-hai-phia
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 343'}
   tinh: tinh/kl_gan_ty.py
@@ -1110,7 +1110,7 @@
   giai_thich: 'Phía trái: bác bỏ khi $z < -z_{0.05} = -{{z1}}$. Ở đây $z = {{zqs}}$ nằm sâu trong miền bác bỏ, và $f = {{f}} < p_0$ đúng chiều $H_1$: bác bỏ $H_0$.'
 - id: c5-kl-hai-phia-ro-tb
   dang: ket-luan
-  the: c5-mien-bac-bo
+  the: c5-mot-phia-hai-phia
   muc: '5.1'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 342'}
   tinh: tinh/kl_hai_tb_ro.py

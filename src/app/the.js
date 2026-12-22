@@ -7,8 +7,11 @@ export const TEN_LOAI = { 'khai-niem': 'Khái niệm', bay: 'Bẫy hay gặp', '
 export function veThe(t, { tenMuc } = {}) {
   return h(
     'article.the',
-    h('div.the-nhan', h('b', TEN_LOAI[t.loai] ?? t.loai), h('span', `Mục ${t.muc}${tenMuc ? '. ' + tenMuc : ''}`), t.chuong_lien_quan ? h('span.chip', t.chuong_lien_quan.map((m) => m.toUpperCase()).join(' + ')) : null),
-    h('h2', { style: { marginTop: '8px' }, html: mdDong(t.tieu_de) }),
+    h(
+      'div.the-dau',
+      h('h2', { html: mdDong(t.tieu_de) }),
+      h('div.the-nhan', h('b', TEN_LOAI[t.loai] ?? t.loai), h('span', `Mục ${t.muc}${tenMuc ? '. ' + tenMuc : ''}`), t.chuong_lien_quan ? h('span.chip', t.chuong_lien_quan.map((m) => m.toUpperCase()).join(' + ')) : null),
+    ),
     t.khoi.map((k) => {
       if (k.bay !== undefined)
         return h('div.bay', h('div.bay-tieu-de', h('span', { 'aria-hidden': 'true' }, '⚠'), h('span', { html: mdDong(k.bay) })), h('div', { html: md(k.md) }));
@@ -20,6 +23,8 @@ export function veThe(t, { tenMuc } = {}) {
           h('img.hinh-toi', { src: k.hinh_toi, alt: k.chu_thich, loading: 'lazy' }),
           h('figcaption', { html: mdDong(k.chu_thich) }),
         );
+      if (k.vi_sao !== undefined) return h('details.vi-sao-the', h('summary', 'Vì sao?'), h('div', { html: md(k.vi_sao) }));
+      if (k.nho !== undefined) return h('p.de-nho', 'Nhớ: ', h('span', { html: mdDong(k.nho) }));
       return h('div.khoi', { html: md(k.md) });
     }),
     t.ky_hieu_khac ? h('p.so-cu', '📘 ', h('span', { html: mdDong(t.ky_hieu_khac) })) : null,

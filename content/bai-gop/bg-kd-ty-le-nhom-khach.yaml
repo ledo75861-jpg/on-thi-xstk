@@ -1,16 +1,98 @@
-# Bài gộp bg-kd-ty-le-nhom-khach. Sinh bằng script: số của biến thể do content/bai-gop/tinh/bg_ty_le_nhom.py tính ra.
+# Bài gộp bg-kd-ty-le-nhom-khach, viết theo phong cách đề cũ. Số của biến thể do tinh/bg_ty_le_nhom.py tính.
 id: bg-kd-ty-le-nhom-khach
 khoi: kiem-dinh
 chuong:
-- c5
+  - c5
 nhom: thi-thu
 tieu_de: Tỷ lệ mua lại của các nhóm khách hàng
-nguon: {loai: moi}
+nguon:
+  loai: moi
 tinh: tinh/bg_ty_le_nhom.py
 bien_the:
-- {p0: 0.25, nX: 120, xX: 20, xbX: 210.5, sX: 40.0, nY: 300, xY: 88, xbY: 250.0, sY: 55.0, nZ: 90, xZ: 15, xbZ: 190.0, sZ: 35.0, fX: 0.1667, fY: 0.2933, fZ: 0.1667, np0: 75.0, n1p0: 225.0, se0: 0.025, zqs: 1.7333, sai_f: 1.6485, sai_dau: -1.7333, sai_khong_can: 0.1001, z1: 1.64, z2: 1.96}
-- {p0: 0.4, nX: 130, xX: 23, xbX: 211.5, sX: 41.0, nY: 180, xY: 84, xbY: 245.0, sY: 54.0, nZ: 100, xZ: 17, xbZ: 191.0, sZ: 36.0, fX: 0.1769, fY: 0.4667, fZ: 0.17, np0: 72.0, n1p0: 108.0, se0: 0.0365, zqs: 1.8257, sai_f: 1.7928, sai_dau: -1.8257, sai_khong_can: 0.1361, z1: 1.64, z2: 1.96}
-- {p0: 0.15, nX: 140, xX: 26, xbX: 212.5, sX: 42.0, nY: 400, xY: 73, xbY: 240.0, sY: 53.0, nZ: 110, xZ: 19, xbZ: 192.0, sZ: 37.0, fX: 0.1857, fY: 0.1825, fZ: 0.1727, np0: 60.0, n1p0: 340.0, se0: 0.0179, zqs: 1.8204, sai_f: 1.6828, sai_dau: -1.8204, sai_khong_can: 0.091, z1: 1.64, z2: 1.96}
+  - p0: 0.25
+    nX: 120
+    xX: 20
+    xbX: 210.5
+    sX: 40.0
+    nY: 300
+    xY: 88
+    xbY: 250.0
+    sY: 55.0
+    nZ: 90
+    xZ: 15
+    xbZ: 190.0
+    sZ: 35.0
+    fX: 0.1667
+    fY: 0.2933
+    fZ: 0.1667
+    np0: 75.0
+    n1p0: 225.0
+    zqs: 1.7333
+    sai_f: 1.6485
+    sai_dau: -1.7333
+    sai_khong_can: 0.1001
+    z1: 1.64
+    z2: 1.96
+    kq: chưa bác bỏ
+    kq_sai: bác bỏ
+    kq_z1: bác bỏ
+    kq_phai: bác bỏ
+  - p0: 0.4
+    nX: 130
+    xX: 23
+    xbX: 211.5
+    sX: 41.0
+    nY: 180
+    xY: 84
+    xbY: 245.0
+    sY: 54.0
+    nZ: 100
+    xZ: 17
+    xbZ: 191.0
+    sZ: 36.0
+    fX: 0.1769
+    fY: 0.4667
+    fZ: 0.17
+    np0: 72.0
+    n1p0: 108.0
+    zqs: 1.8257
+    sai_f: 1.7928
+    sai_dau: -1.8257
+    sai_khong_can: 0.1361
+    z1: 1.64
+    z2: 1.96
+    kq: chưa bác bỏ
+    kq_sai: bác bỏ
+    kq_z1: bác bỏ
+    kq_phai: bác bỏ
+  - p0: 0.15
+    nX: 140
+    xX: 26
+    xbX: 212.5
+    sX: 42.0
+    nY: 400
+    xY: 83
+    xbY: 240.0
+    sY: 53.0
+    nZ: 110
+    xZ: 19
+    xbZ: 192.0
+    sZ: 37.0
+    fX: 0.1857
+    fY: 0.2075
+    fZ: 0.1727
+    np0: 60.0
+    n1p0: 340.0
+    zqs: 3.2206
+    sai_f: 2.8359
+    sai_dau: -3.2206
+    sai_khong_can: 0.161
+    z1: 1.64
+    z2: 1.96
+    kq: bác bỏ
+    kq_sai: chưa bác bỏ
+    kq_z1: bác bỏ
+    kq_phai: bác bỏ
 so_lieu: |
   Một cửa hàng theo dõi ba nhóm khách hàng X, Y, Z, mỗi nhóm lấy một mẫu ngẫu nhiên. Cửa hàng công bố tỷ lệ khách mua lại của nhóm Y là {{p0}}. Trong bảng, $n$ là số khách được khảo sát, $\bar x$ là giá trị hóa đơn trung bình mẫu, $s$ là độ lệch chuẩn mẫu đã hiệu chỉnh của giá trị hóa đơn, $f$ là tỷ lệ khách mua lại trong mẫu.
 
@@ -19,84 +101,86 @@ so_lieu: |
   | X | {{nX}} | {{xbX}} | {{sX}} | {{xX}} | {{fX}} |
   | Y | {{nY}} | {{xbY}} | {{sY}} | {{xY}} | {{fY}} |
   | Z | {{nZ}} | {{xbZ}} | {{sZ}} | {{xZ}} | {{fZ}} |
+
+  Một nhân viên nghi ngờ con số cửa hàng công bố cho nhóm Y **không đúng** và kiểm định nghi ngờ này ở mức ý nghĩa 5%.
 cau:
-- buoc: nhan-dien
-  chuong: c5
-  the: c5-kiem-dinh-ty-le
-  de: 'Gọi $p_Y$ là tỷ lệ mua lại thật của nhóm Y. Công thức thống kê đúng để kiểm định $H_0: p_Y = {{p0}}$ với $H_1: p_Y \ne {{p0}}$ là'
-  dap_an: $\dfrac{f_Y - {{p0}}}{\sqrt{ {{p0}}(1-{{p0}})/n_Y }}$
-  sai:
-  - chon: $\dfrac{f_Y - {{p0}}}{\sqrt{ f_Y(1-f_Y)/n_Y }}$
-    loi: f-thay-p0
-    vi_sao: Trong kiểm định, mẫu số tính theo $p_0$ vì xét khi $H_0$ đúng.
-  - chon: $\dfrac{f_Y - {{p0}}}{\sqrt{ {{p0}}(1-{{p0}}) }}$
-    loi: khac
-    vi_sao: Thiếu chia $n_Y$ trong căn, nên mẫu số là độ lệch chuẩn của một khách chứ không phải của $f_Y$.
-  - chon: $\dfrac{f_Y - {{p0}}}{\sqrt{ {{p0}}(1-{{p0}})/n_X }}$
-    loi: khac
-    vi_sao: Cỡ mẫu của nhóm Y là $n_Y = {{nY}}$, không phải $n_X = {{nX}}$.
-  - chon: $\dfrac{\bar x_Y - {{p0}}}{s_Y/\sqrt{ n_Y }}$
-    loi: khac
-    vi_sao: Đó là thống kê cho trung bình; ở đây xét tỷ lệ khách mua lại nên dùng $f_Y$.
-  giai_thich: |
-    Biến chỉ có hai kết quả nên đây là kiểm định tỷ lệ; khi $H_0$ đúng thì sai số chuẩn của $f_Y$ là $\sqrt{p_0(1-p_0)/n_Y}$.
-- buoc: dieu-kien
-  chuong: c5
-  the: c5-dieu-kien-ty-le
-  de: 'Gọi $p_Y$ là tỷ lệ mua lại thật của nhóm Y. Muốn kiểm định $H_0: p_Y = {{p0}}$ với $H_1: p_Y \ne {{p0}}$, phát biểu đúng về điều kiện dùng xấp xỉ chuẩn là'
-  dap_an: 'Đủ điều kiện: $n_Y = {{nY}} \ge 30$ (và $np_0 = {{np0}}$, $n(1-p_0) = {{n1p0}}$ đều $\ge 5$)'
-  sai:
-  - chon: Chưa kết luận được, vì phải kiểm $nf$ và $n(1-f)$ thay cho $p_0$
-    loi: f-thay-p0
-    vi_sao: Điều kiện xét khi $H_0$ đúng nên dùng $p_0$, không dùng $f$; và cỡ mẫu $n_Y = {{nY}} \ge 30$ đã đủ.
-  - chon: Chưa đủ điều kiện, vì tổng thể phải có phân phối chuẩn
-    loi: khac
-    vi_sao: Tổng thể Không-một không chuẩn; ta dùng bảng chuẩn nhờ cỡ mẫu lớn $n_Y \ge 30$.
-  - chon: Không cần kiểm điều kiện, vì tỷ lệ luôn xấp xỉ chuẩn
-    loi: quen-dieu-kien
-    vi_sao: Bảng chuẩn chỉ dùng được khi cỡ mẫu lớn, $n \ge 30$ (Bảng 6, slide chương 5, tr. 343).
-  - chon: Chưa đủ điều kiện, vì $f \ne p_0$ nên không xấp xỉ chuẩn
-    loi: khac
-    vi_sao: $f$ khác $p_0$ là chuyện thường của mẫu, không ảnh hưởng điều kiện.
-  giai_thich: |
-    Tỷ lệ cần cỡ mẫu lớn $n \ge 30$ (Bảng 6, slide chương 5, tr. 343): $n_Y = {{nY}}$ đạt; $np_0 = {{nY}} \times {{p0}} = {{np0}} \ge 5$ và $n(1-p_0) = {{n1p0}} \ge 5$ cũng thỏa nên dùng được $Z$.
-- buoc: tinh
-  chuong: c5
-  the: c5-kiem-dinh-ty-le
-  de: 'Gọi $p_Y$ là tỷ lệ mua lại thật của nhóm Y. Giá trị thống kê kiểm định cho $H_0: p_Y = {{p0}}$ với $H_1: p_Y \ne {{p0}}$ bằng'
-  dap_an: '{{zqs}}'
-  sai:
-  - chon: '{{sai_f}}'
-    loi: f-thay-p0
-    vi_sao: Dùng $f$ thay $p_0$ ở mẫu số.
-  - chon: '{{sai_dau}}'
-    loi: sai-chieu-h1
-    vi_sao: Lấy $p_0 - f$ thay vì $f - p_0$.
-  - chon: '{{sai_khong_can}}'
-    loi: khac
-    vi_sao: Quên chia $n$ trong căn của sai số chuẩn.
-  - chon: Các câu kia sai
-    loi: khac
-    vi_sao: Có phương án đúng.
-  giai_thich: |
-    $f = {{xY}}/{{nY}} = {{fY}}$; $z = ({{xY}}/{{nY}} - {{p0}})/\sqrt{ {{p0}}(1-{{p0}})/{{nY}} } = {{zqs}}$.
-- buoc: ket-luan
-  chuong: c5
-  the: c5-mien-bac-bo
-  de: 'Gọi $p_Y$ là tỷ lệ mua lại thật của nhóm Y. Kiểm định $H_0: p_Y = {{p0}}$ với $H_1: p_Y \ne {{p0}}$ ở mức $\alpha = 0.05$. Giá trị tới hạn và kết luận đúng là'
-  dap_an: Giá trị tới hạn $\pm {{z2}}$, chưa bác bỏ $H_0$
-  sai:
-  - chon: Giá trị tới hạn $\pm {{z1}}$, bác bỏ $H_0$
-    loi: alpha-mot-phia-hai-phia
-    vi_sao: Hai phía phải tra $z_{\alpha/2} = z_{0.025} = {{z2}}$.
-  - chon: Giá trị tới hạn $\pm {{z2}}$, bác bỏ $H_0$
-    loi: nham-ket-luan
-    vi_sao: '$|z| = {{zqs}} < {{z2}}$ nên thống kê chưa vào miền bác bỏ.'
-  - chon: Giá trị tới hạn ${{z1}}$, bác bỏ $H_0$
-    loi: sai-chieu-h1
-    vi_sao: '$H_1$ có dấu $\ne$ nên miền bác bỏ nằm ở cả hai đuôi, không chỉ phía phải.'
-  - chon: Giá trị tới hạn $\pm {{z2}}$, chứng minh được $H_0$ đúng
-    loi: khac
-    vi_sao: Chưa bác bỏ không chứng minh $H_0$ đúng.
-  giai_thich: |
-    Hai phía: bác bỏ khi $|z| > z_{0.025} = {{z2}}$. Ở đây $|z| = {{zqs}} < {{z2}}$ nên chưa bác bỏ.
+  - buoc: nhan-dien
+    chuong: c5
+    the: c5-kiem-dinh-ty-le
+    de: Xác định giả thuyết không và giả thuyết đối cho nghi ngờ về nhóm Y.
+    dap_an: '$H_0: p_Y = {{p0}}$, $H_1: p_Y \ne {{p0}}$'
+    sai:
+      - chon: '$H_0: p_Y = {{p0}}$, $H_1: p_Y > {{p0}}$'
+        loi: sai-chieu-h1
+        vi_sao: Nghi ngờ "không đúng" không chỉ chiều.
+      - chon: '$H_0: p_Y = {{p0}}$, $H_1: p_Y < {{p0}}$'
+        loi: sai-chieu-h1
+        vi_sao: Nghi ngờ "không đúng" không chỉ chiều nào cả.
+      - chon: '$H_0: p_Y \ne {{p0}}$, $H_1: p_Y = {{p0}}$'
+        loi: khac
+        vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+      - chon: '$H_0: f_Y = {{p0}}$, $H_1: f_Y \ne {{p0}}$'
+        loi: nham-tham-so
+        vi_sao: Giả thuyết nói về tỷ lệ tổng thể, không phải tỷ lệ mẫu.
+    giai_thich: |
+      "Không đúng" là lớn hơn hoặc nhỏ hơn nên $H_1: p_Y \ne {{p0}}$.
+  - buoc: dieu-kien
+    chuong: c5
+    the: c5-dieu-kien-ty-le
+    de: Muốn kiểm định nghi ngờ về nhóm Y, phát biểu đúng về điều kiện dùng xấp xỉ chuẩn là
+    dap_an: 'Đủ điều kiện: $n_Y = {{nY}} \ge 30$ (và $np_0 = {{np0}}$, $n(1-p_0) = {{n1p0}}$ đều $\ge 5$)'
+    sai:
+      - chon: 'Chưa kết luận được, vì phải kiểm $nf$, $n(1-f)$ chứ không phải $np_0$'
+        loi: f-thay-p0
+        vi_sao: 'Điều kiện xét khi $H_0$ đúng nên dùng $p_0$, không dùng $f$; và cỡ mẫu $n_Y = {{nY}} \ge 30$ đã đủ.'
+      - chon: Chưa đủ điều kiện, vì tổng thể phải có phân phối chuẩn
+        loi: khac
+        vi_sao: 'Tổng thể Không-một không chuẩn; ta dùng bảng chuẩn nhờ cỡ mẫu lớn $n_Y \ge 30$.'
+      - chon: Không cần kiểm điều kiện, vì tỷ lệ luôn xấp xỉ chuẩn
+        loi: quen-dieu-kien
+        vi_sao: 'Bảng chuẩn chỉ dùng được khi cỡ mẫu lớn, $n \ge 30$ (Bảng 6, slide chương 5, tr. 343).'
+      - chon: 'Chưa đủ điều kiện, vì $f \ne p_0$ nên không xấp xỉ chuẩn'
+        loi: khac
+        vi_sao: '$f$ khác $p_0$ là chuyện thường của mẫu, không ảnh hưởng điều kiện.'
+    giai_thich: |
+      Tỷ lệ cần cỡ mẫu lớn $n \ge 30$ (Bảng 6, slide chương 5, tr. 343): $n_Y = {{nY}}$ đạt; $np_0 = {{nY}} \times {{p0}} = {{np0}} \ge 5$ và $n(1-p_0) = {{n1p0}} \ge 5$ cũng thỏa nên dùng được $Z$.
+  - buoc: tinh
+    chuong: c5
+    the: c5-kiem-dinh-ty-le
+    de: Giá trị thống kê kiểm định cho nghi ngờ về nhóm Y bằng
+    dap_an: '{{zqs}}'
+    sai:
+      - chon: '{{sai_f}}'
+        loi: f-thay-p0
+        vi_sao: 'Dùng $f$ thay $p_0$ ở mẫu số.'
+      - chon: '{{sai_dau}}'
+        loi: sai-chieu-h1
+        vi_sao: 'Lấy $p_0 - f$ thay vì $f - p_0$.'
+      - chon: '{{sai_khong_can}}'
+        loi: khac
+        vi_sao: 'Quên chia $n$ trong căn của sai số chuẩn.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $f = {{xY}}/{{nY}}$; $z = (f - p_0)/\sqrt{p_0(1-p_0)/n_Y} \approx {{zqs}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: ket-luan
+    chuong: c5
+    the: c5-mien-bac-bo
+    de: Miền bác bỏ và kết luận đúng cho nghi ngờ về nhóm Y là
+    dap_an: '$(-\infty; -{{z2}}) \cup ({{z2}}; +\infty)$, {{kq}} $H_0$'
+    sai:
+      - chon: '$(-\infty; -{{z1}}) \cup ({{z1}}; +\infty)$, {{kq_z1}} $H_0$'
+        loi: alpha-mot-phia-hai-phia
+        vi_sao: 'Hai phía phải tra $z_{\alpha/2} = {{z2}}$.'
+      - chon: '$({{z1}}; +\infty)$, {{kq_phai}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: '$H_1$ có dấu $\ne$ nên miền bác bỏ ở cả hai đuôi.'
+      - chon: '$(-\infty; -{{z2}}) \cup ({{z2}}; +\infty)$, {{kq_sai}} $H_0$'
+        loi: nham-ket-luan
+        vi_sao: '$|z| \approx {{zqs}}$ cho kết luận ngược lại.'
+      - chon: '$(-\infty; -{{z2}}) \cup ({{z1}}; +\infty)$, {{kq_z1}} $H_0$'
+        loi: alpha-mot-phia-hai-phia
+        vi_sao: 'Đuôi phải cũng phải tra $z_{\alpha/2} = {{z2}}$, không tra $z_{\alpha}$.'
+    giai_thich: |
+      Hai phía: miền bác bỏ $|z| > z_{0.025} = {{z2}}$. Ở đây $z \approx {{zqs}}$ nên {{kq}} $H_0$.

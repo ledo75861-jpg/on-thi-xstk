@@ -1,0 +1,202 @@
+# Bài gộp bg-kd-giao-dien. Số của biến thể do tinh/bg_giao_dien.py tính.
+id: bg-kd-giao-dien
+khoi: kiem-dinh
+chuong: [c6]
+nhom: thi-thu
+tieu_de: Ba giao diện của một trang bán hàng
+nguon: { loai: moi }
+tinh: tinh/bg_giao_dien.py
+bien_the:
+- alpha: 0.05
+  nA: 400
+  mA: 48
+  xbA: 5.4
+  sA: 2.1
+  nB: 420
+  mB: 65
+  xbB: 5.9
+  sB: 2.4
+  nC: 380
+  mC: 51
+  xbC: 5.6
+  sC: 2.2
+  pct_al: 5
+  fA: 0.12
+  fB: 0.1548
+  fg: 0.1378
+  cd: 0.1917
+  ct: 0.8083
+  a_cd: 0.242
+  a_ct: 0.758
+  r_cd: -0.8083
+  r_ct: -0.1917
+  s_cd: -5.7505
+  s_ct: 6.7505
+  zqs: 1.4435
+  za: 1.64
+  za2: 1.96
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_2: chưa bác bỏ
+  kq_trai: chưa bác bỏ
+  kq_hp: chưa bác bỏ
+  dau: <
+- alpha: 0.01
+  nA: 600
+  mA: 66
+  xbA: 7.2
+  sA: 3.0
+  nB: 550
+  mB: 94
+  xbB: 7.8
+  sB: 3.3
+  nC: 500
+  mC: 70
+  xbC: 7.0
+  sC: 2.8
+  pct_al: 1
+  fA: 0.11
+  fB: 0.1709
+  fg: 0.1391
+  cd: 0.2344
+  ct: 0.9656
+  a_cd: 0.2941
+  a_ct: 0.9059
+  r_cd: -0.9656
+  r_ct: -0.2344
+  s_cd: -8.1412
+  s_ct: 9.3412
+  zqs: 2.9813
+  za: 2.33
+  za2: 2.58
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_2: bác bỏ
+  kq_trai: chưa bác bỏ
+  kq_hp: bác bỏ
+  dau: '>'
+- alpha: 0.05
+  nA: 350
+  mA: 28
+  xbA: 4.1
+  sA: 1.6
+  nB: 360
+  mB: 45
+  xbB: 4.6
+  sB: 1.9
+  nC: 340
+  mC: 36
+  xbC: 4.3
+  sC: 1.7
+  pct_al: 5
+  fA: 0.08
+  fB: 0.125
+  fg: 0.1028
+  cd: 0.2419
+  ct: 0.7581
+  a_cd: 0.284
+  a_ct: 0.716
+  r_cd: -0.7581
+  r_ct: -0.2419
+  s_cd: -4.3685
+  s_ct: 5.3685
+  zqs: 1.9738
+  za: 1.64
+  za2: 1.96
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_2: bác bỏ
+  kq_trai: chưa bác bỏ
+  kq_hp: bác bỏ
+  dau: '>'
+so_lieu: |
+  Một cửa hàng trực tuyến chia ngẫu nhiên khách truy cập vào ba giao diện A, B, C. Không biết phân phối của thời gian ở lại trang và độ lệch chuẩn của tổng thể. Trong bảng, $n$ là số khách xem giao diện đó, $m$ là số khách đặt hàng, $\bar x$ là thời gian ở lại trang trung bình mẫu, $s$ là độ lệch chuẩn mẫu đã hiệu chỉnh của thời gian ở lại.
+
+  | Giao diện | $n$ | $m$ | $\bar x$ (phút) | $s$ (phút) |
+  |---|---|---|---|---|
+  | A | {{nA}} | {{mA}} | {{xbA}} | {{sA}} |
+  | B | {{nB}} | {{mB}} | {{xbB}} | {{sB}} |
+  | C | {{nC}} | {{mC}} | {{xbC}} | {{sC}} |
+
+  Nhóm thiết kế cho rằng giao diện B có tỷ lệ đặt hàng **cao hơn** giao diện A và kiểm định nhận định này ở mức ý nghĩa {{pct_al}}%.
+cau:
+  - buoc: nhan-dien
+    chuong: c6
+    the: c6-ty-le-gop
+    de: 'Gọi $p_A$, $p_B$ là tỷ lệ đặt hàng của giao diện A và B. Xác định giả thuyết không và giả thuyết đối.'
+    dap_an: '$H_0: p_B = p_A$, $H_1: p_B > p_A$'
+    sai:
+      - chon: '$H_0: p_B = p_A$, $H_1: p_B < p_A$'
+        loi: sai-chieu-h1
+        vi_sao: Ngược chiều với nhận định B cao hơn A.
+      - chon: '$H_0: p_B = p_A$, $H_1: p_B \ne p_A$'
+        loi: khac
+        vi_sao: Nhận định nêu rõ một chiều.
+      - chon: '$H_0: p_B > p_A$, $H_1: p_B = p_A$'
+        loi: khac
+        vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+      - chon: '$H_0: f_B = f_A$, $H_1: f_B > f_A$'
+        loi: nham-tham-so
+        vi_sao: Giả thuyết nói về tỷ lệ tổng thể, không phải tỷ lệ mẫu.
+    giai_thich: |
+      Nhận định "B cao hơn A" là điều cần chứng minh: $H_1: p_B > p_A$.
+  - buoc: nhan-dien
+    chuong: c6
+    the: c6-bay-khong-gop-ty-le
+    de: 'Ký hiệu $f_A$, $f_B$ là tỷ lệ đặt hàng mẫu và $\bar f = (m_A + m_B)/(n_A + n_B)$. Mẫu số của thống kê kiểm định nhận định về tỷ lệ đặt hàng là'
+    dap_an: '$\sqrt{\bar f(1-\bar f)(1/n_A + 1/n_B)}$'
+    sai:
+      - chon: '$\sqrt{f_A(1-f_A)/n_A + f_B(1-f_B)/n_B}$'
+        loi: khac
+        vi_sao: 'Đó là sai số chuẩn dùng cho khoảng tin cậy; khi kiểm định $H_0: p_A = p_B$ phải gộp.'
+      - chon: '$\sqrt{\bar f(1-\bar f)/(n_A + n_B)}$'
+        loi: khac
+        vi_sao: 'Phải cộng $1/n_A + 1/n_B$, không phải lấy $1/(n_A + n_B)$.'
+      - chon: '$\bar f(1-\bar f)(1/n_A + 1/n_B)$'
+        loi: khac
+        vi_sao: Đó là phương sai, còn thiếu dấu căn.
+      - chon: '$\sqrt{\bar f(1-\bar f)/n_A + 1/n_B}$'
+        loi: khac
+        vi_sao: 'Thiếu ngoặc: $\bar f(1-\bar f)$ phải nhân với cả hai phân số.'
+    giai_thich: |
+      Khi $H_0$ đúng, hai tỷ lệ bằng nhau nên ước lượng chung một tỷ lệ $\bar f$ cho cả hai mẫu.
+  - buoc: tinh
+    chuong: c6
+    the: c6-ktc-hai-tb
+    de: 'Gọi $\mu_A$, $\mu_B$ là thời gian ở lại trang trung bình của giao diện A và B. Khoảng tin cậy 95% cho $\mu_B - \mu_A$ là'
+    dap_an: '({{cd}}; {{ct}})'
+    sai:
+      - chon: '({{a_cd}}; {{a_ct}})'
+        loi: alpha-mot-phia-hai-phia
+        vi_sao: 'Tra $z_{0.05}$ thay cho $z_{0.025}$.'
+      - chon: '({{r_cd}}; {{r_ct}})'
+        loi: khac
+        vi_sao: 'Đó là khoảng cho $\mu_A - \mu_B$.'
+      - chon: '({{s_cd}}; {{s_ct}})'
+        loi: s-thay-se
+        vi_sao: 'Quên chia mỗi phương sai cho cỡ mẫu.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Hai mẫu lớn: $(\bar x_B - \bar x_A) \pm z_{0.025}\sqrt{s_A^2/n_A + s_B^2/n_B}$, được $({{cd}}; {{ct}})$.
+  - buoc: ket-luan
+    chuong: c6
+    the: c6-ty-le-gop
+    de: Miền bác bỏ và kết luận đúng cho nhận định về tỷ lệ đặt hàng là
+    dap_an: '$({{za}}; +\infty)$, {{kq}} $H_0$'
+    sai:
+      - chon: '$({{za2}}; +\infty)$, {{kq_2}} $H_0$'
+        loi: alpha-2-mot-phia
+        vi_sao: 'Kiểm định một phía tra $z_{\alpha}$.'
+      - chon: '$(-\infty; -{{za}})$, {{kq_trai}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: 'Với $z$ tính theo $f_B - f_A$, $H_1: p_B > p_A$ bác bỏ bên phải.'
+      - chon: '$(-\infty; -{{za2}}) \cup ({{za2}}; +\infty)$, {{kq_hp}} $H_0$'
+        loi: khac
+        vi_sao: 'Đó là miền của $H_1: p_B \ne p_A$.'
+      - chon: '$({{za}}; +\infty)$, {{kq_sai}} $H_0$'
+        loi: nham-ket-luan
+        vi_sao: 'So $z \approx {{zqs}}$ với {{za}} cho kết luận ngược lại.'
+    giai_thich: |
+      $\bar f \approx {{fg}}$, $z = (f_B - f_A)/\sqrt{\bar f(1-\bar f)(1/n_A + 1/n_B)} \approx {{zqs}}$; miền bác bỏ $({{za}}; +\infty)$ nên {{kq}} $H_0$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.

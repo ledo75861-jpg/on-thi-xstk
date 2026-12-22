@@ -478,14 +478,14 @@
   ky_hieu_khac: 'Slide gọi là công thức Moivre – Laplace; điều kiện $np > 5$, $nq > 5$ (tr. 206, 207).'
   khoi:
     - md: |
-        Mỗi gói nặng hơn 500 g với xác suất 0.5. Trong $n = 100$ gói, gọi $X$ là số gói nặng hơn. Ít nhất 60 gói thì sao? Cộng 41 số hạng quá lâu.
+        Mỗi gói nặng hơn 500 g với xác suất 0.5. Trong $n = 100$ gói, gọi $X$ là số gói nặng hơn. Ít nhất 60 gói thì sao?
 
         Đặt $p = 0.5$, $q = 1 - p$. Dùng chuông có tâm $np = 50$, độ lệch chuẩn $\sqrt{npq} = 5$. Cột số 60 bắt đầu từ 59.5:
     - hinh: hinh/hieu-chinh.svg
       chu_thich: 'Hình 3.22. Phần cần tính lấy trọn cột 60'
     - md: |
         $$P \approx 1 - \Phi\!\left(\frac{59.5 - 50}{5}\right) = 1 - \Phi(1.9) = 0.0287$$
-        Nới nửa đơn vị như vậy gọi là **hiệu chỉnh liên tục**.
+        Nới nửa đơn vị gọi là **hiệu chỉnh liên tục**. Đề không nhắc, vẫn nới.
     - nho: 'đếm thì nới 0.5 để lấy trọn cột.'
     - vi_sao: |
         Số gói là số nguyên, còn chuông chạy liên tục, nên số $k$ chiếm đoạn từ $k - 0.5$ đến $k + 0.5$.
@@ -494,6 +494,10 @@
         - $X \le 40$ đến 40.5; $X < 40$ đến 39.5.
 
         Khối lượng là số đo liên tục nên không cộng trừ gì.
+
+        Slide tr. 206 viết sẵn hai mốc $k_1 - 0.5$ và $k_2 + 0.5$:
+        $$P(k_1 \le X \le k_2) \approx \Phi\!\left(\frac{k_2 + 0.5 - np}{\sqrt{npq}}\right) - \Phi\!\left(\frac{k_1 - 0.5 - np}{\sqrt{npq}}\right)$$
+        Ví dụ ở slide tr. 208, 210 cũng nới như vậy dù đề không nhắc. Hỏi đúng một giá trị $P(X = k)$ thì slide dùng công thức riêng (mật độ tại $k$), không có $\Phi$.
 
 - id: c3-xap-xi-poisson
   muc: "3.7"
@@ -529,6 +533,32 @@
     - nho: 'độ lệch chuẩn là $\sqrt{\lambda}$, không phải $\lambda$.'
     - vi_sao: |
         Số lần trong cả tuần là tổng của số lần trong nhiều khoảng nhỏ độc lập, nên theo định lý giới hạn trung tâm nó gần chuẩn. Poisson có $E(X) = V(X) = \lambda$, nên chuông thay thế lấy đúng hai số đó.
+
+- id: c3-ba-nguon
+  muc: "3.7"
+  tieu_de: 'Ba nguồn, ba phân phối'
+  loai: vi-du
+  khoi:
+    - md: |
+        Linh kiện nhập từ ba nguồn: A chiếm 50%, B 30%, C 20%. Tuổi thọ $T$ (năm) của A đều trên $(0, 10)$, của B mũ trung bình 5, của C chuẩn $N(7;\ 2^2)$. Gọi $H$: hỏng trước 3 năm.
+
+        **Bước 1.** Mỗi nguồn dùng đúng phân phối của nó:
+
+        - $P(H \mid A) = 3/10 = 0.3$
+        - $P(H \mid B) = 1 - e^{-3/5} = 0.4512$
+        - $P(H \mid C) = \Phi\big((3-7)/2\big) = \Phi(-2) = 0.0228$
+
+        **Bước 2.** Nhân tỷ lệ nguồn rồi cộng:
+        $$P(H) = 0.5 \cdot 0.3 + 0.3 \cdot 0.4512 + 0.2 \cdot 0.0228 = 0.2899$$
+        **Bước 3.** Đã biết hỏng, hỏi từ B thì lấy phần của B chia cho tổng:
+        $$P(B \mid H) = \frac{0.3 \cdot 0.4512}{0.2899} = 0.4669$$
+    - nho: 'tính riêng từng nguồn, cộng lại, rồi mới chia.'
+    - vi_sao: |
+        Bước 2 là công thức xác suất toàn phần, bước 3 là công thức Bayes (chương 1). Ba nguồn A, B, C không trùng nhau và gồm hết mọi linh kiện, nên cộng được.
+
+        Dấu $\mid$ đọc là "khi đã biết". $\Phi(z)$ là diện tích bên trái $z$ của chuẩn tắc.
+
+        Trước khi biết linh kiện hỏng, khả năng nó từ B là 0.3. Biết nó hỏng sớm thì tăng lên 0.4669, vì B hay hỏng sớm nhất.
 
 - id: c3-chon-phan-phoi
   muc: "3.7"

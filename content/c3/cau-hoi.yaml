@@ -901,7 +901,7 @@
   dap_an: '{{dung}}'
   giai_thich: $x = AM \sim U(0;\ {{L}})$. $x({{L}} - x) > {{s}}$ khi ${{r1}} < x < {{r2}}$, nên $P = ({{r2}} - {{r1}})/{{L}} = {{dung}}$.
 - id: c3-tt-deu-chuan-bayes
-  the: c3-chuan-hoa
+  the: c3-ba-nguon
   nhom: thi-thu
   dang: tinh
   muc: '3.5'
@@ -1850,7 +1850,7 @@
   dap_an: '{{dung}}'
   giai_thich: 'Một linh kiện: $p = e^{-{{t}}/{{m}}}$. Số còn chạy $Y \sim B({{n}};\ p)$, $P(Y \ge {{k}}) = {{dung}}$.'
 - id: c3-tt-mu-bayes
-  the: c3-mu
+  the: c3-ba-nguon
   nhom: thi-thu
   dang: tinh
   muc: '3.6'

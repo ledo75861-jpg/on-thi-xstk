@@ -177,7 +177,7 @@ cau:
     sai:
       - chon: '$H_0: \mu_A = \mu_B$, $H_1: \mu_A < \mu_B$'
         loi: sai-chieu-h1
-        vi_sao: 'Đặt chiều theo số liệu mẫu chứ không theo nhận định "khác nhau".'
+        vi_sao: 'Nhận định chỉ nói "khác nhau", không nói nhỏ hơn.'
       - chon: '$H_0: \mu_A = \mu_B$, $H_1: \mu_A > \mu_B$'
         loi: sai-chieu-h1
         vi_sao: Nhận định "khác nhau" không chỉ chiều nào.
@@ -185,7 +185,7 @@ cau:
         loi: khac
         vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
       - chon: '$H_0: \bar x_A = \bar x_B$, $H_1: \bar x_A \ne \bar x_B$'
-        loi: nham-tham-so
+        loi: gia-thuyet-mau
         vi_sao: Giả thuyết nói về trung bình tổng thể.
     giai_thich: |
       "Khác nhau" nên $H_1: \mu_A \ne \mu_B$.

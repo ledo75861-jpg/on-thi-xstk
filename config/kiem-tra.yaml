@@ -44,6 +44,7 @@ loi:
   nham-p-a-b: { ten: "Nhầm P(A|B) với P(B|A)" }
   quen-mat-di-nho: { ten: "Quên tính chất không nhớ của phân phối mũ (hoặc áp sai chỗ)" }
   nham-tham-so: { ten: "Nhầm tham số (λ với 1/λ, σ với σ², ...)" }
+  gia-thuyet-mau: { ten: "Viết giả thuyết cho mẫu thay vì cho tổng thể" }
   sai-bac-tu-do-anova: { ten: "Sai bậc tự do trong ANOVA (k thay k − 1, n thay n − k)" }
   nham-ss-ms: { ten: "Nhầm SS với MS (quên chia bậc tự do)" }
   nham-ssr-sse: { ten: "Nhầm SSR với SSE" }

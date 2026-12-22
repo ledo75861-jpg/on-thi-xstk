@@ -1,0 +1,173 @@
+# Bài gộp xác suất, theo phong cách đề cũ. Số của biến thể do tinh/xs_thoi_gian_phan_hoi.py tính.
+id: bg-xs-phan-hoi
+khoi: xac-suat
+chuong:
+  - c1
+  - c2
+  - c3
+nhom: thi-thu
+tieu_de: Thời gian phản hồi của máy chủ
+nguon:
+  loai: moi
+tinh: tinh/xs_thoi_gian_phan_hoi.py
+bien_the:
+  - a: 20
+    b: 25
+    c: 40
+    n: 75
+    d: 33
+    EX: 30
+    EX2: 1200
+    se: 2
+    z: 1.5
+    d1: 25.1984
+    s1a: 30
+    s1b: 40
+    s1c: 23.7841
+    d2: 0.2441
+    s2a: 0.125
+    s2b: 0.387
+    s2c: 0.625
+    d3: 300
+    s3a: 1200
+    s3b: 17.3205
+    s3c: 1170
+    d4: 0.0668
+    s4a: 0.9332
+    s4b: 0.4325
+    s4c: 0.2226
+  - a: 12
+    b: 16
+    c: 20
+    n: 108
+    d: 19.5
+    EX: 18
+    EX2: 432
+    se: 1
+    z: 1.5
+    d1: 15.1191
+    s1a: 18
+    s1b: 24
+    s1c: 14.2705
+    d2: 0.512
+    s2a: 0.216
+    s2b: 0.2059
+    s2c: 0.8
+    d3: 108
+    s3a: 432
+    s3b: 10.3923
+    s3c: 414
+    d4: 0.0668
+    s4a: 0.9332
+    s4b: 0.4443
+    s4c: 0.233
+  - a: 40
+    b: 60
+    c: 80
+    n: 48
+    d: 67.5
+    EX: 60
+    EX2: 4800
+    se: 5
+    z: 1.5
+    d1: 50.3968
+    s1a: 60
+    s1b: 80
+    s1c: 47.5683
+    d2: 0.4219
+    s2a: 0.125
+    s2b: 0.1713
+    s2c: 0.75
+    d3: 1200
+    s3a: 4800
+    s3b: 34.641
+    s3c: 4740
+    d4: 0.0668
+    s4a: 0.9332
+    s4b: 0.4129
+    s4c: 0.2081
+so_lieu: |
+  Thời gian phản hồi $X$ (mili giây) của một máy chủ có hàm phân phối
+  $$F(x) = 1 - \left(\dfrac{ {{a}} }{x}\right)^{3} \text{ khi } x \ge {{a}}, \qquad F(x) = 0 \text{ khi } x < {{a}}.$$
+  Thời gian phản hồi của các yêu cầu độc lập với nhau.
+cau:
+  - buoc: tinh
+    chuong: c2
+    the: c2-mot-trung-vi
+    de: Tính trung vị của thời gian phản hồi (mili giây).
+    dap_an: '{{d1}}'
+    sai:
+      - chon: '{{s1a}}'
+        loi: khac
+        vi_sao: Đây là kỳ vọng. Phân phối lệch phải nên kỳ vọng lớn hơn trung vị.
+      - chon: '{{s1b}}'
+        loi: khac
+        vi_sao: 'Giải $(a/x)^3 = 0.5$ nhưng bỏ quên số mũ 3.'
+      - chon: '{{s1c}}'
+        loi: khac
+        vi_sao: Lấy nhầm số mũ 4 của hàm mật độ.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Trung vị $m_d$ thỏa $F(m_d) = 0.5$, tức $({{a}}/m_d)^3 = 0.5$, nên $m_d = {{a}} \cdot 2^{1/3} \approx {{d1}}$.
+  - buoc: tinh
+    chuong: c1
+    the: c1-co-dieu-kien
+    de: 'Một yêu cầu đã chờ quá {{b}} mili giây. Tính xác suất nó phải chờ quá {{c}} mili giây.'
+    dap_an: '{{d2}}'
+    sai:
+      - chon: '{{s2a}}'
+        loi: khac
+        vi_sao: 'Đây là $P(X > {{c}})$ khi chưa biết yêu cầu đã chờ quá {{b}}.'
+      - chon: '{{s2b}}'
+        loi: khac
+        vi_sao: 'Lấy $P({{b}} < X < {{c}})$.'
+      - chon: '{{s2c}}'
+        loi: khac
+        vi_sao: Lấy tỷ số hai mốc, quên lũy thừa 3.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $P(X > {{c}} \mid X > {{b}}) = \dfrac{1 - F({{c}})}{1 - F({{b}})} = ({{b}}/{{c}})^3 \approx {{d2}}$.
+  - buoc: tinh
+    chuong: c2
+    the: c2-phuong-sai
+    de: Tính phương sai của thời gian phản hồi.
+    dap_an: '{{d3}}'
+    sai:
+      - chon: '{{s3a}}'
+        loi: khac
+        vi_sao: 'Đây là $E(X^2)$, quên trừ $E(X)^2$.'
+      - chon: '{{s3b}}'
+        loi: nham-tham-so
+        vi_sao: Đây là độ lệch chuẩn.
+      - chon: '{{s3c}}'
+        loi: khac
+        vi_sao: 'Trừ $E(X)$ thay vì trừ $E(X)^2$.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Mật độ $f(x) = 3\cdot {{a}}^3 / x^4$ khi $x \ge {{a}}$. $E(X) = 3\cdot {{a}}/2 = {{EX}}$, $E(X^2) = 3 \cdot {{a}}^2 = {{EX2}}$, nên $V(X) = {{EX2}} - {{EX}}^2 = {{d3}}$.
+  - buoc: tinh
+    chuong: c3
+    the: c3-clt-trung-binh
+    de: 'Ghi lại thời gian phản hồi của {{n}} yêu cầu. Tính xấp xỉ xác suất thời gian phản hồi trung bình của {{n}} yêu cầu này vượt {{d}} mili giây.'
+    dap_an: '{{d4}}'
+    sai:
+      - chon: '{{s4a}}'
+        loi: khac
+        vi_sao: 'Lấy phần bên trái mốc, tức xác suất trung bình không vượt {{d}}.'
+      - chon: '{{s4b}}'
+        loi: s-thay-se
+        vi_sao: 'Dùng độ lệch chuẩn của một yêu cầu, quên chia $\sqrt n$.'
+      - chon: '{{s4c}}'
+        loi: khac
+        vi_sao: 'Đây là xác suất riêng một yêu cầu vượt {{d}}.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $n = {{n}} \ge 30$ nên $\bar X$ xấp xỉ chuẩn, trung bình $E(X) = {{EX}}$, độ lệch chuẩn $\sqrt{V(X)/n} = {{se}}$, với $V(X) = 3 \cdot {{a}}^2/4$. $z = ({{d}} - {{EX}})/{{se}} = {{z}}$, $P(\bar X > {{d}}) \approx 1 - \Phi({{z}}) = {{d4}}$.

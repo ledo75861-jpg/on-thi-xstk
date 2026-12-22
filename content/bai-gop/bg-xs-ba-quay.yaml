@@ -1,0 +1,186 @@
+# Bài gộp xác suất, theo phong cách đề cũ. Số của biến thể do tinh/xs_ba_quay.py tính.
+id: bg-xs-ba-quay
+khoi: xac-suat
+chuong:
+  - c1
+  - c3
+nhom: luyen-tap
+tieu_de: Thời gian chờ ở ba quầy
+nguon:
+  loai: moi
+tinh: tinh/xs_ba_quay.py
+bien_the:
+  - pa: 50
+    pb: 30
+    pc: 20
+    lo: 2
+    hi: 12
+    m: 5
+    mu: 8
+    sd: 2
+    t: 10
+    n: 3
+    wa: 0.5
+    wb: 0.3
+    wc: 0.2
+    z: 1
+    SA: 0.2
+    SB: 0.1353
+    SC: 0.1587
+    d2: 0.1723
+    s2a: 0.4723
+    s2b: 0.1647
+    s2c: 0.8277
+    d3: 0.5802
+    s3a: 0.2
+    s3b: 0.5
+    s3c: 0.1
+    d4: 0.0789
+    s4a: 0.0737
+    s4b: 0.0805
+    s4c: 0.433
+    s4d: 0.0297
+  - pa: 20
+    pb: 45
+    pc: 35
+    lo: 1
+    hi: 11
+    m: 4
+    mu: 7
+    sd: 2
+    t: 8
+    n: 4
+    wa: 0.2
+    wb: 0.45
+    wc: 0.35
+    z: 0.5
+    SA: 0.3
+    SB: 0.1353
+    SC: 0.3085
+    d2: 0.2289
+    s2a: 0.3089
+    s2b: 0.2479
+    s2c: 0.7711
+    d3: 0.2622
+    s3a: 0.3
+    s3b: 0.2
+    s3c: 0.06
+    d4: 0.2266
+    s4a: 0.1869
+    s4b: 0.2378
+    s4c: 0.6464
+    s4d: 0.0524
+  - pa: 35
+    pb: 25
+    pc: 40
+    lo: 5
+    hi: 25
+    m: 8
+    mu: 12
+    sd: 4
+    t: 17
+    n: 3
+    wa: 0.35
+    wb: 0.25
+    wc: 0.4
+    z: 1.25
+    SA: 0.4
+    SB: 0.1194
+    SC: 0.1056
+    d2: 0.2121
+    s2a: 0.2821
+    s2b: 0.2083
+    s2c: 0.7879
+    d3: 0.6601
+    s3a: 0.4
+    s3b: 0.35
+    s3c: 0.14
+    d4: 0.1159
+    s4a: 0.1063
+    s4b: 0.1455
+    s4c: 0.5109
+    s4d: 0.045
+so_lieu: |
+  Một trung tâm dịch vụ có ba quầy. Khách đến được xếp vào quầy 1, 2, 3 với xác suất lần lượt {{pa}}%, {{pb}}%, {{pc}}%, các khách độc lập. Thời gian chờ (phút) ở quầy 1 phân phối đều trên đoạn $[{{lo}};\ {{hi}}]$; ở quầy 2 phân phối mũ với trung bình {{m}} phút; ở quầy 3 phân phối chuẩn với trung bình {{mu}} phút và độ lệch chuẩn {{sd}} phút.
+cau:
+  - buoc: nhan-dien
+    chuong: c3
+    the: c3-chon-phan-phoi
+    de: 'Gọi $T$ là thời gian chờ của một khách, $\Phi$ là hàm phân phối chuẩn tắc. Biểu thức nào tính đúng $P(T > {{t}})$?'
+    dap_an: '${{wa}} \cdot \dfrac{ {{hi}}-{{t}} }{ {{hi}}-{{lo}} } + {{wb}} \cdot e^{-{{t}}/{{m}}} + {{wc}} \cdot [1-\Phi({{z}})]$'
+    sai:
+      - chon: '${{wa}} \cdot \dfrac{ {{t}}-{{lo}} }{ {{hi}}-{{lo}} } + {{wb}} \cdot e^{-{{t}}/{{m}}} + {{wc}} \cdot [1-\Phi({{z}})]$'
+        loi: khac
+        vi_sao: 'Quầy 1 đang lấy $P(T \le {{t}})$.'
+      - chon: '${{wa}} \cdot \dfrac{ {{hi}}-{{t}} }{ {{hi}}-{{lo}} } + {{wb}} \cdot e^{-{{t}} \cdot {{m}} } + {{wc}} \cdot [1-\Phi({{z}})]$'
+        loi: nham-tham-so
+        vi_sao: '{{m}} là thời gian trung bình nên $\lambda = 1/{{m}}$.'
+      - chon: '${{wa}} \cdot \dfrac{ {{hi}}-{{t}} }{ {{hi}}-{{lo}} } + {{wb}} \cdot (1-e^{-{{t}}/{{m}}}) + {{wc}} \cdot \Phi({{z}})$'
+        loi: khac
+        vi_sao: 'Quầy 2 và quầy 3 đang lấy $P(T \le {{t}})$.'
+      - chon: '$\dfrac{ {{hi}}-{{t}} }{ {{hi}}-{{lo}} } \cdot e^{-{{t}}/{{m}}} \cdot [1-\Phi({{z}})]$'
+        loi: khac
+        vi_sao: Một khách chỉ vào một quầy, phải cộng theo quầy chứ không nhân ba xác suất.
+    giai_thich: |
+      Công thức xác suất toàn phần: cộng ba tích (xác suất vào quầy) × (xác suất chờ quá {{t}} phút ở quầy đó). Quầy đều: $({{hi}}-{{t}})/({{hi}}-{{lo}})$; quầy mũ: $e^{-t/m}$; quầy chuẩn: $1-\Phi((t-\mu)/\sigma)$.
+  - buoc: tinh
+    chuong: c3
+    the: c3-ba-nguon
+    de: 'Tính xác suất một khách phải chờ hơn {{t}} phút.'
+    dap_an: '{{d2}}'
+    sai:
+      - chon: '{{s2a}}'
+        loi: khac
+        vi_sao: 'Quầy 1 đã lấy $P(T \le {{t}})$ thay vì $P(T > {{t}})$.'
+      - chon: '{{s2b}}'
+        loi: khac
+        vi_sao: Trung bình cộng ba quầy, bỏ qua xác suất xếp quầy.
+      - chon: '{{s2c}}'
+        loi: khac
+        vi_sao: 'Đây là xác suất chờ không quá {{t}} phút.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Ba quầy: $P_1 = {{SA}}$, $P_2 = e^{-{{t}}/{{m}}} \approx {{SB}}$, $P_3 = 1 - \Phi({{z}}) = {{SC}}$. Cộng có trọng số: $\approx {{d2}}$.
+  - buoc: tinh
+    chuong: c3
+    the: c3-ba-nguon
+    de: 'Một khách đã phải chờ hơn {{t}} phút. Tính xác suất khách đó ở quầy 1.'
+    dap_an: '{{d3}}'
+    sai:
+      - chon: '{{s3a}}'
+        loi: nham-p-a-b
+        vi_sao: 'Đây là $P(T > {{t}}|\text{quầy 1})$.'
+      - chon: '{{s3b}}'
+        loi: khac
+        vi_sao: Đây là xác suất được xếp vào quầy 1, chưa dùng thông tin đã chờ lâu.
+      - chon: '{{s3c}}'
+        loi: khac
+        vi_sao: 'Mới có xác suất giao, chưa chia cho $P(T > {{t}})$.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $P(\text{quầy 1}|T>{{t}}) = \dfrac{ {{wa}} \cdot {{SA}} }{P(T>{{t}})}$, với $P(T>{{t}}) \approx {{d2}}$. Kết quả $\approx {{d3}}$.
+  - buoc: tinh
+    chuong: c1
+    the: c1-bernoulli
+    de: 'Có {{n}} khách đến, việc xếp quầy và thời gian chờ của các khách độc lập. Tính xác suất có ít nhất 2 khách phải chờ hơn {{t}} phút.'
+    dap_an: Các câu kia sai
+    sai:
+      - chon: '{{s4a}}'
+        loi: khac
+        vi_sao: Đây là xác suất có đúng 2 khách.
+      - chon: '{{s4b}}'
+        loi: khac
+        vi_sao: 'Coi cả {{n}} khách cùng vào một quầy. Mỗi khách được xếp quầy riêng nên trộn xác suất trước.'
+      - chon: '{{s4c}}'
+        loi: khac
+        vi_sao: Đây là xác suất có ít nhất 1 khách.
+      - chon: '{{s4d}}'
+        loi: khac
+        vi_sao: Chỉ tính hai khách cụ thể cùng chờ lâu, bỏ qua các khách còn lại.
+    giai_thich: |
+      Mỗi khách chờ quá {{t}} phút với cùng $p \approx {{d2}}$ (đã trộn ba quầy), độc lập. $P(\ge 2) = 1 - (1-p)^{ {{n}} } - {{n}} p (1-p)^{ {{n}}-1 } \approx {{d4}}$, không trùng phương án số nào.
+    ket_qua: '{{d4}}'

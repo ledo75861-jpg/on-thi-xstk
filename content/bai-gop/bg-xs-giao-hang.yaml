@@ -1,0 +1,143 @@
+# Bài gộp xác suất, theo phong cách đề cũ. Số của biến thể do tinh/xs_giao_hang.py tính.
+id: bg-xs-giao-hang
+khoi: xac-suat
+chuong:
+  - c2
+nhom: luyen-tap
+tieu_de: Ngày mưa và đơn giao trễ
+nguon:
+  loai: moi
+tinh: tinh/xs_giao_hang.py
+bien_the:
+  - p00: 0.4
+    p01: 0.2
+    p02: 0.1
+    p10: 0.05
+    p11: 0.1
+    p12: 0.15
+    a: 2
+    b: 3
+    px1: 0.3
+    EY: 0.8
+    VY: 0.66
+    VX: 0.21
+    cov: 0.16
+    d2: 1.3333
+    s2a: 0.4
+    s2b: 0.8
+    s2c: 0.5455
+    d3: 2.61
+    s3a: 4.53
+    s3b: 6.45
+    s3c: 0.75
+  - p00: 0.3
+    p01: 0.15
+    p02: 0.05
+    p10: 0.1
+    p11: 0.2
+    p12: 0.2
+    a: 3
+    b: 2
+    px1: 0.5
+    EY: 0.85
+    VY: 0.6275
+    VX: 0.25
+    cov: 0.175
+    d2: 1.2
+    s2a: 0.6
+    s2b: 0.85
+    s2c: 0.8333
+    d3: 4.5475
+    s3a: 6.6475
+    s3b: 8.7475
+    s3c: 4.6475
+  - p00: 0.45
+    p01: 0.2
+    p02: 0.15
+    p10: 0.04
+    p11: 0.06
+    p12: 0.1
+    a: 2
+    b: 5
+    px1: 0.2
+    EY: 0.76
+    VY: 0.6824
+    VX: 0.16
+    cov: 0.108
+    d2: 1.3
+    s2a: 0.26
+    s2b: 0.76
+    s2c: 0.3922
+    d3: 4.5696
+    s3a: 6.7296
+    s3b: 8.8896
+    s3c: -1.2704
+so_lieu: |
+  Ở một kho hàng, $X = 1$ nếu trong ngày có mưa ($X = 0$ nếu không mưa), $Y$ là số đơn giao trễ trong ngày. Bảng phân phối đồng thời của $(X, Y)$:
+
+  | $X$ \ $Y$ | 0 | 1 | 2 |
+  |---|---|---|---|
+  | 0 | {{p00}} | {{p01}} | {{p02}} |
+  | 1 | {{p10}} | {{p11}} | {{p12}} |
+cau:
+  - buoc: nhan-dien
+    chuong: c2
+    the: c2-cov-tuong-quan
+    de: 'Công thức nào tính đúng phương sai của $W = {{a}}Y - {{b}}X$ khi chưa biết $X$, $Y$ có độc lập hay không?'
+    dap_an: '${{a}}^2 V(Y) + {{b}}^2 V(X) - 2\cdot{{a}}\cdot{{b}}\,\mathrm{cov}(X,Y)$'
+    sai:
+      - chon: '${{a}}^2 V(Y) + {{b}}^2 V(X) + 2\cdot{{a}}\cdot{{b}}\,\mathrm{cov}(X,Y)$'
+        loi: khac
+        vi_sao: 'Hệ số của $X$ là số âm nên số hạng hiệp phương sai mang dấu trừ.'
+      - chon: '${{a}}^2 V(Y) - {{b}}^2 V(X) - 2\cdot{{a}}\cdot{{b}}\,\mathrm{cov}(X,Y)$'
+        loi: khac
+        vi_sao: 'Bình phương của hệ số luôn dương nên phương sai của $X$ được cộng.'
+      - chon: '${{a}}\, V(Y) + {{b}}\, V(X) - 2\cdot{{a}}\cdot{{b}}\,\mathrm{cov}(X,Y)$'
+        loi: khac
+        vi_sao: Hằng số ra khỏi phương sai phải bình phương.
+      - chon: '${{a}}^2 V(Y) + {{b}}^2 V(X) - {{a}}^2 {{b}}^2\,\mathrm{cov}(X,Y)$'
+        loi: khac
+        vi_sao: Số hạng chéo là hai lần tích hai hệ số, không phải tích hai bình phương.
+    giai_thich: |
+      $V(aY - bX) = a^2 V(Y) + b^2 V(X) - 2ab\,\mathrm{cov}(X,Y)$. Chỉ khi $\mathrm{cov}(X,Y) = 0$ mới bỏ được số hạng cuối.
+  - buoc: tinh
+    chuong: c2
+    the: c2-co-dieu-kien
+    de: Biết hôm đó trời mưa. Tính kỳ vọng số đơn giao trễ.
+    dap_an: '{{d2}}'
+    sai:
+      - chon: '{{s2a}}'
+        loi: khac
+        vi_sao: 'Dùng xác suất đồng thời, chưa chia cho $P(X=1)$.'
+      - chon: '{{s2b}}'
+        loi: khac
+        vi_sao: 'Đây là kỳ vọng không điều kiện của $Y$.'
+      - chon: '{{s2c}}'
+        loi: nham-p-a-b
+        vi_sao: 'Điều kiện bị đảo: tính theo phía đã biết có đơn trễ.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $P(X=1) = {{px1}}$. Chia hàng $X=1$ cho {{px1}} rồi lấy $\sum y \cdot p$: $E(Y|X=1) = ({{p11}} + 2 \cdot {{p12}})/{{px1}} \approx {{d2}}$.
+  - buoc: tinh
+    chuong: c2
+    the: c2-cov-tuong-quan
+    de: 'Tính phương sai của $W = {{a}}Y - {{b}}X$.'
+    dap_an: Các câu kia sai
+    sai:
+      - chon: '{{s3a}}'
+        loi: doc-lap-thay-phu-thuoc
+        vi_sao: 'Bỏ số hạng hiệp phương sai dù $X$, $Y$ không độc lập.'
+      - chon: '{{s3b}}'
+        loi: khac
+        vi_sao: Đặt sai dấu số hạng hiệp phương sai.
+      - chon: '{{s3c}}'
+        loi: khac
+        vi_sao: Trừ hai phương sai cho nhau.
+      - chon: '{{cov}}'
+        loi: khac
+        vi_sao: Đây là hiệp phương sai.
+    giai_thich: |
+      $V(Y) = {{VY}}$, $V(X) = {{VX}}$, $\mathrm{cov}(X,Y) \approx {{cov}}$. $V(W) = {{a}}^2 V(Y) + {{b}}^2 V(X) - 2 \cdot {{a}} \cdot {{b}}\,\mathrm{cov} \approx {{d3}}$, không trùng phương án số nào.
+    ket_qua: '{{d3}}'

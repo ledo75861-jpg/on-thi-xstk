@@ -1,0 +1,224 @@
+# Bài gộp bg-kd-nay-mam. Số của biến thể do tinh/bg_nay_mam.py tính.
+id: bg-kd-nay-mam
+khoi: kiem-dinh
+chuong: [c4, c5]
+nhom: thi-thu
+tieu_de: Tỷ lệ nảy mầm và chiều cao cây giống
+nguon: { loai: moi }
+tinh: tinh/bg_nay_mam.py
+bien_the:
+- p0: 0.9
+  cao:
+  - 5.2
+  - 4.1
+  - 6.8
+  - 5.9
+  - 4.3
+  - 6.4
+  - 4.7
+  nA: 200
+  mA: 184
+  nB: 250
+  mB: 218
+  nC: 180
+  mC: 165
+  ds: 5.2; 4.1; 6.8; 5.9; 4.3; 6.4; 4.7
+  so_cay: 7
+  bac: 6
+  xb: 5.3429
+  s: 1.0502
+  tc: 1.94
+  lb: 4.5728
+  lb_z: 4.6919
+  lb_a2: 4.3704
+  ub: 6.1129
+  lb_s: 3.3055
+  fB: 0.872
+  zqs: -1.4757
+  z_f: -1.3251
+  z_dau: 1.4757
+  z_can: -0.0933
+  za: 1.64
+  za2: 1.96
+  kq: chưa bác bỏ
+  kq_sai: bác bỏ
+  kq_2: chưa bác bỏ
+  kq_phai: chưa bác bỏ
+  kq_hp: chưa bác bỏ
+  dau: '>'
+- p0: 0.85
+  cao:
+  - 8.4
+  - 6.2
+  - 10.9
+  - 9.6
+  - 5.8
+  - 7.7
+  - 11.2
+  - 9.1
+  - 6.7
+  nA: 150
+  mA: 131
+  nB: 300
+  mB: 238
+  nC: 200
+  mC: 176
+  ds: 8.4; 6.2; 10.9; 9.6; 5.8; 7.7; 11.2; 9.1; 6.7
+  so_cay: 9
+  bac: 8
+  xb: 8.4
+  s: 1.9685
+  tc: 1.86
+  lb: 7.1795
+  lb_z: 7.3239
+  lb_a2: 6.8843
+  ub: 9.6205
+  lb_s: 4.7386
+  fB: 0.7933
+  zqs: -2.7487
+  z_f: -2.424
+  z_dau: 2.7487
+  z_can: -0.1587
+  za: 1.64
+  za2: 1.96
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_2: bác bỏ
+  kq_phai: chưa bác bỏ
+  kq_hp: bác bỏ
+  dau: <
+- p0: 0.8
+  cao:
+  - 3.4
+  - 4.9
+  - 2.1
+  - 5.2
+  - 3.6
+  - 2.4
+  - 4.8
+  - 4.1
+  - 2.7
+  - 3.9
+  nA: 220
+  mA: 181
+  nB: 160
+  mB: 112
+  nC: 190
+  mC: 158
+  ds: 3.4; 4.9; 2.1; 5.2; 3.6; 2.4; 4.8; 4.1; 2.7; 3.9
+  so_cay: 10
+  bac: 9
+  xb: 3.71
+  s: 1.0775
+  tc: 1.83
+  lb: 3.0865
+  lb_z: 3.1512
+  lb_a2: 2.9399
+  ub: 4.3335
+  lb_s: 1.7382
+  fB: 0.7
+  zqs: -3.1623
+  z_f: -2.7603
+  z_dau: 3.1623
+  z_can: -0.25
+  za: 1.64
+  za2: 1.96
+  kq: bác bỏ
+  kq_sai: chưa bác bỏ
+  kq_2: bác bỏ
+  kq_phai: chưa bác bỏ
+  kq_hp: bác bỏ
+  dau: <
+so_lieu: |
+  Một công ty giống cây trồng công bố mỗi loại hạt có tỷ lệ nảy mầm **không thấp hơn** {{p0}}. Mỗi loại hạt A, B, C được gieo thử một mẫu ngẫu nhiên:
+
+  | Loại hạt | số hạt gieo | số hạt nảy mầm |
+  |---|---|---|
+  | A | {{nA}} | {{mA}} |
+  | B | {{nB}} | {{mB}} |
+  | C | {{nC}} | {{mC}} |
+
+  Riêng loại A, người ta đo chiều cao (cm) của {{so_cay}} cây mầm chọn ngẫu nhiên sau 10 ngày: {{ds}}. Chiều cao cây mầm có phân phối chuẩn.
+
+  Một hợp tác xã muốn biết có đủ cơ sở bác bỏ công bố của công ty đối với loại B hay không, ở mức ý nghĩa 5%.
+cau:
+  - buoc: nhan-dien
+    chuong: c5
+    the: c5-kiem-dinh-ty-le
+    de: 'Gọi $p_B$ là tỷ lệ nảy mầm của loại hạt B. Xác định giả thuyết không và giả thuyết đối.'
+    dap_an: '$H_0: p_B = {{p0}}$, $H_1: p_B < {{p0}}$'
+    sai:
+      - chon: '$H_0: p_B = {{p0}}$, $H_1: p_B > {{p0}}$'
+        loi: sai-chieu-h1
+        vi_sao: Chỉ tỷ lệ thấp hơn mới bác được công bố.
+      - chon: '$H_0: p_B = {{p0}}$, $H_1: p_B \ne {{p0}}$'
+        loi: khac
+        vi_sao: 'Công bố "không thấp hơn" chỉ bị bác theo một phía.'
+      - chon: '$H_0: p_B < {{p0}}$, $H_1: p_B = {{p0}}$'
+        loi: khac
+        vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+      - chon: '$H_0: f_B = {{p0}}$, $H_1: f_B < {{p0}}$'
+        loi: nham-tham-so
+        vi_sao: Giả thuyết nói về tỷ lệ tổng thể, không phải tỷ lệ mẫu.
+    giai_thich: |
+      Công bố nằm ở $H_0$ (viết $p_B = {{p0}}$ hoặc $p_B \ge {{p0}}$); muốn bác bỏ phải có bằng chứng cho $H_1: p_B < {{p0}}$.
+  - buoc: tinh
+    chuong: c4
+    the: c4-khoang-tin-cay-mot-phia
+    de: 'Gọi $\mu_A$ là chiều cao trung bình của cây mầm loại A. Cận dưới $a$ của khoảng tin cậy một phía 95% $(a; +\infty)$ cho $\mu_A$ bằng'
+    dap_an: '{{lb}}'
+    sai:
+      - chon: '{{lb_z}}'
+        loi: z-khi-n-nho
+        vi_sao: 'Mẫu nhỏ, chưa biết $\sigma$: tra Student.'
+      - chon: '{{lb_a2}}'
+        loi: alpha-2-mot-phia
+        vi_sao: 'Khoảng một phía tra $t_{0.05}$, không tra $t_{0.025}$.'
+      - chon: '{{ub}}'
+        loi: sai-chieu-h1
+        vi_sao: 'Đó là $\bar x + \varepsilon_1$, cận trên của khoảng phía kia.'
+      - chon: '{{lb_s}}'
+        loi: s-thay-se
+        vi_sao: 'Dùng $s$ thay cho $s/\sqrt n$.'
+    giai_thich: |
+      Từ dữ liệu: $\bar x \approx {{xb}}$, $s \approx {{s}}$. $a = \bar x - t_{0.05}\, s/\sqrt n$ với {{bac}} bậc tự do, $t_{0.05} = {{tc}}$, được $a \approx {{lb}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: tinh
+    chuong: c5
+    the: c5-kiem-dinh-ty-le
+    de: Giá trị thống kê kiểm định cho bài toán về loại hạt B bằng
+    dap_an: '{{zqs}}'
+    sai:
+      - chon: '{{z_f}}'
+        loi: f-thay-p0
+        vi_sao: 'Dùng $f$ thay $p_0$ ở mẫu số.'
+      - chon: '{{z_dau}}'
+        loi: sai-chieu-h1
+        vi_sao: 'Lấy $p_0 - f$ thay vì $f - p_0$.'
+      - chon: '{{z_can}}'
+        loi: khac
+        vi_sao: 'Quên chia $n$ trong căn của sai số chuẩn.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $f = {{mB}}/{{nB}}$; $z = (f - p_0)/\sqrt{p_0(1-p_0)/n_B} \approx {{zqs}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+  - buoc: ket-luan
+    chuong: c5
+    the: c5-mien-bac-bo
+    de: Miền bác bỏ và câu trả lời đúng cho hợp tác xã là
+    dap_an: '$(-\infty; -{{za}})$, {{kq}} $H_0$'
+    sai:
+      - chon: '$(-\infty; -{{za2}})$, {{kq_2}} $H_0$'
+        loi: alpha-2-mot-phia
+        vi_sao: 'Một phía tra $z_{0.05}$, không tra $z_{0.025}$.'
+      - chon: '$({{za}}; +\infty)$, {{kq_phai}} $H_0$'
+        loi: sai-chieu-h1
+        vi_sao: '$H_1: p_B < p_0$ có miền bác bỏ bên trái.'
+      - chon: '$(-\infty; -{{za}}) \cup ({{za}}; +\infty)$, {{kq_hp}} $H_0$'
+        loi: khac
+        vi_sao: 'Đó là miền hai đuôi, mỗi đuôi vẫn tra $z_{0.05}$ nên mức ý nghĩa thành 10%.'
+      - chon: '$(-\infty; -{{za}})$, {{kq_sai}} $H_0$'
+        loi: nham-ket-luan
+        vi_sao: 'So $z \approx {{zqs}}$ với $-{{za}}$ cho kết luận ngược lại.'
+    giai_thich: |
+      Phía trái, $\alpha = 0.05$: miền bác bỏ $(-\infty; -{{za}})$. $z \approx {{zqs}} {{dau}} -{{za}}$ nên {{kq}} $H_0$.

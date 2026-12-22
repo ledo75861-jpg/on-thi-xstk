@@ -1,0 +1,180 @@
+# Bài gộp xác suất, theo phong cách đề cũ. Số của biến thể do tinh/xs_may_chu.py tính.
+id: bg-xs-may-chu
+khoi: xac-suat
+chuong:
+  - c1
+  - c3
+nhom: thi-thu
+tieu_de: Lỗi trên hai máy chủ
+nguon:
+  loai: moi
+tinh: tinh/xs_may_chu.py
+bien_the:
+  - h: 0.6
+    l1: 3
+    l2: 1
+    t: 0.5
+    s: 20
+    u: 30
+    v: 1
+    g: 0.4
+    mu: 1.5
+    w: 0.3556
+    w2: 0.6444
+    d1: 0.4422
+    s1a: 0.8009
+    s1b: 0.7769
+    s1c: 0.251
+    d2: 0.2231
+    s2a: 0.0821
+    s2b: 0.7769
+    s2c: 0.8465
+    d3: 0.3556
+    s3a: 0.2231
+    s3b: 0.1339
+    s3c: 0.1687
+    d4: 0.2548
+    s4a: 0.177
+    s4b: 0.1108
+    s4c: 0.0959
+    s4d: 0.0498
+  - h: 0.4
+    l1: 4
+    l2: 2
+    t: 0.5
+    s: 15
+    u: 30
+    v: 0.5
+    g: 0.6
+    mu: 2
+    w: 0.197
+    w2: 0.803
+    d1: 0.594
+    s1a: 0.9084
+    s1b: 0.8647
+    s1c: 0.2707
+    d2: 0.1353
+    s2a: 0.0498
+    s2b: 0.8647
+    s2c: 0.8825
+    d3: 0.197
+    s3a: 0.1353
+    s3b: 0.0541
+    s3c: 0.0828
+    d4: 0.3221
+    s4a: 0.2749
+    s4b: 0.2466
+    s4c: 0.0885
+    s4d: 0.1353
+  - h: 0.8
+    l1: 2
+    l2: 5
+    t: 0.4
+    s: 30
+    u: 45
+    v: 0.5
+    g: 0.2
+    mu: 0.8
+    w: 0.93
+    w2: 0.07
+    d1: 0.1912
+    s1a: 0.594
+    s1b: 0.5507
+    s1c: 0.1438
+    d2: 0.2231
+    s2a: 0.0821
+    s2b: 0.7769
+    s2c: 0.6873
+    d3: 0.93
+    s3a: 0.4493
+    s3b: 0.3595
+    s3c: 0.9877
+    d4: 0.3479
+    s4a: 0.3107
+    s4b: 0.2725
+    s4c: 0.1345
+    s4d: 0.3679
+so_lieu: |
+  Một trung tâm dữ liệu có hai loại máy chủ. Số lỗi của một máy loại I trong một khoảng thời gian có phân phối Poisson, trung bình {{l1}} lỗi mỗi giờ; máy loại II trung bình {{l2}} lỗi mỗi giờ. Số lỗi trong các khoảng thời gian không chồng nhau của cùng một máy độc lập với nhau. Máy loại I chiếm tỷ lệ {{h}}, còn lại là loại II.
+cau:
+  - buoc: tinh
+    chuong: c3
+    the: c3-bay-poisson-khoang
+    de: 'Tính xác suất một máy loại I gặp ít nhất 2 lỗi trong {{t}} giờ.'
+    dap_an: '{{d1}}'
+    sai:
+      - chon: '{{s1a}}'
+        loi: nham-tham-so
+        vi_sao: 'Giữ $\lambda$ của 1 giờ thay vì của đúng khoảng đang hỏi.'
+      - chon: '{{s1b}}'
+        loi: khac
+        vi_sao: Đây là xác suất có ít nhất 1 lỗi.
+      - chon: '{{s1c}}'
+        loi: khac
+        vi_sao: Đây là xác suất có đúng 2 lỗi.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Trong {{t}} giờ, $\lambda = {{l1}} \cdot {{t}} = {{mu}}$. $P(N \ge 2) = 1 - e^{-{{mu}}}(1 + {{mu}}) \approx {{d1}}$.
+  - buoc: tinh
+    chuong: c3
+    the: c3-mu-khong-nho
+    de: 'Một máy loại I đã chạy {{s}} phút không lỗi. Tính xác suất nó chạy thêm hơn {{u}} phút nữa vẫn không lỗi.'
+    dap_an: '{{d2}}'
+    sai:
+      - chon: '{{s2a}}'
+        loi: quen-mat-di-nho
+        vi_sao: 'Cộng cả {{s}} phút đã qua vào; thời gian chờ mũ không nhớ quá khứ.'
+      - chon: '{{s2b}}'
+        loi: khac
+        vi_sao: 'Đây là xác suất gặp lỗi trong {{u}} phút.'
+      - chon: '{{s2c}}'
+        loi: nham-tham-so
+        vi_sao: 'Coi {{l1}} là thời gian chờ trung bình (giờ) thay vì số lỗi mỗi giờ.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Thời gian chờ lỗi có phân phối mũ với $\lambda = {{l1}}$ lỗi mỗi giờ và không nhớ quá khứ: $P = e^{-{{l1}} \cdot {{u}}/60} \approx {{d2}}$.
+  - buoc: tinh
+    chuong: c1
+    the: c1-bayes
+    de: 'Chọn ngẫu nhiên một máy chủ, thấy nó không gặp lỗi nào trong {{t}} giờ. Tính xác suất đó là máy loại I.'
+    dap_an: '{{d3}}'
+    sai:
+      - chon: '{{s3a}}'
+        loi: nham-p-a-b
+        vi_sao: 'Đây là $P(\text{không lỗi}|\text{loại I})$.'
+      - chon: '{{s3b}}'
+        loi: khac
+        vi_sao: Mới có xác suất giao, chưa chia cho xác suất không lỗi.
+      - chon: '{{s3c}}'
+        loi: nham-tham-so
+        vi_sao: Tính xác suất không lỗi cho 1 giờ thay vì cho đúng khoảng đã quan sát.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $P(\text{không lỗi}|\text{I}) = e^{-{{l1}} \cdot {{t}}}$, $P(\text{không lỗi}|\text{II}) = e^{-{{l2}} \cdot {{t}}}$, với $P(\text{I}) = {{h}}$, $P(\text{II}) = {{g}}$. Công thức Bayes cho $\approx {{d3}}$.
+  - buoc: tinh
+    chuong: c1
+    the: c1-xac-suat-toan-phan
+    de: 'Một máy chủ chọn ngẫu nhiên đã không gặp lỗi nào trong {{t}} giờ đầu. Tính xác suất nó tiếp tục không gặp lỗi trong {{v}} giờ tiếp theo.'
+    dap_an: Các câu kia sai
+    sai:
+      - chon: '{{s4a}}'
+        loi: khac
+        vi_sao: 'Trộn theo tỷ lệ ban đầu. Đã quan sát {{t}} giờ không lỗi thì xác suất mỗi loại phải cập nhật.'
+      - chon: '{{s4b}}'
+        loi: khac
+        vi_sao: Trung bình hai cường độ rồi mới lấy hàm mũ.
+      - chon: '{{s4c}}'
+        loi: khac
+        vi_sao: Đây là xác suất không lỗi suốt cả hai khoảng, chưa chia cho điều đã biết.
+      - chon: '{{s4d}}'
+        loi: khac
+        vi_sao: Coi như chắc chắn máy loại I.
+    giai_thich: |
+      Sau khi quan sát, xác suất máy loại I là $w = P(\text{I}|\text{không lỗi})$ tính theo Bayes, $w \approx {{w}}$. Lỗi Poisson của hai khoảng không chồng nhau độc lập, nên $P = w\,e^{-{{l1}} \cdot {{v}}} + (1-w)\,e^{-{{l2}} \cdot {{v}}} \approx {{d4}}$, không trùng phương án số nào.
+    ket_qua: '{{d4}}'

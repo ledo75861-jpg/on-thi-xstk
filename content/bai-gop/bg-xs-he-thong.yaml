@@ -1,0 +1,136 @@
+# Bài gộp xác suất, theo phong cách đề cũ. Số của biến thể do tinh/xs_he_thong.py tính.
+id: bg-xs-he-thong
+khoi: xac-suat
+chuong:
+  - c1
+  - c3
+nhom: luyen-tap
+tieu_de: Hệ thống ba linh kiện
+nguon:
+  loai: moi
+tinh: tinh/xs_he_thong.py
+bien_the:
+  - ma: 10
+    mb: 5
+    t: 3
+    a: 0.7408
+    b: 0.5488
+    ss: 0.7964
+    R: 0.59
+    d1: 0.59
+    s1a: 0.9472
+    s1b: 0.2231
+    s1c: 0.4066
+    d2: 0.6891
+    s2a: 0.5488
+    s2b: 0.4066
+    s2c: 0.3782
+    d3: 0.6322
+    s3a: 0.2592
+    s3b: 0.5601
+    s3c: 0.4965
+    s3d: 0.1063
+  - ma: 8
+    mb: 4
+    t: 2
+    a: 0.7788
+    b: 0.6065
+    ss: 0.8452
+    R: 0.6582
+    d1: 0.6582
+    s1a: 0.9658
+    s1b: 0.2865
+    s1c: 0.4724
+    d2: 0.7176
+    s2a: 0.6065
+    s2b: 0.4724
+    s2c: 0.4353
+    d3: 0.6472
+    s3a: 0.2212
+    s3b: 0.5883
+    s3c: 0.453
+    s3d: 0.0756
+  - ma: 20
+    mb: 6
+    t: 5
+    a: 0.7788
+    b: 0.4346
+    ss: 0.6803
+    R: 0.5298
+    d1: 0.5298
+    s1a: 0.9293
+    s1b: 0.1471
+    s1c: 0.3385
+    d2: 0.6388
+    s2a: 0.4346
+    s2b: 0.3385
+    s2c: 0.2776
+    d3: 0.4705
+    s3a: 0.2212
+    s3b: 0.409
+    s3c: 0.6799
+    s3d: 0.104
+so_lieu: |
+  Một hệ thống gồm linh kiện A mắc nối tiếp với một khối gồm hai linh kiện B và C mắc song song: hệ chạy khi A chạy **và** ít nhất một trong B, C chạy. Tuổi thọ (nghìn giờ) của các linh kiện độc lập, có phân phối mũ; A có trung bình {{ma}}, B và C mỗi cái có trung bình {{mb}} nghìn giờ.
+cau:
+  - buoc: tinh
+    chuong: c3
+    the: c3-hai-tang
+    de: 'Tính xác suất hệ thống còn chạy sau {{t}} nghìn giờ.'
+    dap_an: '{{d1}}'
+    sai:
+      - chon: '{{s1a}}'
+        loi: khac
+        vi_sao: Coi cả ba mắc song song.
+      - chon: '{{s1b}}'
+        loi: khac
+        vi_sao: Coi cả ba mắc nối tiếp.
+      - chon: '{{s1c}}'
+        loi: khac
+        vi_sao: Chỉ tính một nhánh A và B, bỏ linh kiện C.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $p_A = e^{-{{t}}/{{ma}}} \approx {{a}}$, $p_B = p_C = e^{-{{t}}/{{mb}}} \approx {{b}}$. Khối song song: $1-(1-p_B)^2 \approx {{ss}}$. Hệ: $p_A$ nhân khối song song $\approx {{d1}}$.
+  - buoc: tinh
+    chuong: c1
+    the: c1-co-dieu-kien
+    de: 'Sau {{t}} nghìn giờ hệ thống vẫn chạy. Tính xác suất linh kiện B vẫn chạy.'
+    dap_an: '{{d2}}'
+    sai:
+      - chon: '{{s2a}}'
+        loi: khac
+        vi_sao: Đây là xác suất B chạy khi chưa biết gì về hệ.
+      - chon: '{{s2b}}'
+        loi: khac
+        vi_sao: Đây là xác suất A và B cùng chạy, chưa chia cho xác suất hệ chạy.
+      - chon: '{{s2c}}'
+        loi: khac
+        vi_sao: Đây là xác suất cả B và C cùng chạy.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Khi B chạy thì khối song song chạy, nên $P(B \text{ và hệ chạy}) = p_A p_B$. Chia cho $P(\text{hệ chạy}) = p_A[1-(1-p_B)^2]$: còn $p_B/[1-(1-p_B)^2] \approx {{d2}}$.
+  - buoc: tinh
+    chuong: c1
+    the: c1-bayes
+    de: 'Sau {{t}} nghìn giờ hệ thống đã ngừng. Tính xác suất linh kiện A đã hỏng.'
+    dap_an: Các câu kia sai
+    sai:
+      - chon: '{{s3a}}'
+        loi: khac
+        vi_sao: Đây là xác suất A hỏng khi chưa biết gì.
+      - chon: '{{s3b}}'
+        loi: khac
+        vi_sao: Coi "A hỏng" và "B, C cùng hỏng" là xung khắc; chúng có thể xảy ra cùng lúc.
+      - chon: '{{s3c}}'
+        loi: khac
+        vi_sao: Đây là xác suất B và C cùng hỏng khi biết hệ ngừng.
+      - chon: '{{s3d}}'
+        loi: khac
+        vi_sao: Nhân hai xác suất thay vì chia cho xác suất của điều đã biết.
+    giai_thich: |
+      A hỏng thì hệ chắc chắn ngừng nên $P(A \text{ hỏng và hệ ngừng}) = 1-p_A$. Chia cho $P(\text{hệ ngừng}) = 1 - P(\text{hệ chạy})$: $\approx {{d3}}$, không trùng phương án số nào.
+    ket_qua: '{{d3}}'

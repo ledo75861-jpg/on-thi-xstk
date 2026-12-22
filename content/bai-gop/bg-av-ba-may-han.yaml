@@ -1,0 +1,251 @@
+# Bài gộp bg-av-ba-may-han, theo phong cách đề cũ. Số của biến thể do tinh/bg_av_ba_may_han.py tính.
+id: bg-av-ba-may-han
+khoi: anova
+chuong:
+- c7
+nhom: thi-thu
+tieu_de: Độ bền kéo của mối hàn từ ba máy
+nguon:
+  loai: moi
+tinh: tinh/bg_av_ba_may_han.py
+bien_the:
+- ten:
+  - Máy A
+  - Máy B
+  - Máy C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Máy
+  n:
+  - 9
+  - 8
+  - 5
+  xb:
+  - 423.4
+  - 406.3
+  - 405.5
+  s:
+  - 7.3
+  - 9.5
+  - 7.2
+  bang: |-
+    | Máy | Máy A | Máy B | Máy C |
+    |---|---|---|---|
+    | Số quan sát | 9 | 8 | 5 |
+    | Trung bình mẫu | 423.4 | 406.3 | 405.5 |
+    | Độ lệch chuẩn mẫu đã hiệu chỉnh | 7.3 | 9.5 | 7.2 |
+  ssb: 1613.5259
+  ssb_kn: 210.2024
+  ssb_ms: 806.763
+  ssb_ssw: 1265.43
+  f: 12.1133
+  ssw: 1265.43
+  d1: 2
+  d2: 19
+  f_ss: 1.2751
+  f_df: 9.3506
+  f_kn: 1.5781
+  cap: Cặp A–B và cặp A–C khác nhau
+  cap_1: Không cặp nào khác nhau
+  cap_2: Cả ba cặp đều khác nhau
+  cap_3: Chỉ cặp A–B khác nhau
+  cap_4: Chỉ cặp A–C khác nhau
+  msw: 66.6016
+  t: 2.09
+  h12: 17.1
+  l12: 8.2879
+  h13: 17.9
+  l13: 9.5136
+  h23: 0.8
+  l23: 9.7237
+- ten:
+  - Máy A
+  - Máy B
+  - Máy C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Máy
+  n:
+  - 9
+  - 4
+  - 5
+  xb:
+  - 411.6
+  - 403.4
+  - 399.9
+  s:
+  - 7.2
+  - 8.8
+  - 6.4
+  bang: |-
+    | Máy | Máy A | Máy B | Máy C |
+    |---|---|---|---|
+    | Số quan sát | 9 | 4 | 5 |
+    | Trung bình mẫu | 411.6 | 403.4 | 399.9 |
+    | Độ lệch chuẩn mẫu đã hiệu chỉnh | 7.2 | 8.8 | 6.4 |
+  ssb: 490.3161
+  ssb_kn: 79.4379
+  ssb_ms: 245.1581
+  ssb_ssw: 810.88
+  f: 4.535
+  ssw: 810.88
+  d1: 2
+  d2: 15
+  f_ss: 0.6047
+  f_df: 3.628
+  f_kn: 0.7347
+  cap: Chỉ cặp A–C khác nhau
+  cap_1: Không cặp nào khác nhau
+  cap_2: Cặp A–B và cặp A–C khác nhau
+  cap_3: Cặp A–C và cặp B–C khác nhau
+  cap_4: Cả ba cặp đều khác nhau
+  msw: 54.0587
+  t: 2.13
+  h12: 8.2
+  l12: 9.4109
+  h13: 11.7
+  l13: 8.7351
+  h23: 3.5
+  l23: 10.5055
+- ten:
+  - Máy A
+  - Máy B
+  - Máy C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Máy
+  n:
+  - 7
+  - 8
+  - 5
+  xb:
+  - 418.1
+  - 406.6
+  - 398.8
+  s:
+  - 8.1
+  - 7.9
+  - 11.6
+  bang: |-
+    | Máy | Máy A | Máy B | Máy C |
+    |---|---|---|---|
+    | Số quan sát | 7 | 8 | 5 |
+    | Trung bình mẫu | 418.1 | 406.6 | 398.8 |
+    | Độ lệch chuẩn mẫu đã hiệu chỉnh | 8.1 | 7.9 | 11.6 |
+  ssb: 1143.8375
+  ssb_kn: 190.6519
+  ssb_ms: 571.9188
+  ssb_ssw: 1368.77
+  f: 7.1032
+  ssw: 1368.77
+  d1: 2
+  d2: 17
+  f_ss: 0.8357
+  f_df: 5.5711
+  f_kn: 1.1839
+  cap: Cặp A–B và cặp A–C khác nhau
+  cap_1: Không cặp nào khác nhau
+  cap_2: Cả ba cặp đều khác nhau
+  cap_3: Chỉ cặp A–B khác nhau
+  cap_4: Chỉ cặp A–C khác nhau
+  msw: 80.5159
+  t: 2.11
+  h12: 11.5
+  l12: 9.7988
+  h13: 19.3
+  l13: 11.0861
+  h23: 7.8
+  l23: 10.7936
+so_lieu: |-
+  Một xưởng so sánh độ bền kéo (MPa) của mối hàn do ba máy A, B, C tạo ra. Các mối hàn được lấy ngẫu nhiên từ sản phẩm của từng máy; bảng dưới tóm tắt kết quả thử.
+
+  {{bang}}
+
+  Cần kiểm định ở mức ý nghĩa 5% xem độ bền kéo trung bình của ba máy có khác nhau hay không.
+cau:
+- buoc: dieu-kien
+  chuong: c7
+  the: c7-dieu-kien
+  de: Trước khi dùng phân tích phương sai một nhân tố cho số liệu này, cần giả định điều gì?
+  dap_an: Ba tổng thể chuẩn, cùng phương sai; ba mẫu độc lập
+  sai:
+  - chon: Ba tổng thể chuẩn, cùng trung bình; ba mẫu độc lập
+    loi: quen-dieu-kien
+    vi_sao: Trung bình bằng nhau là giả thuyết cần kiểm định, không phải giả định của mô hình.
+  - chon: Ba mẫu cùng cỡ, cùng phương sai; tổng thể bất kỳ
+    loi: quen-dieu-kien
+    vi_sao: Mô hình không đòi các mẫu cùng cỡ, nhưng cần tổng thể chuẩn.
+  - chon: Ba phương sai mẫu bằng đúng nhau; ba mẫu cùng cỡ
+    loi: quen-dieu-kien
+    vi_sao: Giả định nói về phương sai tổng thể; phương sai mẫu hiếm khi bằng đúng nhau.
+  - chon: Ba tổng thể chuẩn, cùng phương sai; ba mẫu theo cặp
+    loi: quen-dieu-kien
+    vi_sao: ANOVA một nhân tố cần các mẫu độc lập, không ghép cặp.
+  giai_thich: |-
+    Mô hình ANOVA một nhân tố giả định mỗi tổng thể có phân phối chuẩn, các phương sai tổng thể bằng nhau và các mẫu lấy độc lập.
+- buoc: tinh
+  chuong: c7
+  the: c7-tong-giua-nhom
+  de: Tính tổng bình phương giữa các nhóm $SSB$.
+  dap_an: '{{ssb}}'
+  sai:
+  - chon: '{{ssb_kn}}'
+    loi: khac
+    vi_sao: Quên nhân số quan sát của mỗi nhóm.
+  - chon: '{{ssb_ms}}'
+    loi: nham-ss-ms
+    vi_sao: Đây là MSB = SSB chia bậc tự do.
+  - chon: '{{ssb_ssw}}'
+    loi: khac
+    vi_sao: Đây là biến thiên trong nhóm (SSW).
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    Trung bình chung $\bar{\bar x} = \sum n_j \bar x_j / \sum n_j$ (tính theo số quan sát, không lấy trung bình cộng của các trung bình nhóm). $SSB = \sum n_j(\bar x_j - \bar{\bar x})^2 \approx {{ssb}}$.
+- buoc: tinh
+  chuong: c7
+  the: c7-thong-ke-f
+  de: Tính giá trị thống kê kiểm định $F$ của bài toán.
+  dap_an: '{{f}}'
+  sai:
+  - chon: '{{f_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Lấy SSB chia SSW, quên chia mỗi tổng cho bậc tự do.
+  - chon: '{{f_df}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do $k$ và $N$ thay cho $k - 1$ và $N - k$.
+  - chon: '{{f_kn}}'
+    loi: khac
+    vi_sao: Quên nhân số quan sát khi tính SSB.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $SSB \approx {{ssb}}$, $SSW \approx {{ssw}}$, bậc tự do {{d1}} và {{d2}}; $F = \dfrac{SSB/{{d1}}}{SSW/{{d2}}} \approx {{f}}$. Khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+- buoc: ket-luan
+  chuong: c7
+  the: c7-so-tung-cap
+  de: Dùng phương pháp so sánh bội của Fisher ở mức 5%, kết luận nào đúng về trung bình của từng cặp nhóm?
+  dap_an: '{{cap}}'
+  sai:
+  - chon: '{{cap_1}}'
+    loi: khac
+    vi_sao: 'Sai ở ít nhất một cặp: mỗi cặp phải so hiệu trung bình với LSD của chính cặp đó.'
+  - chon: '{{cap_2}}'
+    loi: khac
+    vi_sao: 'Sai ở ít nhất một cặp: mỗi cặp phải so hiệu trung bình với LSD của chính cặp đó.'
+  - chon: '{{cap_3}}'
+    loi: khac
+    vi_sao: 'Sai ở ít nhất một cặp: mỗi cặp phải so hiệu trung bình với LSD của chính cặp đó.'
+  - chon: '{{cap_4}}'
+    loi: khac
+    vi_sao: 'Sai ở ít nhất một cặp: mỗi cặp phải so hiệu trung bình với LSD của chính cặp đó.'
+  giai_thich: |-
+    $MSW \approx {{msw}}$, $t_{0.025}({{d2}}) = {{t}}$. Theo thứ tự cặp (1; 2), (1; 3), (2; 3): hiệu trung bình $\approx$ {{h12}}; {{h13}}; {{h23}} còn LSD $\approx$ {{l12}}; {{l13}}; {{l23}}. Cặp có hiệu lớn hơn LSD thì khác nhau.

@@ -1,0 +1,14 @@
+ma: c3
+so: 3
+ten: Một số quy luật phân phối xác suất thông dụng
+gioi_thieu: Bernoulli, nhị thức, siêu bội, Poisson, đều, chuẩn, mũ, định lý giới hạn trung tâm và các công thức tính gần đúng.
+khoi: xac-suat
+doi_chieu_slide: true
+muc:
+  "3.1": Phân phối Bernoulli và phân phối nhị thức
+  "3.2": Phân phối siêu bội
+  "3.3": Phân phối Poisson
+  "3.4": Phân phối đều
+  "3.5": Phân phối chuẩn
+  "3.6": Phân phối mũ
+  "3.7": Định lý giới hạn trung tâm và tính gần đúng

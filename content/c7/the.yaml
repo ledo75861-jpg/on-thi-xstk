@@ -1,0 +1,387 @@
+# Thẻ học chương 7. Ví dụ xuyên suốt: ba cách ôn thi, điểm thang 10 (số kiểm lại trong tinh/ve_hinh.py).
+# Cách 1: 3, 6, 6 · Cách 2: 6, 8, 8, 10 · Cách 3: 4, 4, 5, 6, 6.
+
+- id: c7-ba-nhom
+  muc: "7.1"
+  tieu_de: 'Ba cách ôn, điểm khác thật không?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide gọi là phân tích phương sai một yếu tố (ANOVA), "chương 6" của slide (tr. 392).'
+  khoi:
+    - md: |
+        Ba nhóm sinh viên ôn theo ba cách. Điểm của cách 1: 3, 6, 6; cách 2: 6, 8, 8, 10; cách 3: 4, 4, 5, 6, 6. Trung bình là 5, 8 và 5. Khác thật, hay do may rủi khi chọn người?
+
+        **ANOVA** là một phép kiểm chung cho tất cả các nhóm cùng lúc: trung bình của chúng có bằng nhau cả không.
+    - hinh: hinh/ba-nhom.svg
+      chu_thich: 'Hình 7.1. Mỗi chấm một điểm; vạch xanh là trung bình nhóm, vạch đứt là trung bình chung 6'
+    - nho: 'từ ba trung bình trở lên thì dùng ANOVA.'
+    - vi_sao: |
+        Vì sao không kiểm từng cặp như chương hai mẫu? Ba nhóm có 3 cặp. Mỗi lần kiểm ở mức 5% đều có thể báo nhầm, nên khả năng báo nhầm ít nhất một lần trong cả ba lần lớn hơn 5%. ANOVA chỉ kiểm một lần.
+
+        Yếu tố dùng để chia nhóm (ở đây là cách ôn) là loại, không phải số đo. Đại lượng đem so (điểm) là số đo.
+
+- id: c7-hai-gia-thuyet
+  muc: "7.1"
+  tieu_de: 'Hai khả năng cần cân nhắc'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (tr. 394): giả thiết không $H_0: \mu_1 = \mu_2 = \dots = \mu_k$, giả thiết đối $H_1: \exists\, \mu_i \ne \mu_j$ với $i \ne j$.'
+  khoi:
+    - md: |
+        Ta chỉ thấy 12 bài, nhưng muốn nói về mọi sinh viên ôn theo mỗi cách.
+
+        Gọi $\mu_1$, $\mu_2$, $\mu_3$ là điểm trung bình thật (ta không biết) của ba cách. Đặt hai khả năng:
+
+        - $H_0: \mu_1 = \mu_2 = \mu_3$, cách ôn không làm khác điểm trung bình.
+        - $H_1$: **có ít nhất hai** trung bình khác nhau.
+
+        Chỉ cần một cách lệch khỏi hai cách kia là $H_0$ đã sai.
+    - nho: '$H_1$ không nói cả ba đều khác nhau, cũng không nói cách nào tốt nhất.'
+    - vi_sao: |
+        Giả thuyết viết bằng $\mu$, không viết bằng trung bình mẫu 5, 8, 5: ba số đó đã tính được, không cần kiểm nữa.
+
+        Tên là "phân tích phương sai" nhưng điều được kiểm là các **trung bình**. Phương sai chỉ là công cụ.
+
+- id: c7-dieu-kien
+  muc: "7.1"
+  tieu_de: 'Điều kiện áp dụng ANOVA'
+  loai: dieu-kien
+  phuong_phap: anova
+  ky_hieu_khac: 'Slide gọi là giả thiết của bài toán ANOVA một yếu tố (tr. 393). Slide không đặt ngưỡng số để kiểm "phương sai bằng nhau".'
+  khoi:
+    - md: |
+        Kết quả ANOVA chỉ đáng tin khi đủ ba điều: mỗi tổng thể **phân phối chuẩn**, phương sai các tổng thể **bằng nhau**, các mẫu **độc lập**.
+
+        | Đề cho | Vướng gì |
+        |:---|:---|
+        | cùng 4 người thử cả ba cách | không độc lập |
+        | điểm ở mỗi nhóm lệch rất mạnh | không chuẩn |
+        | độ lệch chuẩn 1; 1.2; 9 | phương sai khó bằng nhau |
+
+        Số người các nhóm không cần bằng nhau. Ba nhóm ôn thi: ta giả sử đủ cả ba.
+    - nho: 'chuẩn, phương sai bằng nhau, độc lập.'
+    - vi_sao: |
+        ANOVA gộp độ dao động của mọi nhóm thành một số chung, chỉ hợp lý khi các nhóm dao động như nhau. Vi phạm điều kiện thì xác suất báo nhầm thật sự có thể khác 5%.
+
+        Đề thi thường cho sẵn: "giả sử các tổng thể có phân phối chuẩn, phương sai bằng nhau". Ở ví dụ, độ lệch chuẩn mẫu của ba nhóm là 1.73, 1.63 và 1, không nhóm nào lệch hẳn.
+
+- id: c7-hai-kieu-chenh
+  muc: "7.2"
+  tieu_de: 'Chênh giữa nhóm, so với chênh trong nhóm'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide gọi là biến thiên giữa các nhóm và biến thiên trong nội bộ nhóm (tr. 395, 398).'
+  khoi:
+    - md: |
+        Trung bình 5, 8, 5 chênh nhau. Chênh vậy là nhiều hay ít?
+
+        Phải so với chuyện ngay trong một nhóm, điểm đã tản ra bao nhiêu. Trên hình, hai bên có cùng ba trung bình. Bên trái điểm sát nhau, nên chênh giữa nhóm thấy rõ. Bên phải điểm tản rộng, chênh đó dễ chỉ là may rủi.
+    - hinh: hinh/hai-canh.svg
+      chu_thich: 'Hình 7.2. Cùng trung bình 5, 8, 5; chỉ độ tản trong nhóm khác nhau'
+    - nho: 'ANOVA lấy chênh giữa nhóm chia cho chênh trong nhóm.'
+    - vi_sao: |
+        Cộng thêm cùng một số vào mọi điểm của một nhóm thì trung bình nhóm dịch đi, còn khoảng cách các điểm trong nhóm giữ nguyên. Đó là chênh giữa nhóm thay đổi, chênh trong nhóm không đổi.
+
+- id: c7-tong-giua-nhom
+  muc: "7.2"
+  tieu_de: 'Đo chênh giữa các nhóm: SSB'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide: SSB, còn viết SSTr (tr. 395); trung bình chung là $\bar{\bar x}$.'
+  khoi:
+    - md: |
+        Gộp cả 12 điểm lại được trung bình chung là $72/12 = 6$, ký hiệu $\bar{\bar x}$.
+
+        Mỗi nhóm cách mức 6 một đoạn: $-1$, $+2$, $-1$. Bình phương lên để âm dương không triệt nhau, rồi **nhân với số người** của nhóm. Cộng lại được **SSB**:
+        $$SSB = 3(5-6)^2 + 4(8-6)^2 + 5(5-6)^2 = 24$$
+        Viết chung, với $n_j$ người và trung bình $\bar x_j$ ở nhóm $j$: $SSB = \sum n_j(\bar x_j - \bar{\bar x})^2$.
+    - nho: 'nhóm đông người thì độ lệch của nó được tính nhiều lần hơn.'
+    - vi_sao: |
+        Vì sao nhân $n_j$? Cả $n_j$ người trong nhóm cùng được "đại diện" bởi một trung bình $\bar x_j$, nên đoạn lệch của nhóm được tính $n_j$ lần.
+
+        Trung bình chung phải tính từ mọi điểm: $\bar{\bar x} = \sum n_j \bar x_j / \sum n_j$. Ở ví dụ này nó trùng trung bình cộng của 5, 8, 5, nhưng thường thì không.
+
+- id: c7-tong-trong-nhom
+  muc: "7.2"
+  tieu_de: 'Đo chênh trong nội bộ: SSW'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide: SSW, còn viết SSE (tr. 395); gọi là sai số ngẫu nhiên.'
+  khoi:
+    - md: |
+        Giờ chỉ nhìn bên trong từng nhóm: mỗi điểm cách **trung bình nhóm mình** bao xa? Bình phương rồi cộng.
+
+        - Cách 1 (trung bình 5): $4 + 1 + 1 = 6$
+        - Cách 2 (trung bình 8): $4 + 0 + 0 + 4 = 8$
+        - Cách 3 (trung bình 5): $1 + 1 + 0 + 1 + 1 = 4$
+
+        Cộng ba nhóm được **SSW** $= 6 + 8 + 4 = 18$.
+
+        Đề cho độ lệch chuẩn mẫu $s_j$ của từng nhóm thì: $SSW = \sum (n_j - 1)s_j^2$.
+    - nho: 'SSW đo so với trung bình nhóm, không phải trung bình chung.'
+    - vi_sao: |
+        Vì $s_j^2$ là tổng bình phương độ lệch của nhóm $j$ chia cho $n_j - 1$, nên nhân lại với $n_j - 1$ là được tổng đó. Ví dụ cách 1: $s_1^2 = 6/2 = 3$, và $2 \times 3 = 6$.
+
+- id: c7-bay-chua-hieu-chinh
+  muc: "7.2"
+  tieu_de: 'Đề cho phương sai chưa hiệu chỉnh'
+  loai: bay
+  ky_hieu_khac: 'Slide chương 4 (tr. 277) viết $\hat s^2 = S_{xx}/n$ và $s^2 = S_{xx}/(n-1)$.'
+  khoi:
+    - md: |
+        **Phương sai chưa hiệu chỉnh** $\hat s_j^2$ là tổng bình phương độ lệch của nhóm chia cho chính số người $n_j$. Ba cách ôn: $\hat s^2$ bằng 2; 2; 0.8 với 3, 4, 5 người. Vậy nhân lại với $n_j$:
+        $$SSW = 3 \cdot 2 + 4 \cdot 2 + 5 \cdot 0.8 = 18$$
+    - bay: Nhân với số người trừ 1
+      md: |
+        Lấy $2 \cdot 2 + 3 \cdot 2 + 4 \cdot 0.8 = 13.2$ là thiếu: công thức $(n_j - 1)s_j^2$ chỉ dành cho $s_j^2$ đã chia $n_j - 1$.
+    - nho: 'chưa hiệu chỉnh thì nhân $n_j$, đã hiệu chỉnh thì nhân $n_j - 1$.'
+    - vi_sao: |
+        Cả hai cách đều nhằm lấy lại tổng bình phương độ lệch của nhóm: đã chia cho số nào thì nhân lại đúng số đó.
+
+- id: c7-tu-tong
+  muc: "7.2"
+  tieu_de: 'Đề chỉ cho tổng và tổng bình phương'
+  loai: vi-du
+  ky_hieu_khac: 'Slide ví dụ 3'' (tr. 416, 417) dùng $\sum x$ và $\sum x^2$ của từng nhóm.'
+  khoi:
+    - md: |
+        Có đề không cho từng điểm, chỉ cho mỗi nhóm: số người, tổng điểm $\sum x$ và tổng các bình phương $\sum x^2$.
+
+        Cách 1 (3, 6, 6): $\sum x = 15$, $\sum x^2 = 81$. Tổng bình phương độ lệch của nhóm này là:
+        $$81 - \frac{15^2}{3} = 6$$
+        Đúng bằng $4 + 1 + 1$ tính trực tiếp. Làm vậy cho từng nhóm rồi cộng lại là được SSW. Không cần biết từng điểm là bao nhiêu cũng tính được.
+    - nho: 'trong nhóm: $\sum x^2 - (\sum x)^2/n$.'
+    - vi_sao: |
+        SSB cũng tính được từ các tổng: lấy $(\sum x)^2/n$ của mỗi nhóm cộng lại, trừ $(\text{tổng chung})^2/N$, với $N$ là tổng số người. Ở ví dụ: $15^2/3 + 32^2/4 + 25^2/5 - 72^2/12 = 75 + 256 + 125 - 432 = 24$.
+
+- id: c7-tong-toan-phan
+  muc: "7.2"
+  tieu_de: 'Hai phần cộng lại: SST'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide: SST là tổng bình phương toàn phần (tr. 395, 396).'
+  khoi:
+    - md: |
+        Đo mỗi điểm so với trung bình chung 6, bình phương rồi cộng cả 12 điểm, được **SST**, độ tản của toàn bộ số liệu.
+
+        Độ tản đó tách đúng thành hai phần: giữa các nhóm (SSB) và trong nhóm (SSW).
+        $$SST = SSB + SSW = 24 + 18 = 42$$
+        Nhưng kể cả khi ba cách như nhau, SSB thường vẫn lớn hơn 0 do may rủi, nên mới cần thống kê $F$ ở hai thẻ sau.
+    - hinh: hinh/chia-tong.svg
+      chu_thich: 'Hình 7.3. SST = 42 chia thành SSB = 24 và SSW = 18'
+    - nho: 'biết hai trong ba số thì ra số còn lại.'
+    - vi_sao: |
+        Với mỗi điểm: (điểm − trung bình chung) = (điểm − trung bình nhóm) + (trung bình nhóm − trung bình chung). Bình phương và cộng lại, phần tích chéo bằng 0 vì độ lệch trong mỗi nhóm cộng lại bằng 0.
+
+- id: c7-trung-binh-binh-phuong
+  muc: "7.2"
+  tieu_de: 'Chia cho bậc tự do: MSB, MSW'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide: MSB, MSW, gọi là phương sai (trung bình bình phương chênh lệch) (tr. 397).'
+  khoi:
+    - md: |
+        SSB và SSW chưa so được với nhau: một bên gom từ 3 trung bình, một bên gom từ 12 điểm.
+
+        Nên chia mỗi tổng cho số "mẩu thông tin" của nó, gọi là **bậc tự do**. Với $k = 3$ nhóm và $N = 12$ người: giữa nhóm có $k - 1 = 2$, trong nhóm có $N - k = 9$.
+        $$MSB = \frac{SSB}{k-1} = \frac{24}{2} = 12 \qquad MSW = \frac{SSW}{N-k} = \frac{18}{9} = 2$$
+        Sau khi chia, hai số mới so với nhau được.
+    - nho: 'MS bằng SS chia bậc tự do.'
+    - vi_sao: |
+        Ba độ lệch của trung bình nhóm (nhân cỡ nhóm) cộng lại bằng 0, nên chỉ 2 trong 3 số được tự do.
+
+        Trong mỗi nhóm, các độ lệch cũng cộng lại bằng 0, mất 1 bậc mỗi nhóm: $12 - 3 = 9$.
+
+        Cộng lại $2 + 9 = 11 = N - 1$, là bậc tự do của SST.
+
+- id: c7-thong-ke-f
+  muc: "7.2"
+  tieu_de: 'Con số quyết định: F'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide gọi là tiêu chuẩn kiểm định $F_{qs}$ (tr. 397).'
+  khoi:
+    - md: |
+        Giờ so được rồi: chênh giữa nhóm gấp mấy lần chênh trong nhóm?
+
+        Tỷ số đó gọi là $F$:
+        $$F = \frac{MSB}{MSW} = \frac{12}{2} = 6$$
+        Nếu ba cách ôn như nhau, $F$ thường quanh 1, vì trung bình nhóm chỉ chênh do may rủi. Ở đây $F = 6$, chênh giữa nhóm lớn hơn hẳn. Còn lớn đến đâu mới đủ tin thì phải so với một ngưỡng.
+    - nho: 'MSB ở trên, MSW ở dưới; $F$ lớn là dấu hiệu có khác nhau.'
+    - vi_sao: |
+        MSW đo độ dao động của từng điểm, dù $H_0$ đúng hay sai. Khi $H_0$ đúng, MSB cũng đo đúng độ dao động đó nên tỷ số quanh 1. Khi các $\mu$ khác nhau, MSB phình lên còn MSW thì không.
+
+- id: c7-bang-anova
+  muc: "7.2"
+  tieu_de: 'Gom lại thành bảng ANOVA'
+  loai: tom-tat
+  ky_hieu_khac: 'Slide gọi là "Anova bảng 2", cột nguồn biến thiên ghi Between Groups, Within Groups, Total (tr. 397).'
+  khoi:
+    - md: |
+        Đề hay đưa kết quả thành một bảng. Đây là bảng của ba cách ôn:
+
+        | Nguồn | Bậc tự do | SS | MS | F |
+        |:---|---:|---:|---:|---:|
+        | Giữa nhóm | 2 | 24 | 12 | 6 |
+        | Trong nhóm | 9 | 18 | 2 | |
+        | Tổng | 11 | 42 | | |
+
+        Đọc theo hàng: MS = SS chia bậc tự do. Đọc theo cột: hai hàng đầu cộng lại ra hàng tổng, cả bậc tự do lẫn SS.
+    - nho: 'cột SS và bậc tự do cộng được, cột MS thì không.'
+    - vi_sao: |
+        $12 + 2 = 14$ không có nghĩa gì: hai MS chia cho hai bậc tự do khác nhau. $F$ chỉ nằm ở hàng "giữa nhóm" vì nó là MS hàng đó chia cho MS hàng dưới.
+
+- id: c7-di-nguoc-bang
+  muc: "7.2"
+  tieu_de: 'Bảng khuyết thì đi ngược'
+  loai: vi-du
+  ky_hieu_khac: 'Bảng ANOVA theo slide tr. 397.'
+  khoi:
+    - md: |
+        Đề xóa bớt ô, chỉ còn: 3 nhóm, bậc tự do tổng 11, MS giữa nhóm 12, SS trong nhóm 18. Tìm $F$. Không cần số liệu gốc, chỉ đi lần lượt từng ô còn thiếu:
+
+        1. Bậc tự do giữa nhóm: $3 - 1 = 2$.
+        2. Bậc tự do trong nhóm: $11 - 2 = 9$.
+        3. MS trong nhóm: $18/9 = 2$.
+        4. $F = 12/2 = 6$.
+    - nho: 'tính bậc tự do trước, các ô khác sẽ mở ra.'
+    - vi_sao: |
+        Đi từ $F$ và MSW cũng được: $MSB = F \cdot MSW = 6 \times 2 = 12$, rồi $SSB = MSB(k-1) = 24$, $SSW = MSW(N-k) = 18$, $SST = 42$.
+
+- id: c7-nguong-f
+  muc: "7.3"
+  tieu_de: 'F lớn đến đâu thì bác bỏ?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide: miền bác bỏ $RR = (f_{\alpha}(k-1;\, N-k);\, +\infty)$ (tr. 397).'
+  khoi:
+    - md: |
+        May rủi đôi khi cũng cho $F$ lớn. Ta vạch ngưỡng mà nếu $H_0$ đúng, chỉ 5% số lần vượt qua.
+
+        Tra bảng Fisher 5%: cột 2 (bậc tự do ở trên), hàng 9 (ở dưới), được 4.26.
+    - hinh: hinh/mien-f.svg
+      chu_thich: 'Hình 7.4. Dải tô màu là các giá trị F lớn hơn 4.26; mẫu của ta ở 6'
+    - md: |
+        Vùng bên phải ngưỡng là **miền bác bỏ**: $F > 4.26$. Mẫu của ta rơi vào đó: hoặc ta gặp chuyện hiếm, hoặc $H_0$ sai. Ta chọn bác bỏ $H_0$.
+    - nho: 'chỉ bác bỏ ở đuôi phải, không chia đôi 5%.'
+    - vi_sao: |
+        Nếu $H_0$ thật ra đúng mà ta bác bỏ, đó là bác bỏ nhầm; xác suất bác bỏ nhầm là 5%. Còn khi $F$ không vào miền bác bỏ thì chưa đủ để nói các trung bình khác nhau.
+
+        $F$ nhỏ nghĩa là trung bình các nhóm rất gần nhau, không chống lại $H_0$. Chỉ $F$ lớn mới là bằng chứng.
+
+        Cột là bậc tự do của MSB ($k-1$), hàng là của MSW ($N-k$). Tra ngược lại sẽ ra số khác hẳn. Đề thi chỉ cho bảng Fisher 5%.
+
+- id: c7-lam-tron-bai
+  muc: "7.3"
+  tieu_de: 'Làm trọn một bài'
+  loai: vi-du
+  ky_hieu_khac: 'Slide: ví dụ 1 (tr. 403 đến 407) làm theo đúng trình tự này.'
+  khoi:
+    - md: |
+        **Đề:** ba cách ôn, điểm như trên, $N = 12$, giả sử đủ các điều kiện. Ở mức ý nghĩa 5%, điểm trung bình có như nhau không?
+
+        1. $H_0: \mu_1 = \mu_2 = \mu_3$; $H_1$: có ít nhất hai $\mu$ khác nhau.
+        2. $SSB = 24$, $SSW = 18$.
+        3. $F = \dfrac{24/2}{18/9} = 6$.
+        4. Ngưỡng (bảng Fisher 5%, cột 2, hàng 9): $f_{0.05}(2;\, 9) = 4.26$.
+        5. $6 > 4.26$: bác bỏ $H_0$. Cách ôn có ảnh hưởng đến điểm trung bình. Câu cuối này trả lời bằng lời của đề.
+    - nho: 'kết luận "không bằng nhau cả", chưa nói cặp nào khác.'
+    - vi_sao: |
+        Nếu $F$ nhỏ hơn ngưỡng thì viết "chưa đủ cơ sở bác bỏ $H_0$", không viết "ba trung bình bằng nhau": chưa thấy bằng chứng khác nhau không phải là đã chứng minh giống nhau.
+
+- id: c7-bay-quen-co-mau
+  muc: "7.3"
+  tieu_de: 'Quên nhân số người khi tính SSB'
+  loai: bay
+  khoi:
+    - md: |
+        Ba cách ôn: 3, 4, 5 người, trung bình 5, 8, 5, trung bình chung 6. Mỗi bình phương độ lệch phải nhân với số người:
+        $$SSB = 3 \cdot 1 + 4 \cdot 4 + 5 \cdot 1 = 24$$
+        Nhóm 4 người, lệch 2 điểm, góp nhiều nhất.
+    - bay: Chỉ cộng ba bình phương độ lệch
+      md: |
+        Được $1 + 4 + 1 = 6$, nên $F = \dfrac{6/2}{18/9} = 1.5 < 4.26$: kết luận đổi ngược thành chưa bác bỏ. Chỉ một chỗ quên mà sai cả câu.
+    - nho: 'SSB luôn có $n_j$ đứng trước mỗi bình phương.'
+    - vi_sao: |
+        SSW cộng qua từng người (12 số hạng). Muốn so được, SSB cũng phải tính trên từng người: người nào trong nhóm cũng góp đoạn lệch của nhóm mình.
+
+- id: c7-he-so-xac-dinh
+  muc: "7.3"
+  tieu_de: 'Cách ôn giải thích được bao nhiêu?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide: hệ số xác định $R^2 = SSB/SST \times 100\%$ (tr. 398).'
+  khoi:
+    - md: |
+        Điểm 12 người tản ra tổng cộng 42. Trong đó 24 là chênh giữa ba nhóm. Kể cả khi ba cách như nhau, SSB thường vẫn lớn hơn 0 do may rủi, nên mới cần $F$.
+
+        Tỷ phần đó gọi là **hệ số xác định** $R^2$:
+        $$R^2 = \frac{SSB}{SST} = \frac{24}{42} = 0.5714$$
+        Tức cách ôn giải thích khoảng 57% sự khác nhau về điểm, phần còn lại do những thứ khác. Nếu người cùng cách ôn đều bằng điểm nhau thì $R^2 = 1$.
+    - nho: '$R^2$ lấy SSB chia SST, không chia SSW.'
+    - vi_sao: |
+        $R^2$ nằm từ 0 đến 1. Khác $F$: $R^2$ đo ảnh hưởng mạnh hay yếu, $F$ đo bằng chứng có đủ để tin là có ảnh hưởng hay không.
+
+        Đề chỉ cho $F$: $R^2 = \dfrac{(k-1)F}{(k-1)F + (N-k)} = \dfrac{12}{12 + 9} = 0.5714$.
+
+- id: c7-so-tung-cap
+  muc: "7.4"
+  tieu_de: 'Cặp nào khác nhau?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide: so sánh bội theo Fisher, $LSD_{i;j} = t_{\alpha/2}(N-k)\sqrt{MSW(1/n_i + 1/n_j)}$ (tr. 400).'
+  khoi:
+    - md: |
+        Đã biết ba trung bình không bằng nhau. Muốn biết cặp nào khác, tính cho mỗi cặp một "mức chênh tối thiểu đáng kể", gọi là **LSD**. Tra bảng Student ở 9 bậc tự do được $t = t_{0.025}(9) = 2.26$. Cặp cách 1 và 2 (3 người và 4 người):
+        $$LSD = 2.26\sqrt{2\left(\tfrac13 + \tfrac14\right)} = 2.4411$$
+        Chênh $8 - 5 = 3$ lớn hơn, nên hai cách này khác nhau. Tương tự, cách 2 khác cách 3, còn cách 1 và 3 chưa đủ bằng chứng là khác.
+    - hinh: hinh/lsd.svg
+      chu_thich: 'Hình 7.5. Thanh là hiệu trung bình, vạch xanh là LSD của cặp đó'
+    - nho: 'hiệu lớn hơn LSD thì khác; mỗi cặp một LSD.'
+    - vi_sao: |
+        Số 2 dưới căn là MSW. Tra $t$ ở dòng $N - k = 9$, cột 0.025 (chia đôi 5% vì "khác nhau" là hai phía): 2.262, làm tròn 2.26.
+
+        Cặp 2 và 3: $LSD = 2.26\sqrt{2(1/4 + 1/5)} = 2.1440 < 3$, khác nhau. Cặp 1 và 3: hiệu 0, chưa đủ bằng chứng là khác.
+
+- id: c7-bay-gop-hai-nhom
+  muc: "7.4"
+  tieu_de: 'Chỉ gộp hai nhóm đang so'
+  loai: bay
+  khoi:
+    - md: |
+        So cách 1 với cách 2, chênh 3 điểm. Theo ANOVA vẫn dùng MSW $= 2$ của **cả ba nhóm** và 9 bậc tự do:
+        $$LSD = 2.26\sqrt{2\left(\tfrac13 + \tfrac14\right)} = 2.4411 < 3$$
+    - bay: Tính lại phương sai gộp chỉ từ hai nhóm
+      md: |
+        Được phương sai gộp $s_p^2 = (6+8)/5 = 2.8$; bảng Student ở 5 bậc tự do cho $t_{0.025}(5) = 2.57$:
+        $$2.57\sqrt{2.8\left(\tfrac13 + \tfrac14\right)} = 3.2845 > 3$$
+        Kết luận đổi thành "chưa đủ bằng chứng là khác". Lỗi này dễ mắc khi còn quen tay với bài hai mẫu.
+    - nho: 'trong bài ANOVA, mọi cặp đều dùng MSW và $N - k$.'
+    - vi_sao: |
+        Mô hình giả sử ba phương sai bằng nhau, nên cả ba nhóm đều cho thông tin về phương sai chung. Dùng đủ cả ba được nhiều bậc tự do hơn.
+
+- id: c7-khoang-hieu
+  muc: "7.4"
+  tieu_de: 'Hai cách chênh nhau khoảng bao nhiêu?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide: khoảng ước lượng LSD cho $\mu_i - \mu_j$, $\varepsilon = LSD_{i;j}$ (tr. 401).'
+  khoi:
+    - md: |
+        Cách 2 hơn cách 1 ba điểm trong mẫu. Hơn thật khoảng bao nhiêu?
+
+        Lấy hiệu trong mẫu, cộng trừ đúng LSD của cặp đó (ký hiệu $\varepsilon$), được khoảng tin cậy 95% cho $\mu_2 - \mu_1$:
+        $$3 \pm 2.4411 = (0.5589;\ 5.4411)$$
+    - hinh: hinh/khoang-hieu.svg
+      chu_thich: 'Hình 7.6. Khoảng quanh 3, nằm hẳn bên phải số 0'
+    - md: |
+        Khoảng không chứa 0, nên hai cách khác nhau. Còn hơn bao nhiêu điểm thì mẫu nhỏ chưa cho biết chính xác.
+    - nho: 'khoảng chứa 0 thì chưa đủ bằng chứng là khác.'
+    - vi_sao: |
+        "95%" nghĩa là: lấy mẫu và lập khoảng theo cách này nhiều lần thì khoảng 95% số khoảng chứa đúng hiệu thật.
+
+        Toàn số dương thì $\mu_2 > \mu_1$; toàn số âm thì ngược lại.
+
+- id: c7-khoang-mot-nhom
+  muc: "7.4"
+  tieu_de: 'Khoảng cho trung bình một cách'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide: $\varepsilon = t_{\alpha/2}(N-k)\sqrt{MSW/n_i}$ (bảng phụ lục tr. 418).'
+  khoi:
+    - md: |
+        Sinh viên ôn theo cách 2 có điểm trung bình thật khoảng bao nhiêu?
+
+        Trung bình mẫu là 8, từ 4 người. Sai số dùng MSW $= 2$ của cả bài và $t = 2.26$ (bảng Student, 9 bậc tự do):
+        $$8 \pm 2.26\sqrt{\frac{2}{4}} = (6.4019;\ 9.5981)$$
+        Đây là câu hỏi về riêng một nhóm, không so với nhóm nào, nên chỉ cần số người của nhóm đó.
+    - nho: 'một nhóm thì dưới căn là $MSW/n_i$, không có hai phân số.'
+    - vi_sao: |
+        So với bài một mẫu ở chương 4: ở đó dùng $s$ của riêng mẫu và $n - 1$ bậc tự do. Trong ANOVA, ta có ước lượng phương sai tốt hơn là MSW, lấy từ cả ba nhóm, nên dùng nó.

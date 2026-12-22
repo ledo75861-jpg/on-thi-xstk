@@ -109,7 +109,7 @@
     '
 - id: c4-nd-so-khoang-dung
   dang: nhan-dien
-  the: c4-khoang-tin-cay-hai-phia
+  the: c4-khoang-tin-cay-y-nghia
   muc: '4.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 305'}
   bien_the:
@@ -1151,7 +1151,7 @@
     '
 - id: c4-tinh-co-mau-ty-le
   dang: tinh
-  the: c4-co-mau-toi-thieu
+  the: c4-co-mau-ty-le
   muc: '4.4'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 300, 309–310'}
   tinh: tinh/co_mau_ty_le.py

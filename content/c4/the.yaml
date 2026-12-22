@@ -1,116 +1,160 @@
 - id: c4-dac-trung-mau
   muc: "4.1"
-  tieu_de: 'Đặc trưng mẫu: $\bar x$, $s^2$, $s$'
+  tieu_de: 'Cân 5 gói, tóm lại bằng hai số'
   loai: khai-niem
-  ky_hieu_khac: 'Slide (ch4 tr. 277) gọi $s^2 = S_{xx}/(n-1)$ là phương sai mẫu, $s$ là độ lệch mẫu; còn $\hat s^2 = S_{xx}/n$ là phương sai mẫu "theo công thức XS" (chưa hiệu chỉnh), $s^2 = \dfrac{n}{n-1}\hat s^2$.'
+  ky_hieu_khac: 'Slide (ch4 tr. 277) gọi $s$ là độ lệch mẫu, $s^2$ là phương sai mẫu, và viết $S_{xx}$ cho tổng bình phương các độ lệch.'
   khoi:
     - md: |
-        **Trung bình mẫu** $\bar x$ là trung bình cộng các quan sát trong mẫu; **phương sai mẫu** $s^2$ đo độ phân tán của chúng quanh $\bar x$, và **độ lệch chuẩn mẫu** $s$ là căn bậc hai của $s^2$.
+        Cân thử 5 gói của máy đóng gói được 491, 491, 497, 503, 503 g.
 
-        Làm sao tóm cả mẫu thành vài con số để dùng thay cho tổng thể chưa biết?
+        Số thứ nhất cho biết các gói nặng cỡ nào: cộng lại rồi chia 5 được **trung bình mẫu** $\bar x = 497$. Số thứ hai cho biết chúng lệch nhau nhiều hay ít: mỗi gói cách 497 là $-6$, 0 hoặc $+6$.
+    - hinh: hinh/nam-goi.svg
+      chu_thich: 'Hình 4.1. 5 gói nằm quanh $\bar x = 497$'
+    - md: |
+        Bình phương các độ lệch đó, cộng lại được $S_{xx} = 144$. Chia cho $5 - 1 = 4$ rồi lấy căn, được **độ lệch chuẩn mẫu** $s$:
+        $$s = \sqrt{\frac{144}{4}} = 6$$
+    - nho: '$\bar x$ là chỗ giữa, $s$ là độ tản quanh chỗ giữa.'
+    - vi_sao: |
+        Năm độ lệch là $-6, -6, 0, 6, 6$. Cộng thẳng thì được 0, số âm triệt tiêu số dương, nên phải bình phương trước: $36 + 36 + 0 + 36 + 36 = 144$.
 
-        Cân 5 gói đường được 8, 9, 11, 12, 10 (đơn vị 100 g), $n = 5$ và $\bar x = (8 + 9 + 11 + 12 + 10)/5 = 10$. Ta cộng bình phương các độ lệch $x_i - \bar x$ (bình phương để độ lệch âm và dương không triệt tiêu nhau) được $S_{xx}$:
+        Công thức chung với $n$ quan sát $x_1, \dots, x_n$:
+        $$\bar x = \frac{1}{n}\sum x_i \qquad s^2 = \frac{S_{xx}}{n-1} \qquad s = \sqrt{s^2}$$
+        $s^2$ gọi là phương sai mẫu. Vì sao chia $n - 1$ chứ không chia $n$: xem thẻ kế tiếp.
 
-        | $x_i$ | 8 | 9 | 11 | 12 | 10 | tổng |
-        |---|---|---|---|---|---|---|
-        | $x_i - \bar x$ | −2 | −1 | 1 | 2 | 0 | 0 |
-        | $(x_i - \bar x)^2$ | 4 | 1 | 1 | 4 | 0 | $S_{xx} = 10$ |
+- id: c4-chia-n-hay-tru-mot
+  muc: "4.1"
+  tieu_de: 'Máy tính đưa hai độ lệch chuẩn, lấy số nào?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (ch4 tr. 277) viết $\hat s^2 = S_{xx}/n$ ("phương sai mẫu theo công thức XS"). Máy fx-580VN X ghi $\sigma x$ (chia $n$) và $sx$ (chia $n - 1$); máy đời cũ ghi $x\sigma_n$ và $x\sigma_{n-1}$.'
+  khoi:
+    - md: |
+        Nhập 491, 491, 497, 503, 503 vào máy tính, chế độ thống kê, ta thấy hai số khác nhau vì hai cách chia.
 
-        $$\bar x = \frac{1}{n}\sum_{i=1}^{n} x_i \qquad s^2 = \frac{S_{xx}}{n-1} = \frac{10}{4} = 2.5 \qquad s = \sqrt{2.5} = 1.5811$$
+        | Máy ghi | Chia cho | Kết quả |
+        |---|---|--:|
+        | $\sigma x$ | $n = 5$ | 5.3666 |
+        | $sx$ | $n - 1 = 4$ | 6 |
 
-        Vì sao chia $n - 1$ chứ không chia $n$? Các độ lệch $x_i - \bar x$ luôn cộng lại bằng 0 (cột tổng của hàng giữa), nên biết 4 độ lệch đầu $-2, -1, 1, 2$ là suy ra độ lệch thứ năm bằng 0: chỉ còn $n - 1 = 4$ độ lệch tự do. Hơn nữa tổng bình phương độ lệch tính từ $\bar x$ không bao giờ lớn hơn tổng tính từ $\mu$ thật (từng quan sát riêng thì chưa chắc), nên chia cho $n$ có xu hướng cho phương sai bé hơn thực tế; chia cho $n - 1$ bù lại.
+        Ta lấy $sx$, tức $s = 6$. Số chia cho $n$ gọi là độ lệch chuẩn **chưa hiệu chỉnh**, ký hiệu $\hat s$. Đề chỉ cho $\hat s$ thì đổi sang $s$ trước khi tính:
+        $$s = \hat s\sqrt{\frac{n}{n-1}} = 5.3666\sqrt{\frac{5}{4}} = 6$$
+    - nho: 'làm bài thì dùng $s$, số chia cho $n - 1$.'
+    - vi_sao: |
+        Năm độ lệch $-6, -6, 0, 6, 6$ luôn cộng lại bằng 0. Biết 4 số là suy ra số thứ năm, nên chỉ có $n - 1 = 4$ số tự do.
 
-        Chia cho $n$ thì được $\hat s^2 = 10/5 = 2$, $\hat s = 1.4142$ (chưa hiệu chỉnh); máy tính có cả nút chia $n$ lẫn nút chia $n - 1$, ta dùng nút chia $n - 1$. Đề cho $\hat s$ thì đổi sang $s$ trước khi tính (thẻ bẫy ở chương 5).
+        Ngoài ra, tổng bình phương độ lệch tính từ $\bar x$ không bao giờ lớn hơn tổng tính từ trung bình thật $\mu$ của mọi gói. Chia cho $n$ vì thế có xu hướng cho số bé hơn thực tế, còn chia cho $n - 1$ bù lại.
 
 - id: c4-bang-tan-so
   muc: "4.1"
-  tieu_de: 'Tính $\bar x$ và $s$ từ bảng tần số'
+  tieu_de: 'Đề cho bảng đếm thì tính thế nào?'
   loai: vi-du
   khoi:
     - md: |
-        **Bảng tần số** ghi mỗi giá trị $x_i$ cùng số lần $n_i$ nó xuất hiện; mẫu có $n = \sum n_i$ quan sát, và $\bar x$, $s$ tính được bằng cách đếm mỗi $x_i$ đúng $n_i$ lần.
+        Soi 20 thùng hàng của máy, đếm số gói lỗi bao bì trong mỗi thùng. Đề không chép 20 số mà gộp thành **bảng tần số**: mỗi giá trị $x_i$ kèm số lần $n_i$ gặp nó.
 
-        Đề cho bảng thì làm sao khỏi chép lại từng quan sát?
-
-        Đếm số lỗi in trên 20 trang:
-
-        | $x_i$ (lỗi) | 0 | 1 | 2 | 3 | tổng |
-        |---|---|---|---|---|---|
-        | $n_i$ | 6 | 9 | 3 | 2 | $n = 20$ |
+        | $x_i$ (gói lỗi) | 0 | 1 | 2 | 3 | tổng |
+        |---|--:|--:|--:|--:|--:|
+        | $n_i$ (số thùng) | 6 | 9 | 3 | 2 | 20 |
         | $n_i x_i$ | 0 | 9 | 6 | 6 | 21 |
 
-        Tổng 20 quan sát là $0 \times 6 + 1 \times 9 + 2 \times 3 + 3 \times 2 = 21$ (giá trị 1 góp 9 lần, ...), nên $\bar x = 21/20 = 1.05$. Với $S_{xx}$, độ lệch của $x_i$ cũng góp $n_i$ lần:
+        Giá trị 1 gặp 9 lần thì phải cộng 9 lần. Vậy $\bar x = 21/20 = 1.05$.
+
+        Nhập cả hai cột vào máy tính (bật cột tần số) sẽ có ngay $s = 0.9445$.
+    - nho: 'mỗi $x_i$ tính đúng $n_i$ lần, và $n = \sum n_i$.'
+    - vi_sao: |
+        Tính tay $s$ thì độ lệch của $x_i$ cũng góp $n_i$ lần:
 
         | $x_i$ | 0 | 1 | 2 | 3 | tổng |
-        |---|---|---|---|---|---|
-        | $n_i (x_i - \bar x)^2$ | 6.615 | 0.0225 | 2.7075 | 7.605 | $S_{xx} = 16.95$ |
+        |---|--:|--:|--:|--:|--:|
+        | $n_i (x_i - \bar x)^2$ | 6.615 | 0.0225 | 2.7075 | 7.605 | 16.95 |
 
-        Mẫu có 20 quan sát nên chia $n - 1 = 19$: $s^2 = 16.95/19 = 0.8921$ và $s = 0.9445$.
+        Có 20 quan sát nên chia cho 19: $s = \sqrt{16.95/19} = 0.9445$.
 
-        Bảng cho theo khoảng (ví dụ 15–17, 17–19) thì lấy trung điểm của mỗi khoảng (16, 18) làm $x_i$, vì không biết giá trị từng quan sát; sau đó tính như trên (slide ch4 tr. 276, 285).
+        Bảng cho theo khoảng (ví dụ 15–17, 17–19) thì lấy điểm giữa mỗi khoảng (16, 18) làm $x_i$, vì không biết giá trị từng quan sát.
 
 - id: c4-uoc-luong-diem
   muc: "4.2"
-  tieu_de: 'Ước lượng điểm'
+  tieu_de: 'Cả kho thì mỗi gói nặng bao nhiêu?'
   loai: khai-niem
+  ky_hieu_khac: 'Slide gọi là ước lượng điểm; so sánh với khoảng tin cậy ở ch4 tr. 290, 291.'
   khoi:
     - md: |
-        **Ước lượng điểm** dùng một con số tính từ mẫu làm giá trị thay cho tham số chưa biết của tổng thể: $\bar x$ thay $\mu$, $f$ (tỷ lệ mẫu) thay $p$, $s^2$ thay $\sigma^2$.
+        Máy đóng ra rất nhiều gói, không cân hết được. Ta cân ngẫu nhiên 16 gói: $\bar x = 497$ g, $s = 6$ g.
 
-        Chưa biết giá trị thật thì lấy gì thay, và con số đó đáng tin đến đâu?
+        Mọi gói máy đóng ra là **tổng thể**, 16 gói đem cân là **mẫu**. Cách đơn giản nhất: đoán trung bình của cả tổng thể, ký hiệu $\mu$, cũng là 497 g. Đoán bằng một con số tính từ mẫu gọi là **ước lượng điểm**.
 
-        Khảo sát 50 công nhân may thấy thu nhập bình quân 8.2 triệu, ta ước lượng thu nhập trung bình của mọi công nhân trong khu vực là 8.2 triệu (slide ch4 tr. 290). Lấy 50 người khác, $\bar x$ sẽ khác (chẳng hạn 7.9 hoặc 8.5), mà ước lượng điểm không cho biết 8.2 có thể sai bao nhiêu.
+        | Cần biết | Đoán bằng |
+        |---|---|
+        | trung bình $\mu$ | $\bar x$ |
+        | tỷ lệ $p$ | tỷ lệ trong mẫu $f$ |
+        | phương sai $\sigma^2$ | $s^2$ |
+    - nho: 'một con số đoán không cho biết nó sai bao nhiêu.'
+    - vi_sao: |
+        Cân 16 gói khác thì $\bar x$ sẽ khác, chẳng hạn 495 hay 499. Con số 497 đứng một mình không nói được ta có thể sai bao xa, cũng không nói được tin nó đến đâu. Muốn biết hai điều đó thì dùng khoảng tin cậy ở các thẻ sau.
 
-        Ba ước lượng này **không chệch**: lấy rất nhiều mẫu thì giá trị trung bình của chúng đúng bằng tham số, $E(\bar x) = \mu$, $E(f) = p$, $E(s^2) = \sigma^2$. Chia $n$ thay vì $n - 1$ thì $\hat s^2$ trung bình chỉ bằng $\dfrac{n-1}{n}\sigma^2$, thấp hơn thật (tiêu chuẩn này ở phần tham khảo của slide ch4 tr. 287).
+        Ba ước lượng trong bảng đều **không chệch**: lấy rất nhiều mẫu thì trung bình các con số đoán được đúng bằng số thật.
+        $$E(\bar x) = \mu \qquad E(f) = p \qquad E(s^2) = \sigma^2$$
 
-        Không chệch chỉ nói "trung bình các mẫu thì đúng", chưa nói một mẫu cụ thể lệch bao xa. Muốn biết độ lệch ta thêm sai số và độ tin cậy vào: đó là khoảng tin cậy ở các thẻ sau (slide ch4 tr. 291).
+- id: c4-khoang-tin-cay-y-nghia
+  muc: "4.3"
+  tieu_de: '"Tin cậy 95%" nghĩa là gì?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide (ch4 tr. 305) giải thích độ tin cậy bằng 50 khoảng ước lượng.'
+  khoi:
+    - md: |
+        Cân 16 gói khác sẽ ra số khác 497. Vì thế ta đoán một **đoạn** chứa $\mu$.
 
-        Bảng tra lại:
+        Cho 50 người, mỗi người cân 16 gói rồi dựng đoạn theo cùng một công thức. Giả sử thật ra $\mu = 498$ g mà họ không biết. Kết quả: 47 đoạn trùm được 498, 3 đoạn trật.
+    - hinh: hinh/ktc-50-lan.svg
+      chu_thich: 'Hình 4.2. Mỗi vạch đứng là đoạn của một người'
+    - md: |
+        Đoạn dựng bằng công thức đoán trúng 95% số lần như vậy là **khoảng tin cậy**, còn 95% là **độ tin cậy**.
+    - nho: '95% là tỷ lệ đoán trúng của cách làm, khi làm rất nhiều lần.'
+    - vi_sao: |
+        Làm 50 lần thì 95% của 50 là 47.5, nên trung bình có khoảng 47 đến 48 đoạn trúng.
 
-        | Tham số chưa biết | Ước lượng điểm | Cách tính |
-        |---|---|---|
-        | $\mu$ | $\bar x$ | trung bình cộng |
-        | $p$ | $f$ | số phần tử có tính chất đang xét chia $n$ |
-        | $\sigma^2$ | $s^2$ | $S_{xx}/(n-1)$ |
+        Với một đoạn đã tính xong thì $\mu$ hoặc nằm trong, hoặc không, không còn gì may rủi nữa. Vì vậy slide không viết $P(a < \mu < b) = 95\%$ cho một đoạn cụ thể.
 
 - id: c4-khoang-tin-cay-hai-phia
   muc: "4.3"
-  tieu_de: 'Khoảng tin cậy hai phía cho trung bình'
+  tieu_de: 'Khoảng tin cậy của ta rộng bao nhiêu?'
   loai: khai-niem
-  ky_hieu_khac: 'Slide gọi $\varepsilon$ là ngưỡng sai số hay độ chính xác (ch4 tr. 295).'
+  ky_hieu_khac: 'Slide gọi $\varepsilon$ là ngưỡng sai số hay độ chính xác (ch4 tr. 295); khoảng đối xứng ngắn nhất ở tr. 297.'
   khoi:
     - md: |
-        **Khoảng tin cậy hai phía** với độ tin cậy $1 - \alpha$ cho $\mu$ là khoảng $(\bar x - \varepsilon,\ \bar x + \varepsilon)$, với $\varepsilon$ là độ chính xác (nửa bề rộng khoảng).
+        Với $\bar x = 497$ g, $s = 6$ g, $n = 16$, ta lấy 497 làm tâm rồi nới đều hai bên một đoạn $\varepsilon$, gọi là **độ chính xác**.
 
-        Từ một mẫu, giá trị thật $\mu$ nằm ở khoảng nào?
+        Trung bình của 16 gói thường dao động cỡ $s/\sqrt n = 1.5$ g, gọi là **sai số chuẩn**. Muốn tin cậy 95% thì nới 2.13 lần số đó (tra bảng Student, 15 bậc tự do):
+        $$\varepsilon = 2.13 \times \frac{6}{\sqrt{16}} = 3.195$$
+        $$(497 - 3.195;\ 497 + 3.195) = (493.805;\ 500.195)$$
+    - hinh: hinh/khoang-mau-ta.svg
+      chu_thich: 'Hình 4.3. Khoảng chặn cả hai đầu, gọi là khoảng hai phía'
+    - nho: 'khoảng = $\bar x \pm$ ngưỡng × sai số chuẩn.'
+    - vi_sao: |
+        Vì sao chia $\sqrt n$: phương sai của $\bar x$ là $\sigma^2/n$ (chương 3), lấy căn được $\sigma/\sqrt n$. Chưa biết $\sigma$ thì thay bằng $s$.
 
-        Biết $\sigma = 4.8$, $n = 16$, $\bar x = 52.4$, độ tin cậy 95% ($\alpha = 0.05$):
-        $$\varepsilon = z_{\alpha/2}\,\frac{\sigma}{\sqrt n} = 1.96 \times 1.2 = 2.352 \qquad (50.048;\ 54.752)$$
-        Dùng $z_{\alpha/2}$ vì sai số $\alpha$ chia đều cho hai đầu khoảng. Chưa biết $\sigma$ thì thay bằng $s$ và, nếu tổng thể chuẩn, tra $t_{\alpha/2;(n-1)}$ (ch4 tr. 299).
+        Tin cậy 95% nghĩa là chấp nhận sai $\alpha = 5\%$, chia cho hai đầu mỗi đầu 2.5%. Bảng Student dòng 15, cột 0.025 ghi 2.131, làm tròn 2.13. Công thức chung: $\varepsilon = t_{\alpha/2;(n-1)}\,s/\sqrt n$.
 
-        **Hiểu "95%"**: làm cùng một cách lấy mẫu và ước lượng 50 lần thì khoảng 47 đến 48 khoảng đoán trúng $\mu$. Hình 4.1 mô phỏng 50 lần với $\mu = 50$: 47 khoảng chứa $\mu$, 3 khoảng trật. Mỗi lần được một khoảng khác nhau, còn $\mu$ thì cố định, nên slide (ch4 tr. 305) không viết $P(a < \mu < b) = 95\%$ cho khoảng đã tính.
-    - hinh: hinh/ktc-50-lan.svg
-      chu_thich: 'Hình 4.1. 50 khoảng tin cậy 95% từ 50 mẫu ($n = 16$, $\sigma = 4.8$), vạch nét đứt là $\mu = 50$; 47 khoảng chứa $\mu$'
+        Đòi độ tin cậy cao hơn thì ngưỡng lớn hơn, khoảng rộng hơn. Chia $\alpha$ đều hai đầu cho khoảng ngắn nhất.
+
+        Bài ngược, khi đã biết $\sigma$: cho $\varepsilon$ thì tính được ngưỡng $z = \varepsilon\sqrt n/\sigma$, rồi độ tin cậy bằng $2\Phi(z) - 1$.
 
 - id: c4-khoang-tin-cay-mot-phia
   muc: "4.3"
-  tieu_de: 'Khoảng tin cậy một phía'
+  tieu_de: 'Chỉ cần biết "nhiều nhất là bao nhiêu"?'
   loai: khai-niem
+  ky_hieu_khac: 'Slide ký hiệu độ chính xác một phía là $\varepsilon_1$ (Bảng 3, ch4 tr. 299).'
   khoi:
     - md: |
-        **Khoảng tin cậy một phía** chỉ chặn $\mu$ ở một đầu: cận trên $\mu < \bar x + \varepsilon_1$ hoặc cận dưới $\mu > \bar x - \varepsilon_1$, với $\varepsilon_1 = z_\alpha\,\sigma/\sqrt n$.
-
-        Khi chỉ cần biết "tối đa bao nhiêu" hoặc "tối thiểu bao nhiêu" thì dùng loại nào?
-
-        Cùng số liệu $\sigma = 4.8$, $n = 16$, $\bar x = 52.4$, độ tin cậy 95%: $\varepsilon_1 = z_{0.05} \times 1.2 = 1.64 \times 1.2 = 1.968$. Hình 4.2 đặt ba khoảng cạnh nhau:
-
-        - Hai phía: $(50.048;\ 54.752)$, dùng $z_{0.025} = 1.96$.
-        - Cận trên (slide gọi là khoảng bên phải): $\mu < 54.368$, dùng $z_{0.05} = 1.64$.
-        - Cận dưới (slide gọi là khoảng bên trái): $\mu > 50.432$, dùng $z_{0.05} = 1.64$.
-
-        Một phía dồn cả $\alpha$ vào một đầu nên dùng $z_\alpha$ nhỏ hơn $z_{\alpha/2}$: cận gần $\bar x$ hơn, đổi lại đầu kia bỏ ngỏ.
+        Thanh tra chỉ hỏi trung bình mỗi gói **nhiều nhất** là bao nhiêu. Khi đó cả 5% khả năng sai dồn vào một đầu, ngưỡng nhỏ lại còn 1.75 (bảng Student, 15 bậc tự do):
+        $$\varepsilon_1 = 1.75 \times 1.5 = 2.625$$
+        Vậy $\mu < 499.625$. Hỏi "ít nhất" thì $\mu > 494.375$. Hai kiểu này là **khoảng tin cậy một phía**, khác khoảng hai phía quanh 497 là $(493.805;\ 500.195)$.
     - hinh: hinh/ktc-mot-hai-phia.svg
-      chu_thich: 'Hình 4.2. Ba khoảng tin cậy 95% quanh $\bar x = 52.4$: hai phía, cận trên, cận dưới'
+      chu_thich: 'Hình 4.4. Cùng một mẫu quanh 497, ba kiểu khoảng 95%'
+    - nho: 'một phía dùng $t_{\alpha;(n-1)}$, hai phía mới chia đôi $\alpha$.'
+    - vi_sao: |
+        Bảng Student dòng 15, cột 0.05 ghi 1.753, làm tròn 1.75. Còn khoảng hai phía tra cột 0.025 nên được 2.13.
+
+        Một phía cho cận gần 497 hơn, đổi lại đầu kia bỏ ngỏ. Khi dùng bảng chuẩn thì ngưỡng một phía ở 95% là $z_{0.05} = 1.64$.
 
 - id: c4-bay-ktc-ben-trai-phai
   muc: "4.3"
@@ -119,64 +163,83 @@
   ky_hieu_khac: 'Slide chương 4 (Bảng 3, tr. 299) gọi $(\bar x - \varepsilon_1;\ +\infty)$ là khoảng bên trái và $(-\infty;\ \bar x + \varepsilon_1)$ là khoảng bên phải.'
   khoi:
     - md: |
-        Cùng số liệu $\sigma = 4.8$, $n = 16$, $\bar x = 52.4$, độ tin cậy 95%, $\varepsilon_1 = 1.64 \times 1.2 = 1.968$:
+        Đề hỏi khoảng tin cậy **bên trái** cho khối lượng trung bình. Slide đặt tên theo **chỗ đứng của cận** so với $\bar x = 497$: cận nằm bên trái 497 thì gọi là bên trái.
 
-        Slide gọi $(\bar x - \varepsilon_1;\ +\infty)$ là **khoảng bên trái**: ở đây là $(50.432;\ +\infty)$, chỉ chặn dưới, nghĩa là $\mu$ ít nhất $50.432$.
-
-        Slide gọi $(-\infty;\ \bar x + \varepsilon_1)$ là **khoảng bên phải**: ở đây là $(-\infty;\ 54.368)$, chỉ chặn trên, nghĩa là $\mu$ nhiều nhất $54.368$.
+        | Tên trong slide | Khoảng | Nghĩa |
+        |---|---|---|
+        | bên trái | $(494.375;\ +\infty)$ | $\mu$ ít nhất 494.375 |
+        | bên phải | $(-\infty;\ 499.625)$ | $\mu$ nhiều nhất 499.625 |
     - bay: Hiểu "bên trái" là khoảng kéo dài về bên trái
       md: |
-        Slide đặt tên theo vị trí của cận hữu hạn so với $\bar x$: cận nằm bên trái $\bar x$ thì gọi là khoảng bên trái, và khoảng đó kéo dài sang phải đến $+\infty$. Đề nói "khoảng tin cậy bên phải" thì lập $(-\infty;\ \bar x + \varepsilon_1)$ với $z_\alpha$, không phải $(\bar x - \varepsilon_1;\ +\infty)$. Với tỷ lệ, bên trái là $(f - \varepsilon_1;\ 1)$ và bên phải là $(0;\ f + \varepsilon_1)$.
+        Ngược lại: khoảng bên trái kéo dài sang **phải**, tới $+\infty$. Lập nhầm khoảng kia là mất cả câu.
+    - nho: 'bên trái thì $\bar x$ trừ $\varepsilon_1$, bên phải thì cộng.'
+    - vi_sao: |
+        Với tỷ lệ cũng đặt tên như vậy. Tỷ lệ chỉ nằm từ 0 đến 1 nên đầu bỏ ngỏ ghi là 0 hoặc 1: bên trái là $(f - \varepsilon_1;\ 1)$, bên phải là $(0;\ f + \varepsilon_1)$, với $f$ là tỷ lệ mẫu.
 
 - id: c4-bay-tam-ktc
   muc: "4.3"
-  tieu_de: 'Đặt tâm khoảng tin cậy ở $p_0$'
+  tieu_de: 'Lấy số công bố làm tâm khoảng'
   loai: bay
   khoi:
     - md: |
-        Với $n = 250$, $x = 22$ ($f = 0.088$), độ tin cậy 95%: $\varepsilon = 1.96\sqrt{f(1-f)/n} = 1.96 \times 0.0179 = 0.0351$.
+        Nhãn ghi 500 g, mẫu 16 gói cho $\bar x = 497$ g. Khoảng tin cậy dựng quanh số nào?
 
-        Dựng đúng thì tâm là tỷ lệ mẫu $f = 0.088$, được khoảng $(0.0529;\ 0.1231)$. Nếu lấy tỷ lệ công bố $p_0 = 0.06$ làm tâm thì ra $(0.0249;\ 0.0951)$, một khoảng lệch hẳn khỏi những gì mẫu cho thấy.
-    - bay: Lấy $p_0$ làm tâm
+        Quanh **497**, vì khoảng tin cậy đoán $\mu$ từ những gì ta cân được. Số 500 chỉ là lời ghi trên nhãn.
+    - bay: Lấy 500 làm tâm
       md: |
-        Khoảng tin cậy ước lượng $p$ từ mẫu nên dựng quanh $f$ và dùng $\sqrt{f(1-f)/n}$; ở đây không có giả thuyết $H_0$ nào để mượn $p_0$. Đối lập với kiểm định, nơi mẫu số dùng $p_0$.
+        Sẽ ra $(496.805;\ 503.195)$, lệch hẳn khỏi khoảng đúng quanh 497 là $(493.805;\ 500.195)$. Với tỷ lệ cũng vậy: tâm là tỷ lệ mẫu $f$, không phải tỷ lệ công bố.
+    - hinh: hinh/tam-khoang.svg
+      chu_thich: 'Hình 4.5. Hai cách đặt tâm'
+    - nho: 'tâm khoảng tin cậy luôn lấy từ mẫu, là $\bar x$ hoặc $f$.'
+    - vi_sao: |
+        Ví dụ với tỷ lệ: công bố 6% gói lỗi, mẫu 250 gói cho $f = 0.088$, $\varepsilon = 0.0351$. Đúng là $(0.0529;\ 0.1231)$. Lấy 0.06 làm tâm thì ra $(0.0249;\ 0.0951)$, sai.
+
+        Ở bài kiểm định (chương 5) thì khác: ở đó ta tạm giả sử số công bố đúng rồi đo từ nó.
 
 - id: c4-ktc-tb-chua-biet-sigma
   muc: "4.3"
-  tieu_de: 'Khoảng tin cậy cho trung bình khi chưa biết $\sigma$'
+  tieu_de: 'Ngưỡng lấy ở bảng nào?'
   loai: khai-niem
-  ky_hieu_khac: 'Slide ký hiệu các dạng bài (2a), (2b), (2c) và $t_{\alpha/2;(n-1)}$ là phân vị Student (Bảng 3, ch4 tr. 299).'
+  ky_hieu_khac: 'Slide gọi ba dạng là (2a), (2b), (2c) theo thứ tự trong bảng (Bảng 3, ch4 tr. 299).'
   khoi:
     - md: |
-        **Khoảng tin cậy khi chưa biết $\sigma$** là $(\bar x - \varepsilon;\ \bar x + \varepsilon)$ với $\varepsilon = t_{\alpha/2;(n-1)}\,s/\sqrt n$ nếu tổng thể chuẩn (dạng 2b); nếu đề không nói chuẩn thì cần $n \ge 30$ và dùng $\varepsilon = z_{\alpha/2}\,s/\sqrt n$ (dạng 2c).
+        Máy đóng gói dùng bảng Student ($T$). Bài khác có khi dùng bảng chuẩn ($Z$). Hỏi lần lượt:
 
-        Đề hầu như không cho $\sigma$, vậy dựng khoảng thế nào?
+        1. Đề có nói tổng thể **phân phối chuẩn** (hình chuông) không? Không thì cần $n \ge 30$, rồi dùng $Z$.
+        2. Có: đã biết $\sigma$, độ lệch chuẩn của **cả tổng thể**, chưa? Biết thì $Z$, chưa thì $T$.
 
-        Lấy $n = 16$, $\bar x = 52.4$, $s = 4.8$, độ tin cậy 95%. Sai số chuẩn là $s/\sqrt n = 4.8/4 = 1.2$. Bảng Student cột $\alpha/2 = 0.025$, dòng $n - 1 = 15$ ghi 2.131; chữ số thứ ba là 1 nên làm tròn thành 2.13. Vậy $\varepsilon = 2.13 \times 1.2 = 2.556$ và khoảng là $(49.844;\ 54.956)$. Nếu biết $\sigma = 4.8$ thì $\varepsilon = 1.96 \times 1.2 = 2.352$: khoảng với $s$ rộng hơn, vì $s$ đổi theo từng mẫu nên thêm một nguồn may rủi và ngưỡng phải nới ra (thẻ kế tiếp).
-
-        Đề không nói chuẩn mà $n \ge 30$ thì $s$ gần $\sigma$ và định lý giới hạn trung tâm làm $\bar x$ gần chuẩn, nên dùng $z_{\alpha/2}$ (bảng tra lại):
-
-        | Dạng | Tình huống | $\varepsilon$ |
+        | Tổng thể | $\sigma$ | $\varepsilon$ |
         |---|---|---|
-        | (2a) | chuẩn, biết $\sigma$ | $z_{\alpha/2}\,\sigma/\sqrt n$ |
-        | (2b) | chuẩn, chưa biết $\sigma$ | $t_{\alpha/2;(n-1)}\,s/\sqrt n$ |
-        | (2c) | không nói chuẩn, $n \ge 30$ | $z_{\alpha/2}\,s/\sqrt n$ |
+        | chuẩn | đã biết | $z_{\alpha/2}\,\dfrac{\sigma}{\sqrt n}$ |
+        | chuẩn | chưa biết | $t_{\alpha/2;(n-1)}\,\dfrac{s}{\sqrt n}$ |
+        | không nói, $n \ge 30$ | chưa biết | $z_{\alpha/2}\,\dfrac{s}{\sqrt n}$ |
+    - nho: 'tổng thể chuẩn mà chưa biết $\sigma$ thì dùng $T$.'
+    - vi_sao: |
+        Nếu đề cho $\sigma = 6$ thì máy đóng gói dùng $\varepsilon = 1.96 \times 1.5 = 2.94$, hẹp hơn 3.195. Ở đây $z_{\alpha/2} = z_{0.025} = 1.96$.
+
+        Đề không nói chuẩn mà $n \ge 30$: định lý giới hạn trung tâm (chương 3) làm $\bar x$ gần chuẩn. Trường hợp này nếu đề cho $\sigma$ thì dùng $\sigma$ thay $s$.
+
+        Bài ngược: đề cho khoảng $(a;\ b)$ thì $\varepsilon = (b - a)/2$. Từ đó $s = \varepsilon\sqrt n / t_{\alpha/2;(n-1)}$.
 
 - id: c4-phan-phoi-student
   muc: "4.3"
-  tieu_de: 'Phân phối Student: ngưỡng $t$ nới hơn $z$'
+  tieu_de: 'Cân càng ít, khoảng càng phải nới'
   loai: khai-niem
+  ky_hieu_khac: 'Slide ký hiệu phân vị Student là $t_{\alpha/2;(n-1)}$ (ch4 tr. 299). Bảng không có dòng cần tra thì slide cho tra gần đúng bảng chuẩn (tr. 313).'
   khoi:
     - md: |
-        **Phân phối Student** với $\nu$ bậc tự do trông giống chuẩn tắc nhưng đuôi dày hơn, nên ngưỡng $t_{\alpha/2;\nu}$ luôn xa 0 hơn $z_{\alpha/2}$ và càng gần $z_{\alpha/2}$ khi $\nu$ tăng.
+        Cân càng ít gói thì $s$ đoán mức lệch giữa các gói càng thô, nên càng phải nới khoảng.
 
-        Vì sao thay $\sigma$ bằng $s$ thì phải nới ngưỡng, và nới bao nhiêu?
-
-        Mỗi mẫu cho một $s$ khác nhau, nên $(\bar x - \mu)/(s/\sqrt n)$ dao động nhiều hơn $(\bar x - \mu)/(\sigma/\sqrt n)$ và đuôi dày hơn. Bậc tự do là $\nu = n - 1$ vì $s$ chỉ còn $n - 1$ độ lệch tự do. Mẫu càng nhỏ thì $s$ càng kém tin, ngưỡng càng xa 1.96: Hình 4.3 cho $t_{0.025;\nu}$ bằng 2.78; 2.26; 2.13; 2.05 khi $\nu = 4, 9, 15, 29$, rồi về 1.96 khi $\nu \to \infty$.
+        Bảng Student làm việc đó: tra ở dòng $n - 1$, gọi là **bậc tự do**. Ở tin cậy 95%, 5 gói có ngưỡng 2.78, 10 gói 2.26, 16 gói 2.13, 30 gói 2.05. Mẫu rất lớn thì về 1.96 của bảng chuẩn.
     - hinh: hinh/nguong-student.svg
-      chu_thich: 'Hình 4.3. Ngưỡng $t_{0.025;\nu}$ ($\nu = n - 1$ bậc tự do) giảm dần về $z_{0.025} = 1.96$ khi $n$ tăng'
-    - md: |
-        Cách tra: cột $\alpha/2$, dòng $\nu = n - 1$, rồi làm tròn theo chữ số thứ ba (ví dụ 2.131 thành 2.13). Bảng không có dòng $\nu$ lớn thì tra chuẩn gần đúng (slide ch4 tr. 313).
+      chu_thich: 'Hình 4.6. Ngưỡng giảm dần khi mẫu lớn lên'
+    - nho: 'cùng độ tin cậy, ngưỡng $t$ luôn lớn hơn ngưỡng $z$.'
+    - vi_sao: |
+        Mỗi mẫu cho một $s$ khác nhau. Thêm nguồn may rủi này nên $(\bar x - \mu)/(s/\sqrt n)$ dao động mạnh hơn phân phối chuẩn.
+
+        Bậc tự do là $n - 1$ vì các độ lệch $x_i - \bar x$ cộng lại bằng 0, chỉ $n - 1$ số được tự do. Tra được số ba chữ số thì làm tròn hai chữ số, ví dụ 2.131 thành 2.13.
+
+        Bảng chỉ có các dòng 1 đến 30, 40, 60, 120 và $\infty$.
 
 - id: c4-bay-z-ktc-n-nho
   muc: "4.3"
@@ -184,80 +247,111 @@
   loai: bay
   khoi:
     - md: |
-        Mẫu $n = 9$, $\bar x = 20$, $s = 3$ (chưa biết $\sigma$, tổng thể chuẩn), độ tin cậy 95%. Sai số chuẩn $s/\sqrt n = 3/3 = 1$.
-
-        Đúng là dùng Student với $n - 1 = 8$ bậc tự do: $t_{0.025;8} = 2.31$, nên khoảng là $(17.69;\ 22.31)$, dài 4.62. Dùng nhầm $z_{0.025} = 1.96$ thì khoảng là $(18.04;\ 21.96)$, chỉ dài 3.92.
-    - bay: Dùng $z_{\alpha/2}$ thay cho $t_{\alpha/2;(n-1)}$ khi $n$ nhỏ
+        Mẫu 16 gói, $\bar x = 497$, $s = 6$. Tổng thể chuẩn, đề không cho $\sigma$. Đúng là dùng ngưỡng Student 2.13:
+        $$(497 - 3.195;\ 497 + 3.195) = (493.805;\ 500.195)$$
+    - bay: Dùng $z_{\alpha/2}$ thay cho $t_{\alpha/2;(n-1)}$
       md: |
-        Khoảng $z$ hẹp hơn nên trông chính xác hơn, nhưng ngưỡng 1.96 chỉ đúng khi biết $\sigma$. Với $s$ tính từ 9 quan sát, khoảng dựng bằng 1.96 chỉ chứa $\mu$ khoảng 91% số lần chứ không phải 95% (tính bằng phân phối Student 8 bậc), nên độ tin cậy 95% ghi trên đề bị nói quá.
+        Lấy 1.96 thay cho 2.13 thì được $(494.06;\ 499.94)$ chứ không phải $(493.805;\ 500.195)$. Khoảng hẹp đi, trông chính xác hơn, và ta tưởng nhầm rằng 500 g nằm ngoài khoảng.
+    - hinh: hinh/z-hay-t.svg
+      chu_thich: 'Hình 4.7. Cùng mẫu, hai ngưỡng'
+    - nho: 'tổng thể chuẩn, chưa biết $\sigma$, mẫu nhỏ thì tra bảng Student.'
+    - vi_sao: |
+        Ngưỡng 1.96 chỉ đúng khi biết $\sigma$. Với $s$ tính từ 16 gói, khoảng dựng bằng 1.96 chỉ chứa $\mu$ khoảng 93% số lần chứ không phải 95%. Độ tin cậy ghi trên đề bị nói quá, và mẫu càng nhỏ càng lệch nhiều.
 
 - id: c4-ktc-ty-le
   muc: "4.3"
-  tieu_de: 'Khoảng tin cậy cho tỷ lệ'
+  tieu_de: 'Cả kho có bao nhiêu phần gói lỗi?'
   loai: khai-niem
   ky_hieu_khac: 'Slide ký hiệu tỷ lệ mẫu là $f$ (giá trị cụ thể) hoặc $F$ (biến ngẫu nhiên); giáo trình viết $\hat p$ (dạng 1, Bảng 3, ch4 tr. 299).'
   khoi:
     - md: |
-        **Khoảng tin cậy cho tỷ lệ** $p$ là $(f - \varepsilon;\ f + \varepsilon)$ với $\varepsilon = z_{\alpha/2}\sqrt{f(1-f)/n}$, dùng khi $n \ge 30$.
+        Soi 250 gói thấy 22 gói lỗi bao bì: tỷ lệ mẫu $f = 22/250 = 0.088$. Tỷ lệ lỗi $p$ của **mọi** gói nằm đâu?
 
-        Hỏi 400 người thấy 232 người dùng một ứng dụng, tỷ lệ người dùng của cả vùng nằm ở khoảng nào?
+        Vẫn là tâm $\pm$ ngưỡng × sai số chuẩn. Với tỷ lệ, sai số chuẩn là
+        $$\sqrt{\frac{f(1-f)}{n}} = \sqrt{\frac{0.088 \times 0.912}{250}} = 0.0179$$
+        Ngưỡng tra bảng **chuẩn**, tin cậy 95% là 1.96:
+        $$\varepsilon = 1.96 \times 0.0179 = 0.0351$$
+        $$(0.088 - 0.0351;\ 0.088 + 0.0351) = (0.0529;\ 0.1231)$$
+        Một phía thì đổi 1.96 thành 1.64, được $(0.0586;\ 1)$ hoặc $(0;\ 0.1174)$.
+    - nho: '$\varepsilon = z_{\alpha/2}\sqrt{f(1-f)/n}$, dùng khi $n \ge 30$.'
+    - vi_sao: |
+        Ghi mỗi gói lỗi là 1, gói tốt là 0 thì $f$ chính là trung bình của $n$ số đó. Một số 0 hoặc 1 có phương sai $p(1-p)$, nên trung bình của $n$ số có phương sai $p(1-p)/n$. Chưa biết $p$ nên thay bằng $f$.
 
-        Có $f = 232/400 = 0.58$. Mỗi người là một giá trị 0 hoặc 1 có phương sai $p(1-p)$; $f$ là trung bình của $n$ giá trị đó nên có phương sai $p(1-p)/n$, tương tự $\bar x$ có $\sigma^2/n$. Chưa biết $p$ nên thay bằng $f$ (khác kiểm định, nơi $H_0$ cho sẵn $p_0$). Sai số chuẩn là $\sqrt{0.58 \times 0.42/400} = 0.0247$.
-
-        Với 95%: $\varepsilon = 1.96 \times 0.0247 = 0.0484$ và khoảng $(0.5316;\ 0.6284)$. Một phía dùng $z_{0.05} = 1.64$ nên $\varepsilon_1 = 1.64 \times 0.0247 = 0.0405$:
-
-        | Khoảng | Dạng | Với số liệu |
-        |---|---|---|
-        | Hai phía | $(f - \varepsilon;\ f + \varepsilon)$ | $(0.5316;\ 0.6284)$ |
-        | Bên trái (chặn dưới) | $(f - \varepsilon_1;\ 1)$ | $(0.5395;\ 1)$ |
-        | Bên phải (chặn trên) | $(0;\ f + \varepsilon_1)$ | $(0;\ 0.6205)$ |
+        Một phía: $\varepsilon_1 = 1.64 \times 0.0179 = 0.0294$, nên cận dưới là $0.088 - 0.0294$, cận trên là $0.088 + 0.0294$.
 
 - id: c4-dieu-kien-ktc
   muc: "4.3"
-  tieu_de: 'Điều kiện áp dụng của khoảng tin cậy'
+  tieu_de: 'Khi nào được dùng công thức khoảng tin cậy?'
   loai: dieu-kien
   phuong_phap: khoang-tin-cay
+  ky_hieu_khac: 'Slide nói về cách lấy mẫu ở ch4 tr. 271–273.'
   khoi:
     - md: |
-        **Điều kiện áp dụng** là những giả thiết để phân phối của $\bar x$ (hoặc $f$) đúng như công thức đã giả định; chỉ khi thỏa thì độ tin cậy ghi trên đề mới là độ tin cậy thật.
+        Trước khi tính, hỏi ba câu:
 
-        Khi nào được dùng công thức khoảng tin cậy?
+        1. Mẫu có lấy **ngẫu nhiên** không? Chỉ cân các gói nằm trên cùng thì không.
+        2. Tính trung bình: tổng thể chuẩn, hoặc $n \ge 30$?
+        3. Tính tỷ lệ: $n \ge 30$?
 
-        - **Mẫu ngẫu nhiên, quan sát độc lập.** Công thức $\sigma^2/n$ cộng phương sai của các quan sát độc lập, và mẫu thuận tiện (chỉ hỏi người đi ngang cửa hàng) không đại diện cho tổng thể (slide ch4 tr. 271–273). Kiểm tra: đề ghi "chọn ngẫu nhiên".
-        - **Trung bình:** tổng thể chuẩn (dùng $z$ nếu biết $\sigma$, $t$ nếu chưa biết) hoặc $n \ge 30$ để định lý giới hạn trung tâm làm $\bar x$ gần chuẩn. Kiểm tra: đề nói "chuẩn" hay chỉ cho $n$.
-        - **Tỷ lệ:** $n \ge 30$, vì $f$ là trung bình của $n$ giá trị 0 hoặc 1 nên cần $n$ lớn mới gần chuẩn (slide ch4 tr. 299). Kiểm tra: so $n$ với 30.
-
-        **Không thỏa thì sai ở đâu.** Ngưỡng $z$ hay $t$ lấy từ phân phối đã giả định nên không còn đúng; khoảng chứa tham số ít hơn mức ghi trên đề, nên "độ tin cậy 95%" thành nói quá.
-
-        Áp vào số liệu của đề:
-
-        | Đề cho | Đủ điều kiện? |
+        | Đề cho | Kết luận |
         |---|---|
-        | $n = 12$, tổng thể chuẩn, chưa biết $\sigma$ | đủ, dùng $t$ với 11 bậc |
-        | $n = 45$, không nói chuẩn | đủ, dùng $z$ với $s$ |
-        | $n = 20$, không nói chuẩn | chưa đủ: $n < 30$ và không biết tổng thể chuẩn |
-        | tỷ lệ, $n = 25$ | chưa đủ: $n < 30$ |
+        | $n = 12$, tổng thể chuẩn, chưa biết $\sigma$ | được, dùng $T$ |
+        | $n = 45$, không nói chuẩn | được, dùng $Z$ |
+        | $n = 20$, không nói chuẩn | không được |
+        | tỷ lệ, $n = 25$ | không được |
+    - nho: 'mẫu không ngẫu nhiên thì $n$ lớn đến đâu cũng không cứu được.'
+    - vi_sao: |
+        Mẫu thuận tiện, như chỉ hỏi người đi ngang cửa hàng, không đại diện cho tổng thể. Công thức còn giả định các quan sát độc lập với nhau.
+
+        Ngưỡng $z$ hay $t$ chỉ đúng khi $\bar x$ (hoặc $f$) gần phân phối chuẩn. Điều đó có khi tổng thể chuẩn, hoặc khi $n$ đủ lớn.
+
+        Không đủ điều kiện mà vẫn tính thì khoảng trúng ít hơn mức ghi trên đề: "tin cậy 95%" thành nói quá.
 
 - id: c4-co-mau-toi-thieu
   muc: "4.4"
-  tieu_de: 'Cỡ mẫu tối thiểu'
+  tieu_de: 'Muốn sai không quá 2 g thì cân mấy gói?'
   loai: khai-niem
-  ky_hieu_khac: 'Slide ghi $n \ge (z_{\alpha/2}\sigma/\varepsilon)^2$ làm tròn lên; tỷ lệ chưa có thông tin dùng $n \ge (z_{\alpha/2}/(2\varepsilon))^2$ (quy ước, ch4 tr. 300).'
+  ky_hieu_khac: 'Slide ghi $n \ge (z_{\alpha/2}\sigma/\varepsilon)^2$, làm tròn lên (ch4 tr. 300).'
   khoi:
     - md: |
-        **Cỡ mẫu tối thiểu** là số quan sát ít nhất để độ chính xác $\varepsilon$ của khoảng tin cậy không vượt một ngưỡng cho trước.
+        Khoảng từ 16 gói có $\varepsilon = 3.195$ g, còn rộng. Muốn $\varepsilon \le 2$ g, tin cậy 95%, thì phải cân nhiều hơn.
 
-        Muốn sai số không quá 0.6 thì phải đo bao nhiêu quan sát?
+        Ta lấy $s = 6$ g làm mức lệch giữa các gói, dùng ngưỡng 1.96, rồi giải $1.96 \times 6/\sqrt n \le 2$:
+        $$n \ge \left(\frac{1.96 \times 6}{2}\right)^2 = 34.5744$$
+        Làm tròn **lên** thành 35 gói, tức cân thêm $35 - 16 = 19$ gói.
 
-        Biết $\sigma = 3$, độ tin cậy 95%, $\varepsilon \le 0.6$. Từ $\varepsilon = z_{\alpha/2}\,\sigma/\sqrt n$, nhân hai vế với $\sqrt n$, chia cho $\varepsilon$ rồi bình phương:
-        $$n \ge \left(\frac{z_{\alpha/2}\,\sigma}{\varepsilon}\right)^2 = \left(\frac{1.96 \times 3}{0.6}\right)^2 = 9.8^2 = 96.04$$
-        $n$ là số nguyên và $n = 96$ cho $\varepsilon = 0.6001 > 0.6$, nên làm tròn **lên** thành 97.
-
-        Tỷ lệ chưa biết gì về $p$: $f(1-f) \le 1/4$ (lớn nhất khi $f = 1/2$) nên
-        $$n \ge \left(\frac{z_{\alpha/2}}{2\varepsilon}\right)^2 = \left(\frac{1.96}{2 \times 0.04}\right)^2 = 24.5^2 = 600.25 \to 601$$
-        Hình 4.4 ($\sigma = 3$): $n = 25, 100, 400$ cho $\varepsilon = 1.176;\ 0.588;\ 0.294$, tức $n$ tăng 4 lần thì $\varepsilon$ giảm một nửa, vì $\varepsilon$ tỷ lệ với $1/\sqrt n$.
+        Cân càng nhiều, khoảng càng hẹp: $n = 25, 100, 400$ cho $\varepsilon = 2.352;\ 1.176;\ 0.588$.
     - hinh: hinh/co-mau.svg
-      chu_thich: 'Hình 4.4. Khoảng tin cậy 95% quanh cùng $\bar x$ với $\sigma = 3$: $n = 25, 100, 400$ cho $\varepsilon = 1.176;\ 0.588;\ 0.294$'
+      chu_thich: 'Hình 4.8. $n$ gấp 4 thì $\varepsilon$ còn một nửa'
+    - nho: '$n \ge (z_{\alpha/2}\,\sigma/\varepsilon)^2$, chưa biết $\sigma$ thì thay bằng $s$.'
+    - vi_sao: |
+        Nhân hai vế của $z_{\alpha/2}\,\sigma/\sqrt n \le \varepsilon$ với $\sqrt n$, chia cho $\varepsilon$ rồi bình phương thì ra công thức.
+
+        Làm tròn lên vì 34 gói cho $\varepsilon$ lớn hơn 2.
+
+        Dùng $z$ chứ không dùng $t$ vì bậc tự do của $t$ phụ thuộc chính $n$ đang phải tìm.
+
+        $\varepsilon$ tỷ lệ với $1/\sqrt n$, nên muốn hẹp đi một nửa phải cân gấp bốn.
+
+- id: c4-co-mau-ty-le
+  muc: "4.4"
+  tieu_de: 'Đoán tỷ lệ lỗi thì soi mấy gói?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide gọi $n \ge (z_{\alpha/2}/(2\varepsilon))^2$ là công thức quy ước (ch4 tr. 300).'
+  khoi:
+    - md: |
+        Muốn đoán tỷ lệ gói lỗi sai không quá 0.04, tin cậy 95%. Cần soi bao nhiêu gói?
+
+        Công thức cần biết $f$, mà chưa soi thì chưa có $f$. Ta lấy trường hợp xấu nhất, cho khoảng rộng nhất, là $f = 0.5$. Khi đó:
+        $$n \ge \left(\frac{1.96}{2 \times 0.04}\right)^2 = 600.25$$
+        Làm tròn lên, cần soi **601** gói.
+
+        Đề có cho mẫu sơ bộ thì slide vẫn quy ước dùng công thức này.
+    - nho: 'tìm cỡ mẫu cho tỷ lệ: $n \ge (z_{\alpha/2}/(2\varepsilon))^2$.'
+    - vi_sao: |
+        $\varepsilon = z_{\alpha/2}\sqrt{f(1-f)/n}$. Tích $f(1-f)$ lớn nhất bằng $1/4$, khi $f = 0.5$. Thay $1/4$ vào rồi giải ra $n$ thì được công thức trên, đủ dùng cho mọi giá trị của $f$.
+
+        Slide có nêu cách dùng $f$ của mẫu sơ bộ, nhưng ghi là chỉ để tham khảo.
 
 - id: c4-bay-do-dai-eps
   muc: "4.4"
@@ -265,26 +359,37 @@
   loai: bay
   khoi:
     - md: |
-        Đề: độ dài khoảng tin cậy 95% không vượt 1.2, $\sigma = 3$. Khoảng $(\bar x - \varepsilon;\ \bar x + \varepsilon)$ có độ dài $2\varepsilon$.
-
-        Độ dài không vượt 1.2 nghĩa là $2\varepsilon \le 1.2$, tức $\varepsilon \le 0.6$, nên $n \ge (1.96 \times 3/0.6)^2 = 96.04$, lấy $n = 97$. Nếu coi 1.2 là $\varepsilon$ thì $n \ge (1.96 \times 3/1.2)^2 = 24.01$, lấy $n = 25$.
+        Đề: **độ dài** khoảng tin cậy 95% không quá 4 g, $\sigma = 6$ g. Khoảng $(\bar x - \varepsilon;\ \bar x + \varepsilon)$ dài $2\varepsilon$.
+    - hinh: hinh/do-dai.svg
+      chu_thich: 'Hình 4.9. Hai nửa, mỗi nửa dài $\varepsilon$'
+    - md: |
+        Vậy $2\varepsilon \le 4$, tức $\varepsilon \le 2$:
+        $$n \ge \left(\frac{1.96 \times 6}{2}\right)^2 = 34.5744$$
+        Cần 35 gói.
     - bay: Lấy độ dài làm $\varepsilon$
       md: |
-        Đề cho "độ dài" thì $\varepsilon$ chỉ bằng một nửa, vì khoảng trải đều sang hai phía của $\bar x$. Lấy cả độ dài làm $\varepsilon$ cho ra cỡ mẫu nhỏ hơn nhiều (25 so với 97) và khoảng thật sự dài gấp đôi yêu cầu.
+        Thế $\varepsilon = 4$ vào công thức thì ra $n = 9$. Khoảng thật sự dài gần gấp đôi yêu cầu.
+    - nho: 'đề cho độ dài thì chia đôi mới được $\varepsilon$.'
+    - vi_sao: |
+        Khoảng nới đều sang hai bên của $\bar x$, mỗi bên $\varepsilon$, nên cả đoạn dài $2\varepsilon$.
 
 - id: c4-uoc-luong-so-luong
   muc: "4.4"
-  tieu_de: 'Từ khoảng tin cậy của tỷ lệ đến số lượng'
+  tieu_de: 'Kho 10000 gói thì có mấy gói lỗi?'
   loai: khai-niem
+  ky_hieu_khac: 'Slide ví dụ đổi khoảng của tỷ lệ thành khoảng số phiếu (ch4 tr. 308).'
   khoi:
     - md: |
-        **Ước lượng số lượng** là đổi khoảng tin cậy của tỷ lệ $p$ thành khoảng cho số phần tử có tính chất đó trong tổng thể $N$ phần tử, bằng cách nhân hai cận với $N$.
+        Kho có 10000 gói. Ở thẻ tỷ lệ ta đã biết, với độ tin cậy 95%, tỷ lệ gói lỗi $p$ nằm trong $(0.0529;\ 0.1231)$. Vậy **số** gói lỗi nằm đâu?
 
-        Biết tỷ lệ nằm trong khoảng nào thì cả trường có bao nhiêu sinh viên như vậy?
+        Số gói lỗi bằng $10000 \times p$, nên chỉ việc nhân cả hai đầu:
+        $$(0.0529 \times 10000;\ 0.1231 \times 10000) = (529;\ 1231)$$
+        Đây là **ước lượng số lượng**. Độ tin cậy vẫn là 95%.
+    - nho: 'số lượng = tỷ lệ × tổng số, nhân cả hai cận.'
+    - vi_sao: |
+        Nhân một số dương vào cả hai cận không làm đổi thứ tự, nên $p$ nằm trong $(a;\ b)$ thì $Np$ nằm trong $(Na;\ Nb)$, với $N$ là số phần tử của tổng thể.
 
-        Số phần tử có tính chất đang xét bằng $N \times p$. Nhân một số dương với cả hai cận không đổi thứ tự cận, nên $p \in (a;\ b)$ thì $Np \in (Na;\ Nb)$. Dùng khoảng $(0.5316;\ 0.6284)$ của thẻ khoảng tin cậy cho tỷ lệ với $N = 5000$ sinh viên:
-        $$(0.5316 \times 5000;\ 0.6284 \times 5000) = (2658;\ 3142)$$
-        Khoảng cho số lượng rộng hơn khoảng cho tỷ lệ $N$ lần, nhưng có cùng độ tin cậy 95%. Với trung bình cũng vậy: tổng doanh thu của $N$ cửa hàng nằm trong $(N(\bar x - \varepsilon);\ N(\bar x + \varepsilon))$ (slide ch4 tr. 308, 318, 320).
+        Tổng cũng làm vậy với trung bình: tổng khối lượng 10000 gói nằm trong $10000 \times (493.805;\ 500.195)$ g.
 
 - id: c4-bay-nghich-dao-so-ca
   muc: "4.4"
@@ -292,11 +397,15 @@
   loai: bay
   khoi:
     - md: |
-        Đánh dấu 200 con cá rồi thả xuống hồ. Lần sau bắt 500 con thấy 80 con có dấu: $f = 80/500 = 0.16$ là tỷ lệ cá có dấu. Gọi $N$ là số cá trong hồ thì tỷ lệ cá có dấu của cả hồ là $p = 200/N$, tức $N = 200/p$.
+        Muốn đếm cá trong hồ: bắt 200 con, đánh dấu, thả lại. Lần sau bắt 500 con thấy 80 con có dấu.
 
-        Khoảng 95% cho $p$: $\varepsilon = 1.96\sqrt{0.16 \times 0.84/500} = 0.0321$, nên $p \in (0.1279;\ 0.1921)$. $N = 200/p$ nên $p$ lớn thì $N$ nhỏ:
-
-        $p$ lớn nhất là $0.1921$ thì $N = 200/0.1921 = 1041$ con, đó là cận **dưới** của $N$. $p$ nhỏ nhất là $0.1279$ thì $N = 200/0.1279 = 1564$ con, đó là cận **trên**.
+        Gọi $N$ là số cá thì tỷ lệ có dấu của cả hồ là $p = 200/N$, nên $N = 200/p$. Khoảng 95% của $p$, tính từ $f = 80/500$, là $(0.1279;\ 0.1921)$. Vì chia cho $p$ nên hai đầu **đổi chỗ**:
+        $$\left(\frac{200}{0.1921};\ \frac{200}{0.1279}\right) = (1041;\ 1564)$$
     - bay: Ghép cận trên với cận trên
       md: |
-        Khi $N$ chia cho $p$, hàm giảm nên thứ tự cận đảo ngược: cận dưới của $N$ ứng với cận trên của $p$. Ghép cùng phía sẽ ra khoảng $(1564;\ 1041)$ có cận dưới lớn hơn cận trên. Khác với thẻ trước, nơi nhân với $N$ giữ nguyên thứ tự. Khoảng đúng là $(1041;\ 1564)$ con cá.
+        $p$ càng lớn thì $N$ càng nhỏ. Cận dưới của $N$ phải tính từ cận **trên** của $p$.
+    - nho: '$N$ nằm ở mẫu số thì đảo thứ tự cận.'
+    - vi_sao: |
+        $\varepsilon = 1.96\sqrt{0.16 \times 0.84/500} = 0.0321$, nên $p$ nằm trong $(0.16 - 0.0321;\ 0.16 + 0.0321)$.
+
+        Ghép cùng phía sẽ ra $(1564;\ 1041)$, cận dưới lớn hơn cận trên. Đó là dấu hiệu đã làm sai.

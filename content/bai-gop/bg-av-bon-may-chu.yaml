@@ -1,0 +1,285 @@
+# Bài gộp bg-av-bon-may-chu, theo phong cách đề cũ. Số của biến thể do tinh/bg_av_bon_may_chu.py tính.
+id: bg-av-bon-may-chu
+khoi: anova
+chuong:
+- c7
+nhom: thi-thu
+tieu_de: Thời gian phản hồi của bốn máy chủ
+nguon:
+  loai: moi
+tinh: tinh/bg_av_bon_may_chu.py
+bien_the:
+- ten:
+  - Máy chủ A
+  - Máy chủ B
+  - Máy chủ C
+  - Máy chủ D
+  ten_ngan:
+  - A
+  - B
+  - C
+  - D
+  cot: Máy chủ
+  n:
+  - 5
+  - 7
+  - 9
+  - 7
+  xb:
+  - 127.3
+  - 109.6
+  - 128.9
+  - 119.6
+  sh:
+  - 10.0
+  - 7.8
+  - 7.0
+  - 7.8
+  bang: |-
+    | Máy chủ | Máy chủ A | Máy chủ B | Máy chủ C | Máy chủ D |
+    |---|---|---|---|---|
+    | Số quan sát | 5 | 7 | 9 | 7 |
+    | Trung bình mẫu | 127.3 | 109.6 | 128.9 | 119.6 |
+    | Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia số quan sát) | 10 | 7.8 | 7 | 7.8 |
+  msw: 74.6983
+  msw_hc: 63.42
+  msw_n: 64.0271
+  msw_tb: 67.67
+  msw_can: 8.6428
+  mien: $(3.01;\ +\infty)$
+  mien_dao: $(8.64;\ +\infty)$
+  mien_k: $(2.78;\ +\infty)$
+  mien_n: $(2.95;\ +\infty)$
+  mien_t: $(-\infty;\ -2.06) \cup (2.06;\ +\infty)$
+  ng: 3.01
+  d1: 3
+  d2: 24
+  f: 7.4859
+  ssb: 1677.5443
+  ssw: 1792.76
+  f_ss: 0.9357
+  f_df: 6.5501
+  f_kn: 1.0423
+  f_nguoc: 0.1336
+  ck: LSD $\approx 9.5167$, hai nhóm khác nhau
+  ck_nguoc: LSD $\approx 9.5167$, chưa đủ bằng chứng là khác
+  ck_1p: LSD $\approx 7.8998$, hai nhóm khác nhau
+  ck_mot: LSD $\approx 6.7294$, hai nhóm khác nhau
+  ck_can: LSD $\approx 43.9653$, chưa đủ bằng chứng là khác
+  t: 2.06
+  lsd_c: 9.5167
+  hieu_c: 10.0
+  dau: '>'
+  ketluan: hai nhóm khác nhau
+- ten:
+  - Máy chủ A
+  - Máy chủ B
+  - Máy chủ C
+  - Máy chủ D
+  ten_ngan:
+  - A
+  - B
+  - C
+  - D
+  cot: Máy chủ
+  n:
+  - 8
+  - 5
+  - 7
+  - 8
+  xb:
+  - 110.6
+  - 114.9
+  - 124.3
+  - 109.2
+  sh:
+  - 12.0
+  - 11.9
+  - 10.0
+  - 8.6
+  bang: |-
+    | Máy chủ | Máy chủ A | Máy chủ B | Máy chủ C | Máy chủ D |
+    |---|---|---|---|---|
+    | Số quan sát | 8 | 5 | 7 | 8 |
+    | Trung bình mẫu | 110.6 | 114.9 | 124.3 | 109.2 |
+    | Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia số quan sát) | 12 | 11.9 | 10 | 8.6 |
+  msw: 131.3221
+  msw_hc: 112.1733
+  msw_n: 112.5618
+  msw_tb: 114.8925
+  msw_can: 11.4596
+  mien: $(3.01;\ +\infty)$
+  mien_dao: $(8.64;\ +\infty)$
+  mien_k: $(2.78;\ +\infty)$
+  mien_n: $(2.95;\ +\infty)$
+  mien_t: $(-\infty;\ -2.06) \cup (2.06;\ +\infty)$
+  ng: 3.01
+  d1: 3
+  d2: 24
+  f: 2.5869
+  ssb: 1019.1586
+  ssw: 3151.73
+  f_ss: 0.3234
+  f_df: 2.2636
+  f_kn: 0.3548
+  f_nguoc: 0.3866
+  ck: LSD $\approx 13.4579$, chưa đủ bằng chứng là khác
+  ck_nguoc: LSD $\approx 13.4579$, hai nhóm khác nhau
+  ck_1p: LSD $\approx 11.1714$, chưa đủ bằng chứng là khác
+  ck_mot: LSD $\approx 10.5573$, chưa đủ bằng chứng là khác
+  ck_can: LSD $\approx 87.9201$, chưa đủ bằng chứng là khác
+  t: 2.06
+  lsd_c: 13.4579
+  hieu_c: 5.7
+  dau: <
+  ketluan: chưa đủ bằng chứng là hai nhóm khác nhau
+- ten:
+  - Máy chủ A
+  - Máy chủ B
+  - Máy chủ C
+  - Máy chủ D
+  ten_ngan:
+  - A
+  - B
+  - C
+  - D
+  cot: Máy chủ
+  n:
+  - 8
+  - 5
+  - 7
+  - 8
+  xb:
+  - 129.9
+  - 115.8
+  - 112.0
+  - 122.4
+  sh:
+  - 10.1
+  - 8.0
+  - 12.9
+  - 7.7
+  bang: |-
+    | Máy chủ | Máy chủ A | Máy chủ B | Máy chủ C | Máy chủ D |
+    |---|---|---|---|---|
+    | Số quan sát | 8 | 5 | 7 | 8 |
+    | Trung bình mẫu | 129.9 | 115.8 | 112 | 122.4 |
+    | Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia số quan sát) | 10.1 | 8 | 12.9 | 7.7 |
+  msw: 115.6363
+  msw_hc: 99.315
+  msw_n: 99.1168
+  msw_tb: 97.9275
+  msw_can: 10.7534
+  mien: $(3.01;\ +\infty)$
+  mien_dao: $(8.64;\ +\infty)$
+  mien_k: $(2.78;\ +\infty)$
+  mien_n: $(2.95;\ +\infty)$
+  mien_t: $(-\infty;\ -2.06) \cup (2.06;\ +\infty)$
+  ng: 3.01
+  d1: 3
+  d2: 24
+  f: 3.8915
+  ssb: 1350.0043
+  ssw: 2775.27
+  f_ss: 0.4864
+  f_df: 3.4051
+  f_kn: 0.5408
+  f_nguoc: 0.257
+  ck: LSD $\approx 12.6286$, chưa đủ bằng chứng là khác
+  ck_nguoc: LSD $\approx 12.6286$, hai nhóm khác nhau
+  ck_1p: LSD $\approx 10.483$, chưa đủ bằng chứng là khác
+  ck_mot: LSD $\approx 9.9067$, chưa đủ bằng chứng là khác
+  ck_can: LSD $\approx 77.4185$, chưa đủ bằng chứng là khác
+  t: 2.06
+  lsd_c: 12.6286
+  hieu_c: 6.6
+  dau: <
+  ketluan: chưa đủ bằng chứng là hai nhóm khác nhau
+so_lieu: |-
+  Một nhóm vận hành đo thời gian phản hồi (ms) của các yêu cầu gửi ngẫu nhiên tới bốn máy chủ A, B, C, D. Công cụ đo chỉ xuất độ lệch chuẩn chưa hiệu chỉnh của từng máy.
+
+  {{bang}}
+
+  Giả sử các tổng thể có phân phối chuẩn, phương sai bằng nhau và các mẫu độc lập. Cần kiểm định ở mức ý nghĩa 5% xem thời gian phản hồi trung bình của bốn máy chủ có khác nhau hay không.
+cau:
+- buoc: tinh
+  chuong: c7
+  the: c7-bay-chua-hieu-chinh
+  de: |-
+    Giả sử các tổng thể có cùng phương sai $\sigma^2$. Ước lượng $\sigma^2$ theo mô hình ANOVA (trung bình bình phương trong nhóm $MSW$) là
+  dap_an: '{{msw}}'
+  sai:
+  - chon: '{{msw_hc}}'
+    loi: khac
+    vi_sao: 'Lấy $\sum (n_j - 1)\hat s_j^2$: với độ lệch chưa hiệu chỉnh phải nhân $n_j$.'
+  - chon: '{{msw_n}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Chia cho tổng số quan sát $N$ thay vì $N - k$.
+  - chon: '{{msw_tb}}'
+    loi: khac
+    vi_sao: Lấy trung bình cộng các $\hat s_j^2$, không gộp theo số quan sát.
+  - chon: '{{msw_can}}'
+    loi: khac
+    vi_sao: Đây là $\sqrt{MSW}$, ước lượng của $\sigma$ chứ không phải $\sigma^2$.
+  giai_thich: |-
+    Độ lệch chuẩn chưa hiệu chỉnh đã chia cho $n_j$ nên $SSW = \sum n_j \hat s_j^2$; $MSW = SSW/(N - k) \approx {{msw}}$.
+- buoc: tinh
+  chuong: c7
+  the: c7-nguong-f
+  de: Miền bác bỏ của bài toán kiểm định ở mức ý nghĩa 5% là
+  dap_an: '{{mien}}'
+  sai:
+  - chon: '{{mien_dao}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Tra ngược bậc tự do tử số với mẫu số.
+  - chon: '{{mien_k}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do tử số $k$ thay cho $k - 1$.
+  - chon: '{{mien_n}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do mẫu số $N$ thay cho $N - k$.
+  - chon: '{{mien_t}}'
+    loi: khac
+    vi_sao: Kiểm định F trong ANOVA chỉ bác bỏ ở đuôi phải, không dùng miền hai phía.
+  giai_thich: |-
+    Bậc tự do $k - 1 = {{d1}}$, $N - k = {{d2}}$; bảng Fisher 5% cho $f_{0.05}({{d1}}; {{d2}}) = {{ng}}$. Miền bác bỏ nằm bên phải giá trị này.
+- buoc: tinh
+  chuong: c7
+  the: c7-thong-ke-f
+  de: Tính giá trị thống kê kiểm định $F$ của bài toán.
+  dap_an: '{{f}}'
+  sai:
+  - chon: '{{f_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Lấy SSB chia SSW, quên chia mỗi tổng cho bậc tự do.
+  - chon: '{{f_df}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do $k$ và $N$ thay cho $k - 1$ và $N - k$.
+  - chon: '{{f_kn}}'
+    loi: khac
+    vi_sao: Quên nhân số quan sát khi tính SSB.
+  - chon: '{{f_nguoc}}'
+    loi: khac
+    vi_sao: Lấy MSW chia MSB, ngược tử với mẫu.
+  giai_thich: |-
+    $SSB \approx {{ssb}}$, $SSW \approx {{ssw}}$, bậc tự do {{d1}} và {{d2}}; $F = \dfrac{SSB/{{d1}}}{SSW/{{d2}}} \approx {{f}}$. Khi bấm máy giữ đủ chữ số, chỉ làm tròn kết quả cuối.
+- buoc: ket-luan
+  chuong: c7
+  the: c7-so-tung-cap
+  de: So sánh nhóm B với nhóm D bằng LSD của Fisher ở mức 5%. Kết luận đúng là
+  dap_an: '{{ck}}'
+  sai:
+  - chon: '{{ck_nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: LSD đúng nhưng so sai với hiệu trung bình.
+  - chon: '{{ck_1p}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.05}$ thay cho $t_{0.025}$.
+  - chon: '{{ck_mot}}'
+    loi: khac
+    vi_sao: Chỉ dùng số quan sát của nhóm B.
+  - chon: '{{ck_can}}'
+    loi: khac
+    vi_sao: Quên lấy căn trong LSD.
+  giai_thich: |-
+    $MSW \approx {{msw}}$, $t_{0.025}({{d2}}) = {{t}}$, LSD $\approx {{lsd_c}}$. Hiệu trung bình mẫu có trị tuyệt đối $\approx {{hieu_c}} {{dau}}$ LSD nên {{ketluan}}.

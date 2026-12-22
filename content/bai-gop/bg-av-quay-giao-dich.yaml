@@ -1,0 +1,255 @@
+# Bài gộp bg-av-quay-giao-dich, theo phong cách đề cũ. Số của biến thể do tinh/bg_av_quay_giao_dich.py tính.
+id: bg-av-quay-giao-dich
+khoi: anova
+chuong:
+- c7
+nhom: luyen-tap
+tieu_de: Thời gian giao dịch ở ba quầy
+nguon:
+  loai: moi
+tinh: tinh/bg_av_quay_giao_dich.py
+bien_the:
+- ten:
+  - Quầy A
+  - Quầy B
+  - Quầy C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Quầy
+  n:
+  - 6
+  - 8
+  - 8
+  sx:
+  - 84
+  - 131
+  - 125
+  sx2:
+  - 1186
+  - 2191
+  - 2009
+  bang: |-
+    | Quầy | Quầy A | Quầy B | Quầy C |
+    |---|---|---|---|
+    | Số quan sát | 6 | 8 | 8 |
+    | Tổng các số đo | 84 | 131 | 125 |
+    | Tổng bình phương các số đo | 1186 | 2191 | 2009 |
+  ssw: 111.75
+  ssw_ssb: 19.7045
+  ssw_ms: 5.8816
+  ssw_x2: 5386.0
+  kmot: (11.9307; 16.0693)
+  msw: 5.8816
+  d2: 19
+  t: 2.09
+  xi: 14.0
+  ni: 6
+  e: 2.0693
+  kmot_n: (12.9194; 15.0806)
+  kmot_1p: (12.2872; 15.7128)
+  kmot_rieng: (12.5162; 15.4838)
+  fkl: $F \approx 1.6751$, chưa bác bỏ $H_0$
+  fkl_nguoc: $F \approx 1.6751$, bác bỏ $H_0$
+  fkl_ss: $F \approx 0.1763$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 0.2544$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 1.2931$, chưa bác bỏ $H_0$
+  f: 1.6751
+  ng: 3.52
+  ssb: 19.7045
+  d1: 2
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+- ten:
+  - Quầy A
+  - Quầy B
+  - Quầy C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Quầy
+  n:
+  - 7
+  - 8
+  - 6
+  sx:
+  - 89
+  - 102
+  - 102
+  sx2:
+  - 1169
+  - 1332
+  - 1786
+  bang: |-
+    | Quầy | Quầy A | Quầy B | Quầy C |
+    |---|---|---|---|
+    | Số quan sát | 7 | 8 | 6 |
+    | Tổng các số đo | 89 | 102 | 102 |
+    | Tổng bình phương các số đo | 1169 | 1332 | 1786 |
+  ssw: 120.9286
+  ssw_ssb: 78.0238
+  ssw_ms: 6.7183
+  ssw_x2: 4287.0
+  kmot: (10.657; 14.7716)
+  msw: 6.7183
+  d2: 18
+  t: 2.1
+  xi: 12.7143
+  ni: 7
+  e: 2.0573
+  kmot_n: (11.5265; 13.9021)
+  kmot_1p: (11.0195; 14.4091)
+  kmot_rieng: (10.4015; 15.0271)
+  fkl: $F \approx 5.8069$, bác bỏ $H_0$
+  fkl_nguoc: $F \approx 5.8069$, chưa bác bỏ $H_0$
+  fkl_ss: $F \approx 0.6452$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 0.9129$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 4.5164$, bác bỏ $H_0$
+  f: 5.8069
+  ng: 3.55
+  ssb: 78.0238
+  d1: 2
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+- ten:
+  - Quầy A
+  - Quầy B
+  - Quầy C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Quầy
+  n:
+  - 7
+  - 7
+  - 6
+  sx:
+  - 79
+  - 90
+  - 86
+  sx2:
+  - 923
+  - 1198
+  - 1244
+  bang: |-
+    | Quầy | Quầy A | Quầy B | Quầy C |
+    |---|---|---|---|
+    | Số quan sát | 7 | 7 | 6 |
+    | Tổng các số đo | 79 | 90 | 86 |
+    | Tổng bình phương các số đo | 923 | 1198 | 1244 |
+  ssw: 83.619
+  ssw_ssb: 30.131
+  ssw_ms: 4.9188
+  ssw_x2: 3365.0
+  kmot: (9.517; 13.0544)
+  msw: 4.9188
+  d2: 17
+  t: 2.11
+  xi: 11.2857
+  ni: 7
+  e: 1.7687
+  kmot_n: (10.2393; 12.3321)
+  kmot_1p: (9.8271; 12.7443)
+  kmot_rieng: (9.1664; 13.4051)
+  fkl: $F \approx 3.0629$, chưa bác bỏ $H_0$
+  fkl_nguoc: $F \approx 3.0629$, bác bỏ $H_0$
+  fkl_ss: $F \approx 0.3603$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 0.474$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 2.4022$, chưa bác bỏ $H_0$
+  f: 3.0629
+  ng: 3.59
+  ssb: 30.131
+  d1: 2
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+so_lieu: |-
+  Một ngân hàng ghi thời gian xử lý (phút) của các giao dịch chọn ngẫu nhiên tại ba quầy A, B, C. Phần mềm chỉ lưu tổng và tổng bình phương số đo của từng quầy.
+
+  {{bang}}
+
+  Giả sử các tổng thể có phân phối chuẩn, phương sai bằng nhau và các mẫu độc lập. Cần kiểm định ở mức ý nghĩa 5% xem thời gian xử lý trung bình của ba quầy có khác nhau hay không.
+cau:
+- buoc: nhan-dien
+  chuong: c7
+  the: c7-hai-gia-thuyet
+  de: |-
+    Gọi $\mu_A, \mu_B, \mu_C$ là trung bình tổng thể của từng nhóm. Xác định giả thuyết không và giả thuyết đối.
+  dap_an: '$H_0: \mu_A = \mu_B = \mu_C$; $H_1$: có ít nhất hai trung bình khác nhau'
+  sai:
+  - chon: '$H_0: \mu_A = \mu_B = \mu_C$; $H_1$: mọi trung bình đôi một khác nhau'
+    loi: khac
+    vi_sao: $H_1$ chỉ cần có một cặp khác nhau, không đòi mọi cặp đều khác.
+  - chon: '$H_0: \bar x_A = \bar x_B = \bar x_C$; $H_1$: có ít nhất hai $\bar x$ khác nhau'
+    loi: nham-tham-so
+    vi_sao: Giả thuyết nói về tham số của tổng thể, không nói về số đo của mẫu.
+  - chon: '$H_0$: có ít nhất hai trung bình khác nhau; $H_1: \mu_A = \mu_B = \mu_C$'
+    loi: sai-chieu-h1
+    vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
+  - chon: '$H_0: \mu_A = \mu_B = \mu_C$; $H_1: \mu_A > \mu_B > \mu_C$'
+    loi: sai-chieu-h1
+    vi_sao: Phân tích phương sai không kiểm định một thứ tự lớn bé định trước.
+  giai_thich: |-
+    ANOVA kiểm định $H_0: \mu_A = \mu_B = \mu_C$ với $H_1$: tồn tại ít nhất một cặp trung bình khác nhau.
+- buoc: tinh
+  chuong: c7
+  the: c7-tu-tong
+  de: Tính tổng bình phương trong nhóm (sai số) $SSW$.
+  dap_an: '{{ssw}}'
+  sai:
+  - chon: '{{ssw_ssb}}'
+    loi: nham-ss-ms
+    vi_sao: Đây là SSB, biến thiên giữa các nhóm.
+  - chon: '{{ssw_ms}}'
+    loi: nham-ss-ms
+    vi_sao: Đây là MSW, đã chia cho bậc tự do.
+  - chon: '{{ssw_x2}}'
+    loi: khac
+    vi_sao: Cộng các tổng bình phương mà quên trừ $(\sum x)^2/n$ của từng nhóm.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    Mỗi nhóm có tổng bình phương độ lệch $\sum x^2 - (\sum x)^2/n$; cộng ba nhóm được $SSW \approx {{ssw}}$.
+- buoc: tinh
+  chuong: c7
+  the: c7-khoang-mot-nhom
+  de: Khoảng tin cậy 95% cho trung bình $\mu_A$, dùng phương sai chung của mô hình ANOVA, là
+  dap_an: '{{kmot}}'
+  sai:
+  - chon: '{{kmot_n}}'
+    loi: khac
+    vi_sao: Chia MSW cho tổng số quan sát $N$ thay vì số quan sát của nhóm.
+  - chon: '{{kmot_1p}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.05}$ thay cho $t_{0.025}$.
+  - chon: '{{kmot_rieng}}'
+    loi: khac
+    vi_sao: Chỉ dùng độ lệch chuẩn riêng của nhóm như bài một mẫu; trong ANOVA dùng MSW.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $\bar x_{A} \pm t_{0.025}(N-k)\sqrt{MSW/n_{A}}$ với $\bar x_{A} \approx {{xi}}$, $n_{A} = {{ni}}$, $MSW \approx {{msw}}$, $t = {{t}}$ ({{d2}} bậc tự do): $\varepsilon \approx {{e}}$, khoảng {{kmot}}.
+- buoc: ket-luan
+  chuong: c7
+  the: c7-lam-tron-bai
+  de: Giá trị thống kê kiểm định $F$ và kết luận ở mức ý nghĩa 5% là
+  dap_an: '{{fkl}}'
+  sai:
+  - chon: '{{fkl_nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: So sai $F$ với giá trị tới hạn.
+  - chon: '{{fkl_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Lấy SSB chia SSW, quên chia bậc tự do.
+  - chon: '{{fkl_kn}}'
+    loi: khac
+    vi_sao: Quên nhân số quan sát khi tính SSB.
+  - chon: '{{fkl_df}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do $k$ và $N$ thay cho $k - 1$ và $N - k$.
+  giai_thich: |-
+    $SSB \approx {{ssb}}$, $SSW \approx {{ssw}}$, $F \approx {{f}}$. Giá trị tới hạn $f_{0.05}({{d1}}; {{d2}}) = {{ng}}$ và $F {{dau}} {{ng}}$ nên {{ketluan}}.

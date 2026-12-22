@@ -1,0 +1,260 @@
+# Bài gộp bg-av-dao-cat, theo phong cách đề cũ. Số của biến thể do tinh/bg_av_dao_cat.py tính.
+id: bg-av-dao-cat
+khoi: anova
+chuong:
+- c7
+nhom: luyen-tap
+tieu_de: Độ nhám bề mặt khi tiện bằng ba loại dao
+nguon:
+  loai: moi
+tinh: tinh/bg_av_dao_cat.py
+bien_the:
+- ten:
+  - Dao A
+  - Dao B
+  - Dao C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Loại dao
+  n:
+  - 6
+  - 7
+  - 5
+  xb:
+  - 31.6
+  - 31.3
+  - 33.3
+  s:
+  - 3.0
+  - 3.8
+  - 2.5
+  bang: |-
+    | Loại dao | Dao A | Dao B | Dao C |
+    |---|---|---|---|
+    | Số quan sát | 6 | 7 | 5 |
+    | Trung bình mẫu | 31.6 | 31.3 | 33.3 |
+    | Độ lệch chuẩn mẫu đã hiệu chỉnh | 3 | 3.8 | 2.5 |
+  mien: $(3.68;\ +\infty)$
+  mien_dao: $(19.43;\ +\infty)$
+  mien_k: $(3.29;\ +\infty)$
+  mien_n: $(3.55;\ +\infty)$
+  mien_t: $(-\infty;\ -2.13) \cup (2.13;\ +\infty)$
+  ng: 3.68
+  d1: 2
+  d2: 15
+  ktc: (-6.0303; 2.0303)
+  msw: 10.4427
+  t: 2.13
+  hieu: -2.0
+  e: 4.0303
+  ktc_1p: (-5.3113; 1.3113)
+  ktc_2n: (-6.3629; 2.3629)
+  ktc_mot: (-4.6016; 0.6016)
+  ktc_can: (-9.6261; 5.6261)
+  fkl: $F \approx 0.6131$, chưa bác bỏ $H_0$
+  fkl_nguoc: $F \approx 0.6131$, bác bỏ $H_0$
+  fkl_ss: $F \approx 0.0817$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 0.1132$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 0.4905$, chưa bác bỏ $H_0$
+  f: 0.6131
+  ssb: 12.8044
+  ssw: 156.64
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+- ten:
+  - Dao A
+  - Dao B
+  - Dao C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Loại dao
+  n:
+  - 6
+  - 8
+  - 4
+  xb:
+  - 30.3
+  - 28.7
+  - 36.0
+  s:
+  - 2.5
+  - 3.2
+  - 3.5
+  bang: |-
+    | Loại dao | Dao A | Dao B | Dao C |
+    |---|---|---|---|
+    | Số quan sát | 6 | 8 | 4 |
+    | Trung bình mẫu | 30.3 | 28.7 | 36 |
+    | Độ lệch chuẩn mẫu đã hiệu chỉnh | 2.5 | 3.2 | 3.5 |
+  mien: $(3.68;\ +\infty)$
+  mien_dao: $(19.43;\ +\infty)$
+  mien_k: $(3.29;\ +\infty)$
+  mien_n: $(3.55;\ +\infty)$
+  mien_t: $(-\infty;\ -2.13) \cup (2.13;\ +\infty)$
+  ng: 3.68
+  d1: 2
+  d2: 15
+  ktc: (-11.2803; -3.3197)
+  msw: 9.312
+  t: 2.13
+  hieu: -7.3
+  e: 3.9803
+  ktc_1p: (-10.5702; -4.0298)
+  ktc_2n: (-11.7967; -2.8033)
+  ktc_mot: (-9.598; -5.002)
+  ktc_can: (-14.738; 0.138)
+  fkl: $F \approx 7.7794$, bác bỏ $H_0$
+  fkl_nguoc: $F \approx 7.7794$, chưa bác bỏ $H_0$
+  fkl_ss: $F \approx 1.0373$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 1.6871$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 6.2236$, bác bỏ $H_0$
+  f: 7.7794
+  ssb: 144.8844
+  ssw: 139.68
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+- ten:
+  - Dao A
+  - Dao B
+  - Dao C
+  ten_ngan:
+  - A
+  - B
+  - C
+  cot: Loại dao
+  n:
+  - 6
+  - 4
+  - 8
+  xb:
+  - 36.0
+  - 30.8
+  - 33.2
+  s:
+  - 3.3
+  - 4.4
+  - 2.8
+  bang: |-
+    | Loại dao | Dao A | Dao B | Dao C |
+    |---|---|---|---|
+    | Số quan sát | 6 | 4 | 8 |
+    | Trung bình mẫu | 36 | 30.8 | 33.2 |
+    | Độ lệch chuẩn mẫu đã hiệu chỉnh | 3.3 | 4.4 | 2.8 |
+  mien: $(3.68;\ +\infty)$
+  mien_dao: $(19.43;\ +\infty)$
+  mien_k: $(3.29;\ +\infty)$
+  mien_n: $(3.55;\ +\infty)$
+  mien_t: $(-\infty;\ -2.13) \cup (2.13;\ +\infty)$
+  ng: 3.68
+  d1: 2
+  d2: 15
+  ktc: (-6.7575; 1.9575)
+  msw: 11.1607
+  t: 2.13
+  hieu: -2.4
+  e: 4.3575
+  ktc_1p: (-5.9801; 1.1801)
+  ktc_2n: (-6.9897; 2.1897)
+  ktc_mot: (-5.9579; 1.1579)
+  ktc_can: (-11.3146; 6.5146)
+  fkl: $F \approx 3.0106$, chưa bác bỏ $H_0$
+  fkl_nguoc: $F \approx 3.0106$, bác bỏ $H_0$
+  fkl_ss: $F \approx 0.4014$, chưa bác bỏ $H_0$
+  fkl_kn: $F \approx 0.6165$, chưa bác bỏ $H_0$
+  fkl_df: $F \approx 2.4085$, chưa bác bỏ $H_0$
+  f: 3.0106
+  ssb: 67.2
+  ssw: 167.41
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+so_lieu: |-
+  Một kỹ sư tiện các phôi cùng vật liệu bằng ba loại dao A, B, C, mỗi phôi chỉ dùng một loại, rồi đo độ nhám bề mặt (đơn vị 0.1 µm).
+
+  {{bang}}
+
+  Giả sử các tổng thể có phân phối chuẩn, phương sai bằng nhau và các mẫu độc lập. Cần kiểm định ở mức ý nghĩa 5% xem độ nhám trung bình khi dùng ba loại dao có khác nhau hay không.
+cau:
+- buoc: nhan-dien
+  chuong: c7
+  the: c7-ba-nhom
+  de: Phương pháp kiểm định phù hợp cho câu hỏi của kỹ sư là
+  dap_an: Phân tích phương sai một nhân tố, dùng tiêu chuẩn F
+  sai:
+  - chon: Ba kiểm định t hai mẫu độc lập, mỗi cặp ở mức 5%
+    loi: khac
+    vi_sao: Làm ba lần ở mức 5% thì khả năng bác bỏ nhầm ít nhất một lần lớn hơn 5%.
+  - chon: Hai kiểm định t theo cặp, lấy dao A làm mốc so
+    loi: khac
+    vi_sao: Các phôi không được ghép cặp giữa các loại dao.
+  - chon: Kiểm định Z so sánh ba tỷ lệ mẫu với tỷ lệ chung
+    loi: khac
+    vi_sao: Số liệu là số đo độ nhám, không phải tỷ lệ.
+  - chon: Hồi quy tuyến tính đơn của độ nhám theo số thứ tự dao
+    loi: khac
+    vi_sao: Loại dao là biến định tính, số thứ tự của nó không có nghĩa về lượng.
+  giai_thich: So sánh cùng lúc từ ba trung bình trở lên với các mẫu độc lập là bài toán ANOVA một nhân tố.
+- buoc: tinh
+  chuong: c7
+  the: c7-nguong-f
+  de: Miền bác bỏ của bài toán kiểm định ở mức ý nghĩa 5% là
+  dap_an: '{{mien}}'
+  sai:
+  - chon: '{{mien_dao}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Tra ngược bậc tự do tử số với mẫu số.
+  - chon: '{{mien_k}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do tử số $k$ thay cho $k - 1$.
+  - chon: '{{mien_n}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do mẫu số $N$ thay cho $N - k$.
+  - chon: '{{mien_t}}'
+    loi: khac
+    vi_sao: Kiểm định F trong ANOVA chỉ bác bỏ ở đuôi phải, không dùng miền hai phía.
+  giai_thich: |-
+    Bậc tự do $k - 1 = {{d1}}$, $N - k = {{d2}}$; bảng Fisher 5% cho $f_{0.05}({{d1}}; {{d2}}) = {{ng}}$. Miền bác bỏ nằm bên phải giá trị này.
+- buoc: tinh
+  chuong: c7
+  the: c7-khoang-hieu
+  de: Khoảng tin cậy 95% theo LSD của Fisher cho chênh lệch $\mu_B - \mu_C$ là
+  dap_an: Các câu kia sai
+  sai:
+  - chon: '{{ktc_1p}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.05}$ thay cho $t_{0.025}$.
+  - chon: '{{ktc_2n}}'
+    loi: khac
+    vi_sao: Chỉ gộp phương sai của hai nhóm đang so.
+  - chon: '{{ktc_mot}}'
+    loi: khac
+    vi_sao: Chỉ dùng số quan sát của nhóm B.
+  - chon: '{{ktc_can}}'
+    loi: khac
+    vi_sao: Quên lấy căn.
+  giai_thich: |-
+    Hiệu trung bình mẫu $\approx {{hieu}}$; $\varepsilon = t_{0.025}({{d2}})\sqrt{MSW(1/n_{B} + 1/n_{C})} \approx {{e}}$ với $t = {{t}}$, $MSW \approx {{msw}}$. Khoảng là hiệu $\pm\, \varepsilon$: {{ktc}}. Kết quả {{ktc}} không có trong bốn phương án số.
+  ket_qua: '{{ktc}}'
+- buoc: ket-luan
+  chuong: c7
+  the: c7-lam-tron-bai
+  de: Giá trị thống kê kiểm định $F$ và kết luận ở mức ý nghĩa 5% là
+  dap_an: '{{fkl}}'
+  sai:
+  - chon: '{{fkl_nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: So sai $F$ với giá trị tới hạn.
+  - chon: '{{fkl_ss}}'
+    loi: nham-ss-ms
+    vi_sao: Lấy SSB chia SSW, quên chia bậc tự do.
+  - chon: '{{fkl_kn}}'
+    loi: khac
+    vi_sao: Quên nhân số quan sát khi tính SSB.
+  - chon: '{{fkl_df}}'
+    loi: sai-bac-tu-do-anova
+    vi_sao: Dùng bậc tự do $k$ và $N$ thay cho $k - 1$ và $N - k$.
+  giai_thich: |-
+    $SSB \approx {{ssb}}$, $SSW \approx {{ssw}}$, $F \approx {{f}}$. Giá trị tới hạn $f_{0.05}({{d1}}; {{d2}}) = {{ng}}$ và $F {{dau}} {{ng}}$ nên {{ketluan}}.

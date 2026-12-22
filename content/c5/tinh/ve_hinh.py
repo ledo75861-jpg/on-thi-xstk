@@ -59,27 +59,8 @@ class Cong:
         return line(s.X(v), s.y, s.X(v), top, stroke, w, dash) + text(s.X(v), s.y + dy, nhan, anchor)
 
 
-def h51():
-    """Hình 5.1: ba cách đặt H1 quanh mu0 = 500."""
-    b = []
-    x0, x1 = 150, 430
-    X = lambda v: x0 + (v - 485) / 30 * (x1 - x0)
-    hang = [('H₁: μ ≠ 500', [(485, 500), (500, 515)], 'hai phía'), ('H₁: μ &gt; 500', [(500, 515)], 'phía phải'),
-            ('H₁: μ &lt; 500', [(485, 500)], 'phía trái')]
-    for i, (nhan, vung, ten) in enumerate(hang):
-        y = 50 + i * 62
-        b.append(text(8, y + 5, nhan, 'start'))
-        b.append(f'<rect x="{x0}" y="{y - 10}" width="{x1 - x0}" height="20" fill="{GREY}"/>')
-        for a, c in vung:
-            b.append(f'<rect x="{X(a):.1f}" y="{y - 10}" width="{X(c) - X(a):.1f}" height="20" fill="{YEL}"/>')
-        b.append(line(X(500), y - 16, X(500), y + 16, INK, 2))
-        b.append(text(X(500), y + 34, 'μ₀ = 500') if i == 2 else '')
-    b.append(text(8, 22, 'Vùng vàng: μ mà H₁ nghi ngờ', 'start', size=16))
-    svg(440, 220, ''.join(b), 'gia-thuyet.svg')
-
-
 def h52():
-    """Hình 5.2: miền bác bỏ ở ba trường hợp, alpha = 0.05 (xếp dọc để chữ đủ lớn trên điện thoại)."""
+    """Miền bác bỏ ở ba trường hợp (để dành cho thẻ "Một phía và hai phía"), alpha = 0.05 (xếp dọc để chữ đủ lớn trên điện thoại)."""
     b = []
     z1, z2 = zq(0.05), zq(0.025)
     ds = [('H₁: μ &gt; μ₀', 'z &gt; 1.64', 'α = 0.05'), ('H₁: μ &lt; μ₀', 'z &lt; −1.64', 'α = 0.05'), ('H₁: μ ≠ μ₀', '|z| &gt; 1.96', 'mỗi đuôi 0.025')]
@@ -96,7 +77,7 @@ def h52():
 
 
 def h53():
-    """Hình 5.3: z = 1.80 nằm giữa z_0.05 = 1.64 và z_0.025 = 1.96."""
+    """Hình 5.4: z = 1.80 nằm giữa z_0.05 = 1.64 và z_0.025 = 1.96."""
     c = Cong(30, 150, 420, 100)
     z1, z2, zt = zq(0.05), zq(0.025), 1.8
     b = [c.vung(z1, c.hi), c.vien(),
@@ -106,23 +87,6 @@ def h53():
          text(c.X(zt), 174, f'z = {zt:.2f}', fill=BLUE, weight='bold'),
          text(c.X(0), 120, 'chưa bác bỏ', size=16), text(c.X(2.9), 135, 'miền bác bỏ', size=16)]
     svg(480, 190, ''.join(b), 'bay-alpha.svg')
-
-
-def h54():
-    """Hình 5.4: x̄ = 52.4 lệch mu0 = 50 đúng 2 sai số chuẩn (s/√n = 1.2)."""
-    x0, x1 = 40, 440
-    X = lambda v: x0 + (v - 49) / 5 * (x1 - x0)
-    b = [line(x0, 90, x1, 90)]
-    for v in (50, 51.2, 52.4):
-        b.append(line(X(v), 82, X(v), 98, INK, 2))
-    b.append(text(X(50), 118, 'μ₀ = 50'))
-    b.append(text(X(52.4), 118, 'x̄ = 52.4', fill=BLUE, weight='bold'))
-    for a, c, nhan in ((50, 51.2, '1.2'), (51.2, 52.4, '1.2')):
-        b.append(f'<rect x="{X(a):.1f}" y="58" width="{X(c) - X(a):.1f}" height="20" fill="{YEL}" stroke="{INK}" stroke-width="1"/>')
-        b.append(text((X(a) + X(c)) / 2, 73.5, nhan, size=15))
-    b.append(text((X(50) + X(52.4)) / 2, 40, '2.4 = 2 × 1.2  →  t = 2.0', fill=BLUE, weight='bold'))
-    b.append(text(x0, 150, 'mỗi ô vàng: một sai số chuẩn s/√n = 4.8/4 = 1.2', 'start', size=16))
-    svg(480, 165, ''.join(b), 'thong-ke-tb.svg')
 
 
 def h55():
@@ -162,6 +126,42 @@ def h57():
     svg(480, 182, ''.join(b), 'ty-le-mau.svg')
 
 
+# Ví dụ xuyên suốt của chương (góp ý duyệt 22/12): máy đóng gói 500 g, n = 16, x̄ = 497, s = 6, α = 0.05.
+MU0, N, XB, S, ALPHA = 500, 16, 497, 6, 0.05
+SE = S / math.sqrt(N)
+T_QS = (XB - MU0) / SE
+T_TH = tq(ALPHA, N - 1)
+assert (SE, T_QS, T_TH) == (1.5, -2.0, 1.75) and T_QS < -T_TH  # số viết trong ba thẻ đầu
+
+
+def the2():
+    """Hình 5.2: 500 - 497 = hai lần sai số chuẩn 1.5 g."""
+    x0, x1 = 30, 450
+    X = lambda v: x0 + (v - 495.5) / 6 * (x1 - x0)
+    b = []
+    for k in (1, 2):
+        a = MU0 - k * SE
+        b.append(f'<rect x="{X(a):.1f}" y="38" width="{X(a + SE) - X(a):.1f}" height="28" fill="{YEL}" stroke="{INK}" stroke-width="1.2"/>')
+        b.append(text(X(a + SE / 2), 58, f'{SE} g'))
+    b += [line(x0, 84, x1, 84), line(X(MU0), 30, X(MU0), 92, INK, 2), line(X(XB), 30, X(XB), 92, BLUE, 3),
+          text(X(MU0), 114, '500 g'), text(X(XB), 114, '497 g', fill=BLUE, weight='bold')]
+    svg(480, 124, ''.join(b), 'lech-sai-so.svg')
+
+
+def the3():
+    """Hình 5.2: kiểm định phía trái, vùng 5% bên trái -1.75, mẫu của ta ở -2."""
+    c = Cong(20, 140, 440, 110)
+    nguong, mau = c.X(-T_TH), c.X(T_QS)
+    b = [c.vung(c.lo, -T_TH), c.vien(),
+         line(nguong, c.y, nguong, 52, INK, 1.5, '5 4'),
+         f'<circle cx="{mau:.1f}" cy="{c.y:.1f}" r="7" fill="{BLUE}"/>',
+         line(mau, c.y - 8, mau, 70, BLUE, 1.5),
+         text(mau + 8, 62, 'mẫu của ta', 'end', BLUE, weight='bold'),
+         text(c.X(-2.75), 122, '5%'),
+         text(mau, 162, '−2', 'end', BLUE), text(nguong + 2, 162, f'−{T_TH}', 'start')]
+    svg(480, 170, ''.join(b), 'nguong-mot-phia.svg')
+
+
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
-    h51(); h52(); h53(); h54(); h55(); h57()
+    the2(); the3(); h52(); h53(); h55(); h57()

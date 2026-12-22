@@ -87,7 +87,7 @@ def bac_thang():
     b = [ln(40, 115, 440, 115), ln(40, Y(1), 440, Y(1), INK, 1, '4 4'), tx(34, Y(1) + 5, '1', 'end'), ln(40, Y(0), X(0), Y(0), BLUE, 3)]
     for i, f in enumerate(F):
         b += [ln(X(i), Y(f), X(i + 1) if i < 3 else 440, Y(f), BLUE, 3), dot(X(i), Y(f), BLUE, 4), tx(X(i), 135, str(i))]
-    b.append(tx(X(1) + 45, Y(F[1]) + 20, '49/60', fill=BLUE))
+    b += [tx(X(1) + 45, Y(F[1]) + 20, '49/60', fill=BLUE), tx(X(2) + 45, Y(F[2]) + 20, '119/120', fill=BLUE)]
     svg(142, b, 'bac-thang.svg')
 
 
@@ -137,16 +137,14 @@ def mot():
 
 
 def trung_vi():
-    F, pts = 0, []
-    Y = lambda f: 115 - f * 90
-    b = [ln(40, 115, 440, 115), ln(40, Y(.5), 440, Y(.5), INK, 1, '5 4'), tx(36, Y(.5) + 5, '0.5', 'end')]
-    for i, p in enumerate(P5, 1):
-        F += p
-        x = 20 + i * 75
-        pts.append((x, Y(F)))
-        b += [tx(x, 135, str(i)), tx(x + 8, Y(F) + 18, f'{F:g}', 'start') if i == 2 else tx(x - 8, Y(F) - 8, f'{F:g}', 'end')]
-    b += [da(pts, stroke=BLUE)] + [dot(x, y, YEL if i == 2 else BLUE, 5) for i, (x, y) in enumerate(pts)]
-    b.append(ln(245, Y(.5), 245, 115, BLUE, 1.5, '4 3'))
+    X = lambda x: 20 + x * 75
+    Y = lambda f: 115 - f * 95
+    F = [.1, .45, .6, .8, 1]
+    b = [ln(40, 115, 440, 115), ln(40, Y(.5), 440, Y(.5), INK, 1, '5 4'), tx(36, Y(.5) + 5, '0.5', 'end'), ln(40, Y(0), X(1), Y(0), BLUE, 3)]
+    for i, f in enumerate(F, 1):
+        b += [ln(X(i), Y(f), X(i + 1) if i < 5 else 440, Y(f), BLUE, 3), dot(X(i), Y(f), YEL if i == 3 else BLUE, 5 if i == 3 else 4),
+              tx(X(i), 135, str(i)), tx(X(i) + 38, Y(f) + (18 if i in (2, 4, 5) else -6), f'{f:g}', fill=BLUE)]
+    b.append(ln(X(3), Y(F[2]), X(3), 115, BLUE, 1.5, '4 3'))
     svg(142, b, 'trung-vi.svg')
 
 
@@ -204,8 +202,6 @@ def chu_u():
     b = [ln(90, 100, 390, 100)]
     for x, y, s in [(130, 30, '(−1; 1)'), (240, 100, '(0; 0)'), (350, 30, '(1; 1)')]:
         b += [dot(x, y, YEL, 8), tx(x, y - 14, s)]
-    b.append(da([(130, 30), (240, 100), (350, 30)], stroke=BLUE))
-    b += [dot(x, y, YEL, 8) for x, y in [(130, 30), (240, 100), (350, 30)]]
     svg(112, b, 'chu-u.svg')
 
 

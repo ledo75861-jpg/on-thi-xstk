@@ -370,8 +370,8 @@
 
         Vẫn $X$ với xác suất 0.1; 0.35; 0.15; 0.2; 0.2 cho 1 đến 5. Cộng dồn: 0.1; 0.45; 0.6. Lần đầu đạt 0.5 là tại 3, nên trung vị bằng 3.
     - hinh: hinh/trung-vi.svg
-      chu_thich: 'Hình 2.11. Đường cộng dồn vượt mức 0.5 tại 3'
-    - nho: 'cộng dồn từ trái, gặp 0.5 ở đâu thì đó là trung vị.'
+      chu_thich: 'Hình 2.11. Bậc thang tổng dồn vượt mức 0.5 tại 3'
+    - nho: 'giá trị đầu tiên có tổng dồn từ 0.5 trở lên là trung vị.'
     - vi_sao: |
         Định nghĩa đầy đủ: trung vị $m_d$ thỏa cả $P(X \le m_d) \ge 0.5$ và $P(X \ge m_d) \ge 0.5$. Tại 3: $0.6$ và $0.55$, đều đạt.
 
@@ -446,7 +446,7 @@
     - md: |
         Đề chỉ hỏi trung bình của $Y = g(X)$, ví dụ tiền thưởng bằng bình phương số bi xanh, và hỏi trung bình được thưởng bao nhiêu.
 
-        Không cần lập bảng cho $Y$, vì xác suất của mỗi giá trị $Y$ chính là xác suất của giá trị $X$ sinh ra nó. Đổi từng giá trị $x_i$ thành $g(x_i)$ rồi cân theo xác suất $p_i$ của nó:
+        Không cần lập bảng cho $Y$: mỗi lần $X$ ra $x$ thì ta nhận $g(x)$, nên nhân $g(x)$ với xác suất của $x$ rồi cộng. Gọi $x_i$ là từng giá trị, $p_i$ là xác suất của nó:
         $$E[g(X)] = \sum_i g(x_i)\,p_i$$
 
         Với $g(x) = x^2$ ta đã có $E(X^2) = 1.3$.
@@ -463,9 +463,9 @@
   ky_hieu_khac: 'Slide (tr. 150) viết $p_{ij} = P(X = x_i, Y = y_j)$.'
   khoi:
     - md: |
-        Theo dõi một nhân viên mỗi đợt: $X$ là số lần đi trễ, $Y$ là số lần đi sớm. Hai số này đi cùng nhau thế nào?
+        Theo dõi một nhân viên mỗi đợt: $X$ là số lần đi trễ, $Y$ là số lần về sớm. Hai số này đi cùng nhau thế nào?
 
-        **Bảng đồng thời** ghi xác suất của từng cặp. Ví dụ ô hàng $X = 1$, cột $Y = 1$ là 0.3: xác suất vừa trễ 1 lần vừa đi sớm 1 lần.
+        **Bảng đồng thời** ghi xác suất của từng cặp. Ví dụ ô hàng $X = 1$, cột $Y = 1$ là 0.3: xác suất vừa trễ 1 lần vừa về sớm 1 lần.
 
         | $X$ \ $Y$ | 0 | 1 | 2 |
         |---|--:|--:|--:|
@@ -482,9 +482,9 @@
   ky_hieu_khac: 'Slide (tr. 151) viết lề của $X$ là $p_i$, của $Y$ là $q_j$.'
   khoi:
     - md: |
-        Có bảng hai biến đi trễ $X$, đi sớm $Y$, nhưng đề chỉ hỏi riêng $Y$.
+        Có bảng hai biến đi trễ $X$, về sớm $Y$, nhưng đề chỉ hỏi riêng $Y$.
 
-        Muốn biết riêng khả năng đi sớm thì cộng dọc theo cột, mặc kệ $X$ là gì. Hàng tổng và cột tổng nằm ở "lề" bảng nên gọi là **phân phối lề**.
+        Muốn biết riêng khả năng về sớm thì cộng dọc theo cột, mặc kệ $X$ là gì. Hàng tổng và cột tổng nằm ở "lề" bảng nên gọi là **phân phối lề**.
 
         Ví dụ: $P(Y = 1) = 0.2 + 0.3 = 0.5$. Cộng ngang hàng đầu được $P(X = 0) = 0.4$.
     - hinh: hinh/dong-thoi.svg
@@ -500,7 +500,7 @@
   ky_hieu_khac: 'Slide (tr. 153) định nghĩa $F(x, y)$.'
   khoi:
     - md: |
-        Đề xóa một ô trong bảng đi trễ, đi sớm và hỏi giá trị của nó. Không có công thức riêng cho ô này, nhưng có một điều luôn đúng.
+        Đề xóa một ô trong bảng đi trễ, về sớm và hỏi giá trị của nó. Không có công thức riêng cho ô này, nhưng có một điều luôn đúng.
 
         Mỗi đợt rơi vào đúng một ô, nên cả sáu ô cộng lại bằng 1. Năm ô còn lại là 0.1; 0.2; 0.1; 0.2; 0.1, nên ô khuyết $c$ là
         $$c = 1 - 0.7 = 0.3$$
@@ -517,7 +517,7 @@
   ky_hieu_khac: 'Slide (tr. 152) viết bảng $P^{X/Y = y_j}$.'
   khoi:
     - md: |
-        Đã biết đợt này đi sớm 1 lần ($Y = 1$). Khả năng đi trễ bao nhiêu lần?
+        Đã biết đợt này về sớm 1 lần ($Y = 1$). Khả năng đi trễ bao nhiêu lần?
 
         Khi đã biết như vậy, các cột khác không còn xảy ra được nữa. Chỉ giữ cột $Y = 1$, rồi chia cho tổng cột để tổng lại bằng 1. Đó là **phân phối có điều kiện**. Dấu "$\mid$" đọc là "khi biết".
 
@@ -538,7 +538,7 @@
   loai: khai-niem
   khoi:
     - md: |
-        Biết số lần đi sớm có giúp đoán số lần đi trễ không? Nếu hoàn toàn không, hai biến **độc lập**.
+        Biết số lần về sớm có giúp đoán số lần đi trễ không? Nếu hoàn toàn không, hai biến **độc lập**.
 
         Khi đó **mọi** ô bằng tích hai lề của nó.
 
@@ -556,16 +556,14 @@
   ky_hieu_khac: 'Slide (tr. 154) ghi hiệp phương sai (covarian, mômen tương quan) là phần tham khảo.'
   khoi:
     - md: |
-        Người đi trễ nhiều có đi sớm ít hơn không?
+        Người đi trễ nhiều có về sớm ít hơn không?
 
         **Hiệp phương sai** trả lời bằng dấu: dương là cùng tăng, âm là ngược chiều.
         $$\mathrm{cov}(X,Y) = E(XY) - E(X)E(Y)$$
 
-        Bảng đi trễ, đi sớm có trung bình của tích là $E(XY) = 0.5$, $E(X) = 0.6$, $E(Y) = 0.9$, nên
+        Bảng đi trễ, về sớm có trung bình của tích là $E(XY) = 0.5$, $E(X) = 0.6$, $E(Y) = 0.9$, nên
         $$\mathrm{cov} = 0.5 - 0.6 \cdot 0.9 = -0.04$$
-        Số âm: trễ nhiều hơn thì có xu hướng đi sớm ít hơn.
-    - hinh: hinh/tuong-quan.svg
-      chu_thich: 'Hình 2.15. Đi lên, đi xuống, và hình chữ U'
+        Số âm: trễ nhiều hơn thì có xu hướng về sớm ít hơn.
     - nho: 'nhìn dấu của cov để biết chiều.'
     - vi_sao: |
         $E(XY)$ là tổng $x_i\,y_j\,p_{ij}$ trên mọi ô. Ô có $x = 0$ hoặc $y = 0$ góp 0, còn lại $1 \cdot 0.3 + 2 \cdot 0.1 = 0.5$.
@@ -583,9 +581,11 @@
 
         Chia cho hai độ lệch chuẩn để được **hệ số tương quan** $R$, không còn đơn vị và luôn nằm từ $-1$ đến 1.
 
-        Bảng đi trễ, đi sớm có $V(X) = 0.24$, $V(Y) = 0.49$:
+        Bảng đi trễ, về sớm có $V(X) = 0.24$, $V(Y) = 0.49$:
         $$R = \frac{-0.04}{\sqrt{0.24 \cdot 0.49}} \approx -0.1166$$
         Rất gần 0: hai việc này gần như không đi theo nhau.
+    - hinh: hinh/tuong-quan.svg
+      chu_thich: 'Hình 2.15. Đi lên, đi xuống, và hình chữ U'
     - nho: '$R$ gần $\pm1$ là quan hệ đường thẳng mạnh, gần 0 là yếu.'
     - vi_sao: |
         Công thức chung: $R_{XY} = \dfrac{\mathrm{cov}(X,Y)}{\sigma_X\,\sigma_Y}$, với $\sigma = \sqrt V$ là độ lệch chuẩn.
@@ -599,14 +599,14 @@
   ky_hieu_khac: 'Slide (tr. 156, mục tham khảo) ghi thiếu thừa số 2 trước $ab\,\mathrm{cov}$.'
   khoi:
     - md: |
-        Tổng số lần vi phạm là $X + Y$ (trễ cộng sớm). Nó thất thường cỡ nào?
+        Tổng số lần vi phạm là $X + Y$ (trễ cộng về sớm). Nó thất thường cỡ nào?
 
         Không chỉ cộng hai phương sai. Hai việc có thể kéo nhau, nên thêm hai lần hiệp phương sai:
         $$V(X+Y) = V(X) + V(Y) + 2\,\mathrm{cov}(X,Y)$$
 
         Số của ta: $V(X) = 0.24$, $V(Y) = 0.49$, $\mathrm{cov} = -0.04$.
         $$V(X+Y) = 0.24 + 0.49 - 0.08 = 0.65$$
-        Nhỏ hơn 0.73 vì trễ nhiều thì thường sớm ít, bù trừ nhau.
+        Nhỏ hơn 0.73 vì trễ nhiều thì thường ít về sớm, bù trừ nhau.
     - nho: 'độc lập thì cov bằng 0, chỉ còn cộng hai phương sai.'
     - vi_sao: |
         Dạng tổng quát, với $a$, $b$ là số cố định:
@@ -630,7 +630,7 @@
     - bay: 'Thấy $\mathrm{cov} = 0$ rồi kết luận độc lập'
       md: |
         Biết $X$ là biết luôn $Y$, tức phụ thuộc hoàn toàn: $P(X = 0, Y = 0) = 1/3$, còn $P(X = 0)\,P(Y = 0) = 1/9$.
-    - nho: 'độc lập thì cov bằng 0; cov khác 0 thì phụ thuộc; không suy ngược.'
+    - nho: 'độc lập thì cov bằng 0, nhưng cov bằng 0 chưa chắc độc lập.'
     - vi_sao: |
         $E(X) = 0$ và $E(XY) = E(X^3) = 0$ nên cov bằng 0.
 

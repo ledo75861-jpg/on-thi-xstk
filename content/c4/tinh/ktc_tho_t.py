@@ -17,6 +17,7 @@ def tinh(bt):
         'bac': n - 1,
         'xb': lam_tron(xb),
         's': lam_tron(s),
+        's6': round(s, 6),                               # đủ chữ số để bấm máy lại ra đúng kết quả
         'sh': lam_tron(sh),
         'tq': tq,
         'za2': za2,

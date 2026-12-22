@@ -19,7 +19,7 @@
   giai_thich: 'Liệt kê $A = {{A}}$, $B = {{B}}$: giao $AB = {{giao}}$, hợp $A + B = {{hop}}$. Từ giao và hợp suy ra quan hệ: {{dung}}.'
 - id: c1-co-dien-hop-bi
   dang: tinh
-  the: c1-xac-suat-co-dien
+  the: c1-dem-to-hop
   muc: '1.2'
   nguon:
     loai: slide
@@ -75,7 +75,7 @@
 - id: c1-dien-co-dien
   loai: dien
   dang: tinh
-  the: c1-xac-suat-co-dien
+  the: c1-dem-to-hop
   muc: '1.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 22'}
   tinh: tinh/co_dien_bi.py
@@ -106,7 +106,7 @@
   giai_thich: Có $36$ cặp có thứ tự đồng khả năng, tổng {{s}} có {{m}} cặp, nên $P = {{m}}/36 = {{dung}}$.
 - id: c1-lt-dong-kha-nang
   dang: ly-thuyet
-  the: c1-xac-suat-co-dien
+  the: c1-bay-khong-dong-kha-nang
   muc: '1.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 22'}
   bien_the:
@@ -137,7 +137,7 @@
   giai_thich: $f = k/n = {{k}}/{{n}} = {{f}}$; $n$ lớn nên xem $P \approx f$ (tr. 29).
 - id: c1-hinh-hoc
   dang: tinh
-  the: c1-tan-suat-hinh-hoc
+  the: c1-xac-suat-hinh-hoc
   muc: '1.2'
   nguon:
     loai: slide
@@ -281,7 +281,7 @@
   giai_thich: 'Số người biết đúng một ngôn ngữ: tổng ba nhóm, trừ hai lần các giao đôi, cộng ba lần giao ba: ${{a}} + {{b}} + {{c}} - 2({{ab}} + {{ac}} + {{bc}}) + 3 \cdot {{abc}} = {{dem}}$. Xác suất ${{dem}}/{{N}} = {{dung}}$.'
 - id: c1-cong-dung-mot
   dang: tinh
-  the: c1-cong-thuc-cong
+  the: c1-dung-mot-trong-hai
   muc: '1.3'
   nguon:
     loai: slide
@@ -452,7 +452,7 @@
   giai_thich: 'Hai lần đầu đạt, lần ba lỗi: $\frac{ {{b}} }{ {{N}} } \cdot \frac{ {{b}} - 1}{ {{N}} - 1} \cdot \frac{ {{a}} }{ {{N}} - 2} = {{dung}}$.'
 - id: c1-it-nhat-doc-lap
   dang: tinh
-  the: c1-cong-thuc-nhan-doc-lap
+  the: c1-it-nhat-mot-doc-lap
   muc: '1.4'
   nguon:
     loai: slide
@@ -501,7 +501,7 @@
   giai_thich: 'Nhánh nối tiếp hoạt động khi cả A và B tốt: ${{p1}} \cdot {{p2}}$. Hệ thống chỉ hỏng khi cả hai nhánh hỏng: $P = 1 - (1 - {{p1}} \cdot {{p2}})(1 - {{p3}}) = {{dung}}$.'
 - id: c1-doc-lap-kiem-tra
   dang: ket-luan
-  the: c1-cong-thuc-nhan-doc-lap
+  the: c1-doc-lap
   muc: '1.4'
   nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 53'}
   tinh: tinh/doc_lap.py
@@ -568,7 +568,7 @@
   giai_thich: $P_{ {{n}} }({{k}}) = C_{ {{n}} }^{ {{k}} } {{p}}^{ {{k}} } (1 - {{p}})^{ {{n}} - {{k}} } = {{dung}}$.
 - id: c1-bernoulli-it-nhat
   dang: tinh
-  the: c1-bernoulli
+  the: c1-bernoulli-nhieu-k
   muc: '1.5'
   nguon:
     loai: slide
@@ -614,7 +614,7 @@
   giai_thich: 'Cần $1 - (1 - {{p}})^n \ge {{m}}$, tức $n \ge \ln(1 - {{m}})/\ln(1 - {{p}})$. Lấy số nguyên nhỏ nhất thỏa mãn: {{dung}}.'
 - id: c1-bernoulli-khoang
   dang: tinh
-  the: c1-bernoulli
+  the: c1-bernoulli-nhieu-k
   muc: '1.5'
   nguon:
     loai: slide
@@ -966,7 +966,7 @@
   giai_thich: $P(\text{bệnh}|\text{dương}) = {{pb}} \cdot {{se}}/({{pb}} \cdot {{se}} + (1 - {{pb}}) \cdot {{fp}}) = {{dung}}$, mẫu số là $P(\text{dương})$.
 - id: c1-bayes-hai-lan
   dang: tinh
-  the: c1-bayes
+  the: c1-bayes-nhieu-lan
   muc: '1.6'
   nguon: {loai: slide, chi_tiet: 'Slide chương 1, tr. 84'}
   tinh: tinh/bayes_hai_lan.py
@@ -1089,7 +1089,7 @@
 - id: c1-tt-bernoulli
   nhom: thi-thu
   dang: tinh
-  the: c1-bernoulli
+  the: c1-bernoulli-nhieu-k
   muc: '1.5'
   nguon:
     loai: slide

@@ -44,15 +44,14 @@
   ky_hieu_khac: 'Slide viết $SE(\bar X_1 - \bar X_2)$ (ch4 tr. 326) và gọi $Z_{qs}$ là giá trị tiêu chuẩn kiểm định tính từ mẫu.'
   khoi:
     - md: |
-        Máy A được 501 g, máy B 499 g, quanh nhãn 500 g. Chênh 2 g là nhiều hay ít còn tùy hiệu đó thường dao động bao nhiêu. Mức dao động đó gọi là **sai số chuẩn của hiệu**.
+        Nhãn ghi 500 g, máy A được 501 g, máy B 499 g. Chênh 2 g là nhiều hay ít còn tùy hiệu đó thường dao động bao nhiêu: mức đó gọi là **sai số chuẩn của hiệu**.
 
-        Mỗi máy cho độ lệch chuẩn mẫu $s_1 = s_2 = 4.8$ g, cân $n_1 = 36$ và $n_2 = 64$ gói:
-        $$\sqrt{\frac{4.8^2}{36} + \frac{4.8^2}{64}} = \sqrt{0.64 + 0.36} = 1$$
+        Gọi $\bar x_1, \bar x_2$ là trung bình mẫu, $s_1, s_2$ là độ lệch chuẩn mẫu, $n_1, n_2$ là số gói. Hiệu lệch khỏi 0 mấy lần sai số chuẩn:
+        $$z = \frac{\bar x_1 - \bar x_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}$$
+        Ở đây $s_1 = s_2 = 4.8$, $n_1 = 36$, $n_2 = 64$, nên mẫu số bằng 1:
+        $$z = \frac{501 - 499}{\sqrt{4.8^2/36 + 4.8^2/64}} = 2$$
     - hinh: hinh/sai-so-hieu.svg
       chu_thich: 'Hình 6.3. Từ 499 g đến 501 g là hai ô, mỗi ô 1 g'
-    - md: |
-        Gọi $\bar x_1, \bar x_2$ là hai trung bình mẫu, $z$ là số lần sai số chuẩn:
-        $$z = \frac{\bar x_1 - \bar x_2}{1} = \frac{501 - 499}{1} = 2$$
     - nho: 'chia mỗi phương sai cho cỡ mẫu, cộng lại, rồi mới lấy căn.'
     - vi_sao: |
         Phương sai là bình phương của độ lệch chuẩn. Phương sai của $\bar x$ là phương sai của một gói chia cho số gói (chương 5): $0.64$ cho máy A, $0.36$ cho máy B.
@@ -147,7 +146,7 @@
   ky_hieu_khac: 'Slide dạng (4b): $T$ với $n_1 + n_2 - 2$ bậc tự do (ch5 tr. 356).'
   khoi:
     - md: |
-        10 gói máy A được trung bình 503 g, 8 gói máy B được 499 g, phương sai gộp $s_p^2 = 12.0625$. Máy A có nặng hơn không?
+        10 gói máy A được trung bình 503 g, 8 gói máy B được 499 g, phương sai gộp $s_p^2 = 12.0625$. Ở mức ý nghĩa 5%, máy A có nặng hơn không?
 
         Sai số chuẩn dùng $s_p^2$ cho cả hai máy (phần dưới dấu căn). Số lần sai số chuẩn giờ gọi là $t$:
         $$t = \frac{503 - 499}{\sqrt{12.0625\,(1/10 + 1/8)}} = 2.4280$$
@@ -165,12 +164,14 @@
   ky_hieu_khac: 'Slide dạng (4c), gọi bậc tự do là $\nu$ (hay $v$) và làm tròn thành số nguyên (ch5 tr. 356, 378).'
   khoi:
     - md: |
-        Lần này cân 10 gói máy A, 15 gói máy B, tổng thể chuẩn. Được $s_1 = 2$, $s_2 = 6$, trung bình chênh 4 g. Tỷ số $s_1/s_2 = 0.33$ dưới $1/2$, nên mỗi máy giữ phần dao động riêng, gọi là $a$ và $b$:
+        Cân 10 gói máy A, 15 gói máy B, tổng thể chuẩn: $s_1 = 2$, $s_2 = 6$, trung bình máy A hơn 4 g. Ở mức ý nghĩa 5%, máy A có nặng hơn không?
+
+        Tỷ số $s_1/s_2 = 0.33$ dưới $1/2$, nên mỗi máy giữ phần dao động riêng, gọi là $a$ và $b$:
         $$a = \frac{2^2}{10} = 0.4 \qquad b = \frac{6^2}{15} = 2.4$$
         $$t = \frac{4}{\sqrt{a + b}} = 2.3905$$
         Dòng cần tra bảng Student ký hiệu là $\nu$, tính rồi làm tròn:
         $$\nu = \frac{(a+b)^2}{a^2/9 + b^2/14} = 18.27 \approx 18$$
-        Nghi máy A nặng hơn thì ngưỡng ở dòng 18 là $1.73$: bác bỏ $H_0: \mu_1 = \mu_2$.
+        Ngưỡng ở dòng 18 là $1.73$. Vì $2.3905 > 1.73$ nên bác bỏ $H_0: \mu_1 = \mu_2$.
     - nho: 'không gộp thì bậc tự do là $\nu$, không phải $n_1 + n_2 - 2$.'
     - vi_sao: |
         Một con số chung cho hai máy sẽ sai cho cả hai, vì một máy dao động gấp ba máy kia.
@@ -265,7 +266,7 @@
   ky_hieu_khac: 'Slide viết $\bar x_D$, $s_D$ cho trung bình và độ lệch chuẩn của hiệu (ch5 tr. 357).'
   khoi:
     - md: |
-        Năm hiệu 3, 4, 1, 5, 2 giờ là **một mẫu** duy nhất. Gọi $\bar x_D = 3$ là trung bình, $s_D = \sqrt{2.5}$ là độ lệch chuẩn mẫu của chúng, $n = 5$ là số **cặp**. Công thức y như kiểm định một trung bình:
+        Ở mức ý nghĩa 5%, tập huấn có làm công nhân nhanh hơn không? Năm hiệu 3, 4, 1, 5, 2 giờ là **một mẫu** duy nhất. Gọi $\bar x_D = 3$ là trung bình, $s_D = \sqrt{2.5}$ là độ lệch chuẩn mẫu của chúng, $n = 5$ là số **cặp**. Công thức y như kiểm định một trung bình:
         $$t = \frac{\bar x_D}{s_D/\sqrt n} = \frac{3}{\sqrt{2.5/5}} = 4.2426$$
         Tra bảng Student, $5 - 1 = 4$ bậc tự do, được ngưỡng $2.13$. Vì $4.2426 > 2.13$ nên bác bỏ $H_0: \mu_D = 0$: công nhân đã nhanh hơn.
     - nho: '$n$ là số cặp, không phải tổng số lần đo.'
@@ -278,7 +279,7 @@
   muc: "6.3"
   tieu_de: 'Theo cặp: tra bảng nào'
   loai: khai-niem
-  ky_hieu_khac: 'Slide đánh số ba trường hợp là (4e), (4f), (4g) (ch5 tr. 357).'
+  ky_hieu_khac: 'Slide đánh số ba trường hợp là (4e), (4f), (4g); quy ước khi dưới 30 cặp ghi ở dòng "Lưu ý" cuối bảng (ch5 tr. 357).'
   khoi:
     - md: |
         Sau khi lấy hiệu, chọn bảng như bài một mẫu. Gọi $\sigma_D$ là độ lệch chuẩn thật của hiệu, $n$ là số cặp.
@@ -290,11 +291,9 @@
         | từ 30 cặp, không nói phân phối | chuẩn |
 
         Năm công nhân: không biết $\sigma_D$, chỉ 5 cặp, nên tra Student.
-    - nho: 'dưới 30 cặp thì coi hiệu có phân phối chuẩn.'
+    - nho: 'dưới 30 cặp thì coi hiệu có phân phối chuẩn, theo quy ước của slide.'
     - vi_sao: |
         Chưa biết $\sigma_D$ thì phải thay bằng $s_D$, thêm may rủi nên tra Student.
-
-        Câu "dưới 30 cặp coi $D$ chuẩn" là quy ước của slide: ít cặp quá thì không có cách nào khác để tra bảng.
 
 - id: c6-bay-cap-coi-doc-lap
   muc: "6.3"
@@ -408,6 +407,29 @@
         $z_\alpha$ là ngưỡng chừa lại phần $\alpha$ ở một đuôi. $z_{0.05} = 1.64$ chừa lại 5% ở một đuôi, $z_{0.025} = 1.96$ chừa 2.5% ở mỗi đuôi. Cả hai khoảng đều có độ tin cậy 95%.
 
         Dùng Student thì cũng vậy: một phía tra cột $\alpha$, hai phía tra cột $\alpha/2$.
+
+- id: c6-ktc-theo-cap
+  muc: "6.5"
+  tieu_de: 'Tập huấn giúp nhanh hơn mấy giây?'
+  loai: khai-niem
+  ky_hieu_khac: 'Slide Bảng 5 dạng (4f): $\varepsilon = t_{\alpha/2;(n-1)}\, s_D/\sqrt n$ (ch4 tr. 329).'
+  khoi:
+    - md: |
+        Vẫn năm công nhân: hiệu trung bình $\bar x_D = 3$ giây, độ lệch chuẩn mẫu của hiệu $s_D = \sqrt{2.5}$. Mức giảm trung bình thật $\mu_D$ nằm trong khoảng nào, độ tin cậy 95%?
+
+        Vẫn là hiệu mẫu cộng trừ độ chính xác $\varepsilon$. Tra bảng Student, 4 bậc tự do, mỗi đầu 2.5%, được $2.78$:
+        $$\varepsilon = 2.78\sqrt{2.5/5} = 1.9658$$
+        $$3 \pm 1.9658 = (1.0342;\ 4.9658)$$
+        Tập huấn giúp nhanh hơn chừng ấy giây mỗi thùng.
+    - hinh: hinh/ktc-cap.svg
+      chu_thich: 'Hình 6.10. Khoảng 95% cho mức giảm, tâm ở 3 giây'
+    - nho: 'theo cặp thì tính trên cột hiệu, $n$ là số cặp.'
+    - vi_sao: |
+        Công thức chung khi chưa biết $\sigma_D$:
+        $$\bar x_D \pm t_{\alpha/2}(n-1)\,\frac{s_D}{\sqrt n}$$
+        Biết $\sigma_D$, hoặc từ 30 cặp mà không nói phân phối, thì dùng 1.96 thay cho $2.78$.
+
+        Chỉ cần một cận thì dồn cả 5% vào một đầu, ngưỡng Student là $2.13$.
 
 - id: c6-ktc-hai-ty-le
   muc: "6.5"

@@ -135,6 +135,17 @@ def ktc_hieu():
     svg(480, 90, ''.join(b), 'ktc-hieu.svg')
 
 
+def ktc_cap():
+    """Hình 6.10: khoảng 95% cho mức giảm trung bình, tâm 3 giây."""
+    X = lambda v: 60 + v * 75
+    a, c = 3 - 2.78 * math.sqrt(0.5), 3 + 2.78 * math.sqrt(0.5)
+    b = [line(30, 44, 450, 44, INK, 1), line(X(0), 36, X(0), 58, INK, 2), text(X(0), 82, '0'),
+         line(X(a), 44, X(c), 44, BLUE, 5), dot(X(3), 44, INK, 6), text(X(3), 82, '3'),
+         line(X(a), 32, X(a), 56, BLUE, 3), text(X(a), 24, f'{a:.4f}'),
+         line(X(c), 32, X(c), 56, BLUE, 3), text(X(c), 24, f'{c:.4f}'), text(472, 82, 'giây', 'end', size=16)]
+    svg(480, 90, ''.join(b), 'ktc-cap.svg')
+
+
 def ktc_mot_phia():
     """Hình 6.9: hai khoảng một phía 95%."""
     X = lambda v: 200 + v * 62
@@ -150,4 +161,4 @@ def ktc_mot_phia():
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
     gia_thuyet(); doc_lap_cap(); sai_so_hieu(); nguong_hieu(); phuong_sai_gop(); hieu_cap(); ty_le_gop(); ktc_hieu()
-    ktc_mot_phia()
+    ktc_mot_phia(); ktc_cap()

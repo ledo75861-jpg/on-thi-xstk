@@ -56,4 +56,8 @@ bang(0.08 / sqrt(0.2 * 0.8 / 100 + 0.12 * 0.88 / 300), 1.8107)
 assert (round(2 - 1.96, 2), round(2 + 1.96, 2), round(2 - 1.64, 2), round(2 + 1.64, 2)) == (0.04, 3.96, 0.36, 3.64)
 eps = 1.96 * sqrt(0.15 * 0.85 / 200 + 0.08 * 0.92 / 300)
 bang(eps, 0.0582); bang(0.07 - eps, 0.0118); bang(0.07 + eps, 0.1282)
+# Khoảng tin cậy theo cặp.
+assert t(0.025, 4) == 2.78
+eps = 2.78 * sqrt(2.5 / 5)
+bang(eps, 1.9658); bang(3 - eps, 1.0342); bang(3 + eps, 4.9658)
 print('Số trên thẻ chương 6: khớp.')

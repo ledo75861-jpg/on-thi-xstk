@@ -104,7 +104,7 @@ const dongChu = (s) =>
     .split('\n')
     .reduce((a, l) => a + (/^\s*\$\$/.test(l) ? 2 : Math.max(1, Math.ceil(chuNhinThay(l).length / 70))), 0);
 /** Thẻ viết theo cách mới (góp ý duyệt 22/12/2026) là thẻ có khối "nho" (câu để nhớ). */
-export const laTheMoi = (t) => Array.isArray(t?.khoi) && t.khoi.some((k) => k?.nho !== undefined);
+export const laTheMoi = (t) => Array.isArray(t?.khoi) && t.khoi.some((k) => k?.nho !== undefined || k?.vi_sao !== undefined);
 const CHU_THE_MOI = [60, 90];
 /** Số chữ người đọc phải đọc: bỏ công thức, mục "Vì sao?", chú thích hình và ghi chú cuối thẻ. */
 export function demChu(t) {
@@ -122,7 +122,7 @@ export function uocDoDaiThe(t) {
   return n;
 }
 
-function kiemHinh(k, nk, dir, loi, truoc) {
+function kiemHinh(k, nk, dir, loi, truoc, theMoi = false) {
   kiemTruong(k, ['hinh', 'chu_thich'], [], nk, loi);
   if (laChuoi(k.hinh) && !existsSync(join(dir, k.hinh))) return loi.them(nk, `không thấy file hình ${k.hinh} trong thư mục chương`);
   if (laChuoi(k.hinh) && !/\.svg$/i.test(k.hinh)) loi.them(nk, `hình ${k.hinh} phải là SVG (vẽ bằng script, đúng số của ví dụ)`);
@@ -142,7 +142,8 @@ function kiemHinh(k, nk, dir, loi, truoc) {
   }
   if (laChuoi(k.chu_thich) && !/^Hình\s+\d+(\.\d+)*/.test(k.chu_thich)) loi.them(nk, 'chu_thich phải bắt đầu bằng "Hình <số>"');
   const so = String(k.chu_thich ?? '').match(/^Hình\s+(\d+(?:\.\d+)*)/)?.[1];
-  if (so && !(truoc?.md && truoc.md.includes('Hình ' + so))) loi.them(nk, `hình phải đặt ngay sau đoạn md nhắc tới "Hình ${so}"`);
+  // Thẻ kiểu mới ít chữ: hình chỉ cần đứng ngay sau đoạn nói về nó, không cần câu "(Hình …)".
+  if (so && !(truoc?.md && (theMoi || truoc.md.includes('Hình ' + so)))) loi.them(nk, `hình phải đặt ngay sau đoạn md nhắc tới "Hình ${so}"`);
 }
 
 function kiemThe(t, noi, ch, loi, ctx) {
@@ -177,7 +178,7 @@ function kiemThe(t, noi, ch, loi, ctx) {
     if (!loai) return loi.them(nk, 'mỗi khối phải có một trong các khóa: md, hinh, bay, vi_sao, nho');
     if (loai === 'md' || loai === 'vi_sao' || loai === 'nho') kiemTruong(k, [loai], [], nk, loi);
     else if (loai === 'bay') kiemTruong(k, ['bay', 'md'], [], nk, loi);
-    else if (loai === 'hinh') kiemHinh(k, nk, ch.dir, loi, t.khoi[i - 1]);
+    else if (loai === 'hinh') kiemHinh(k, nk, ch.dir, loi, t.khoi[i - 1], moi);
   });
   kiemToan(moiChu([t.tieu_de, t.khoi, t.ky_hieu_khac]), noi, loi);
 }

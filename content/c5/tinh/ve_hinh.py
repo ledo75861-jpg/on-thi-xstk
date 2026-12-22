@@ -134,18 +134,6 @@ T_TH = tq(ALPHA, N - 1)
 assert (SE, T_QS, T_TH) == (1.5, -2.0, 1.75) and T_QS < -T_TH  # số viết trong ba thẻ đầu
 
 
-def the1():
-    """Hình 5.1: trung bình 16 gói (497 g) nằm dưới mức ghi trên bao bì (500 g)."""
-    x0, x1 = 20, 460
-    X = lambda v: x0 + (v - 493) / 10 * (x1 - x0)
-    b = [f'<rect x="{X(493):.1f}" y="52" width="{X(MU0) - X(493):.1f}" height="26" fill="{YEL}"/>',
-         line(x0, 65, x1, 65), line(X(MU0), 42, X(MU0), 88, INK, 2.5),
-         text((X(493) + X(MU0)) / 2, 34, 'vùng "máy đóng thiếu"'), text(X(MU0) + 8, 34, 'đóng đúng: 500 g', 'start'),
-         f'<circle cx="{X(XB):.1f}" cy="65" r="7" fill="{BLUE}"/>',
-         text(X(XB), 108, '16 gói đã cân: 497 g', fill=BLUE, weight='bold')]
-    svg(480, 120, ''.join(b), 'gia-thuyet-may.svg')
-
-
 def the2():
     """Hình 5.2: 500 - 497 = hai lần sai số chuẩn 1.5 g."""
     x0, x1 = 30, 450
@@ -156,22 +144,24 @@ def the2():
         b.append(f'<rect x="{X(a):.1f}" y="38" width="{X(a + SE) - X(a):.1f}" height="28" fill="{YEL}" stroke="{INK}" stroke-width="1.2"/>')
         b.append(text(X(a + SE / 2), 58, f'{SE} g'))
     b += [line(x0, 84, x1, 84), line(X(MU0), 30, X(MU0), 92, INK, 2), line(X(XB), 30, X(XB), 92, BLUE, 3),
-          text(X(MU0), 114, '500 g'), text(X(XB), 114, '497 g', fill=BLUE, weight='bold'),
-          text((X(XB) + X(MU0)) / 2, 22, 'thiếu 3 g = 2 lần sai số chuẩn', weight='bold')]
+          text(X(MU0), 114, '500 g'), text(X(XB), 114, '497 g', fill=BLUE, weight='bold')]
     svg(480, 124, ''.join(b), 'lech-sai-so.svg')
 
 
 def the3():
-    """Hình 5.3: kiểm định phía trái, ngưỡng -1.75, thống kê -2."""
-    c = Cong(20, 140, 440, 100)
+    """Hình 5.2: kiểm định phía trái, vùng 5% bên trái -1.75, mẫu của ta ở -2."""
+    c = Cong(20, 140, 440, 110)
+    nguong, mau = c.X(-T_TH), c.X(T_QS)
     b = [c.vung(c.lo, -T_TH), c.vien(),
-         line(c.X(-T_TH), c.y, c.X(-T_TH), 48, INK, 1.5, '5 4'), line(c.X(T_QS), c.y, c.X(T_QS), 48, BLUE, 3),
-         text(c.X(T_QS) - 6, 62, 't = −2', 'end', BLUE, weight='bold'),
-         text(c.X(-T_TH) + 2, 162, f'−{T_TH}', 'start'), text(c.X(-2.7), 162, 'bác bỏ'),
-         text(c.X(0.3), 120, 'chưa bác bỏ')]
+         line(nguong, c.y, nguong, 52, INK, 1.5, '5 4'),
+         f'<circle cx="{mau:.1f}" cy="{c.y:.1f}" r="7" fill="{BLUE}"/>',
+         line(mau, c.y - 8, mau, 70, BLUE, 1.5),
+         text(mau + 8, 62, 'mẫu của ta', 'end', BLUE, weight='bold'),
+         text(c.X(-2.75), 122, '5%'),
+         text(mau, 162, '−2', 'end', BLUE), text(nguong + 2, 162, f'−{T_TH}', 'start')]
     svg(480, 170, ''.join(b), 'nguong-mot-phia.svg')
 
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
-    the1(); the2(); the3(); h52(); h53(); h55(); h57()
+    the2(); the3(); h52(); h53(); h55(); h57()

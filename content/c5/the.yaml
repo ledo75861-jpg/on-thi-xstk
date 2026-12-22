@@ -1,76 +1,76 @@
 - id: c5-gia-thuyet
   muc: "5.1"
-  tieu_de: 'Nghi ngờ và hai giả thuyết'
+  tieu_de: 'Máy có đóng thiếu không?'
   loai: khai-niem
   ky_hieu_khac: 'Slide (tr. 336, 344): $H_0$ là giả thiết không, $H_1$ là giả thiết đối; $H_1: \mu < 500$ có thể đi với $H_0: \mu = 500$ hoặc $H_0: \mu \ge 500$.'
   khoi:
     - md: |
-        Bao bì ghi mỗi gói 500 g. Bạn cân 16 gói, trung bình chỉ được 497 g.
+        Nhãn ghi 500 g mỗi gói. Cân 16 gói được trung bình 497 g. Máy đóng thiếu thật, hay chỉ do may rủi khi lấy mẫu?
 
-        Có hai cách giải thích: máy đóng đúng và 16 gói này tình cờ hơi nhẹ, hoặc máy đang đóng thiếu (Hình 5.1).
-    - hinh: hinh/gia-thuyet-may.svg
-      chu_thich: 'Hình 5.1. 497 g là của 16 gói đã cân, chưa phải của mọi gói'
-    - md: |
-        Gọi $\mu$ là khối lượng trung bình của **mọi** gói máy đóng ra (không ai cân hết được). Hai cách giải thích viết thành:
-        $$H_0: \mu = 500 \qquad H_1: \mu < 500$$
-        $H_0$ (máy đóng đúng) được tạm tin. Chỉ khi số liệu đủ mạnh, ta mới bỏ nó để nhận $H_1$.
-    - nho: '$H_0$ là chuyện bình thường, $H_1$ là điều đang nghi.'
+        Gọi $\mu$ là khối lượng trung bình của mọi gói máy đóng ra. Ta không biết $\mu$, nên đặt hai khả năng:
+
+        - $H_0: \mu = 500$, máy đóng đúng.
+        - $H_1: \mu < 500$, máy đóng thiếu. Đây là điều đang nghi.
+    - nho: 'điều nghi ngờ nằm ở $H_1$, dấu bằng nằm ở $H_0$.'
     - vi_sao: |
-        **Vì sao $H_1$ viết dấu $<$?** Điều ta nghi là máy đóng *thiếu*, nên chỉ lo $\mu$ nhỏ hơn 500. Chiều của $H_1$ lấy từ lời đề ("thiếu", "tăng", "khác"), không lấy từ việc mẫu lệch về bên nào.
-
-        **Vì sao không viết 497 vào giả thuyết?** 497 g là trung bình của 16 gói này; cân 16 gói khác sẽ ra số khác. Giả thuyết nói về $\mu$, con số cố định mà ta chưa biết.
+        Chiều của $H_1$ lấy từ chữ trong đề ("thiếu", "tăng", "khác"), không lấy từ việc mẫu lệch bên nào.
 
 - id: c5-thong-ke-kiem-dinh-tb
-  muc: "5.2"
-  tieu_de: 'Lệch bao nhiêu lần sai số chuẩn'
+  muc: "5.1"
+  tieu_de: 'Lệch 3 g là nhiều hay ít?'
   loai: khai-niem
   ky_hieu_khac: 'Slide gọi là tiêu chuẩn kiểm định, ký hiệu $Z_{qs}$ (đã biết $\sigma$, hoặc $n \ge 30$ thay $\sigma$ bằng $s$) và $T_{qs}$ (tổng thể chuẩn, chưa biết $\sigma$) (Bảng 6, tr. 343).'
   khoi:
     - md: |
-        16 gói nặng trung bình 497 g, thiếu 3 g so với 500 g. Nhiều hay ít?
+        Mẫu 16 gói nhẹ hơn nhãn 3 g. Nhiều hay ít còn tùy trung bình của 16 gói thường dao động bao nhiêu.
 
-        So 3 g với mức trung bình 16 gói thường tự xê dịch.
-
-        Giữa các gói, độ chênh thường gặp là $s = 6$ g. Trung bình của $n = 16$ gói ổn định hơn, chỉ xê dịch cỡ
-        $$\frac{s}{\sqrt n} = \frac{6}{\sqrt{16}} = 1.5 \text{ g}$$
-        Đó là **sai số chuẩn**. Thiếu 3 g là đúng 2 lần mức này (Hình 5.2).
+        Mức dao động đó gọi là **sai số chuẩn**, bằng $s/\sqrt n$, với $s$ là độ lệch chuẩn của 16 gói đã cân. Ở đây $s = 6$ g nên sai số chuẩn là $6/\sqrt{16} = 1.5$ g.
+        $$t = (497 - 500)/1.5 = -2$$
     - hinh: hinh/lech-sai-so.svg
-      chu_thich: 'Hình 5.2. Từ 500 g xuống 497 g là hai bước, mỗi bước 1.5 g'
+      chu_thich: 'Hình 5.1. Từ 500 g đến 497 g là hai ô, mỗi ô 1.5 g'
     - md: |
-        Ta viết $t = (497 - 500)/1.5 = -2$, dấu trừ là nhẹ hơn. Số $t$ gọi là **thống kê kiểm định**.
-    - nho: '$t$ cho biết mẫu lệch bao nhiêu lần sai số chuẩn.'
+        Mẫu lệch 2 lần sai số chuẩn, về phía nhẹ. Con số $t$ gọi là **thống kê kiểm định**.
     - vi_sao: |
-        **Vì sao chia cho $\sqrt n$?** Lấy trung bình nhiều gói thì gói nặng bù cho gói nhẹ. Gọi $\sigma$ là độ lệch chuẩn của mọi gói và $V$ là phương sai (bình phương của độ lệch chuẩn). Trung bình $\bar x$ của $n$ gói độc lập có
-        $$V(\bar x) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}$$
-        Phương sai giảm $n$ lần nên độ lệch chuẩn giảm $\sqrt n$ lần: với 16 gói là giảm 4 lần.
-
-        **$s$ tên là gì?** Là độ lệch chuẩn mẫu (đã hiệu chỉnh), tính từ 16 gói.
-
-        **Đề cho $\sigma$ thì sao?** Dùng $\sigma$ thay cho $s$, và thống kê được gọi là $z$.
+        Vì sao chia cho $\sqrt n$ chứ không chia cho $n$? Mỗi quan sát có phương sai $\sigma^2$ (bình phương của độ lệch chuẩn, đo độ dao động). $\bar x$ là trung bình của $n$ quan sát độc lập, nên cộng $n$ phương sai rồi chia cho $n^2$ (vì mỗi quan sát bị chia $n$, phương sai bị chia $n^2$):
+        $$V(\bar x) = \frac{\sigma^2 + \dots + \sigma^2}{n^2} = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}$$
+        Phương sai của $\bar x$ giảm $n$ lần. Độ lệch chuẩn là căn bậc hai của phương sai nên chỉ giảm $\sqrt n$ lần: $\sqrt{\sigma^2/n} = \sigma/\sqrt n$. Với $n = 16$, phương sai giảm 16 lần, độ lệch chuẩn giảm $\sqrt{16} = 4$ lần.
 
 - id: c5-mien-bac-bo
   muc: "5.1"
-  tieu_de: 'Ngưỡng, $\alpha$ và miền bác bỏ'
+  tieu_de: 'Lệch bao nhiêu thì bác bỏ?'
   loai: khai-niem
   ky_hieu_khac: 'Slide: miền bác bỏ $RR$ (hay $W$), giá trị tính từ mẫu $T_{qs}$ (tr. 337, 342).'
   khoi:
     - md: |
-        Mẫu của ta có $t = -2$. Lệch cỡ nào thì ta thôi tin $H_0$ (máy đóng đúng)?
+        Mẫu 16 gói lệch $-2$ lần sai số chuẩn ($t = -2$). Đủ để nói máy đóng thiếu chưa?
 
-        Ta đặt sẵn một ngưỡng mà máy đóng đúng hiếm khi vượt ra ngoài.
-
-        Chọn "hiếm" là 5 lần trong 100, ký hiệu $\alpha = 0.05$. Tra bảng t, dòng 15, cột 0.05, được 1.75. Ta lo máy đóng thiếu nên ngưỡng nằm bên trái, ở $-1.75$. Phần bên trái ngưỡng gọi là **miền bác bỏ** (Hình 5.3).
+        Ta vạch sẵn ngưỡng $-1.75$: nếu máy đóng đúng, chỉ 5% số mẫu lệch quá ngưỡng này.
     - hinh: hinh/nguong-mot-phia.svg
-      chu_thich: 'Hình 5.3. $t = -2$ rơi vào miền bác bỏ (vùng vàng)'
+      chu_thich: 'Hình 5.2. Vùng vàng bên trái $-1.75$, chấm xanh ở $-2$ là mẫu của ta'
     - md: |
-        Vì $-2 < -1.75$, ta **bác bỏ $H_0$**: có bằng chứng máy đang đóng thiếu.
-    - nho: 'Thống kê rơi vào miền bác bỏ thì bác bỏ $H_0$.'
+        $-2$ đã vượt ngưỡng, khó đổ cho may rủi, nên bác bỏ $H_0$: có bằng chứng máy đóng thiếu.
+
+        5% gọi là **mức ý nghĩa** $\alpha$, vùng vàng gọi là **miền bác bỏ**.
     - vi_sao: |
-        **Vì sao bác bỏ?** Nếu máy đóng đúng, chỉ 5% số lần cân 16 gói cho $t$ rơi vào vùng vàng. Mẫu của ta rơi vào đó thì hoặc ta gặp chuyện hiếm, hoặc $H_0$ sai, và ta chọn nghĩ $H_0$ sai. Rủi ro: nếu $H_0$ thật ra đúng thì xác suất bác bỏ nhầm là $\alpha$. Đó không phải là "xác suất $H_0$ đúng là $\alpha$".
+        **Vì sao ngưỡng là $-1.75$?** Chưa biết $\sigma$ nên tra bảng Student, dòng $16 - 1 = 15$, cột 0.05: 1.753, làm tròn 1.75. $H_1$ là "nhỏ hơn" nên ngưỡng mang dấu âm.
 
-        **Dòng 15 ở đâu ra?** $15 = n - 1$, gọi là bậc tự do: 16 độ chênh so với trung bình cộng lại bằng 0, nên chỉ có 15 độ chênh tự do. Bảng ghi 1.753, làm tròn 2 chữ số thành 1.75.
+- id: c5-mot-phia-hai-phia
+  muc: "5.1"
+  tieu_de: 'Một phía và hai phía'
+  loai: khai-niem
+  khoi:
+    - md: |
+        Miền bác bỏ nằm một bên hay cả hai bên?
 
-        **Vì sao bảng t?** Ta không biết $\sigma$ mà phải dùng $s$, và xem khối lượng gói có phân phối chuẩn.
+        Có ba cách viết $H_1$: hai phía ($\mu \ne \mu_0$, nghi "khác"), phía phải ($\mu > \mu_0$, chỉ lo lớn hơn), phía trái ($\mu < \mu_0$, chỉ lo nhỏ hơn).
+
+        Khi $H_0$ đúng, thống kê kiểm định $z$ (số lần sai số chuẩn mà $\bar x$ lệch khỏi $\mu_0$) có phân phối chuẩn tắc. Ta cắt đuôi sao cho diện tích đuôi bị loại đúng bằng $\alpha$. Ký hiệu $z_\alpha$ là số thỏa $P(Z > z_\alpha) = \alpha$; với $\alpha = 0.05$ ta có $z_{0.05} = 1.64$ (giá trị chính xác 1.6449, chữ số thứ ba là 4 nên làm tròn xuống). Hình 5.3 với $\alpha = 0.05$:
+
+        Phía phải: bác bỏ khi $z > 1.64$ (cả $\alpha$ dồn vào một đuôi). Phía trái: $z < -1.64$. Hai phía: $\alpha$ chia đôi, mỗi đuôi $\alpha/2 = 0.025$, bác bỏ khi $|z| > z_{0.025} = 1.96$.
+    - hinh: hinh/mien-bac-bo.svg
+      chu_thich: 'Hình 5.3. Miền bác bỏ (vùng vàng) của ba cách đặt $H_1$, $\alpha = 0.05$'
+    - md: |
+        Hai phía có ngưỡng xa hơn (1.96 so với 1.64) vì mỗi đuôi chỉ được nhận một nửa $\alpha$.
 
 - id: c5-sai-lam-loai-1-2
   muc: "5.1"
@@ -188,7 +188,7 @@
 
         **Vì sao cần.** Giá trị tới hạn ở bảng chuẩn hay Student chỉ đúng khi thống kê có đúng phân phối đó. Tổng thể chuẩn thì $\bar x$ chuẩn với mọi $n$; $n$ lớn thì định lý giới hạn trung tâm làm $\bar x$ xấp xỉ chuẩn dù tổng thể không chuẩn.
 
-        **Kiểm bằng số liệu của đề.**
+        **Kiểm bằng số liệu của đề.** Xem đề có nói tổng thể phân phối chuẩn không, rồi xem $n$. Với $n = 64$, dữ liệu lệch, chưa biết $\sigma$ thì $n \ge 30$ nên dùng $Z$ với $s$. Với $n = 12$ mà đề nói tổng thể chuẩn, chưa biết $\sigma$ thì dùng $T$ với 11 bậc tự do. Với $n = 12$ mà dữ liệu lệch rõ thì không đủ điều kiện.
 
         **Không thỏa thì sai ở đâu.** Thống kê không còn theo phân phối đã tra, nên mức bác bỏ nhầm thật sự khác $\alpha$ và kết luận không còn đáng tin.
 

@@ -33,7 +33,7 @@ export async function hoc(main, { maChuong }, viTri) {
   const nutLui = h('button.nut.nut-to', { type: 'button', disabled: i === 0, onclick: () => di(i - 1), 'aria-label': 'Thẻ trước' }, '←');
   const the = het ? null : veThe(ch.the[i], { tenMuc: ch.muc[ch.the[i].muc] });
   // Thẻ viết theo cách mới: ghi chú slide nằm dưới nút, để nút "Đã hiểu" hiện được mà không cần cuộn.
-  const ghiChu = the?.querySelector('.de-nho') ? the.querySelector('.so-cu') : null;
+  const ghiChu = the?.querySelector('.de-nho, .vi-sao-the') ? the.querySelector('.so-cu') : null;
   them(main,
     h(
       'div.doc.hoc',

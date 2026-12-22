@@ -19,7 +19,7 @@ file_cong_thuc: ""
 luyen_tap:
   so_cau_moi_luot: 10
   dung_lien_tiep_de_thuoc: 2   # đúng 2 lần liên tiếp thì coi là đã thuộc; sai thì quay lại ở lượt sau
-  sai_so_dien: 0.01            # ô điền số: chấp nhận sai số 1% tương đối
+  sai_so_dien: 0.0005          # ô điền số: chấp nhận lệch tối đa 0.0005 so với đáp số (tuyệt đối)
 
 # Thi thử: chỉ trắc nghiệm 5 phương án, chấm như đề thật.
 # Số câu, thời gian: người dùng xác nhận 21/12/2026 (22 câu, 70 phút).

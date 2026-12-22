@@ -289,7 +289,7 @@
       loi: khac
       vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng luôn thuộc $H_0$.'
     - chon: '$H_0: \bar x_1 = \bar x_2$, $H_1: \bar x_1 {{dau}} \bar x_2$'
-      loi: nham-tham-so
+      loi: gia-thuyet-mau
       vi_sao: Giả thuyết nói về trung bình tổng thể, không phải trung bình mẫu.
   giai_thich: |
     Điều cần chứng minh là {{y_nghi}}, nên $H_1: \mu_1 {{dau}} \mu_2$. Đề thi có khi viết $H_0$ một phía bằng $\le$ hoặc $\ge$; slide viết dấu bằng và ghi đó là cách viết khác, $H_1$ không đổi.
@@ -317,7 +317,7 @@
       loi: khac
       vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng luôn thuộc $H_0$.'
     - chon: '$H_0: \bar x_1 = \bar x_2$, $H_1: \bar x_1 \ne \bar x_2$'
-      loi: nham-tham-so
+      loi: gia-thuyet-mau
       vi_sao: Giả thuyết nói về trung bình tổng thể, không phải trung bình mẫu.
   giai_thich: |
     "Khác nhau" hay "chênh lệch" không chỉ chiều, nên $H_1: \mu_1 \ne \mu_2$ (hai phía).

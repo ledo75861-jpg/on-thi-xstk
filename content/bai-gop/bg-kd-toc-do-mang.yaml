@@ -139,7 +139,7 @@ cau:
         loi: khac
         vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
       - chon: '$H_0: \bar x_B = {{mu0}}$, $H_1: \bar x_B \ne {{mu0}}$'
-        loi: nham-tham-so
+        loi: gia-thuyet-mau
         vi_sao: Giả thuyết nói về trung bình tổng thể, không phải trung bình mẫu.
     giai_thich: |
       "Khác" gồm cả lớn hơn và nhỏ hơn nên $H_1: \mu_B \ne {{mu0}}$.
@@ -162,7 +162,7 @@ cau:
         loi: khac
         vi_sao: Đó là điều kiện cho bài toán về tỷ lệ, không phải trung bình.
     giai_thich: |
-      Không biết phân phối, chưa biết $\sigma$ nhưng $n_B = {{nB}} \ge 30$: dùng $Z = (\bar X - \mu_0)\sqrt n / S$ (dạng 2c).
+      Không biết phân phối, chưa biết $\sigma$ nhưng $n_B = {{nB}} \ge 30$: dùng $Z = (\bar X - \mu_0)\sqrt n / S$ (slide chương 5 gọi là dạng 2c: phân phối tùy ý, chưa biết $\sigma$, $n \ge 30$).
   - buoc: tinh
     chuong: c4
     the: c4-co-mau-ty-le

@@ -156,7 +156,7 @@ cau:
     loi: khac
     vi_sao: $H_1$ chỉ cần có một cặp khác nhau, không đòi mọi cặp đều khác.
   - chon: '$H_0: \bar x_A = \bar x_B = \bar x_C$; $H_1$: có ít nhất hai $\bar x$ khác nhau'
-    loi: nham-tham-so
+    loi: gia-thuyet-mau
     vi_sao: Giả thuyết nói về tham số của tổng thể, không nói về số đo của mẫu.
   - chon: '$H_0$: có ít nhất hai trung bình khác nhau; $H_1: \mu_A = \mu_B = \mu_C$'
     loi: sai-chieu-h1

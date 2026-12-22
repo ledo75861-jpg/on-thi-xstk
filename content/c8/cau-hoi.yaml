@@ -149,7 +149,7 @@
     loi: sai-chieu-h1
     vi_sao: 'Đảo $H_0$ với $H_1$: $H_0$ là "không có ảnh hưởng".'
   - chon: '$H_0: \hat\beta_1 = 0$, $H_1: \hat\beta_1 \ne 0$'
-    loi: khac
+    loi: gia-thuyet-mau
     vi_sao: $\hat\beta_1$ tính được từ mẫu; giả thuyết phải nói về tham số tổng thể $\beta_1$.
   - chon: '$H_0: \beta_0 = 0$, $H_1: \beta_0 \ne 0$'
     loi: khac

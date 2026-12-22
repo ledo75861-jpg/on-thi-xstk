@@ -136,7 +136,7 @@ cau:
         loi: khac
         vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
       - chon: '$H_0: f_B = f_A$, $H_1: f_B > f_A$'
-        loi: nham-tham-so
+        loi: gia-thuyet-mau
         vi_sao: Giả thuyết nói về tỷ lệ tổng thể, không phải tỷ lệ mẫu.
     giai_thich: |
       Nhận định "B cao hơn A" là điều cần chứng minh: $H_1: p_B > p_A$.

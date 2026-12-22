@@ -184,7 +184,7 @@ cau:
         loi: khac
         vi_sao: 'Đảo $H_0$ với $H_1$: dấu bằng thuộc $H_0$.'
       - chon: '$H_0: \bar d \le 0$, $H_1: \bar d > 0$'
-        loi: nham-tham-so
+        loi: gia-thuyet-mau
         vi_sao: Giả thuyết nói về trung bình tổng thể của hiệu.
     giai_thich: |
       Mỗi người được đo hai lần nên đây là mẫu theo cặp. "Nhanh hơn" nghĩa là $D$ dương: $H_1: \mu_D > 0$.

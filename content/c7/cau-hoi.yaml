@@ -58,7 +58,7 @@
     loi: sai-chieu-h1
     vi_sao: 'Đảo $H_0$ với $H_1$: $H_0$ luôn là phát biểu "bằng nhau".'
   - chon: '$H_0: \bar x_1 = \bar x_2 = \bar x_3$; $H_1$: có ít nhất hai $\bar x$ khác nhau'
-    loi: khac
+    loi: gia-thuyet-mau
     vi_sao: Giả thuyết nói về tham số tổng thể $\mu$; các $\bar x$ đã tính được, không cần kiểm định.
   - chon: '$H_0: \sigma_1^2 = \sigma_2^2 = \sigma_3^2$; $H_1$: có ít nhất hai phương sai khác nhau'
     loi: khac

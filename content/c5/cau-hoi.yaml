@@ -21,7 +21,7 @@
     loi: khac
     vi_sao: Đề chỉ nghi ngờ về một phía ({{y_nghi}}), nên dùng $H_1$ một phía.
   - chon: '$H_0: \bar x = {{mu0}}$, $H_1: \bar x {{dau}} {{mu0}}$'
-    loi: nham-tham-so
+    loi: gia-thuyet-mau
     vi_sao: Giả thuyết nói về trung bình tổng thể $\mu$, không phải trung bình mẫu $\bar x$.
   giai_thich: |
     Điều nghi ngờ ({{y_nghi}}) đi vào $H_1$, còn $H_0$ giữ dấu bằng với $\mu_0 = {{mu0}}$.

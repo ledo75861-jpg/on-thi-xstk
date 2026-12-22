@@ -100,6 +100,9 @@
         $$\hat\beta_0 = \bar y - \hat\beta_1 \bar x = 6 - 1.7 \times 3 = 0.9$$
 
         Vậy $\hat y = 0.9 + 1.7x$. Muốn đoán điểm của một bạn học 3.5 giờ thì thay số giờ đó vào đường: $\hat y = 0.9 + 1.7 \times 3.5 = 6.85$.
+    - bay: Dự đoán ngoài khoảng số liệu
+      md: |
+        Số liệu chỉ có từ 1 đến 5 giờ. Học 6 giờ thì đường cho $0.9 + 1.7 \times 6 = 11.1$ điểm, vượt thang 10. Ngoài khoảng đó, không có gì bảo đảm đường thẳng còn đúng.
     - nho: 'đường hồi quy luôn đi qua điểm $(\bar x; \bar y)$.'
     - vi_sao: |
         Công thức $\hat\beta_0 = \bar y - \hat\beta_1 \bar x$ viết lại thành $\bar y = \hat\beta_0 + \hat\beta_1 \bar x$, tức điểm $(\bar x; \bar y)$ nằm trên đường.
@@ -216,7 +219,7 @@
         $$SE(\hat\beta_1) = \sqrt{\frac{\hat\sigma^2}{S_{xx}}} = \sqrt{\frac{1.7}{10}} = \sqrt{0.17}$$
 
         Khoảng tin cậy 95% là ước lượng cộng trừ $t \cdot SE$, với $t = 3.18$ (bảng Student, 3 bậc tự do):
-        $$1.7 \pm 3.18\sqrt{0.17} \;\Rightarrow\; [0.3889;\ 3.0111]$$
+        $$1.7 \pm 3.18\sqrt{0.17} \;\Rightarrow\; (0.3889;\ 3.0111)$$
     - hinh: hinh/ktc-goc.svg
       chu_thich: 'Hình 8.6. Cả khoảng nằm bên phải số 0'
     - nho: 'bậc tự do là $n - 2$, tra cột $\alpha/2 = 0.025$.'
@@ -236,7 +239,7 @@
 
         Cần thêm $\overline{x^2}$, là **trung bình của các bình phương**: $55/5 = 11$.
         $$SE(\hat\beta_0) = \sqrt{\hat\sigma^2 \cdot \frac{\overline{x^2}}{S_{xx}}} = \sqrt{1.7 \times \frac{11}{10}} = \sqrt{1.87}$$
-        $$0.9 \pm 3.18\sqrt{1.87} \;\Rightarrow\; [-3.4486;\ 5.2486]$$
+        $$0.9 \pm 3.18\sqrt{1.87} \;\Rightarrow\; (-3.4486;\ 5.2486)$$
     - hinh: hinh/ktc-chan.svg
       chu_thich: 'Hình 8.7. Khoảng chứa số 0 và rất rộng'
     - nho: 'sai số chuẩn của hệ số chặn có thêm thừa số $\overline{x^2} = \sum x^2 / n$.'
@@ -259,7 +262,7 @@
         Sai số chuẩn của hệ số chặn dùng số **11**.
     - bay: Đưa $\bar x^2 = 9$ vào công thức
       md: |
-        Khi đó khoảng bị hẹp lại thành $0.9 \pm 3.18\sqrt{1.53}$, tức $[-3.0334;\ 4.8334]$, và chọn sai đáp án.
+        Khi đó khoảng bị hẹp lại thành $0.9 \pm 3.18\sqrt{1.53}$, tức $(-3.0334;\ 4.8334)$, và chọn sai đáp án.
     - nho: 'đề cho $\sum x^2$ thì chia $n$ là ra $\overline{x^2}$, đừng bình phương $\bar x$.'
     - vi_sao: |
         $\overline{x^2} = \bar x^2 + S_{xx}/n$. Ở đây $9 + 10/5 = 11$. Hai số chỉ bằng nhau khi mọi $x$ giống hệt nhau.

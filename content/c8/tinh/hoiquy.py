@@ -95,7 +95,7 @@ def tg(h):
 
 
 def khoang(tam, e):
-    return f'[{so(tam - e)}; {so(tam + e)}]'
+    return f'({so(tam - e)}; {so(tam + e)})'
 
 
 def muc_tuong_quan(r):

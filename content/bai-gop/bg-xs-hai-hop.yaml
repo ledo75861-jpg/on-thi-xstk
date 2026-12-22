@@ -1,0 +1,170 @@
+# Bài gộp xác suất, theo phong cách đề cũ. Số của biến thể do tinh/xs_hai_hop.py tính.
+id: bg-xs-hai-hop
+khoi: xac-suat
+chuong:
+  - c1
+  - c3
+nhom: luyen-tap
+tieu_de: Lấy linh kiện từ hai hộp
+nguon:
+  loai: moi
+tinh: tinh/xs_hai_hop.py
+bien_the:
+  - h: 0.4
+    N: 10
+    M1: 2
+    M2: 4
+    n: 4
+    g: 0.6
+    H1: 0.5333
+    H2: 0.381
+    w: 0.4828
+    w2: 0.5172
+    con: 6
+    pi: 0.2
+    tb: 0.8
+    d2: 0.4419
+    s2a: 0.3712
+    s2b: 0.4571
+    s2c: 0.5333
+    d3: 0.4828
+    s3a: 0.5333
+    s3b: 0.4
+    s3c: 0.2133
+    d4: 0.3391
+    s4a: 0.3667
+    s4b: 0.3034
+    s4c: 0.5057
+  - h: 0.6
+    N: 12
+    M1: 3
+    M2: 5
+    n: 4
+    g: 0.4
+    H1: 0.5091
+    H2: 0.3535
+    w: 0.6835
+    w2: 0.3165
+    con: 8
+    pi: 0.25
+    tb: 1
+    d2: 0.4469
+    s2a: 0.3855
+    s2b: 0.4313
+    s2c: 0.5091
+    d3: 0.6835
+    s3a: 0.5091
+    s3b: 0.6
+    s3c: 0.3055
+    d4: 0.3291
+    s4a: 0.35
+    s4b: 0.3027
+    s4c: 0.4541
+  - h: 0.3
+    N: 15
+    M1: 3
+    M2: 6
+    n: 4
+    g: 0.7
+    H1: 0.4835
+    H2: 0.3692
+    w: 0.3595
+    w2: 0.6405
+    con: 11
+    pi: 0.2
+    tb: 0.8
+    d2: 0.4035
+    s2a: 0.3648
+    s2b: 0.4264
+    s2c: 0.4835
+    d3: 0.3595
+    s3a: 0.4835
+    s3b: 0.3
+    s3c: 0.1451
+    d4: 0.3565
+    s4a: 0.3727
+    s4b: 0.3281
+    s4c: 0.4474
+so_lieu: |
+  Có hai hộp, mỗi hộp {{N}} linh kiện; hộp I có {{M1}} linh kiện lỗi, hộp II có {{M2}} linh kiện lỗi. Chọn hộp I với xác suất {{h}}, nếu không thì chọn hộp II, rồi lấy cùng lúc {{n}} linh kiện từ hộp đã chọn.
+cau:
+  - buoc: nhan-dien
+    chuong: c3
+    the: c3-bay-khong-hoan-lai
+    de: 'Biết đã chọn hộp I. Số linh kiện lỗi trong {{n}} linh kiện lấy ra có phân phối nào?'
+    dap_an: 'Siêu bội $H({{N}},\ {{M1}},\ {{n}})$'
+    sai:
+      - chon: 'Siêu bội $H({{N}},\ {{M2}},\ {{n}})$'
+        loi: khac
+        vi_sao: Lấy số linh kiện lỗi của hộp II trong khi đã biết chọn hộp I.
+      - chon: 'Nhị thức $B({{n}};\ {{pi}})$'
+        loi: doc-lap-thay-phu-thuoc
+        vi_sao: Lấy cùng lúc (không hoàn lại) nên các lần lấy không độc lập.
+      - chon: 'Nhị thức $B({{N}};\ {{pi}})$'
+        loi: khac
+        vi_sao: 'Chỉ lấy {{n}} linh kiện, và không hoàn lại.'
+      - chon: 'Poisson $P({{tb}})$'
+        loi: khac
+        vi_sao: Không phải đếm số lần xảy ra trong một khoảng thời gian.
+    giai_thich: |
+      Lấy không hoàn lại {{n}} từ lô {{N}} có {{M1}} linh kiện lỗi: phân phối siêu bội $H({{N}},\ {{M1}},\ {{n}})$ (cỡ lô, số lỗi, số lấy).
+  - buoc: tinh
+    chuong: c1
+    the: c1-xac-suat-toan-phan
+    de: 'Tính xác suất trong {{n}} linh kiện lấy ra có đúng một linh kiện lỗi.'
+    dap_an: '{{d2}}'
+    sai:
+      - chon: '{{s2a}}'
+        loi: doc-lap-thay-phu-thuoc
+        vi_sao: Dùng nhị thức như lấy có hoàn lại.
+      - chon: '{{s2b}}'
+        loi: khac
+        vi_sao: Coi hai hộp được chọn như nhau.
+      - chon: '{{s2c}}'
+        loi: khac
+        vi_sao: Chỉ tính cho hộp I.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Mỗi hộp: $P(X=1) = C_{M}^{1} C_{ {{N}}-M}^{ {{n}}-1 } / C_{ {{N}} }^{ {{n}} }$, được {{H1}} (hộp I), {{H2}} (hộp II). Toàn phần: ${{h}} \cdot {{H1}} + {{g}} \cdot {{H2}} \approx {{d2}}$.
+  - buoc: tinh
+    chuong: c1
+    the: c1-bayes
+    de: 'Biết trong {{n}} linh kiện lấy ra có đúng một linh kiện lỗi. Tính xác suất đã chọn hộp I.'
+    dap_an: '{{d3}}'
+    sai:
+      - chon: '{{s3a}}'
+        loi: nham-p-a-b
+        vi_sao: 'Đây là $P(\text{đúng 1 lỗi}|\text{hộp I})$.'
+      - chon: '{{s3b}}'
+        loi: khac
+        vi_sao: Xác suất ban đầu, chưa cập nhật.
+      - chon: '{{s3c}}'
+        loi: khac
+        vi_sao: Mới có xác suất giao, chưa chia.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $P(\text{hộp I}|X=1) = \dfrac{ {{h}} \cdot {{H1}} }{ {{h}} \cdot {{H1}} + {{g}} \cdot {{H2}} } \approx {{d3}}$.
+  - buoc: tinh
+    chuong: c1
+    the: c1-xac-suat-toan-phan
+    de: 'Sau khi thấy {{n}} linh kiện lấy ra có đúng một linh kiện lỗi, lấy thêm 1 linh kiện từ phần còn lại của đúng hộp đó. Tính xác suất nó lỗi.'
+    dap_an: '{{d4}}'
+    sai:
+      - chon: '{{s4a}}'
+        loi: khac
+        vi_sao: Trộn theo xác suất chọn hộp ban đầu, chưa cập nhật theo kết quả đã thấy.
+      - chon: '{{s4b}}'
+        loi: khac
+        vi_sao: 'Coi như hộp còn nguyên: bỏ lại hết linh kiện đã lấy.'
+      - chon: '{{s4c}}'
+        loi: khac
+        vi_sao: Quên trừ đi linh kiện lỗi đã lấy ra khỏi hộp.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Hộp còn ${{N}} - {{n}} = {{con}}$ linh kiện, số lỗi còn $M - 1$. Với $w = P(\text{hộp I}|X=1) \approx {{w}}$: $P = w\,\dfrac{ {{M1}}-1}{ {{con}} } + (1-w)\,\dfrac{ {{M2}}-1}{ {{con}} } \approx {{d4}}$.

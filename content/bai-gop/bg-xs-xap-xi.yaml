@@ -1,0 +1,134 @@
+# Bài gộp xác suất, theo phong cách đề cũ. Số của biến thể do tinh/xs_xap_xi.py tính.
+id: bg-xs-xap-xi
+khoi: xac-suat
+chuong:
+  - c3
+nhom: luyen-tap
+tieu_de: Gói tin mất và gói tin chậm
+nguon:
+  loai: moi
+tinh: tinh/xs_xap_xi.py
+bien_the:
+  - n1: 500
+    p1: 0.004
+    j: 2
+    n2: 625
+    p2: 0.2
+    k: 141
+    lam: 2
+    mu: 125
+    sd: 10
+    vv: 100
+    z: 1.55
+    k5: 140.5
+    d2: 0.6767
+    s2a: 0.406
+    s2b: 0.2707
+    s2c: 0.3233
+    d3: 0.0606
+    s3a: 0.0548
+    s3b: 0.0495
+    s3c: 0.4404
+  - n1: 1000
+    p1: 0.0015
+    j: 2
+    n2: 400
+    p2: 0.5
+    k: 216
+    lam: 1.5
+    mu: 200
+    sd: 10
+    vv: 100
+    z: 1.55
+    k5: 215.5
+    d2: 0.8088
+    s2a: 0.5578
+    s2b: 0.251
+    s2c: 0.1912
+    d3: 0.0606
+    s3a: 0.0548
+    s3b: 0.0495
+    s3c: 0.4404
+  - n1: 800
+    p1: 0.0025
+    j: 3
+    n2: 625
+    p2: 0.8
+    k: 516
+    lam: 2
+    mu: 500
+    sd: 10
+    vv: 100
+    z: 1.55
+    k5: 515.5
+    d2: 0.8571
+    s2a: 0.6767
+    s2b: 0.1804
+    s2c: 0.1429
+    d3: 0.0606
+    s3a: 0.0548
+    s3b: 0.0495
+    s3c: 0.4364
+so_lieu: |
+  Một đường truyền gửi các gói tin độc lập. Ở phiên thứ nhất gửi {{n1}} gói, mỗi gói bị mất với xác suất {{p1}}. Ở phiên thứ hai gửi {{n2}} gói, mỗi gói bị chậm với xác suất {{p2}}.
+cau:
+  - buoc: dieu-kien
+    chuong: c3
+    the: c3-xap-xi-poisson
+    de: Số gói bị mất ở phiên thứ nhất nên xấp xỉ bằng phân phối nào?
+    dap_an: 'Poisson $P({{lam}})$'
+    sai:
+      - chon: 'Poisson $P({{p1}})$'
+        loi: nham-tham-so
+        vi_sao: 'Tham số Poisson là $np$, không phải $p$.'
+      - chon: 'Chuẩn $N({{lam}};\ {{lam}})$'
+        loi: quen-dieu-kien
+        vi_sao: '$np = {{lam}}$ quá nhỏ, hình phân phối còn lệch, chưa thành chuông.'
+      - chon: 'Đều $U[0;\ {{n1}}]$'
+        loi: khac
+        vi_sao: 'Số gói mất tập trung quanh $np$, không đều.'
+      - chon: 'Mũ $E({{lam}})$'
+        loi: khac
+        vi_sao: Phân phối mũ là liên tục, còn số gói là số đếm.
+    giai_thich: |
+      $n$ lớn, $p$ rất nhỏ, $np = {{lam}}$: xấp xỉ $B(n, p)$ bằng $P(np)$.
+  - buoc: tinh
+    chuong: c3
+    the: c3-xap-xi-poisson
+    de: 'Dùng xấp xỉ thích hợp, tính xác suất phiên thứ nhất mất không quá {{j}} gói.'
+    dap_an: '{{d2}}'
+    sai:
+      - chon: '{{s2a}}'
+        loi: khac
+        vi_sao: 'Thiếu trường hợp đúng {{j}} gói.'
+      - chon: '{{s2b}}'
+        loi: khac
+        vi_sao: 'Đây là xác suất mất đúng {{j}} gói.'
+      - chon: '{{s2c}}'
+        loi: khac
+        vi_sao: 'Đây là xác suất mất hơn {{j}} gói.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $\lambda = {{n1}} \cdot {{p1}} = {{lam}}$. $P(X \le {{j}}) = e^{-{{lam}}}\sum_{i=0}^{ {{j}} } {{lam}}^i/i! \approx {{d2}}$.
+  - buoc: tinh
+    chuong: c3
+    the: c3-xap-xi-chuan
+    de: 'Dùng xấp xỉ chuẩn có hiệu chỉnh liên tục, tính xác suất phiên thứ hai có ít nhất {{k}} gói bị chậm.'
+    dap_an: '{{d3}}'
+    sai:
+      - chon: '{{s3a}}'
+        loi: khac
+        vi_sao: Không hiệu chỉnh liên tục.
+      - chon: '{{s3b}}'
+        loi: khac
+        vi_sao: 'Hiệu chỉnh sai phía: "ít nhất {{k}}" bắt đầu từ $k - 0.5$.'
+      - chon: '{{s3c}}'
+        loi: nham-tham-so
+        vi_sao: 'Chia cho phương sai $np(1-p)$ thay vì độ lệch chuẩn.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $\mu = np = {{mu}}$, $\sigma = \sqrt{np(1-p)} = {{sd}}$. $P(X \ge {{k}}) \approx 1 - \Phi\!\left(\dfrac{ {{k5}} - {{mu}} }{ {{sd}} }\right) = 1 - \Phi({{z}}) = {{d3}}$.

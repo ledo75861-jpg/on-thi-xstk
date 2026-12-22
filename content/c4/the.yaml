@@ -112,7 +112,7 @@
     - vi_sao: |
         Làm 50 lần thì 95% của 50 là 47.5, nên trung bình có khoảng 47 đến 48 đoạn trúng.
 
-        Với một đoạn đã tính xong thì $\mu$ hoặc nằm trong, hoặc không, không còn gì may rủi nữa. Vì vậy slide không viết $P(a < \mu < b) = 95\%$ cho một đoạn cụ thể.
+        $\mu$ (hay tỷ lệ $p$) là một số cố định, chỉ có đoạn thay đổi theo mẫu. Đoạn đã tính xong thì hoặc trùm được $\mu$, hoặc không, không còn gì may rủi nữa. Vì vậy slide không viết $P(a < \mu < b) = 95\%$ cho một đoạn cụ thể, và câu "$\mu$ nằm trong khoảng này với xác suất 95%" là câu sai.
 
 - id: c4-khoang-tin-cay-hai-phia
   muc: "4.3"

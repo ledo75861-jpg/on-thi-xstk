@@ -18,6 +18,8 @@ def tinh(bt):
         'eps1': lam_tron(za * se),
         'can_duoi': lam_tron(f - za2 * se),
         'can_tren': lam_tron(f + za2 * se),
+        'za_duoi': lam_tron(f - za * se),
+        'se_duoi': lam_tron(f - za2 * sqrt(f * (1 - f))), 'var_duoi': lam_tron(f - za2 * f * (1 - f) / n),
         'mot_trai': lam_tron(f - za * se),                 # khoảng bên trái (f - eps1; 1)
         'mot_phai': lam_tron(f + za * se),                 # khoảng bên phải (0; f + eps1)
         'sai_za': lam_tron(f + za * se),                   # lỗi alpha-mot-phia-hai-phia (cận trên)

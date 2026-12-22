@@ -253,9 +253,11 @@
     - hinh: hinh/mien-f.svg
       chu_thich: 'Hình 7.4. Dải tô màu là các giá trị F lớn hơn 4.26; mẫu của ta ở 6'
     - md: |
-        Vùng bên phải ngưỡng là **miền bác bỏ**: $F > 4.26$. Ngoài vùng đó thì chưa đủ để nói có khác nhau.
+        Vùng bên phải ngưỡng là **miền bác bỏ**: $F > 4.26$. Mẫu của ta rơi vào đó: hoặc ta gặp chuyện hiếm, hoặc $H_0$ sai. Ta chọn bác bỏ $H_0$.
     - nho: 'chỉ bác bỏ ở đuôi phải, không chia đôi 5%.'
     - vi_sao: |
+        Nếu $H_0$ thật ra đúng mà ta bác bỏ, đó là bác bỏ nhầm; xác suất bác bỏ nhầm là 5%. Còn khi $F$ không vào miền bác bỏ thì chưa đủ để nói các trung bình khác nhau.
+
         $F$ nhỏ nghĩa là trung bình các nhóm rất gần nhau, không chống lại $H_0$. Chỉ $F$ lớn mới là bằng chứng.
 
         Cột là bậc tự do của MSB ($k-1$), hàng là của MSW ($N-k$). Tra ngược lại sẽ ra số khác hẳn. Đề thi chỉ cho bảng Fisher 5%.

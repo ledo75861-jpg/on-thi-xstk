@@ -1,0 +1,186 @@
+# Bài gộp bg-hq-giao-hang, theo phong cách đề cũ. Số của biến thể do tinh/bg_hq_giao_hang.py tính.
+id: bg-hq-giao-hang
+khoi: hoi-quy
+chuong:
+- c8
+nhom: luyen-tap
+tieu_de: Khoảng cách và thời gian giao hàng
+nguon:
+  loai: moi
+tinh: tinh/bg_hq_giao_hang.py
+bien_the:
+- x: 2; 2; 5; 5; 6; 6; 9; 14; 14; 14
+  y: 13; 18; 16; 20; 15; 16; 24; 27; 33; 39
+  bang: |-
+    | $x$ | 2 | 2 | 5 | 5 | 6 | 6 | 9 | 14 | 14 | 14 |
+    |---|---|---|---|---|---|---|---|---|---|---|
+    | $y$ | 13 | 18 | 16 | 20 | 15 | 16 | 24 | 27 | 33 | 39 |
+  b1: 1.5929
+  b1_xy: 0.4967
+  b1_goc: 2.5407
+  b1_r: 0.8895
+  sxx: 206.1
+  sxy_c: 328.3
+  sse_d: 137.9457
+  syy: 660.9
+  ssr: 522.9543
+  sse_d_sst: 660.9
+  sse_d_ssr: 522.9543
+  sse_d_mse: 17.2432
+  sse_d_b1: 332.6
+  tk: $T \approx 5.5071$, bác bỏ $H_0$
+  tk_nguoc: $T \approx 5.5071$, chưa bác bỏ $H_0$
+  tk_sxx: $T \approx 0.3836$, chưa bác bỏ $H_0$
+  tk_var: $T \approx 1.3262$, chưa bác bỏ $H_0$
+  tk_n: $T \approx 1.2131$, chưa bác bỏ $H_0$
+  tq: 5.5071
+  t: 2.31
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+  nu: 8
+- x: 3; 7; 9; 10; 10; 11; 13; 13; 15; 15
+  y: 32; 33; 38; 31; 31; 39; 31; 35; 45; 51
+  bang: |-
+    | $x$ | 3 | 7 | 9 | 10 | 10 | 11 | 13 | 13 | 15 | 15 |
+    |---|---|---|---|---|---|---|---|---|---|---|
+    | $y$ | 32 | 33 | 38 | 31 | 31 | 39 | 31 | 35 | 45 | 51 |
+  b1: 1.0965
+  b1_xy: 0.3276
+  b1_goc: 3.2179
+  b1_r: 0.5993
+  sxx: 124.4
+  sxy_c: 136.4
+  sse_d: 266.8424
+  syy: 416.4
+  ssr: 149.5576
+  sse_d_sst: 416.4
+  sse_d_ssr: 149.5576
+  sse_d_mse: 33.3553
+  sse_d_b1: 280.0
+  tk: $T \approx 2.1175$, chưa bác bỏ $H_0$
+  tk_nguoc: $T \approx 2.1175$, bác bỏ $H_0$
+  tk_sxx: $T \approx 0.1899$, chưa bác bỏ $H_0$
+  tk_var: $T \approx 0.3666$, chưa bác bỏ $H_0$
+  tk_n: $T \approx 0.6004$, chưa bác bỏ $H_0$
+  tq: 2.1175
+  t: 2.31
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+  nu: 8
+- x: 1; 5; 6; 7; 8; 9; 10; 13; 15; 15
+  y: 4; 13; 20; 15; 15; 18; 12; 32; 17; 22
+  bang: |-
+    | $x$ | 1 | 5 | 6 | 7 | 8 | 9 | 10 | 13 | 15 | 15 |
+    |---|---|---|---|---|---|---|---|---|---|---|
+    | $y$ | 4 | 13 | 20 | 15 | 15 | 18 | 12 | 32 | 17 | 22 |
+  b1: 1.1033
+  b1_xy: 0.4225
+  b1_goc: 1.7405
+  b1_r: 0.6828
+  sxx: 182.9
+  sxy_c: 201.8
+  sse_d: 254.947
+  syy: 477.6
+  ssr: 222.653
+  sse_d_sst: 477.6
+  sse_d_ssr: 222.653
+  sse_d_mse: 31.8684
+  sse_d_b1: 275.8
+  tk: $T \approx 2.6432$, bác bỏ $H_0$
+  tk_nguoc: $T \approx 2.6432$, chưa bác bỏ $H_0$
+  tk_sxx: $T \approx 0.1954$, chưa bác bỏ $H_0$
+  tk_var: $T \approx 0.4682$, chưa bác bỏ $H_0$
+  tk_n: $T \approx 0.6181$, chưa bác bỏ $H_0$
+  tq: 2.6432
+  t: 2.31
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+  nu: 8
+so_lieu: |-
+  Một cửa hàng ghi khoảng cách ($x$, km) và thời gian giao ($y$, phút) của một số đơn hàng chọn ngẫu nhiên.
+
+  {{bang}}
+
+  Giả sử quan hệ giữa hai đại lượng theo mô hình hồi quy tuyến tính đơn với sai số độc lập, phân phối chuẩn, phương sai không đổi. Cần kiểm định ở mức ý nghĩa 5% xem khoảng cách có ảnh hưởng tuyến tính tới thời gian giao hay không.
+cau:
+- buoc: nhan-dien
+  chuong: c8
+  the: c8-kiem-dinh-f
+  de: |-
+    Gọi $\beta_0$, $\beta_1$ là hệ số chặn và hệ số góc của mô hình tổng thể. Xác định giả thuyết không và giả thuyết đối của bài toán.
+  dap_an: '$H_0: \beta_1 = 0$; $H_1: \beta_1 \ne 0$'
+  sai:
+  - chon: '$H_0: \beta_1 \ne 0$; $H_1: \beta_1 = 0$'
+    loi: sai-chieu-h1
+    vi_sao: 'Đảo $H_0$ với $H_1$: $H_0$ là "không có ảnh hưởng".'
+  - chon: '$H_0: \hat\beta_1 = 0$; $H_1: \hat\beta_1 \ne 0$'
+    loi: nham-tham-so
+    vi_sao: $\hat\beta_1$ tính được từ mẫu; giả thuyết phải nói về $\beta_1$.
+  - chon: '$H_0: \beta_0 = 0$; $H_1: \beta_0 \ne 0$'
+    loi: khac
+    vi_sao: Đây là kiểm định hệ số chặn, không cho biết x có ảnh hưởng tới y hay không.
+  - chon: '$H_0: \beta_1 = 1$; $H_1: \beta_1 \ne 1$'
+    loi: khac
+    vi_sao: Không có ảnh hưởng tuyến tính nghĩa là hệ số góc bằng 0.
+  giai_thich: |-
+    x không ảnh hưởng tuyến tính tới y đúng khi $\beta_1 = 0$; câu hỏi "có ảnh hưởng hay không" không nêu chiều nên $H_1$ hai phía.
+- buoc: tinh
+  chuong: c8
+  the: c8-tinh-he-so
+  de: Tính hệ số góc của đường hồi quy mẫu $y$ theo $x$.
+  dap_an: '{{b1}}'
+  sai:
+  - chon: '{{b1_xy}}'
+    loi: khac
+    vi_sao: 'Chia $S_{xy}$ cho $S_{yy}$: đó là hệ số góc khi hồi quy $x$ theo $y$.'
+  - chon: '{{b1_goc}}'
+    loi: khac
+    vi_sao: Dùng $\sum x_i y_i / \sum x_i^2$, quên trừ trung bình.
+  - chon: '{{b1_r}}'
+    loi: khac
+    vi_sao: Đây là hệ số tương quan $r$, không phải hệ số góc.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $S_{xx} \approx {{sxx}}$, $S_{xy} \approx {{sxy_c}}$, $\hat\beta_1 = S_{xy}/S_{xx} \approx {{b1}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-ba-tong
+  de: Tính tổng bình phương sai số $SSE$.
+  dap_an: '{{sse_d}}'
+  sai:
+  - chon: '{{sse_d_sst}}'
+    loi: khac
+    vi_sao: Đây là SST, biến thiên toàn phần của y.
+  - chon: '{{sse_d_ssr}}'
+    loi: nham-ssr-sse
+    vi_sao: Đây là SSR, phần được đường thẳng giải thích.
+  - chon: '{{sse_d_mse}}'
+    loi: khac
+    vi_sao: Đây là $SSE/(n-2)$, ước lượng phương sai sai số.
+  - chon: '{{sse_d_b1}}'
+    loi: khac
+    vi_sao: Lấy $SSR = \hat\beta_1 S_{xx}$ thay vì $\hat\beta_1 S_{xy}$.
+  giai_thich: |-
+    $SST = S_{yy} \approx {{syy}}$, $SSR = S_{xy}^2/S_{xx} \approx {{ssr}}$, $SSE = SST - SSR \approx {{sse_d}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: ket-luan
+  chuong: c8
+  the: c8-kiem-dinh-t
+  de: 'Kiểm định $T$ cho hệ số góc ở mức ý nghĩa 5%: giá trị thống kê và kết luận là'
+  dap_an: '{{tk}}'
+  sai:
+  - chon: '{{tk_nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: So sai $|T|$ với $t_{0.025}(n-2)$.
+  - chon: '{{tk_sxx}}'
+    loi: khac
+    vi_sao: Sai số chuẩn thiếu $\sqrt{S_{xx}}$.
+  - chon: '{{tk_var}}'
+    loi: khac
+    vi_sao: Dùng $\hat\sigma^2$ thay cho $\hat\sigma$ trong sai số chuẩn.
+  - chon: '{{tk_n}}'
+    loi: khac
+    vi_sao: Lấy sai số chuẩn $\hat\sigma/\sqrt n$ như của một trung bình.
+  giai_thich: |-
+    $T = \hat\beta_1/SE(\hat\beta_1) \approx {{tq}}$; $t_{0.025}({{nu}}) = {{t}}$. Vì $|T| {{dau}} {{t}}$ nên {{ketluan}}. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.

@@ -1,0 +1,203 @@
+# Bài gộp bg-hq-dien-nhiet-do, theo phong cách đề cũ. Số của biến thể do tinh/bg_hq_dien_nhiet_do.py tính.
+id: bg-hq-dien-nhiet-do
+khoi: hoi-quy
+chuong:
+- c8
+nhom: thi-thu
+tieu_de: Nhiệt độ ngoài trời và điện năng tiêu thụ
+nguon:
+  loai: moi
+tinh: tinh/bg_hq_dien_nhiet_do.py
+bien_the:
+- n: 15
+  sx: 424
+  sy: 372.0
+  sx2: 12404
+  sy2: 9935.72
+  sxy: 11000.5
+  x0: 32
+  y0: 25.9
+  bang: |-
+    $$n = 15,\quad \sum x_i = 424,\quad \sum y_i = 372,$$
+    $$\sum x_i^2 = 12404,\quad \sum y_i^2 = 9935.72,\quad \sum x_i y_i = 11000.5.$$
+  r2_d: 0.7917
+  r2_d_r: 0.8898
+  r2_d_bu: 0.2083
+  r2_d_tl: 3.8001
+  sigd: 3.3734
+  sigd_n1: 3.2507
+  sigd_var: 11.38
+  sigd_sst: 7.3908
+  sse: 147.9396
+  nu: 13
+  k1: (0.8024; 1.5144)
+  k1_1p: (0.8667; 1.4501)
+  k1_sxx: (1.141; 1.1758)
+  k1_var: (-0.0425; 2.3594)
+  b1c: 1.1584
+  se1: 0.1648
+  t: 2.16
+  e1: 0.356
+  du: -3.2248
+  yh0: 29.1248
+  b0c: -7.9446
+  du_dau: 3.2248
+  du_tb: 1.1
+  du_chan: -11.1694
+- n: 12
+  sx: 336
+  sy: 382.4
+  sx2: 9782
+  sy2: 13046.78
+  sxy: 11230.0
+  x0: 31
+  y0: 33.9
+  bang: |-
+    $$n = 12,\quad \sum x_i = 336,\quad \sum y_i = 382.4,$$
+    $$\sum x_i^2 = 9782,\quad \sum y_i^2 = 13046.78,\quad \sum x_i y_i = 11230.$$
+  r2_d: 0.8488
+  r2_d_r: 0.9213
+  r2_d_bu: 0.1512
+  r2_d_tl: 5.6144
+  sigd: 3.6078
+  sigd_n1: 3.4399
+  sigd_var: 13.0165
+  sigd_sst: 9.2788
+  sse: 130.165
+  nu: 10
+  k1: (0.9818; 1.8139)
+  k1_1p: (1.0602; 1.7355)
+  k1_sxx: (1.3763; 1.4194)
+  k1_var: (-0.1031; 2.8988)
+  b1c: 1.3979
+  se1: 0.1866
+  t: 2.23
+  e1: 0.416
+  du: -2.1602
+  yh0: 36.0602
+  b0c: -7.2734
+  du_dau: 2.1602
+  du_tb: 2.0333
+  du_chan: -9.4337
+- n: 10
+  sx: 296
+  sy: 467.4
+  sx2: 9054
+  sy2: 22691.04
+  sxy: 14302.0
+  x0: 30
+  y0: 49.0
+  bang: |-
+    $$n = 10,\quad \sum x_i = 296,\quad \sum y_i = 467.4,$$
+    $$\sum x_i^2 = 9054,\quad \sum y_i^2 = 22691.04,\quad \sum x_i y_i = 14302.$$
+  r2_d: 0.8828
+  r2_d_r: 0.9396
+  r2_d_bu: 0.1172
+  r2_d_tl: 7.5301
+  sigd: 3.5184
+  sigd_n1: 3.3172
+  sigd_var: 12.3792
+  sigd_sst: 10.276
+  sse: 99.0334
+  nu: 8
+  k1: (1.1217; 2.0723)
+  k1_1p: (1.2143; 1.9797)
+  k1_sxx: (1.5692; 1.6248)
+  k1_var: (-0.0753; 3.2693)
+  b1c: 1.597
+  se1: 0.2058
+  t: 2.31
+  e1: 0.4753
+  du: 1.6212
+  yh0: 47.3788
+  b0c: -0.5309
+  du_dau: -1.6212
+  du_tb: 2.26
+  du_chan: 1.0903
+so_lieu: |-
+  Một toà nhà ghi nhiệt độ trung bình ngoài trời ($x$, độ C) và điện năng tiêu thụ trong ngày ($y$, trăm kWh) của một số ngày chọn ngẫu nhiên. Số liệu tổng hợp:
+
+  {{bang}}
+
+  Giả sử quan hệ giữa hai đại lượng theo mô hình hồi quy tuyến tính đơn với sai số độc lập, phân phối chuẩn, phương sai không đổi.
+cau:
+- buoc: tinh
+  chuong: c8
+  the: c8-he-so-xac-dinh
+  de: Tính hệ số xác định $R^2$ của mô hình.
+  dap_an: '{{r2_d}}'
+  sai:
+  - chon: '{{r2_d_r}}'
+    loi: khac
+    vi_sao: Đây là hệ số tương quan $r$, chưa bình phương.
+  - chon: '{{r2_d_bu}}'
+    loi: nham-ssr-sse
+    vi_sao: Đây là $SSE/SST = 1 - R^2$.
+  - chon: '{{r2_d_tl}}'
+    loi: khac
+    vi_sao: Lấy $SSR/SSE$ thay vì $SSR/SST$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $R^2 = \dfrac{S_{xy}^2}{S_{xx} S_{yy}} \approx {{r2_d}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-do-lech-sai-so
+  de: Tính độ lệch chuẩn mẫu của phần dư, tức ước lượng $\hat\sigma$ của độ lệch chuẩn sai số.
+  dap_an: '{{sigd}}'
+  sai:
+  - chon: '{{sigd_n1}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia SSE cho $n - 1$ thay vì $n - 2$.
+  - chon: '{{sigd_var}}'
+    loi: khac
+    vi_sao: Đây là $\hat\sigma^2$, quên lấy căn.
+  - chon: '{{sigd_sst}}'
+    loi: nham-ssr-sse
+    vi_sao: Dùng SST thay cho SSE.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $SSE \approx {{sse}}$, $\hat\sigma = \sqrt{SSE/(n-2)} \approx {{sigd}}$ với $n - 2 = {{nu}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-ktc-goc
+  de: Tìm khoảng tin cậy 95% cho hệ số góc $\beta_1$.
+  dap_an: '{{k1}}'
+  sai:
+  - chon: '{{k1_1p}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.05}$ thay cho $t_{0.025}$.
+  - chon: '{{k1_sxx}}'
+    loi: khac
+    vi_sao: Chia $\hat\sigma$ cho $S_{xx}$ mà không lấy căn.
+  - chon: '{{k1_var}}'
+    loi: khac
+    vi_sao: Dùng $\hat\sigma^2$ thay cho $\hat\sigma$.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $\hat\beta_1 \approx {{b1c}}$, $SE(\hat\beta_1) = \hat\sigma/\sqrt{S_{xx}} \approx {{se1}}$, $t_{0.025}({{nu}}) = {{t}}$, $\varepsilon \approx {{e1}}$; khoảng {{k1}}. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-phan-du-doc
+  de: Dùng đường hồi quy mẫu, tính phần dư của quan sát có $x = {{x0}}$, $y = {{y0}}$.
+  dap_an: '{{du}}'
+  sai:
+  - chon: '{{du_dau}}'
+    loi: khac
+    vi_sao: 'Lấy giá trị dự đoán trừ quan sát: sai dấu.'
+  - chon: '{{du_tb}}'
+    loi: khac
+    vi_sao: Lấy quan sát trừ $\bar y$, không dùng đường hồi quy.
+  - chon: '{{du_chan}}'
+    loi: khac
+    vi_sao: Quên hệ số chặn khi tính giá trị dự đoán.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $\hat\beta_0 \approx {{b0c}}$, $\hat\beta_1 \approx {{b1c}}$, $\hat y \approx {{yh0}}$; phần dư $e = y - \hat y \approx {{du}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.

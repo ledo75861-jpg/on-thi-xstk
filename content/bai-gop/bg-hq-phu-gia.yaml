@@ -1,0 +1,201 @@
+# Bài gộp bg-hq-phu-gia, theo phong cách đề cũ. Số của biến thể do tinh/bg_hq_phu_gia.py tính.
+id: bg-hq-phu-gia
+khoi: hoi-quy
+chuong:
+- c8
+nhom: thi-thu
+tieu_de: Hàm lượng phụ gia và độ bền uốn
+nguon:
+  loai: moi
+tinh: tinh/bg_hq_phu_gia.py
+bien_the:
+- n: 13
+  xb: 9.15
+  yb: 43.78
+  sxh: 5.573
+  syh: 6.816
+  r: 0.3786
+  bang: |-
+    Cỡ mẫu $n = 13$. Trung bình mẫu: $\bar x = 9.15$, $\bar y = 43.78$. Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia $n$): $\hat s_x = 5.573$, $\hat s_y = 6.816$. Hệ số tương quan mẫu $r = 0.3786$.
+  b1: 0.463
+  b1_xy: 0.3096
+  b1_goc: 3.6153
+  b1_r: 0.3786
+  sxx: 403.7583
+  sxy_c: 186.9574
+  k0: (31.4985; 47.5878)
+  b0c: 39.5432
+  se0: 3.6567
+  t0: 2.2
+  e0: 8.0446
+  x2tb: 114.7808
+  nu: 11
+  k0_1p: (32.9612; 46.1251)
+  k0_tb2: (32.6726; 46.4137)
+  k0_se1: (38.7923; 40.294)
+  k0_n: (35.3585; 43.7278)
+  fk: $F \approx 1.8405$, chưa bác bỏ $H_0$
+  fk_nguoc: $F \approx 1.8405$, bác bỏ $H_0$
+  fk_df: $F \approx 2.0079$, chưa bác bỏ $H_0$
+  fk_ms: $F \approx 0.1673$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 12.8405$, bác bỏ $H_0$
+  f: 1.8405
+  ng: 4.84
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+- n: 12
+  xb: 9.67
+  yb: 39.39
+  sxh: 3.986
+  syh: 5.508
+  r: 0.7131
+  bang: |-
+    Cỡ mẫu $n = 12$. Trung bình mẫu: $\bar x = 9.67$, $\bar y = 39.39$. Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia $n$): $\hat s_x = 3.986$, $\hat s_y = 5.508$. Hệ số tương quan mẫu $r = 0.7131$.
+  b1: 0.9854
+  b1_xy: 0.5161
+  b1_goc: 3.6249
+  b1_r: 0.7131
+  sxx: 190.6584
+  sxy_c: 187.8724
+  k0: (22.716; 37.0066)
+  b0c: 29.8613
+  se0: 3.2042
+  t0: 2.23
+  e0: 7.1453
+  x2tb: 109.3971
+  nu: 10
+  k0_1p: (24.0617; 35.6609)
+  k0_tb2: (23.2552; 36.4674)
+  k0_se1: (29.1781; 30.5445)
+  k0_n: (27.1383; 32.5844)
+  fk: $F \approx 10.3464$, bác bỏ $H_0$
+  fk_nguoc: $F \approx 10.3464$, chưa bác bỏ $H_0$
+  fk_df: $F \approx 11.381$, bác bỏ $H_0$
+  fk_ms: $F \approx 1.0346$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 20.3464$, bác bỏ $H_0$
+  f: 10.3464
+  ng: 4.96
+  dau: '>'
+  ketluan: bác bỏ $H_0$
+- n: 10
+  xb: 6.6
+  yb: 40.08
+  sxh: 2.458
+  syh: 4.785
+  r: 0.5895
+  bang: |-
+    Cỡ mẫu $n = 10$. Trung bình mẫu: $\bar x = 6.6$, $\bar y = 40.08$. Độ lệch chuẩn mẫu chưa hiệu chỉnh (chia $n$): $\hat s_x = 2.458$, $\hat s_y = 4.785$. Hệ số tương quan mẫu $r = 0.5895$.
+  b1: 1.1476
+  b1_xy: 0.3028
+  b1_goc: 5.4728
+  b1_r: 0.5895
+  sxx: 60.4176
+  sxy_c: 69.3342
+  k0: (23.4611; 41.5508)
+  b0c: 32.506
+  se0: 3.9155
+  t0: 2.31
+  e0: 9.0449
+  x2tb: 49.6018
+  nu: 8
+  k0_1p: (25.2231; 39.7888)
+  k0_tb2: (24.0298; 40.9821)
+  k0_se1: (31.2217; 33.7902)
+  k0_n: (29.3492; 35.6627)
+  fk: $F \approx 4.2607$, chưa bác bỏ $H_0$
+  fk_nguoc: $F \approx 4.2607$, bác bỏ $H_0$
+  fk_df: $F \approx 4.7933$, chưa bác bỏ $H_0$
+  fk_ms: $F \approx 0.5326$, chưa bác bỏ $H_0$
+  fk_sst: $F \approx 12.2607$, bác bỏ $H_0$
+  f: 4.2607
+  ng: 5.32
+  dau: <
+  ketluan: chưa bác bỏ $H_0$
+so_lieu: |-
+  Một phòng thí nghiệm khảo sát hàm lượng phụ gia ($x$, %) và độ bền uốn ($y$, MPa) của các mẫu nhựa. Số liệu được tóm tắt như sau.
+
+  {{bang}}
+
+  Cần kiểm định ở mức ý nghĩa 5% xem hàm lượng phụ gia có ảnh hưởng tuyến tính tới độ bền uốn hay không.
+cau:
+- buoc: dieu-kien
+  chuong: c8
+  the: c8-dieu-kien-hoi-quy
+  de: |-
+    Vẽ phần dư theo $x$ thấy phần dư âm ở hai đầu và dương ở giữa, tạo thành một đường cong rõ rệt. Nhận xét phù hợp nhất là
+  dap_an: Trung bình của Y không phải hàm bậc nhất của x
+  sai:
+  - chon: Sai số của các quan sát không độc lập với nhau
+    loi: quen-dieu-kien
+    vi_sao: Đồ thị theo x cong đều hai phía cho thấy dạng đường sai, chưa nói gì về tính độc lập.
+  - chon: Giả định phương sai sai số không đổi bị vi phạm rõ
+    loi: quen-dieu-kien
+    vi_sao: Phương sai thay đổi thể hiện qua độ rộng của đám phần dư, không phải dạng cong.
+  - chon: Phân phối của x trong mẫu không phải phân phối chuẩn
+    loi: quen-dieu-kien
+    vi_sao: Mô hình không đòi x có phân phối chuẩn.
+  - chon: Đường thẳng vẫn phù hợp vì tổng các phần dư bằng 0
+    loi: quen-dieu-kien
+    vi_sao: Tổng phần dư luôn bằng 0 với đường bình phương bé nhất, dù mô hình đúng hay sai.
+  giai_thich: Phần dư còn mang quy luật cong theo x nghĩa là đường thẳng chưa mô tả đúng trung bình của Y.
+- buoc: tinh
+  chuong: c8
+  the: c8-tinh-he-so
+  de: Tính hệ số góc của đường hồi quy mẫu $y$ theo $x$.
+  dap_an: '{{b1}}'
+  sai:
+  - chon: '{{b1_xy}}'
+    loi: khac
+    vi_sao: 'Chia $S_{xy}$ cho $S_{yy}$: đó là hệ số góc khi hồi quy $x$ theo $y$.'
+  - chon: '{{b1_goc}}'
+    loi: khac
+    vi_sao: Dùng $\sum x_i y_i / \sum x_i^2$, quên trừ trung bình.
+  - chon: '{{b1_r}}'
+    loi: khac
+    vi_sao: Đây là hệ số tương quan $r$, không phải hệ số góc.
+  - chon: Các câu kia sai
+    loi: khac
+    vi_sao: Có phương án số đúng.
+  giai_thich: |-
+    $S_{xx} \approx {{sxx}}$, $S_{xy} \approx {{sxy_c}}$, $\hat\beta_1 = S_{xy}/S_{xx} \approx {{b1}}$. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.
+- buoc: tinh
+  chuong: c8
+  the: c8-ktc-chan
+  de: Tìm khoảng tin cậy 95% cho hệ số chặn $\beta_0$.
+  dap_an: Các câu kia sai
+  sai:
+  - chon: '{{k0_1p}}'
+    loi: alpha-mot-phia-hai-phia
+    vi_sao: Tra $t_{0.05}$ thay cho $t_{0.025}$.
+  - chon: '{{k0_tb2}}'
+    loi: khac
+    vi_sao: Dùng $\bar x^2$ thay cho $\overline{x^2} = \sum x^2/n$.
+  - chon: '{{k0_se1}}'
+    loi: khac
+    vi_sao: Dùng sai số chuẩn của hệ số góc cho hệ số chặn.
+  - chon: '{{k0_n}}'
+    loi: khac
+    vi_sao: Lấy sai số chuẩn $\hat\sigma/\sqrt n$ như của một trung bình.
+  giai_thich: |-
+    $\hat\beta_0 \approx {{b0c}}$, $\overline{x^2} \approx {{x2tb}}$, $SE(\hat\beta_0) = \hat\sigma\sqrt{\overline{x^2}/S_{xx}} \approx {{se0}}$, $t_{0.025}({{nu}}) = {{t0}}$, $\varepsilon \approx {{e0}}$; khoảng {{k0}}. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số. Kết quả {{k0}} không có trong bốn phương án số.
+  ket_qua: '{{k0}}'
+- buoc: ket-luan
+  chuong: c8
+  the: c8-kiem-dinh-f
+  de: 'Kiểm định $F$ cho hệ số góc ở mức ý nghĩa 5%: giá trị thống kê và kết luận là'
+  dap_an: '{{fk}}'
+  sai:
+  - chon: '{{fk_nguoc}}'
+    loi: nham-ket-luan
+    vi_sao: So sai $F$ với giá trị tới hạn $f_{0.05}(1; n-2)$.
+  - chon: '{{fk_df}}'
+    loi: sai-bac-tu-do
+    vi_sao: Chia SSE cho $n - 1$ thay vì $n - 2$.
+  - chon: '{{fk_ms}}'
+    loi: khac
+    vi_sao: Lấy SSR chia SSE, quên chia bậc tự do.
+  - chon: '{{fk_sst}}'
+    loi: nham-ssr-sse
+    vi_sao: Đưa SST vào tử số thay cho SSR.
+  giai_thich: |-
+    $F = \dfrac{SSR}{SSE/(n-2)} \approx {{f}}$; $f_{0.05}(1; {{nu}}) = {{ng}}$. Vì $F {{dau}} {{ng}}$ nên {{ketluan}}. Số có dấu $\approx$ đã làm tròn để ghi; khi bấm máy giữ đủ chữ số.

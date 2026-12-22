@@ -1,0 +1,206 @@
+# Bài gộp xác suất, theo phong cách đề cũ. Số của biến thể do tinh/xs_canh_bao.py tính.
+id: bg-xs-canh-bao
+khoi: xac-suat
+chuong:
+  - c1
+  - c2
+  - c3
+nhom: thi-thu
+tieu_de: Cảnh báo lỗi theo ca làm việc
+nguon:
+  loai: moi
+tinh: tinh/xs_canh_bao.py
+bien_the:
+  - p00: 0.5
+    p01: 0.1
+    p02: 0.05
+    p10: 0.1
+    p11: 0.1
+    n: 5
+    m: 5
+    d: 0.72
+    c: 0.15
+    px1: 0.35
+    EY: 0.6
+    VY: 0.64
+    sdy: 0.8
+    EXY: 0.4
+    E1: 1.1429
+    E12: 2
+    z: 1.5
+    d1: 0.19
+    s1a: 0.4
+    s1b: 0.04
+    s1c: 0.4979
+    d2: 0.6939
+    s2a: 2
+    s2b: 0.64
+    s2c: 0.54
+    d3: 0.6466
+    s3a: 0.5716
+    s3b: 0.3806
+    s3c: 0.8215
+    d4: 0.0668
+    s4a: 0.9332
+    s4b: 0.4404
+    s4c: 0.0307
+    s4d: 0.4
+  - p00: 0.25
+    p01: 0.35
+    p02: 0.02
+    p10: 0.05
+    p11: 0.25
+    n: 6
+    m: 6
+    d: 0.89
+    c: 0.08
+    px1: 0.38
+    EY: 0.8
+    VY: 0.36
+    sdy: 0.6
+    EXY: 0.41
+    E1: 1.0789
+    E12: 1.5
+    z: 1.5
+    d1: 0.106
+    s1a: 0.41
+    s1b: 0.058
+    s1c: 0.364
+    d2: 0.3359
+    s2a: 1.5
+    s2b: 0.36
+    s2c: 0.4019
+    d3: 0.7785
+    s3a: 0.7343
+    s3b: 0.3393
+    s3c: 0.9084
+    d4: 0.0668
+    s4a: 0.9332
+    s4b: 0.4404
+    s4c: 0.0062
+    s4d: 0.7
+  - p00: 0.2
+    p01: 0.3
+    p02: 0.06
+    p10: 0.1
+    p11: 0.2
+    n: 4
+    m: 4
+    d: 1.04
+    c: 0.14
+    px1: 0.44
+    EY: 0.9
+    VY: 0.49
+    sdy: 0.7
+    EXY: 0.48
+    E1: 1.0909
+    E12: 1.7273
+    z: 2
+    d1: 0.084
+    s1a: 0.48
+    s1b: 0.014
+    s1c: 0.2417
+    d2: 0.5372
+    s2a: 1.7273
+    s2b: 0.49
+    s2c: 0.5296
+    d3: 0.6572
+    s3a: 0.5926
+    s3b: 0.404
+    s3c: 0.8244
+    d4: 0.0228
+    s4a: 0.9772
+    s4b: 0.4207
+    s4c: 0.0021
+    s4d: 0.2
+so_lieu: |
+  Với một máy trong một ca làm việc, gọi $X = 1$ nếu máy phải khởi động lại ($X = 0$ nếu không), $Y$ là số cảnh báo lỗi máy phát ra trong ca. Bảng phân phối đồng thời của $(X, Y)$, với một ô chưa biết $c$:
+
+  | $X$ \ $Y$ | 0 | 1 | 2 |
+  |---|---|---|---|
+  | 0 | {{p00}} | {{p01}} | {{p02}} |
+  | 1 | {{p10}} | {{p11}} | $c$ |
+
+  Các ca làm việc độc lập với nhau.
+cau:
+  - buoc: tinh
+    chuong: c2
+    the: c2-cov-tuong-quan
+    de: 'Tính hiệp phương sai $\operatorname{cov}(X, Y)$.'
+    dap_an: '{{d1}}'
+    sai:
+      - chon: '{{s1a}}'
+        loi: khac
+        vi_sao: 'Đây là $E(XY)$, chưa trừ $E(X)E(Y)$.'
+      - chon: '{{s1b}}'
+        loi: khac
+        vi_sao: 'Bỏ qua ô $c$ khi tính các kỳ vọng.'
+      - chon: '{{s1c}}'
+        loi: khac
+        vi_sao: Đây là hệ số tương quan.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Tổng cả bảng bằng 1 nên $c = {{c}}$. $E(X) = {{px1}}$, $E(Y) = {{EY}}$, $E(XY) = {{EXY}}$, nên $\operatorname{cov} = {{EXY}} - {{px1}} \cdot {{EY}} = {{d1}}$.
+  - buoc: tinh
+    chuong: c2
+    the: c2-co-dieu-kien
+    de: Biết một ca máy phải khởi động lại. Tính phương sai của số cảnh báo trong ca đó.
+    dap_an: '{{d2}}'
+    sai:
+      - chon: '{{s2a}}'
+        loi: khac
+        vi_sao: 'Đây là $E(Y^2|X=1)$, quên trừ bình phương của kỳ vọng.'
+      - chon: '{{s2b}}'
+        loi: khac
+        vi_sao: 'Đây là $V(Y)$ không điều kiện.'
+      - chon: '{{s2c}}'
+        loi: khac
+        vi_sao: 'Dùng thẳng xác suất đồng thời, chưa chia cho $P(X=1)$.'
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      $c$ tìm từ tổng bảng bằng 1: $c = {{c}}$, $P(X=1) = {{px1}}$. Chia hàng $X=1$ cho {{px1}} được phân phối của $Y$ khi $X=1$: $E \approx {{E1}}$, $E(Y^2) \approx {{E12}}$. Phương sai $\approx {{d2}}$ (giữ đủ chữ số khi trừ).
+  - buoc: tinh
+    chuong: c1
+    the: c1-bernoulli
+    de: 'Theo dõi máy {{n}} ca. Biết có ít nhất một ca phải khởi động lại, tính xác suất có ít nhất hai ca như vậy.'
+    dap_an: '{{d3}}'
+    sai:
+      - chon: '{{s3a}}'
+        loi: khac
+        vi_sao: Đây là xác suất có ít nhất hai ca khi chưa biết gì, quên chia cho điều kiện.
+      - chon: '{{s3b}}'
+        loi: khac
+        vi_sao: Đây là xác suất có đúng hai ca, biết có ít nhất một ca.
+      - chon: '{{s3c}}'
+        loi: doc-lap-thay-phu-thuoc
+        vi_sao: Coi như đã biết một ca cụ thể phải khởi động lại rồi đòi thêm ít nhất một ca trong số còn lại. "Có ít nhất một ca" không chỉ ra ca nào.
+      - chon: Các câu kia sai
+        loi: khac
+        vi_sao: Có phương án đúng.
+    giai_thich: |
+      Số ca phải khởi động lại $Z \sim B({{n}};\ {{px1}})$. $P(Z \ge 2 \mid Z \ge 1) = \dfrac{P(Z \ge 2)}{P(Z \ge 1)} \approx {{d3}}$.
+  - buoc: tinh
+    chuong: c3
+    the: c3-clt-trung-binh
+    de: 'Theo dõi máy 100 ca. Dùng định lý giới hạn trung tâm (không hiệu chỉnh liên tục), tính xấp xỉ xác suất số cảnh báo trung bình mỗi ca vượt {{d}}.'
+    dap_an: Các câu kia sai
+    sai:
+      - chon: '{{s4a}}'
+        loi: khac
+        vi_sao: Lấy phần bên trái mốc.
+      - chon: '{{s4b}}'
+        loi: s-thay-se
+        vi_sao: 'Dùng độ lệch chuẩn của một ca, quên chia $\sqrt{100}$.'
+      - chon: '{{s4c}}'
+        loi: nham-tham-so
+        vi_sao: 'Dùng phương sai $V(Y)$ ở chỗ độ lệch chuẩn.'
+      - chon: '{{s4d}}'
+        loi: khac
+        vi_sao: 'Đây là xác suất riêng một ca có số cảnh báo vượt {{d}}.'
+    giai_thich: |
+      $E(Y) = {{EY}}$, $V(Y) = {{VY}}$ nên $\bar Y$ xấp xỉ chuẩn với độ lệch chuẩn $\sqrt{ {{VY}}/100 } = {{sdy}}/10$. $z = ({{d}} - {{EY}})/({{sdy}}/10) = {{z}}$, $P \approx 1 - \Phi({{z}}) = {{d4}}$, không trùng phương án số nào.
+    ket_qua: '{{d4}}'

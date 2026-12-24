@@ -76,6 +76,7 @@ cau:
   - buoc: tinh
     chuong: c3
     the: c3-hai-tang
+    dang_bai: hai-tang
     de: 'Tính xác suất hệ thống còn chạy sau {{t}} nghìn giờ.'
     dap_an: '{{d1}}'
     sai:
@@ -96,6 +97,7 @@ cau:
   - buoc: tinh
     chuong: c1
     the: c1-co-dieu-kien
+    dang_bai: co-dieu-kien
     de: 'Sau {{t}} nghìn giờ hệ thống vẫn chạy. Tính xác suất linh kiện B vẫn chạy.'
     dap_an: '{{d2}}'
     sai:
@@ -116,6 +118,7 @@ cau:
   - buoc: tinh
     chuong: c1
     the: c1-bayes
+    dang_bai: bayes
     de: 'Sau {{t}} nghìn giờ hệ thống đã ngừng. Tính xác suất linh kiện A đã hỏng.'
     dap_an: Các câu kia sai
     sai:

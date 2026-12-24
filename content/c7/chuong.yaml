@@ -9,3 +9,10 @@ muc:
   "7.2": Bảng ANOVA
   "7.3": Miền bác bỏ, kết luận và hệ số xác định
   "7.4": So sánh từng cặp (LSD) và khoảng tin cậy
+# Dạng bài để tính mức vững khi luyện tập; mỗi câu luyện ghi dang_bai là một mã dưới đây.
+dang_bai:
+  gia-thiet: Giả thuyết và điều kiện của ANOVA
+  tinh-f: Tính SSB, SSW và F từ số liệu
+  bang-khuyet: Điền bảng ANOVA khuyết, hệ số xác định
+  ket-luan: Miền bác bỏ và kết luận ANOVA
+  lsd: So sánh từng cặp (LSD) và khoảng tin cậy

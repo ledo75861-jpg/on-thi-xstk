@@ -14,7 +14,8 @@
 //  3. Bảng tra: bang-tra/bang-tra.json khớp config/bang-tra.yaml và các giá trị chép từ bảng gốc (doi_chieu).
 //  4. Công thức KaTeX hiển thị không lỗi.
 //  5. Hình SVG: cú pháp, viewBox, màu có bản tối, chữ không nằm ngoài viewBox.
-//  6. Mỗi chương và kho bài gộp: "luôn chọn phương án dài nhất" trúng không quá 30%.
+//  6. Câu luyện nào cũng thuộc một dạng bài (chuong.yaml > dang_bai), mỗi dạng đủ câu để đạt mức vững.
+//  7. Mỗi chương và kho bài gộp: "luôn chọn phương án dài nhất" trúng không quá 30%.
 // Cảnh báo (xem bằng --canh-bao): độ dài phương án lệch, số câu chưa đủ, lỗi bắt buộc chưa có câu nào dùng,
 // phương pháp chưa có thẻ điều kiện, phần để riêng chưa đủ số đề thi thử.
 // Chỉ in câu, thẻ bị lỗi và vài dòng tổng kết.
@@ -84,6 +85,12 @@ for (const c of chuong) {
   }
   if (luyen.length && cfg.ti_le_dien_toi_thieu && dien / luyen.length < cfg.ti_le_dien_toi_thieu)
     loi.canh(c.ma, `câu điền số ${dien}/${luyen.length}, nên có ít nhất ${Math.round(cfg.ti_le_dien_toi_thieu * 100)}%`);
+  // Dạng bài phải đủ câu lẻ để đạt mức vững chỉ bằng phần Luyện tập.
+  const canCau = site.luyen_tap.muc_vung.vung;
+  for (const [k, ten] of Object.entries(c.dang_bai ?? {})) {
+    const so = luyen.filter((q) => q.dang_bai === k).length;
+    if (so < canCau) loi.them(`${c.ma}/chuong.yaml > dang_bai`, `dạng "${k}" (${ten}) có ${so} câu luyện, cần ít nhất ${canCau} để đạt mức vững; gộp với dạng gần nhất hoặc thêm câu`);
+  }
   const tn = [];
   xuatChuong[c.ma] = [];
   for (const q of c.cauHoi) {

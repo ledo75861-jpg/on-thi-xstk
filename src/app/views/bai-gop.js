@@ -1,13 +1,14 @@
 // Bài gộp: nhóm 2–4 câu dùng chung một bộ số liệu, đi theo thứ tự nhận diện → điều kiện → tính → kết luận.
-// Danh sách theo khối; "Làm bài tiếp theo" chọn bài sai lần trước trước, rồi bài chưa làm.
+// Danh sách theo khối; "Làm bài tiếp theo" chọn bài sai lần trước, rồi bài chưa làm có nhiều dạng chưa vững nhất.
 import { h, xoaVa, them } from '../ui.js';
 import { md, mdDong } from '../md.js';
 import { layBaiGop } from '../du-lieu.js';
 import { trangThaiCau, ghiCau } from '../tien-do.js';
-import { chonLuot } from '../chon-luot.js';
+import { chonBaiGop } from '../chon-luot.js';
 import { deCau, phuongAnTracNghiem, hopKetQua } from '../cau-hoi.js';
 import { moTheTrongHop, nutBaoLoi, dongNguon, nutCongCu } from '../hop-the.js';
 import { chonBienThe } from './luyen.js';
+import { dsDang, mucDang, bangDang } from '../muc-dang.js';
 
 export const TEN_BUOC = { 'nhan-dien': 'Nhận diện', 'dieu-kien': 'Kiểm tra điều kiện', tinh: 'Tính', 'ket-luan': 'Kết luận' };
 
@@ -22,12 +23,12 @@ export function khoiSoLieu(g, iBt, tuCau, denCau) {
 
 export async function dsBaiGop(main, { index }) {
   const { bai } = await layBaiGop();
-  const tiepTheo = chonLuot(bai, trangThaiCau, 1)[0];
+  const tiepTheo = chonBaiGop(bai, dsDang(index), trangThaiCau, index.luyen_tap);
   them(main,
     h(
       'div.doc',
       h('h1', 'Bài gộp'),
-      h('p', 'Mỗi bài là một nhóm 2–4 câu dùng chung số liệu, nối nhiều chương như đề thật. Làm lần lượt: nhận diện dạng bài, kiểm tra điều kiện, tính, rồi kết luận. Bài có câu sai sẽ quay lại trước.'),
+      h('p', 'Mỗi bài là một nhóm 2–4 câu dùng chung số liệu, nối nhiều chương như đề thật. Làm lần lượt: nhận diện dạng bài, kiểm tra điều kiện, tính, rồi kết luận. Bài có câu sai sẽ quay lại trước, rồi tới bài thuộc những dạng bạn chưa vững.'),
       bai.length ? h('div.hang-nut', h('a.nut.nut-chinh.nut-to', { href: `#/bai-gop/${tiepTheo.id}` }, 'Làm bài tiếp theo')) : h('p.thong-bao', 'Chưa có bài gộp. Bài gộp của mỗi khối được soạn sau khi các chương của khối đó xong.'),
     ),
     Object.entries(index.ten_khoi).map(([k, ten]) => {
@@ -39,7 +40,7 @@ export async function dsBaiGop(main, { index }) {
           'div.luoi',
           ds.map((g) => {
             const t = trangThaiCau(g.id);
-            return h('a.o', { href: `#/bai-gop/${g.id}` }, h('div.o-so', `${g.cau.length} câu · ${g.chuong.map((m) => m.toUpperCase()).join(', ')}`), h('div.o-ten', { html: mdDong(g.tieu_de ?? g.id) }), h('div.o-dem', !t ? 'Chưa làm' : t.sai_gan ? 'Lần trước có câu sai' : t.thuoc ? 'Đã thuộc' : 'Đã làm đúng'));
+            return h('a.o', { href: `#/bai-gop/${g.id}` }, h('div.o-so', `${g.cau.length} câu · ${g.chuong.map((m) => m.toUpperCase()).join(', ')}`), h('div.o-ten', { html: mdDong(g.tieu_de ?? g.id) }), h('div.o-dem', !t ? 'Chưa làm' : t.sai_gan ? 'Lần trước có câu sai' : 'Lần trước đúng hết'));
           }),
         ),
       ];
@@ -75,7 +76,7 @@ export async function lamBaiGop(main, { index }, id) {
     const vungKq = h('div');
     const tl = phuongAnTracNghiem(bt, (dung, p) => {
       ghiCau(c.id, dung, { bienThe: iBt });
-      kq.push(dung);
+      kq.push({ c, dung });
       xoaVa(
         vungKq,
         hopKetQua(dung, bt),
@@ -99,13 +100,22 @@ export async function lamBaiGop(main, { index }, id) {
     );
   }
   function xong(vungKq) {
-    const dung = kq.every(Boolean);
+    const dung = kq.every((x) => x.dung);
+    const cacDang = dsDang(index).filter((d) => g.cau.some((c) => c.dang_bai === d.ma));
     ghiCau(g.id, dung, { bienThe: iBt });
     them(vungKq,
       h(
         'div.thong-bao',
-        h('p', h('strong', `Đúng ${kq.filter(Boolean).length}/${kq.length} câu.`), dung ? '' : ' Bài này sẽ quay lại ở lần sau.'),
-        h('div.hang-nut', h('a.nut', { href: '#/bai-gop' }, 'Danh sách bài'), h('button.nut.nut-chinh', { type: 'button', onclick: () => (location.hash = `#/bai-gop/${chonLuot(bai.filter((x) => x.id !== g.id), trangThaiCau, 1)[0]?.id ?? g.id}`) }, 'Bài tiếp theo')),
+        h('p', h('strong', `Đúng ${kq.filter((x) => x.dung).length}/${kq.length} câu.`), dung ? '' : ' Bài này sẽ quay lại ở lần sau.'),
+        // Chỉ hiện dạng khi làm xong cả bài: tên dạng có thể lộ đáp án của câu sau (vd dùng z hay t).
+        bangDang(
+          cacDang.map((d) => {
+            const lam = kq.filter((x) => x.c.dang_bai === d.ma);
+            return { dang: d, muc: mucDang(index, d), them: `${lam.filter((x) => x.dung).length}/${lam.length}` };
+          }),
+          'Đúng bài này',
+        ),
+        h('div.hang-nut', h('a.nut', { href: '#/bai-gop' }, 'Danh sách bài'), h('button.nut.nut-chinh', { type: 'button', onclick: () => (location.hash = `#/bai-gop/${chonBaiGop(bai.filter((x) => x.id !== g.id), dsDang(index), trangThaiCau, index.luyen_tap)?.id ?? g.id}`) }, 'Bài tiếp theo')),
       ),
     );
   }

@@ -122,6 +122,7 @@ cau:
 - buoc: dieu-kien
   chuong: c8
   the: c8-dieu-kien-hoi-quy
+  dang_bai: dieu-kien
   de: |-
     Vẽ phần dư theo $x$ thấy các điểm toả ra hình phễu: $x$ càng lớn, phần dư dao động càng rộng quanh 0. Giả định nào đáng nghi ngờ nhất?
   dap_an: Phương sai của sai số không đổi theo x
@@ -142,6 +143,7 @@ cau:
 - buoc: tinh
   chuong: c8
   the: c8-tinh-he-so
+  dang_bai: duong-hoi-quy
   de: Tính hệ số chặn của đường hồi quy mẫu $y$ theo $x$.
   dap_an: '{{b0}}'
   sai:
@@ -162,6 +164,7 @@ cau:
 - buoc: tinh
   chuong: c8
   the: c8-phan-du-doc
+  dang_bai: duong-hoi-quy
   de: Dùng đường hồi quy mẫu, tính phần dư của quan sát có $x = {{x0}}$, $y = {{y0}}$.
   dap_an: Các câu kia sai
   sai:
@@ -183,6 +186,7 @@ cau:
 - buoc: tinh
   chuong: c8
   the: c8-dieu-kien-hoi-quy
+  dang_bai: dieu-kien
   de: |-
     Giả sử mô hình đúng, sai số có phân phối chuẩn và lấy $\hat\beta_0$, $\hat\beta_1$, $\hat\sigma$ làm giá trị thật. Xác suất một quan sát mới tại $x = {{x1}}$ có $y > {{c}}$ là
   dap_an: '{{ps}}'

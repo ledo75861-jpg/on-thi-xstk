@@ -7,7 +7,7 @@ Mẫu rỗng để chép: `content/_mau/` (chương) và `content/_mau/bai-gop/b
 
 ```
 content/cX/            một chương (c1 … c8); danh sách chương do build tự tạo từ các thư mục này
-  chuong.yaml          ma, so, ten, khoi, muc
+  chuong.yaml          ma, so, ten, khoi, muc, dang_bai (danh sách dạng bài, mục 4)
   the.yaml             thẻ học, theo thứ tự học
   cau-hoi.yaml         câu lẻ (luyện và để riêng cho thi thử)
   hinh/  tinh/         hình SVG, script Python tính số
@@ -77,6 +77,7 @@ Thẻ cũ (chưa viết lại):
   loai: trac-nghiem      # trac-nghiem (mặc định) | dien (điền số, chỉ ở phần luyện; chấm lệch tối đa 0.0005)
   dang: tinh             # nhan-dien | dieu-kien | tinh | ket-luan | ly-thuyet
   the: c5-ty-le-mau      # làm sai thì nút "Xem lại thẻ" mở thẻ này
+  dang_bai: ty-le        # dạng bài, một mã trong chuong.yaml > dang_bai; bắt buộc với câu luyện
   muc: "5.2"
   nguon: { loai: moi }   # moi | slide | giao-trinh (chi_tiet có số trang) | de-cu (chi_tiet; dap_an_goc; ghi_chu_dap_an_goc nếu gốc sai)
   tinh: tinh/ty-le.py    # def tinh(bt): return {...}; trả cả giá trị của từng phương án sai
@@ -92,6 +93,9 @@ Thẻ cũ (chưa viết lại):
     Mẫu số dùng $p_0$ vì ta tính trong điều kiện $H_0$ đúng ...
 ```
 
+- Dạng bài (`dang_bai`): trang tính mức vững theo dạng, không theo từng câu. Khai trong `chuong.yaml`:
+  `dang_bai: { ty-le: Kiểm định tỷ lệ một mẫu, ... }`. Mỗi dạng cần ít nhất 4 câu lẻ để luyện
+  (`config/site.yaml > luyen_tap.muc_vung.vung`); ít hơn là lỗi. Tên dạng chỉ hiện sau khi trả lời.
 - Câu `ly-thuyet` ghi nguồn slide hoặc giáo trình kèm số trang. Câu `tinh` phải có script.
 - Câu `dien`: đáp số làm tròn 4 chữ số thập phân, script không làm tròn ở bước giữa. Trang tự hiện lời nhắc
   làm tròn dưới đề, không cần ghi lại trong `de`.
@@ -113,10 +117,11 @@ bien_the: [ ... ]
 so_lieu: |               # số liệu chung (bảng GFM được), dùng {{biến}}
   | Nhóm | $n$ | $\bar x$ | $f$ |
 cau:                     # 2–4 câu trắc nghiệm, buoc theo thứ tự nhan-dien → dieu-kien → tinh → ket-luan
-  - { buoc: nhan-dien, chuong: c5, the: c5-..., de, dap_an, sai (4), giai_thich, ket_qua? }
+  - { buoc: nhan-dien, chuong: c5, the: c5-..., dang_bai: ty-le, de, dap_an, sai (4), giai_thich, ket_qua? }
 ```
 
-Mã câu con là `<mã bài>-1`, `-2`, … (trang tự đặt).
+Mã câu con là `<mã bài>-1`, `-2`, … (trang tự đặt). `dang_bai` là dạng của chương ghi ở `chuong` của câu con,
+bắt buộc với bài luyện; kết quả tính chung vào mức vững của dạng đó.
 
 - `so_lieu` chỉ kể tình huống và số liệu; ký hiệu trong bảng giới thiệu bằng lời, độ lệch chuẩn ghi rõ đã hiệu
   chỉnh hay chưa. $H_0$, $H_1$, $\alpha$, độ tin cậy ghi trong từng câu cần tới; nhiều nhóm thì tham số mang tên
@@ -126,6 +131,8 @@ Mã câu con là `<mã bài>-1`, `-2`, … (trang tự đặt).
 ## 6. Trang, đề thi thử, bảng tra
 
 - `npm run build` tạo `dist/`; `npm run dev` build rồi mở trang thử ở http://127.0.0.1:8080/.
+- Luyện tập (`config/site.yaml > luyen_tap`): mức vững của dạng tính từ 5 câu làm gần đây nhất (mỗi câu tính lần
+  cuối; `muc_vung`); mỗi lượt lấy câu sai lần trước, một câu của dạng đã vững, rồi chia theo `trong_so`.
 - Đề thi thử (`config/site.yaml > thi_thu`): 22 câu, 70 phút, chấm +1 / −0.25 / 0, quy về thang 10, âm tính 0,
   làm tròn mức 0.5. Mỗi phần lấy `so_nhom` bài gộp để riêng của khối và câu lẻ để riêng của các chương trong phần.
   Hai phần cùng khối (một mẫu, hai mẫu): bài gộp chỉ vào phần có `chuong` chứa đủ mọi nhãn chương của bài.

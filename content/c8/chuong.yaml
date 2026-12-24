@@ -9,3 +9,11 @@ muc:
   "8.2": Tương quan và đường hồi quy mẫu
   "8.3": Các tổng bình phương, hệ số xác định, sai số chuẩn
   "8.4": Khoảng tin cậy và kiểm định
+# Dạng bài để tính mức vững khi luyện tập; mỗi câu luyện ghi dang_bai là một mã dưới đây.
+dang_bai:
+  dieu-kien: Mô hình hồi quy và điều kiện
+  duong-hoi-quy: Đường hồi quy mẫu, dự đoán, phần dư
+  tuong-quan: Hệ số tương quan và hệ số xác định
+  tong-binh-phuong: SSR, SSE và độ lệch chuẩn của sai số
+  khoang-tin-cay: Khoảng tin cậy cho hệ số chặn, hệ số góc
+  kiem-dinh: Kiểm định hệ số hồi quy (F, t)

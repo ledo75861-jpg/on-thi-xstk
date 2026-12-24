@@ -58,6 +58,7 @@ cau:
   - buoc: nhan-dien
     chuong: c3
     the: c3-poisson-mu
+    dang_bai: deu-mu
     de: Thời gian (phút) từ lúc này đến cuộc gọi kế tiếp có phân phối nào?
     dap_an: 'Phân phối mũ, trung bình {{tb}} phút'
     sai:
@@ -78,6 +79,7 @@ cau:
   - buoc: tinh
     chuong: c3
     the: c3-mu
+    dang_bai: deu-mu
     de: 'Tính xác suất hơn {{u}} phút nữa mới có cuộc gọi kế tiếp.'
     dap_an: '{{d2}}'
     sai:
@@ -98,6 +100,7 @@ cau:
   - buoc: tinh
     chuong: c1
     the: c1-co-dieu-kien
+    dang_bai: co-dieu-kien
     de: 'Trong {{w}} phút vừa qua biết chắc đã có ít nhất một cuộc gọi. Tính xác suất có ít nhất hai cuộc trong {{w}} phút đó.'
     dap_an: '{{d3}}'
     sai:

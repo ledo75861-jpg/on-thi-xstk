@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { ghepDe } from '../tools/lib/ghep-de.mjs';
-import { chonLuot } from '../src/app/chon-luot.js';
+import { chonLuot, chonBaiGop } from '../src/app/chon-luot.js';
+import { mucVung } from '../src/core/muc-vung.js';
 import { thuTuPhuongAn, chiaChuCai, xepLuot, tinhDiem, thuTuDatDapAn } from '../src/core/luot-thi.js';
 import { khopSo, docSo } from '../src/core/so-sanh.js';
 import { tachToan } from '../src/core/toan.js';
@@ -120,10 +121,83 @@ test('tachToan: tách công thức, \\$ là dấu $ thường', () => {
   assert.throws(() => tachToan('a $x'));
 });
 
-test('chonLuot: câu sai quay lại trước', () => {
-  const ds = Array.from({ length: 10 }, (_, i) => ({ id: 'c2-' + i }));
-  const r = chonLuot(ds, (id) => (id === 'c2-7' ? { sai_gan: true } : null), 3);
-  assert.ok(r.some((c) => c.id === 'c2-7'));
+const cfgLuyen = { muc_vung: { so_cau_xet: 5, vung: 4, tam_on: 3 }, trong_so: { chua_vung: 6, tam_on: 3, vung: 1 } };
+// Kết quả lần làm cuối: '1' đúng, '0' sai, '.' chưa làm; câu đứng sau làm sau.
+const ghi = (ma, chuoi, tu = 0) => Object.fromEntries([...chuoi].flatMap((k, i) => (k === '.' ? [] : [[`${ma}-${i}`, { sai_gan: k === '0', lan_cuoi: tu + i + 1 }]])));
+
+test('mucVung: 5 câu làm gần nhất, đúng từ 4 là vững, 3 là tạm ổn', () => {
+  const muc = (chuoi) => {
+    const tt = ghi('x', chuoi);
+    return mucVung([...chuoi].map((_, i) => `x-${i}`), (id) => tt[id] ?? null, cfgLuyen.muc_vung);
+  };
+  assert.deepEqual(muc('....'), { muc: 'chua_lam', dung: 0, xet: 0, lam: 0 });
+  assert.equal(muc('11..').muc, 'chua_vung'); // mới làm 2 câu: chưa đủ để nói là ổn
+  assert.equal(muc('111.').muc, 'tam_on');
+  assert.equal(muc('1111').muc, 'vung');
+  assert.equal(muc('11011').muc, 'vung'); // nhầm một câu vẫn vững
+  assert.equal(muc('11001').muc, 'tam_on');
+  assert.deepEqual(muc('00011111'), { muc: 'vung', dung: 5, xet: 5, lam: 8 }); // câu sai cũ không tính nữa
+  assert.equal(muc('11111000').muc, 'chua_vung');
+});
+
+test('mucVung: dùng được tiến độ lưu theo cách cũ (có chuoi, thuoc)', () => {
+  const cu = { lam: 3, dung: 2, chuoi: 2, thuoc: true, sai_gan: false, lan_cuoi: 1766400000000, bt: 1 };
+  const tt = { a: cu, b: cu, c: cu, d: { ...cu, chuoi: 0, thuoc: false, sai_gan: true } };
+  assert.deepEqual(mucVung(['a', 'b', 'c', 'd', 'e'], (id) => tt[id] ?? null, cfgLuyen.muc_vung), { muc: 'tam_on', dung: 3, xet: 4, lam: 4 });
+});
+
+const boDang = (soCau) => {
+  const dang = Object.entries(soCau).map(([ma, n]) => ({ ma, cau: Array.from({ length: n }, (_, i) => `${ma}-${i}`) }));
+  return { dang, ds: dang.flatMap((d) => d.cau.map((id) => ({ id, dang_bai: d.ma }))) };
+};
+const demDang = (r) => r.reduce((o, c) => ({ ...o, [c.dang_bai]: (o[c.dang_bai] ?? 0) + 1 }), {});
+
+test('chonLuot: dạng chưa vững ra nhiều nhất, tạm ổn ít hơn, vững ít nhất nhưng vẫn ra lại', () => {
+  const { ds, dang } = boDang({ yeu: 9, tam: 9, vung: 9 });
+  const tt = { ...ghi('yeu', '1.........'), ...ghi('tam', '111......'), ...ghi('vung', '11111....') };
+  for (let i = 0; i < 50; i++) {
+    const r = chonLuot(ds, dang, (id) => tt[id] ?? null, 10, cfgLuyen);
+    assert.equal(new Set(r.map((c) => c.id)).size, 10);
+    const d = demDang(r);
+    assert.ok(d.yeu > d.tam && d.tam > d.vung && d.vung >= 1, JSON.stringify(d));
+  }
+});
+
+test('chonLuot: có nhiều dạng chưa vững thì dạng đã vững vẫn ra lại một câu, dạng lâu chưa làm nhất', () => {
+  const { ds, dang } = boDang({ a: 9, b: 9, c: 9, v1: 5, v2: 5 });
+  const tt = { ...ghi('v1', '11111', 100), ...ghi('v2', '11111', 0) };
+  for (let i = 0; i < 50; i++) {
+    const d = demDang(chonLuot(ds, dang, (id) => tt[id] ?? null, 10, cfgLuyen));
+    assert.equal(d.v2, 1);
+    assert.equal(d.v1, undefined);
+  }
+});
+
+test('chonLuot: câu sai quay lại trước, tối đa nửa lượt, câu sai lâu nhất trước', () => {
+  const { ds, dang } = boDang({ a: 10, b: 10 });
+  const mot = chonLuot(ds, dang, (id) => (id === 'b-7' ? { sai_gan: true, lan_cuoi: 1 } : null), 3, cfgLuyen);
+  assert.ok(mot.some((c) => c.id === 'b-7'));
+  const tt = ghi('a', '00000000');
+  const r = chonLuot(ds, dang, (id) => tt[id] ?? null, 10, cfgLuyen).map((c) => c.id);
+  assert.equal(r.filter((id) => tt[id]).length, 5);
+  for (let i = 0; i < 5; i++) assert.ok(r.includes(`a-${i}`));
+});
+
+test('chonLuot: chương ít câu thì lấy hết, không lặp', () => {
+  const { ds, dang } = boDang({ a: 4, b: 3 });
+  assert.equal(new Set(chonLuot(ds, dang, () => null, 10, cfgLuyen).map((c) => c.id)).size, 7);
+});
+
+test('chonBaiGop: bài sai trước, rồi bài chưa làm thuộc dạng chưa vững nhất', () => {
+  const dang = [{ ma: 'yeu', cau: ['yeu-0'] }, { ma: 'vung', cau: ['vung-0', 'vung-1', 'vung-2', 'vung-3'] }];
+  const bai = ['b1', 'b2', 'b3'].map((id, i) => ({ id, cau: [{ dang_bai: i === 1 ? 'yeu' : 'vung' }, { dang_bai: 'vung' }] }));
+  const tt = ghi('vung', '1111');
+  const chon = (them) => chonBaiGop(bai, dang, (id) => ({ ...tt, ...them })[id] ?? null, cfgLuyen).id;
+  const dung = (lan_cuoi) => ({ sai_gan: false, lan_cuoi });
+  assert.equal(chon({}), 'b2');
+  assert.equal(chon({ b1: { sai_gan: true, lan_cuoi: 5 } }), 'b1');
+  assert.equal(chon({ b1: dung(1), b2: dung(2), b3: dung(3) }), 'b2');
+  assert.notEqual(chon({ b1: dung(1), b2: dung(3), b3: dung(2) }), 'b2'); // b2 vừa làm xong
 });
 
 test('bảng tra: phân vị làm tròn 2 chữ số theo quy ước của đề', () => {

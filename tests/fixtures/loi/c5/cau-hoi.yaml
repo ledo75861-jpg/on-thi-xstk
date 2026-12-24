@@ -14,6 +14,7 @@
   giai_thich: z = {{zqs}}
 - id: c5-go-tay
   dang: tinh
+  dang_bai: khong-co
   muc: "5.2"
   nguon: { loai: moi }
   tinh: tinh/ty-le.py

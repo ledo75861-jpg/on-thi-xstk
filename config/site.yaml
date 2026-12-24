@@ -18,8 +18,12 @@ file_cong_thuc: ""
 
 luyen_tap:
   so_cau_moi_luot: 10
-  dung_lien_tiep_de_thuoc: 2   # đúng 2 lần liên tiếp thì coi là đã thuộc; sai thì quay lại ở lượt sau
   sai_so_dien: 0.0005          # ô điền số: chấp nhận lệch tối đa 0.0005 so với đáp số (tuyệt đối)
+  # Mức vững tính theo dạng bài (người dùng chọn 24/12/2026, thay cho "đã thuộc" từng câu): xét so_cau_xet câu
+  # làm gần đây nhất của dạng, mỗi câu tính lần làm cuối; đúng từ `vung` câu là vững, từ `tam_on` câu là tạm ổn.
+  muc_vung: { so_cau_xet: 5, vung: 4, tam_on: 3 }
+  # Chia câu trong một lượt theo mức của dạng: số càng lớn ra càng nhiều (dạng chưa làm tính như chưa vững).
+  trong_so: { chua_vung: 6, tam_on: 3, vung: 1 }
 
 # Thi thử: chỉ trắc nghiệm 5 phương án, chấm như đề thật.
 # Số câu, thời gian: người dùng xác nhận 21/12/2026 (22 câu, 70 phút).

@@ -163,6 +163,7 @@ cau:
 - buoc: dieu-kien
   chuong: c7
   the: c7-dieu-kien
+  dang_bai: gia-thiet
   de: Cách lấy số liệu nào dưới đây sẽ làm mất giả định các mẫu độc lập?
   dap_an: Cùng một nhóm tấm vải được đo sau cả ba cách xử lý
   sai:
@@ -182,6 +183,7 @@ cau:
 - buoc: tinh
   chuong: c7
   the: c7-thong-ke-f
+  dang_bai: tinh-f
   de: Tính giá trị thống kê kiểm định $F$ của bài toán.
   dap_an: Các câu kia sai
   sai:
@@ -203,6 +205,7 @@ cau:
 - buoc: tinh
   chuong: c7
   the: c7-hai-kieu-chenh
+  dang_bai: tinh-f
   de: |-
     Giả sử mọi số đo của nhóm B đều bị ghi thiếu 4 đơn vị. Sau khi cộng bù 4 vào từng số đo của nhóm này (các nhóm khác giữ nguyên), $SSB$ mới bằng
   dap_an: '{{dich}}'
@@ -224,6 +227,7 @@ cau:
 - buoc: ket-luan
   chuong: c7
   the: c7-so-tung-cap
+  dang_bai: lsd
   de: |-
     Với số liệu ban đầu trong bảng (không cộng bù gì), dùng phương pháp so sánh bội của Fisher ở mức 5%, kết luận nào đúng về trung bình của từng cặp nhóm?
   dap_an: '{{cap}}'

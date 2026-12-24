@@ -1,6 +1,7 @@
 # Câu hỏi chương 3. Số của biến thể do content/c3/tinh/*.py tính ra; sửa đề thì sửa biến thể theo script.
 - id: c3-nd-nhi-thuc
   the: c3-nhi-thuc
+  dang_bai: nhi-thuc
   dang: nhan-dien
   muc: '3.1'
   nguon:
@@ -51,6 +52,7 @@
   giai_thich: 'Nhị thức cần đủ: số phép thử cố định, mỗi phép hai kết cục, độc lập, cùng xác suất thành công $p$. $X$ là số lần thành công.'
 - id: c3-nt-co-dieu-kien
   the: c3-bay-it-nhat
+  dang_bai: nhi-thuc
   dang: tinh
   muc: '3.1'
   nguon:
@@ -102,6 +104,7 @@
   giai_thich: $P(X \ge 2 \mid X \ge 1) = \dfrac{P(X \ge 2)}{P(X \ge 1)} = \dfrac{1 - P(X=0) - P(X=1)}{1 - P(X=0)} = {{dung}}$.
 - id: c3-nt-mot-xac-suat-lon
   the: c3-nhi-thuc
+  dang_bai: nhi-thuc
   dang: tinh
   muc: '3.1'
   nguon:
@@ -153,6 +156,7 @@
   giai_thich: Mốt nằm trong $[np - q;\ np - q + 1] = [{{lo}};\ {{hi}}]$, số nguyên duy nhất trong đó là {{dung}}.
 - id: c3-dien-nt-khong-qua
   the: c3-bay-it-nhat
+  dang_bai: nhi-thuc
   loai: dien
   dang: tinh
   muc: '3.1'
@@ -180,6 +184,7 @@
   giai_thich: $P(X \le 1) = {{q}}^{ {{n}} } + {{n}} \cdot {{p}} \cdot {{q}}^{ {{m}} } = {{dung}}$.
 - id: c3-dien-nt-xe-buyt
   the: c3-nhi-thuc
+  dang_bai: hai-tang
   loai: dien
   dang: tinh
   muc: '3.1'
@@ -274,6 +279,7 @@
   giai_thich: Đúng $X$ câu thì điểm là $1.25X - {{c}} \ge {{s}}$, tức $X \ge {{x}}$, nên $X \ge {{k}}$. $X \sim B({{n}};\ 0.5) \approx N({{mu}};\ {{sd}}^2)$, $z = ({{k}} - 0.5 - {{mu}})/{{sd}} = {{zz}}$, $P = 1 - \Phi({{zz}}) = {{dung}}$.
 - id: c3-sb-bayes
   the: c3-sieu-boi
+  dang_bai: sieu-boi
   dang: tinh
   muc: '3.2'
   nguon:
@@ -331,6 +337,7 @@
   giai_thich: $P(0 \mid I) = C_{ {{a1}} }^{ {{n}} }/C_{ {{N}} }^{ {{n}} }$, $P(0 \mid II) = C_{ {{a2}} }^{ {{n}} }/C_{ {{N}} }^{ {{n}} }$. Theo Bayes, $P(I \mid 0) = \dfrac{P(0 \mid I)}{P(0 \mid I) + P(0 \mid II)} = {{dung}}$.
 - id: c3-sb-phuong-sai
   the: c3-sieu-boi
+  dang_bai: sieu-boi
   dang: tinh
   muc: '3.2'
   nguon:
@@ -388,6 +395,7 @@
   giai_thich: $p = {{M}}/{{N}}$. $V(X) = npq\,\dfrac{N-n}{N-1} = {{n}} \cdot \dfrac{ {{M}} }{ {{N}} } \cdot \dfrac{ {{t}} }{ {{N}} } \cdot \dfrac{ {{u}} }{ {{w}} } = {{dung}}$.
 - id: c3-nd-sieu-boi
   the: c3-bay-khong-hoan-lai
+  dang_bai: sieu-boi
   dang: nhan-dien
   muc: '3.2'
   nguon:
@@ -430,6 +438,7 @@
   giai_thich: 'Chọn cùng lúc là không hoàn lại từ tập hữu hạn $N = {{N}}$ có $M = {{M}}$ người cần đếm: siêu bội.'
 - id: c3-dk-sb-xap-xi
   the: c3-bay-khong-hoan-lai
+  dang_bai: sieu-boi
   dang: dieu-kien
   muc: '3.2'
   nguon:
@@ -471,6 +480,7 @@
   giai_thich: 'Xấp xỉ được khi $n$ rất nhỏ so với $N$: lấy vài cái gần như không đổi tỷ lệ lỗi trong lô.'
 - id: c3-ps-nhi-thuc
   the: c3-hai-tang
+  dang_bai: hai-tang
   dang: tinh
   muc: '3.3'
   nguon:
@@ -522,6 +532,7 @@
   giai_thich: 'Một giây không có yêu cầu với $p = e^{-{{lam}}}$. Số giây như vậy $Y \sim B({{n}};\ p)$: $P(Y = {{k}}) = C_{ {{n}} }^{ {{k}} } p^{ {{k}} }(1-p)^{ {{m}} } = {{dung}}$.'
 - id: c3-ps-co-dieu-kien
   the: c3-poisson
+  dang_bai: poisson
   dang: tinh
   muc: '3.3'
   nguon:
@@ -568,6 +579,7 @@
   ket_qua: '{{dung}}'
 - id: c3-ps-tong
   the: c3-poisson
+  dang_bai: poisson
   dang: tinh
   muc: '3.3'
   nguon:
@@ -616,6 +628,7 @@
   giai_thich: 'Hai biến Poisson độc lập: $X + Y \sim P({{a}} + {{b}}) = P({{l}})$, nên $P = e^{-{{l}}} \cdot {{l}}^2/2 = {{dung}}$.'
 - id: c3-ps-binh-phuong
   the: c3-poisson
+  dang_bai: poisson
   dang: tinh
   muc: '3.3'
   nguon:
@@ -658,6 +671,7 @@
   giai_thich: Poisson có $V(X) = E(X) = {{lam}}$, nên $E(X^2) = V(X) + (E(X))^2 = {{lam}} + {{lam}}^2 = {{dung}}$.
 - id: c3-dien-ps-it-nhat
   the: c3-bay-poisson-khoang
+  dang_bai: poisson
   loai: dien
   dang: tinh
   muc: '3.3'
@@ -682,6 +696,7 @@
   giai_thich: $\lambda = {{a}} \cdot {{t}} = {{lam}}$. $P(X \ge 3) = 1 - e^{-{{lam}}}\left(1 + {{lam}} + {{lam}}^2/2\right) = {{dung}}$.
 - id: c3-lt-ps
   the: c3-poisson
+  dang_bai: poisson
   dang: ly-thuyet
   muc: '3.3'
   nguon:
@@ -713,6 +728,7 @@
   giai_thich: Phân phối Poisson có kỳ vọng và phương sai cùng bằng tham số $\lambda$.
 - id: c3-deu-nhi-thuc-phi
   the: c3-hai-tang
+  dang_bai: hai-tang
   dang: tinh
   muc: '3.4'
   nguon:
@@ -767,6 +783,7 @@
   giai_thich: Một đơn bị đền với $p = P(X > {{t}}) = {{p}}$. Số đơn bị đền $Y \sim B({{n}};\ p)$, tổng tiền là ${{c}}Y$ nên $V = {{c}}^2 \cdot {{n}}p(1-p) = {{dung}}$.
 - id: c3-deu-cho-xe
   the: c3-deu
+  dang_bai: deu-mu
   dang: tinh
   muc: '3.4'
   nguon:
@@ -818,6 +835,7 @@
   giai_thich: 'Trong mỗi chu kỳ {{T}} phút, chờ hơn {{t}} phút khi đến trong {{d}} phút đầu chu kỳ. Khoảng {{L}} phút gồm 2 chu kỳ: $P = 2 \cdot {{d}}/{{L}} = {{dung}}$.'
 - id: c3-deu-phi-vuot
   the: c3-deu
+  dang_bai: deu-mu
   dang: tinh
   muc: '3.4'
   nguon:
@@ -875,6 +893,7 @@
   giai_thich: $E = \int_{ {{c}} }^{ {{b}} } {{d}}(x - {{c}}) \dfrac{dx}{ {{w}} } = \dfrac{ {{d}} \cdot {{u}}^2 }{ 2 \cdot {{w}} } = {{dung}}$.
 - id: c3-dien-deu-dien-tich
   the: c3-deu
+  dang_bai: deu-mu
   loai: dien
   dang: tinh
   muc: '3.4'
@@ -969,6 +988,7 @@
   giai_thich: '$P(\text{loại} \mid A) = {{A}}$, $P(\text{loại} \mid B) = 2(1 - \Phi({{k}})) = {{Bx}}$. Bayes: $P(A \mid \text{loại}) = \dfrac{ {{w}} \cdot {{A}} }{ {{w}} \cdot {{A}} + {{u}} \cdot {{Bx}} } = {{dung}}$.'
 - id: c3-chuan-nhi-thuc
   the: c3-hai-tang
+  dang_bai: hai-tang
   dang: tinh
   muc: '3.5'
   nguon:
@@ -1029,6 +1049,7 @@
   giai_thich: 'Một chốt bị loại với $p = 2(1 - \Phi({{k}})) = {{p}}$. Số chốt bị loại $Y \sim B({{n}};\ p)$: $P(Y \ge 2) = 1 - (1-p)^{ {{n}} } - {{n}}p(1-p)^{ {{m}} } = {{dung}}$.'
 - id: c3-chuan-trong-chuan
   the: c3-chuan-hoa
+  dang_bai: chuan
   dang: tinh
   muc: '3.5'
   nguon:
@@ -1098,6 +1119,7 @@
   giai_thich: $P(X > {{c}} \mid {{a}} < X < {{b}}) = \dfrac{\Phi({{zb}}) - \Phi({{zc}})}{\Phi({{zb}}) - \Phi({{za}})} = \dfrac{ {{tu}} }{ {{mau}} } = {{dung}}$.
 - id: c3-chuan-tim-sigma
   the: c3-chuan-phan-vi
+  dang_bai: tim-nguoc
   dang: tinh
   muc: '3.5'
   nguon:
@@ -1162,6 +1184,7 @@
   ket_qua: '{{dung}}'
 - id: c3-chuan-bao-hanh
   the: c3-chuan-phan-vi
+  dang_bai: tim-nguoc
   dang: tinh
   muc: '3.5'
   nguon:
@@ -1216,6 +1239,7 @@
   giai_thich: Cần $P(X < t) = {{al}}$, nên $t = \mu - z_{ {{al}} }\sigma = {{mu}} - {{za}} \cdot {{sd}} = {{dung}}$.
 - id: c3-chuan-doi-xung
   the: c3-chuan-quanh-mu
+  dang_bai: tim-nguoc
   dang: tinh
   muc: '3.5'
   nguon:
@@ -1273,6 +1297,7 @@
   giai_thich: 'Hai đuôi cộng lại {{al}}, mỗi đuôi {{nua}}: $\varepsilon = z_{ {{nua}} }\sigma = {{za}} \cdot {{sd}} = {{dung}}$.'
 - id: c3-chuan-hieu
   the: c3-chuan-tong
+  dang_bai: chuan
   dang: tinh
   muc: '3.5'
   nguon:
@@ -1333,6 +1358,7 @@
   giai_thich: $X - Y \sim N({{d}};\ {{v}})$, độ lệch chuẩn {{sd}}. $P(X - Y > 0) = \Phi({{d}}/{{sd}}) = {{dung}}$.
 - id: c3-chuan-chon-nha-cung-cap
   the: c3-chuan-hoa
+  dang_bai: chuan
   dang: ket-luan
   muc: '3.5'
   nguon:
@@ -1411,6 +1437,7 @@
   giai_thich: 'Tỷ lệ dùng được: A là $2\Phi({{ka}}) - 1 = {{pa}}$, B là $2\Phi({{kb}}) - 1 = {{pb}}$. Chi phí cho 1000 cái dùng được bằng giá chia tỷ lệ: A {{ca}} USD, B {{cb}} USD.'
 - id: c3-dien-chuan-lech
   the: c3-chuan-quanh-mu
+  dang_bai: chuan
   loai: dien
   dang: tinh
   muc: '3.5'
@@ -1441,6 +1468,7 @@
   giai_thich: $\sigma = {{sd}}$. $P(|X - \mu| \le {{e}}) = 2\Phi({{e}}/{{sd}}) - 1 = 2\Phi({{k}}) - 1 = {{dung}}$.
 - id: c3-dien-chuan-day-du
   the: c3-chuan-hoa
+  dang_bai: chuan
   loai: dien
   dang: tinh
   muc: '3.5'
@@ -1550,6 +1578,7 @@
   giai_thich: 'Một máy: $p = P(X > {{tong}} \mid X > {{a}}) = {{pt}}/{{pa}}$ (khoảng {{p}}). Số máy đạt $Y \sim B({{n}};\ p)$, $P(Y \ge {{m}}) = {{dung}}$ (giữ nguyên phân số ${{pt}}/{{pa}}$ khi bấm máy).'
 - id: c3-lt-chuan
   the: c3-chuan
+  dang_bai: chuan
   dang: ly-thuyet
   muc: '3.5'
   nguon:
@@ -1580,6 +1609,7 @@
   giai_thich: $\sigma$ lớn hơn thì giá trị tản xa $\mu$ hơn; diện tích vẫn bằng 1 nên đỉnh $1/(\sigma\sqrt{2\pi})$ thấp xuống.
 - id: c3-deu-mu-chuan
   the: c3-mu
+  dang_bai: deu-mu
   dang: tinh
   muc: '3.6'
   nguon:
@@ -1652,6 +1682,7 @@
   giai_thich: 'Xác suất đầy đủ: $P(T > {{t}}) = \dfrac{ {{a}} }{100}\cdot\dfrac{ {{L}} - {{t}} }{ {{L}} } + \dfrac{ {{b}} }{100}e^{-{{t}}/{{m}}} + \dfrac{ {{c}} }{100}(1 - \Phi({{k}})) = {{dung}}$.'
 - id: c3-mu-tim-lambda
   the: c3-mu
+  dang_bai: tim-nguoc
   dang: tinh
   muc: '3.6'
   nguon:
@@ -1704,6 +1735,7 @@
   ket_qua: '{{dung}}'
 - id: c3-mu-song-song
   the: c3-hai-tang
+  dang_bai: deu-mu
   dang: tinh
   muc: '3.6'
   nguon:
@@ -1752,6 +1784,7 @@
   giai_thich: $p_1 = e^{-{{t}}/{{m1}}}$, $p_2 = e^{-{{t}}/{{m2}}}$. $P(\text{cả hai} \mid \text{hệ chạy}) = \dfrac{p_1p_2}{p_1 + p_2 - p_1p_2} = {{dung}}$.
 - id: c3-mu-poisson
   the: c3-poisson-mu
+  dang_bai: deu-mu
   dang: tinh
   muc: '3.6'
   nguon:
@@ -1800,6 +1833,7 @@
   giai_thich: 'Thời gian giữa hai khách là mũ với $\lambda = {{a}}/{{u}}$ khách mỗi phút: $P(T > {{t}}) = e^{-{{a}} \cdot {{t}}/{{u}}} = {{dung}}$.'
 - id: c3-dien-mu-bao-hanh
   the: c3-mu
+  dang_bai: tim-nguoc
   loai: dien
   dang: tinh
   muc: '3.6'
@@ -1824,6 +1858,7 @@
   giai_thich: $P(X \le t) = 1 - e^{-t/{{m}}} = {{al}}$, nên $t = -{{m}} \ln(1 - {{al}}) = {{dung}}$.
 - id: c3-dien-mu-nhi-thuc
   the: c3-hai-tang
+  dang_bai: hai-tang
   loai: dien
   dang: tinh
   muc: '3.6'
@@ -1915,6 +1950,7 @@
   giai_thich: $P(X > {{tong}} \mid X > {{t}}) = \dfrac{ {{a}} e^{-{{tong}}/{{ma}}} + {{b}} e^{-{{tong}}/{{mb}}} }{ {{a}} e^{-{{t}}/{{ma}}} + {{b}} e^{-{{t}}/{{mb}}} } = {{dung}}$. Trộn hai phân phối mũ thì không còn tính không nhớ.
 - id: c3-clt-mu
   the: c3-clt-trung-binh
+  dang_bai: gioi-han
   dang: tinh
   muc: '3.7'
   nguon:
@@ -1969,6 +2005,7 @@
   giai_thich: Phân phối mũ có $\mu = \sigma = {{m}}$. $\bar X \approx N({{m}};\ {{se}}^2)$, $z = ({{c}} - {{m}})/{{se}} = {{k}}$, $P = 1 - \Phi({{k}}) = {{dung}}$.
 - id: c3-clt-roi-rac
   the: c3-clt-trung-binh
+  dang_bai: gioi-han
   dang: tinh
   muc: '3.7'
   nguon:
@@ -2038,6 +2075,7 @@
   giai_thich: 'Mỗi khách: $E = {{E}}$, $V = {{V}}$. Tổng $\approx N({{mu}};\ {{sd}}^2)$. $z = ({{k}} - 0.5 - {{mu}})/{{sd}} = {{zz}}$, $P = 1 - \Phi({{zz}}) = {{dung}}$.'
 - id: c3-xx-deu
   the: c3-clt-trung-binh
+  dang_bai: gioi-han
   dang: tinh
   muc: '3.7'
   nguon:
@@ -2101,6 +2139,7 @@
   giai_thich: $p = P(X > {{t}}) = {{p}}$. $Y \sim B({{n}};\ p) \approx N({{mu}};\ {{sd}}^2)$. $z = ({{k}} - 0.5 - {{mu}})/{{sd}} = {{zz}}$, $P = 1 - \Phi({{zz}}) = {{dung}}$.
 - id: c3-dk-xap-xi-poisson
   the: c3-xap-xi-poisson
+  dang_bai: gioi-han
   dang: dieu-kien
   muc: '3.7'
   nguon:
@@ -2140,6 +2179,7 @@
   giai_thich: Xấp xỉ Poisson tốt khi $n$ lớn và $p$ rất nhỏ ($n > 20$, $p < 5\%$), khi đó $\lambda = np$.
 - id: c3-dien-clt-deu
   the: c3-clt-trung-binh
+  dang_bai: gioi-han
   loai: dien
   dang: tinh
   muc: '3.7'

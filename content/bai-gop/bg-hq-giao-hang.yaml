@@ -106,6 +106,7 @@ cau:
 - buoc: nhan-dien
   chuong: c8
   the: c8-kiem-dinh-f
+  dang_bai: kiem-dinh
   de: |-
     Gọi $\beta_0$, $\beta_1$ là hệ số chặn và hệ số góc của mô hình tổng thể. Xác định giả thuyết không và giả thuyết đối của bài toán.
   dap_an: '$H_0: \beta_1 = 0$; $H_1: \beta_1 \ne 0$'
@@ -127,6 +128,7 @@ cau:
 - buoc: tinh
   chuong: c8
   the: c8-tinh-he-so
+  dang_bai: duong-hoi-quy
   de: Tính hệ số góc của đường hồi quy mẫu $y$ theo $x$.
   dap_an: '{{b1}}'
   sai:
@@ -147,6 +149,7 @@ cau:
 - buoc: tinh
   chuong: c8
   the: c8-ba-tong
+  dang_bai: tong-binh-phuong
   de: Tính tổng bình phương sai số $SSE$.
   dap_an: '{{sse_d}}'
   sai:
@@ -167,6 +170,7 @@ cau:
 - buoc: ket-luan
   chuong: c8
   the: c8-kiem-dinh-t
+  dang_bai: kiem-dinh
   de: 'Kiểm định $T$ cho hệ số góc ở mức ý nghĩa 5%: giá trị thống kê và kết luận là'
   dap_an: '{{tk}}'
   sai:

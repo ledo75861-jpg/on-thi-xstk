@@ -11,3 +11,11 @@ muc:
   "2.4": Hàm của biến ngẫu nhiên
   "2.5": Véc tơ ngẫu nhiên rời rạc hai chiều
   "2.6": Hiệp phương sai và hệ số tương quan
+# Dạng bài để tính mức vững khi luyện tập; mỗi câu luyện ghi dang_bai là một mã dưới đây.
+dang_bai:
+  mat-do: Bảng phân phối và hàm mật độ
+  ham-phan-phoi: Hàm phân phối F(x), trung vị, phân vị
+  ky-vong: Kỳ vọng và phương sai
+  ham-bnn: Hàm của biến ngẫu nhiên, Y = g(X)
+  dong-thoi: Bảng phân phối đồng thời của hai biến
+  hai-bien: Hiệp phương sai, tương quan, tổng hai biến

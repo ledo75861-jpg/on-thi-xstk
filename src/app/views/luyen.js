@@ -1,5 +1,5 @@
-// Phần Luyện tập một chương: mỗi lượt N câu (trắc nghiệm và điền số). Câu sai ở lượt trước quay lại trước tiên;
-// đúng 2 lần liên tiếp thì đã thuộc.
+// Phần Luyện tập một chương: mỗi lượt N câu (trắc nghiệm và điền số), chọn theo mức vững của từng dạng bài:
+// dạng chưa vững ra nhiều, dạng đã vững ra ít. Câu sai lần trước quay lại trước (src/app/chon-luot.js).
 import { h, thanhTienDo, dangGo, xoaVa, them } from '../ui.js';
 import { chonLuot } from '../chon-luot.js';
 import { layChuong } from '../du-lieu.js';
@@ -8,6 +8,7 @@ import { CHU, deCau, phuongAnTracNghiem, oDien, hopKetQua } from '../cau-hoi.js'
 import { moTheTrongHop, nutBaoLoi, dongNguon, nutCongCu } from '../hop-the.js';
 import { ghiChuSlide } from './trang-chu.js';
 import { mdDong } from '../md.js';
+import { mucDang, nhanMuc, bangDang, cachTinhMuc } from '../muc-dang.js';
 
 export function chonBienThe(id, soBt) {
   const cu = trangThaiCau(id)?.bt;
@@ -18,6 +19,7 @@ export function chonBienThe(id, soBt) {
 export async function luyen(main, { index, maChuong }) {
   const ch = await layChuong(maChuong);
   const cauHinh = index.luyen_tap;
+  const dsDang = index.chuong.find((c) => c.ma === maChuong).dang;
   if (!ch.cau.length) {
     them(main, h('div.doc', h('h1', 'Luyện tập'), h('p.thong-bao', 'Chương này chưa có câu luyện tập.')));
     return;
@@ -33,7 +35,7 @@ export async function luyen(main, { index, maChuong }) {
 
   function batDau() {
     batDauLuot();
-    const luot = chonLuot(ch.cau, trangThaiCau, cauHinh.so_cau_moi_luot).map((c) => ({ c, bt: chonBienThe(c.id, c.bt.length) }));
+    const luot = chonLuot(ch.cau, dsDang, trangThaiCau, cauHinh.so_cau_moi_luot, cauHinh).map((c) => ({ c, bt: chonBienThe(c.id, c.bt.length) }));
     const kq = [];
     let i = 0;
 
@@ -45,7 +47,8 @@ export async function luyen(main, { index, maChuong }) {
       const nutTiep = h('button.nut.nut-chinh.nut-to', { type: 'button', hidden: true, onclick: () => tiep() }, i === luot.length - 1 ? 'Xem kết quả lượt' : 'Câu tiếp', h('kbd.an-tren-dt', { 'aria-hidden': 'true', style: { marginLeft: '4px' } }, 'Enter'));
       const xong = (dung, chon) => {
         daTraLoi = true;
-        const t = ghiCau(c.id, dung, { bienThe: iBt, canDeThuoc: cauHinh.dung_lien_tiep_de_thuoc });
+        ghiCau(c.id, dung, { bienThe: iBt });
+        const dang = dsDang.find((d) => d.ma === c.dang_bai);
         kq.push({ c, dung });
         xoaVa(
           vungKq,
@@ -54,9 +57,10 @@ export async function luyen(main, { index, maChuong }) {
           h(
             'div.hang-nut',
             c.the ? h('button.nut', { type: 'button', onclick: () => moTheTrongHop(c.the) }, 'Xem lại thẻ') : null,
-            dung && t.thuoc ? h('span.chip', '✓ Đã thuộc câu này') : null,
             nutBaoLoi(index.bao_loi, c, { de: bt.de, chon }),
           ),
+          // Tên dạng chỉ hiện sau khi trả lời, vì có câu hỏi đúng bước nhận diện dạng.
+          h('p.dong-dang', 'Dạng: ', h('strong', dang.ten), ' ', nhanMuc(mucDang(index, dang))),
           dongNguon(c),
         );
         nutTiep.hidden = false;
@@ -105,8 +109,18 @@ export async function luyen(main, { index, maChuong }) {
       xoaVa(
         vung,
         h('h1', `Đúng ${soDung}/${kq.length} câu`),
-        sai.length ? h('p', `${sai.length} câu sai sẽ quay lại ở lượt sau. Bấm vào câu để xem lại thẻ liên quan.`) : h('p', 'Không sai câu nào.'),
+        sai.length ? h('p', `Câu sai sẽ quay lại ở các lượt sau. Bấm vào câu để xem lại thẻ liên quan.`) : h('p', 'Không sai câu nào.'),
         sai.length ? h('ul', sai.map(({ c }) => h('li', h('button.nut.nut-nhat', { type: 'button', style: { minHeight: '44px', textAlign: 'left' }, disabled: !c.the, onclick: () => moTheTrongHop(c.the) }, `✗ ${c.id}${c.the ? ': xem lại thẻ' : ''}`)))) : null,
+        h('h2', 'Các dạng vừa làm'),
+        h('p.phu', 'Lượt sau, dạng chưa vững ra nhiều câu hơn, dạng đã vững ra ít.'),
+        bangDang(
+          dsDang
+            .map((d) => ({ d, lam: kq.filter((x) => x.c.dang_bai === d.ma) }))
+            .filter((x) => x.lam.length)
+            .map(({ d, lam }) => ({ dang: d, muc: mucDang(index, d), them: `${lam.filter((x) => x.dung).length}/${lam.length}` })),
+          'Đúng lượt này',
+        ),
+        h('p.phu.nho', cachTinhMuc(index), ' ', h('a', { href: '#/tien-do' }, 'Xem mọi dạng')),
         h('div.day-hanh-dong', h('a.nut.nut-to', { href: `#/${maChuong}/hoc` }, 'Về thẻ học'), nutMoi),
       );
       nutMoi.focus({ preventScroll: true });

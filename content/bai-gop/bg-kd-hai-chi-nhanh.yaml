@@ -162,6 +162,7 @@ cau:
   - buoc: nhan-dien
     chuong: c5
     the: c5-chon-z-hay-t
+    dang_bai: gia-thuyet
     de: Xác định giả thuyết không và giả thuyết đối cho nghi ngờ về chi nhánh Y.
     dap_an: '$H_0: \mu_Y = {{mu0}}$, $H_1: \mu_Y > {{mu0}}$'
     sai:
@@ -182,6 +183,7 @@ cau:
   - buoc: tinh
     chuong: c4
     the: c4-khoang-tin-cay-hai-phia
+    dang_bai: ktc-trung-binh
     de: 'Gọi $\mu_Y$ là thời gian phục vụ trung bình của chi nhánh Y. Với quy ước mẫu lớn của môn, khoảng tin cậy {{pct}}% cho $\mu_Y$ là'
     dap_an: '({{cd}}; {{ct}})'
     sai:
@@ -202,6 +204,7 @@ cau:
   - buoc: tinh
     chuong: c4
     the: c4-khoang-tin-cay-hai-phia
+    dang_bai: co-mau
     de: 'Giả sử biết độ lệch chuẩn thời gian phục vụ ở chi nhánh Y là {{sg}} phút. Cần đo ít nhất bao nhiêu lượt khách để độ chính xác của khoảng tin cậy {{pct}}% cho $\mu_Y$ không quá {{d}} phút?'
     dap_an: '{{n}}'
     sai:
@@ -222,6 +225,7 @@ cau:
   - buoc: ket-luan
     chuong: c5
     the: c5-mien-bac-bo
+    dang_bai: trung-binh-z
     de: 'Với nghi ngờ về chi nhánh Y, giá trị thống kê kiểm định $z$ và kết luận đúng là'
     dap_an: '$z \approx {{zqs}}$, {{kq}} $H_0$'
     sai:

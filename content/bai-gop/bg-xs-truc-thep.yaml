@@ -94,6 +94,7 @@ cau:
   - buoc: tinh
     chuong: c3
     the: c3-chuan-phan-vi
+    dang_bai: tim-nguoc
     de: Tính độ lệch chuẩn (mm) của đường kính.
     dap_an: '{{d1}}'
     sai:
@@ -114,6 +115,7 @@ cau:
   - buoc: tinh
     chuong: c1
     the: c1-co-dieu-kien
+    dang_bai: co-dieu-kien
     de: 'Một trục đạt yêu cầu. Tính xác suất đường kính của nó lớn hơn {{d}} mm.'
     dap_an: '{{d2}}'
     sai:
@@ -134,6 +136,7 @@ cau:
   - buoc: tinh
     chuong: c3
     the: c3-hai-tang
+    dang_bai: hai-tang
     de: 'Kiểm {{n}} trục. Tính xác suất có nhiều nhất một trục không đạt.'
     dap_an: '{{d3}}'
     sai:

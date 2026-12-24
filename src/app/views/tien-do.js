@@ -1,8 +1,9 @@
-// Trang Tiến độ: theo chương, kết quả thi thử, xuất/nhập file tiến độ.
+// Trang Tiến độ: theo chương, mức vững từng dạng bài, kết quả thi thử, xuất/nhập file tiến độ.
 import { h, them, xoaVa } from '../ui.js';
 import { thongKeChuong, layTienDo, xuatFile, nhapFile, xoaHet } from '../tien-do.js';
+import { mucDang, demVung, bangDang, cachTinhMuc } from '../muc-dang.js';
 
-export async function trangTienDo(main, { index }) {
+export async function trangTienDo(main, { index, maChuong }) {
   const td = layTienDo();
   const thongBao = h('div', { 'aria-live': 'polite' });
   const chonFile = h('input', {
@@ -30,13 +31,29 @@ export async function trangTienDo(main, { index }) {
         'div.cuon-ngang',
         h(
           'table.bang',
-          h('thead', h('tr', h('th', 'Chương'), h('th', 'Thẻ đã xem'), h('th', 'Tỷ lệ đúng'), h('th', 'Đã thuộc'), h('th', 'Đang sai'))),
+          h('thead', h('tr', h('th', 'Chương'), h('th', 'Thẻ đã xem'), h('th', 'Tỷ lệ đúng'), h('th', 'Dạng đã vững'), h('th', 'Câu đang sai'))),
           h(
             'tbody',
             index.chuong.map((c) => {
               const tk = thongKeChuong(c.ma);
-              return h('tr', h('td', h('a', { href: `#/${c.ma}/hoc` }, `${c.so}. ${c.ten}`)), h('td', `${tk.theXem}/${c.so_the}`), h('td', tk.tiLe == null ? 'chưa làm' : `${Math.round(tk.tiLe * 100)}%`), h('td', `${tk.thuoc}/${c.so_cau}`), h('td', String(tk.sai)));
+              return h('tr', h('td', h('a', { href: `#/${c.ma}/hoc` }, `${c.so}. ${c.ten}`)), h('td', `${tk.theXem}/${c.so_the}`), h('td', tk.tiLe == null ? 'chưa làm' : `${Math.round(tk.tiLe * 100)}%`), h('td', `${demVung(index, c)}/${c.dang.length}`), h('td', String(tk.sai)));
             }),
+          ),
+        ),
+      ),
+      h('h2', 'Mức vững theo dạng bài'),
+      h('p.phu', cachTinhMuc(index), ' Khi luyện tập, dạng chưa vững ra nhiều câu hơn, dạng đã vững thỉnh thoảng ra lại một câu.'),
+      index.chuong.map((c) =>
+        h(
+          'details.dang-chuong',
+          { open: c.ma === maChuong },
+          h('summary', `${c.so}. ${c.ten}`, h('span.phu.nho', ` vững ${demVung(index, c)}/${c.dang.length}`)),
+          bangDang(
+            c.dang.map((d) => {
+              const muc = mucDang(index, d);
+              return { dang: d, muc, them: `${muc.lam}/${d.cau.length}` };
+            }),
+            'Số câu đã làm',
           ),
         ),
       ),

@@ -313,8 +313,15 @@ function kiemPhuongAn(c, noi, loi, ctx, { bienThe, coScript, nhomThi }) {
 
 const TRUONG_CAU = {
   batBuoc: ['id', 'dang', 'muc', 'nguon', 'de', 'dap_an', 'giai_thich'],
-  tuyChon: ['nhom', 'loai', 'the', 'sai', 'tinh', 'bien_the', 'ket_qua', 'ky_hieu_khac', 'do_kho'],
+  tuyChon: ['nhom', 'loai', 'the', 'dang_bai', 'sai', 'tinh', 'bien_the', 'ket_qua', 'ky_hieu_khac', 'do_kho'],
 };
+
+/** Câu luyện phải thuộc một dạng bài của chương (trang tính mức vững theo dạng); câu thi thử không bắt buộc. */
+function kiemDangBai(c, nhom, dangBai, noi, loi) {
+  if (c.dang_bai === undefined) {
+    if (nhom !== 'thi-thu') loi.them(noi, 'câu luyện thiếu "dang_bai" (một mã trong chuong.yaml > dang_bai)');
+  } else if (!(c.dang_bai in (dangBai ?? {}))) loi.them(noi, `dang_bai "${c.dang_bai}" không có trong chuong.yaml > dang_bai`);
+}
 
 export function dangHopLe(cfg) {
   return [...(cfg.buoc ?? []), ...(cfg.dang_them ?? [])];
@@ -361,10 +368,10 @@ const TRUONG_GOP = {
 };
 const TRUONG_CAU_CON = {
   batBuoc: ['buoc', 'chuong', 'de', 'dap_an', 'sai', 'giai_thich'],
-  tuyChon: ['the', 'ket_qua'],
+  tuyChon: ['the', 'dang_bai', 'ket_qua'],
 };
 
-function kiemBaiGop(g, noi, dir, loi, ctx, chuongCo, theCo) {
+function kiemBaiGop(g, noi, dir, loi, ctx, chuongCo, theCo, dangCo) {
   if (!kiemTruong(g, TRUONG_GOP.batBuoc, TRUONG_GOP.tuyChon, noi, loi)) return;
   if (!RE_ID_GOP.test(String(g.id ?? ''))) loi.them(noi, 'mã bài gộp phải có dạng bg-chu-thuong-khong-dau');
   if (g.nhom !== undefined && !NHOM.includes(g.nhom)) loi.them(noi, `nhom phải là ${NHOM.join(' hoặc ')}`);
@@ -390,6 +397,7 @@ function kiemBaiGop(g, noi, dir, loi, ctx, chuongCo, theCo) {
       if (!theCo.has(c.the)) loi.them(nc, `thẻ "${c.the}" không có trong content/`);
       else canNhan.add(String(c.the).split('-')[0]);
     }
+    kiemDangBai(c, g.nhom, dangCo.get(String(c.chuong)), nc, loi);
     kiemPhuongAn(c, nc, loi, ctx, { bienThe: g.bien_the, coScript, nhomThi: g.nhom === 'thi-thu' });
   });
   const thieu = [...canNhan].filter((m) => !nhan.includes(m));
@@ -438,7 +446,7 @@ export function docNoiDung(goc, ctx) {
     const ch = { ma, dir };
     const info = existsSync(join(dir, 'chuong.yaml')) ? docYaml(join(dir, 'chuong.yaml'), loi) : loi.them(dir, 'thiếu chuong.yaml');
     if (!info) continue;
-    kiemTruong(info, ['ma', 'so', 'ten', 'muc'], ['gioi_thieu', 'doi_chieu_slide', 'khoi'], join(dir, 'chuong.yaml'), loi);
+    kiemTruong(info, ['ma', 'so', 'ten', 'muc'], ['gioi_thieu', 'doi_chieu_slide', 'khoi', 'dang_bai'], join(dir, 'chuong.yaml'), loi);
     if (info.ma !== ma) loi.them(join(dir, 'chuong.yaml'), `ma phải là "${ma}" (trùng tên thư mục)`);
     if (info.khoi !== undefined && !(ctx.cfg.khoi ?? []).includes(info.khoi)) loi.them(join(dir, 'chuong.yaml'), `khoi phải là một trong: ${(ctx.cfg.khoi ?? []).join(', ')}`);
     const muc = info.muc && typeof info.muc === 'object' ? info.muc : {};
@@ -458,6 +466,7 @@ export function docNoiDung(goc, ctx) {
       ghiId(x?.id, noi, RE_ID, ma);
       if (x?.muc !== undefined && !(String(x.muc) in muc)) loi.them(noi, `muc "${x.muc}" không có trong chuong.yaml`);
       kiemCau(x, noi, ch, loi, ctx);
+      if (x && typeof x === 'object') kiemDangBai(x, x.nhom, info.dang_bai, noi, loi);
       if (x?.the !== undefined) cauCanThe.push([noi, x.the]);
     }
     chuong.push({ ...info, dir, the: Array.isArray(the) ? the : [], cauHoi: Array.isArray(cauHoi) ? cauHoi : [] });
@@ -468,13 +477,14 @@ export function docNoiDung(goc, ctx) {
   const dirGop = join(goc, THU_MUC_GOP);
   if (existsSync(dirGop)) {
     const chuongCo = new Set(chuong.map((c) => c.ma));
+    const dangCo = new Map(chuong.map((c) => [c.ma, c.dang_bai]));
     for (const f of readdirSync(dirGop).filter((x) => /\.ya?ml$/.test(x)).sort()) {
       const g = docYaml(join(dirGop, f), loi);
       if (g == null) continue;
       const noi = `${THU_MUC_GOP}/${f}`;
       if (g.id !== undefined && f.replace(/\.ya?ml$/, '') !== g.id) loi.them(noi, `tên file phải trùng mã bài: ${g.id}.yaml`);
       ghiId(g.id, noi, RE_ID_GOP, null);
-      kiemBaiGop(g, noi, dirGop, loi, ctx, chuongCo, theCo);
+      kiemBaiGop(g, noi, dirGop, loi, ctx, chuongCo, theCo, dangCo);
       if (g && typeof g === 'object' && Array.isArray(g.cau)) baiGop.push({ ...g, dir: dirGop });
     }
   }

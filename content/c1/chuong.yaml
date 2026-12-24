@@ -11,3 +11,11 @@ muc:
   "1.4": Xác suất có điều kiện, công thức nhân, độc lập
   "1.5": Công thức Bernoulli
   "1.6": Xác suất toàn phần và công thức Bayes
+# Dạng bài để tính mức vững khi luyện tập; mỗi câu luyện ghi dang_bai là một mã dưới đây.
+dang_bai:
+  cong: Quan hệ biến cố và công thức cộng
+  co-dien: Xác suất cổ điển, hình học, tần suất
+  co-dieu-kien: Xác suất có điều kiện, công thức nhân, độc lập
+  bernoulli: Công thức Bernoulli
+  toan-phan: Xác suất toàn phần
+  bayes: Công thức Bayes

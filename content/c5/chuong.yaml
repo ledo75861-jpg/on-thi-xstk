@@ -9,3 +9,11 @@ muc:
   "5.2": So sánh kỳ vọng (trung bình)
   "5.3": So sánh tỷ lệ
   "5.4": Khoảng tin cậy một phía và hai phía
+# Dạng bài để tính mức vững khi luyện tập; mỗi câu luyện ghi dang_bai là một mã dưới đây.
+dang_bai:
+  gia-thuyet: Đặt giả thuyết và hiểu kết luận
+  mien-bac-bo: Chọn z hay t, điều kiện và miền bác bỏ
+  trung-binh-z: Kiểm định trung bình một mẫu dùng z
+  trung-binh-t: Kiểm định trung bình một mẫu dùng t
+  ty-le: Kiểm định tỷ lệ một mẫu
+  khoang-tin-cay: Khoảng tin cậy trong bài một mẫu

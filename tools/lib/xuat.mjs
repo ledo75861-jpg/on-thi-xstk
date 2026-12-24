@@ -27,6 +27,9 @@ export function xuatBienThe(c, bienThe, cfg) {
   });
 }
 
+/** Mã dạng bài trên trang: mã chương + mã dạng trong chuong.yaml, vd "c5:ty-le". */
+export const maDang = (ma, dang) => `${ma}:${dang}`;
+
 export function xuatCau(c, ma, cfg) {
   return {
     id: c.id,
@@ -34,6 +37,7 @@ export function xuatCau(c, ma, cfg) {
     the: c.the ?? null,
     muc: String(c.muc),
     dang: c.dang,
+    dang_bai: c.dang_bai ? maDang(ma, c.dang_bai) : null,
     loai: c.loai ?? 'trac-nghiem',
     nguon: xuatNguon(c.nguon),
     ky_hieu_khac: c.ky_hieu_khac ?? null,
@@ -56,6 +60,7 @@ export function xuatBaiGop(g, cfg) {
       buoc: c.buoc,
       chuong: String(c.chuong),
       the: c.the ?? null,
+      dang_bai: c.dang_bai ? maDang(c.chuong, c.dang_bai) : null,
       loai: 'trac-nghiem',
       bt: xuatBienThe(c, g.bien_the, cfg),
     })),

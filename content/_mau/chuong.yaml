@@ -11,3 +11,6 @@ doi_chieu_slide: true      # false: trang ghi "chưa đối chiếu slide"
 muc:
   "X.1": Tên mục 1
   "X.2": Tên mục 2
+# Dạng bài để tính mức vững khi luyện tập; mỗi dạng cần ít nhất 4 câu luyện.
+dang_bai:
+  ten-dang: Tên dạng bài

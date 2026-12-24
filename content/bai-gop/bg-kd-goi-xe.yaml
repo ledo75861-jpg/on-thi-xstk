@@ -99,6 +99,7 @@ cau:
   - buoc: nhan-dien
     chuong: c6
     the: c6-gia-thuyet-hai-mau
+    dang_bai: nhan-dien
     de: 'Gọi $\mu_A$, $\mu_B$ là thời gian chờ trung bình của ứng dụng A và B. Xác định giả thuyết không và giả thuyết đối.'
     dap_an: '$H_0: \mu_B = \mu_A$, $H_1: \mu_B < \mu_A$'
     sai:
@@ -119,6 +120,7 @@ cau:
   - buoc: dieu-kien
     chuong: c6
     the: c6-chon-dang
+    dang_bai: nhan-dien
     de: Xét điều kiện áp dụng, cách kiểm định đúng cho nhận định về thời gian chờ là
     dap_an: 'Dùng $Z$, vì hai mẫu độc lập và $n_A$, $n_B \ge 30$'
     sai:
@@ -139,6 +141,7 @@ cau:
   - buoc: tinh
     chuong: c6
     the: c6-ktc-mot-phia
+    dang_bai: khoang-tin-cay
     de: 'Gọi $p_A$, $p_C$ là tỷ lệ chuyến bị hủy của ứng dụng A và C. Cận dưới $a$ của khoảng tin cậy một phía 95% $(a; 1)$ cho $p_A - p_C$ bằng'
     dap_an: '{{lb}}'
     sai:
@@ -159,6 +162,7 @@ cau:
   - buoc: ket-luan
     chuong: c6
     the: c6-lam-tron-bai
+    dang_bai: khong-gop
     de: 'Tính thống kê kiểm định theo $\bar x_B - \bar x_A$. Giá trị quan sát $g_{qs}$ và kết luận đúng cho nhận định về thời gian chờ là'
     dap_an: '$g_{qs} \approx {{zqs}}$, {{kq}} $H_0$'
     sai:

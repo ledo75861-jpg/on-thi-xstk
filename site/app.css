@@ -264,6 +264,23 @@ figcaption { font-size: 15px; color: var(--muted); margin-top: 6px; }
 
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 3px 10px; border-radius: 99px; background: var(--surface); color: var(--muted); }
 
+/* Mức vững của dạng bài: chữ trong nhãn nói mức, màu chỉ để nhìn nhanh. */
+.chip-muc { white-space: nowrap; }
+.chip-muc.muc-vung { background: var(--ok-bg); color: var(--ok); }
+.chip-muc.muc-tam_on { background: var(--warn-bg); color: var(--warn); }
+.chip-muc.muc-chua_vung { background: var(--bad-bg); color: var(--bad); }
+.dong-dang { font-size: 15px; margin: 8px 0; }
+.dang-chuong { border: 1px solid var(--line); border-radius: var(--r-m); padding: 10px 14px; margin: 0 0 10px; }
+.dang-chuong summary { cursor: pointer; font-weight: 600; }
+.bang-dang { margin: 0 0 14px; }
+.bang-dang td { vertical-align: top; }
+/* Điện thoại: bảng này chỉ 3 cột nên cho xuống dòng, không phải vuốt ngang như .bang khác. */
+@media (max-width: 640px) {
+  .bang.bang-dang { display: table; white-space: normal; font-size: 14px; }
+  .bang-dang th, .bang-dang td { padding: 8px 4px; }
+  .bang-dang .chip { padding: 2px 8px; }
+}
+
 /* ---------- trang chủ, danh sách ---------- */
 .luoi { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin: 16px 0; }
 .o {

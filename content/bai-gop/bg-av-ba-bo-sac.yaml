@@ -148,6 +148,7 @@ cau:
 - buoc: nhan-dien
   chuong: c7
   the: c7-hai-gia-thuyet
+  dang_bai: gia-thiet
   de: |-
     Gọi $\mu_A, \mu_B, \mu_C$ là trung bình tổng thể của từng nhóm. Xác định giả thuyết không và giả thuyết đối.
   dap_an: '$H_0: \mu_A = \mu_B = \mu_C$; $H_1$: có ít nhất hai trung bình khác nhau'
@@ -169,6 +170,7 @@ cau:
 - buoc: tinh
   chuong: c7
   the: c7-tong-toan-phan
+  dang_bai: tinh-f
   de: Tính tổng của biến thiên giữa các nhóm và biến thiên trong các nhóm, $SST = SSB + SSW$.
   dap_an: '{{sst}}'
   sai:
@@ -189,6 +191,7 @@ cau:
 - buoc: tinh
   chuong: c7
   the: c7-so-tung-cap
+  dang_bai: lsd
   de: |-
     Theo phương pháp so sánh bội của Fisher ở mức 5%, sai khác nhỏ nhất có ý nghĩa (LSD) giữa nhóm A và nhóm B bằng
   dap_an: '{{lsd}}'
@@ -210,6 +213,7 @@ cau:
 - buoc: ket-luan
   chuong: c7
   the: c7-lam-tron-bai
+  dang_bai: ket-luan
   de: Giá trị thống kê kiểm định $F$ và kết luận ở mức ý nghĩa 5% là
   dap_an: '{{fkl}}'
   sai:

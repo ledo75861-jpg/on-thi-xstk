@@ -83,6 +83,7 @@ cau:
   - buoc: nhan-dien
     chuong: c2
     the: c2-cov-tuong-quan
+    dang_bai: hai-bien
     de: 'Công thức nào tính đúng phương sai của $W = {{a}}Y - {{b}}X$ khi chưa biết $X$, $Y$ có độc lập hay không?'
     dap_an: '${{a}}^2 V(Y) + {{b}}^2 V(X) - 2\cdot{{a}}\cdot{{b}}\,\mathrm{cov}(X,Y)$'
     sai:
@@ -103,6 +104,7 @@ cau:
   - buoc: tinh
     chuong: c2
     the: c2-co-dieu-kien
+    dang_bai: dong-thoi
     de: Biết hôm đó trời mưa. Tính kỳ vọng số đơn giao trễ.
     dap_an: '{{d2}}'
     sai:
@@ -123,6 +125,7 @@ cau:
   - buoc: tinh
     chuong: c2
     the: c2-cov-tuong-quan
+    dang_bai: hai-bien
     de: 'Tính phương sai của $W = {{a}}Y - {{b}}X$.'
     dap_an: Các câu kia sai
     sai:

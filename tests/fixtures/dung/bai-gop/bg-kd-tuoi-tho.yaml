@@ -17,6 +17,7 @@ so_lieu: |
 cau:
   - buoc: nhan-dien
     chuong: c5
+    dang_bai: ty-le
     de: Dùng thống kê nào?
     dap_an: '$T$ với {{bac}} bậc tự do'
     sai:
@@ -27,6 +28,7 @@ cau:
     giai_thich: Chưa biết $\sigma$, $n$ nhỏ nên dùng $T$ với $n-1$ bậc tự do.
   - buoc: tinh
     chuong: c5
+    dang_bai: ty-le
     de: Giá trị thống kê kiểm định là
     dap_an: "{{tqs}}"
     sai:
@@ -37,6 +39,7 @@ cau:
     giai_thich: $t = (\bar x - \mu_0)/(s/\sqrt n) = {{tqs}}$.
   - buoc: ket-luan
     chuong: c5
+    dang_bai: ty-le
     de: Với $t_{0.05}({{bac}}) = {{ttra}}$, kết luận là
     dap_an: 'Bác bỏ $H_0$, trung bình lớn hơn {{mu0}}'
     sai:

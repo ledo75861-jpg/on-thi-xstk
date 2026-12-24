@@ -2,6 +2,7 @@
 - id: c2-nd-loai-bnn
   dang: nhan-dien
   the: c2-bien-ngau-nhien
+  dang_bai: mat-do
   muc: '2.1'
   nguon:
     loai: slide
@@ -53,6 +54,7 @@
 - id: c2-hang-so
   dang: tinh
   the: c2-bang-hang-so
+  dang_bai: mat-do
   muc: '2.2'
   nguon:
     loai: slide
@@ -96,6 +98,7 @@
 - id: c2-mat-do-k
   dang: tinh
   the: c2-mat-do-hang-so
+  dang_bai: mat-do
   muc: '2.2'
   nguon:
     loai: slide
@@ -143,6 +146,7 @@
 - id: c2-xs-mat-do
   dang: tinh
   the: c2-ham-mat-do
+  dang_bai: mat-do
   muc: '2.2'
   nguon:
     loai: slide
@@ -199,6 +203,7 @@
 - id: c2-cdf-co-dieu-kien
   dang: tinh
   the: c2-ham-phan-phoi-khoang
+  dang_bai: ham-phan-phoi
   muc: '2.2'
   nguon:
     loai: slide
@@ -252,6 +257,7 @@
 - id: c2-f-roi-rac
   dang: tinh
   the: c2-ham-phan-phoi
+  dang_bai: ham-phan-phoi
   muc: '2.2'
   nguon:
     loai: slide
@@ -314,6 +320,7 @@
 - id: c2-dau-bang
   dang: tinh
   the: c2-bay-dau-bang
+  dang_bai: ham-phan-phoi
   muc: '2.2'
   nguon:
     loai: slide
@@ -363,6 +370,7 @@
 - id: c2-lt-mat-do
   dang: ly-thuyet
   the: c2-bay-mat-do
+  dang_bai: mat-do
   muc: '2.2'
   nguon:
     loai: slide
@@ -414,6 +422,7 @@
 - id: c2-lt-ham-pp
   dang: ly-thuyet
   the: c2-ham-phan-phoi-khoang
+  dang_bai: ham-phan-phoi
   muc: '2.2'
   nguon:
     loai: slide
@@ -465,6 +474,7 @@
 - id: c2-ky-vong-bang
   dang: tinh
   the: c2-ky-vong
+  dang_bai: ky-vong
   muc: '2.3'
   nguon:
     loai: slide
@@ -539,6 +549,7 @@
 - id: c2-phuong-sai-bang
   dang: tinh
   the: c2-phuong-sai-cong-thuc
+  dang_bai: ky-vong
   muc: '2.3'
   nguon:
     loai: slide
@@ -604,6 +615,7 @@
 - id: c2-bien-doi
   dang: tinh
   the: c2-bay-bien-doi
+  dang_bai: ham-bnn
   muc: '2.3'
   nguon:
     loai: slide
@@ -663,6 +675,7 @@
 - id: c2-phuong-sai-lien-tuc
   dang: tinh
   the: c2-phuong-sai-cong-thuc
+  dang_bai: ky-vong
   muc: '2.3'
   nguon:
     loai: slide
@@ -713,6 +726,7 @@
 - id: c2-trung-vi
   dang: tinh
   the: c2-mot-trung-vi
+  dang_bai: ham-phan-phoi
   muc: '2.3'
   nguon:
     loai: slide
@@ -772,6 +786,7 @@
 - id: c2-trung-vi-lien-tuc
   dang: tinh
   the: c2-trung-vi-bien-lien-tuc
+  dang_bai: ham-phan-phoi
   muc: '2.3'
   nguon:
     loai: slide
@@ -818,6 +833,7 @@
 - id: c2-phan-vi
   dang: tinh
   the: c2-trung-vi-bien-lien-tuc
+  dang_bai: ham-phan-phoi
   muc: '2.3'
   nguon:
     loai: slide
@@ -868,6 +884,7 @@
 - id: c2-ham-roi-rac
   dang: tinh
   the: c2-ham-bnn
+  dang_bai: ham-bnn
   muc: '2.4'
   nguon:
     loai: slide
@@ -927,6 +944,7 @@
 - id: c2-ham-lien-tuc
   dang: tinh
   the: c2-ham-bnn-lien-tuc
+  dang_bai: ham-bnn
   muc: '2.4'
   nguon:
     loai: slide
@@ -973,6 +991,7 @@
 - id: c2-nd-ky-vong-ham
   dang: nhan-dien
   the: c2-ky-vong-ham
+  dang_bai: ham-bnn
   muc: '2.4'
   nguon:
     loai: slide
@@ -1024,6 +1043,7 @@
 - id: c2-le
   dang: tinh
   the: c2-bang-dong-thoi
+  dang_bai: dong-thoi
   muc: '2.5'
   nguon:
     loai: slide
@@ -1130,6 +1150,7 @@
 - id: c2-xs-co-dieu-kien
   dang: tinh
   the: c2-co-dieu-kien
+  dang_bai: dong-thoi
   muc: '2.5'
   nguon:
     loai: slide
@@ -1236,6 +1257,7 @@
 - id: c2-kl-doc-lap
   dang: ket-luan
   the: c2-doc-lap
+  dang_bai: dong-thoi
   muc: '2.5'
   nguon:
     loai: slide
@@ -1284,6 +1306,7 @@
 - id: c2-cov
   dang: tinh
   the: c2-cov-tuong-quan
+  dang_bai: hai-bien
   muc: '2.6'
   nguon:
     loai: slide
@@ -1390,6 +1413,7 @@
 - id: c2-tuong-quan
   dang: tinh
   the: c2-he-so-tuong-quan
+  dang_bai: hai-bien
   muc: '2.6'
   nguon:
     loai: slide
@@ -1439,6 +1463,7 @@
 - id: c2-tong-doc-lap
   dang: tinh
   the: c2-tong-bien
+  dang_bai: hai-bien
   muc: '2.6'
   nguon:
     loai: slide
@@ -1498,6 +1523,7 @@
 - id: c2-lt-cov
   dang: ly-thuyet
   the: c2-bay-khong-tuong-quan
+  dang_bai: hai-bien
   muc: '2.6'
   nguon:
     loai: slide
@@ -1550,6 +1576,7 @@
   loai: dien
   dang: tinh
   the: c2-ky-vong
+  dang_bai: ky-vong
   muc: '2.3'
   nguon:
     loai: slide
@@ -1602,6 +1629,7 @@
   loai: dien
   dang: tinh
   the: c2-mat-do-hang-so
+  dang_bai: mat-do
   muc: '2.2'
   nguon:
     loai: slide
@@ -1636,6 +1664,7 @@
   loai: dien
   dang: tinh
   the: c2-ham-phan-phoi-khoang
+  dang_bai: ham-phan-phoi
   muc: '2.2'
   nguon:
     loai: slide
@@ -1661,6 +1690,7 @@
   loai: dien
   dang: tinh
   the: c2-ham-phan-phoi-khoang
+  dang_bai: ham-phan-phoi
   muc: '2.2'
   nguon:
     loai: slide
@@ -1702,6 +1732,7 @@
   loai: dien
   dang: tinh
   the: c2-phuong-sai-cong-thuc
+  dang_bai: ky-vong
   muc: '2.3'
   nguon:
     loai: slide
@@ -1748,6 +1779,7 @@
   loai: dien
   dang: tinh
   the: c2-co-dieu-kien
+  dang_bai: dong-thoi
   muc: '2.5'
   nguon:
     loai: slide
@@ -1797,6 +1829,7 @@
   loai: dien
   dang: tinh
   the: c2-he-so-tuong-quan
+  dang_bai: hai-bien
   muc: '2.6'
   nguon:
     loai: slide

@@ -75,6 +75,7 @@ cau:
   - buoc: nhan-dien
     chuong: c6
     the: c6-gia-thuyet-hai-mau
+    dang_bai: nhan-dien
     de: 'Gọi $p_1$, $p_2$ là tỷ lệ phế phẩm của hai dây chuyền. Xác định giả thuyết không và giả thuyết đối.'
     dap_an: '$H_0: p_1 = p_2$, $H_1: p_1 > p_2$'
     sai:
@@ -95,6 +96,7 @@ cau:
   - buoc: tinh
     chuong: c6
     the: c6-ty-le-gop
+    dang_bai: ty-le
     de: Tỷ lệ mẫu gộp dùng trong thống kê kiểm định là
     dap_an: '{{fg}}'
     sai:
@@ -115,6 +117,7 @@ cau:
   - buoc: tinh
     chuong: c6
     the: c6-ty-le-gop
+    dang_bai: ty-le
     de: Giá trị thống kê kiểm định bằng
     dap_an: '{{zqs}}'
     sai:
@@ -135,6 +138,7 @@ cau:
   - buoc: ket-luan
     chuong: c6
     the: c6-ty-le-gop
+    dang_bai: ty-le
     de: Miền bác bỏ và kết luận đúng là
     dap_an: '$({{z1}}; +\infty)$, {{kq}} $H_0$'
     sai:

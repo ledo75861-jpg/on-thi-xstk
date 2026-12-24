@@ -1,5 +1,6 @@
 import { h, them } from '../ui.js';
-import { thongKeChuong, viTriHoc } from '../tien-do.js';
+import { viTriHoc } from '../tien-do.js';
+import { demVung } from '../muc-dang.js';
 
 /** Chương soạn trước khi có slide: ghi rõ trên trang. */
 export const ghiChuSlide = (ch) => (ch.doi_chieu_slide === false ? h('p.thong-bao.canh', 'Chương này soạn theo đề cương và giáo trình, chưa đối chiếu slide của môn.') : null);
@@ -24,15 +25,14 @@ export async function trangChu(main, { index, maChuong }) {
     h(
       'div.luoi',
       index.chuong.map((c) => {
-        const tk = thongKeChuong(c.ma);
-        const daThuoc = c.so_cau ? tk.thuoc / c.so_cau : 0;
+        const vung = demVung(index, c);
         return h(
           'a.o',
           { href: `#/${c.ma}/hoc` },
           h('div.o-so', `Chương ${c.so}`),
           h('div.o-ten', c.ten),
           h('div.o-dem', `${c.so_the} thẻ · ${c.so_cau} câu luyện${c.doi_chieu_slide ? '' : ' · chưa đối chiếu slide'}`),
-          h('div.tien-do', { style: { margin: '10px 0 0' } }, h('div.thanh', h('span', { style: { width: Math.round(daThuoc * 100) + '%' } })), h('span', `thuộc ${tk.thuoc}/${c.so_cau}`)),
+          h('div.tien-do', { style: { margin: '10px 0 0' } }, h('div.thanh', h('span', { style: { width: (c.dang.length ? Math.round((vung / c.dang.length) * 100) : 0) + '%' } })), h('span', `vững ${vung}/${c.dang.length} dạng`)),
         );
       }),
     ),

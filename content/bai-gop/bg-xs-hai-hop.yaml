@@ -91,6 +91,7 @@ cau:
   - buoc: nhan-dien
     chuong: c3
     the: c3-bay-khong-hoan-lai
+    dang_bai: sieu-boi
     de: 'Biết đã chọn hộp I. Số linh kiện lỗi trong {{n}} linh kiện lấy ra có phân phối nào?'
     dap_an: 'Siêu bội $H({{N}},\ {{M1}},\ {{n}})$'
     sai:
@@ -111,6 +112,7 @@ cau:
   - buoc: tinh
     chuong: c1
     the: c1-xac-suat-toan-phan
+    dang_bai: toan-phan
     de: 'Tính xác suất trong {{n}} linh kiện lấy ra có đúng một linh kiện lỗi.'
     dap_an: '{{d2}}'
     sai:
@@ -131,6 +133,7 @@ cau:
   - buoc: tinh
     chuong: c1
     the: c1-bayes
+    dang_bai: bayes
     de: 'Biết trong {{n}} linh kiện lấy ra có đúng một linh kiện lỗi. Tính xác suất đã chọn hộp I.'
     dap_an: '{{d3}}'
     sai:
@@ -151,6 +154,7 @@ cau:
   - buoc: tinh
     chuong: c1
     the: c1-xac-suat-toan-phan
+    dang_bai: toan-phan
     de: 'Sau khi thấy {{n}} linh kiện lấy ra có đúng một linh kiện lỗi, lấy thêm 1 linh kiện từ phần còn lại của đúng hộp đó. Tính xác suất nó lỗi.'
     dap_an: '{{d4}}'
     sai:

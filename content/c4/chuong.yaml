@@ -9,3 +9,11 @@ muc:
   "4.2": Ước lượng điểm
   "4.3": Khoảng tin cậy cho trung bình và tỷ lệ
   "4.4": Cỡ mẫu và ước lượng số lượng
+# Dạng bài để tính mức vững khi luyện tập; mỗi câu luyện ghi dang_bai là một mã dưới đây.
+dang_bai:
+  uoc-luong-diem: Đặc trưng mẫu và ước lượng điểm
+  y-nghia: Ý nghĩa khoảng tin cậy, một phía và hai phía
+  dieu-kien: Điều kiện lập khoảng tin cậy
+  ktc-trung-binh: Khoảng tin cậy cho trung bình
+  ktc-ty-le: Khoảng tin cậy cho tỷ lệ và số lượng
+  co-mau: Tìm cỡ mẫu

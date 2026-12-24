@@ -2,6 +2,7 @@
 - id: c8-gia-dinh-sai
   dang: ly-thuyet
   the: c8-dieu-kien-hoi-quy
+  dang_bai: dieu-kien
   muc: '8.1'
   nguon:
     loai: slide
@@ -48,6 +49,7 @@
 - id: c8-dk-vi-pham
   dang: dieu-kien
   the: c8-dieu-kien-hoi-quy
+  dang_bai: dieu-kien
   muc: '8.1'
   nguon:
     loai: moi
@@ -103,6 +105,7 @@
 - id: c8-dk-cach-xet
   dang: dieu-kien
   the: c8-dieu-kien-hoi-quy
+  dang_bai: dieu-kien
   muc: '8.1'
   nguon:
     loai: moi
@@ -128,6 +131,7 @@
 - id: c8-gia-thuyet
   dang: nhan-dien
   the: c8-kiem-dinh-t
+  dang_bai: kiem-dinh
   muc: '8.4'
   nguon:
     loai: moi
@@ -163,6 +167,7 @@
 - id: c8-cong-thuc-se
   dang: nhan-dien
   the: c8-ktc-chan
+  dang_bai: khoang-tin-cay
   muc: '8.4'
   nguon:
     loai: moi
@@ -203,6 +208,7 @@
 - id: c8-binh-phuong-be-nhat
   dang: ly-thuyet
   the: c8-tong-nho-nhat
+  dang_bai: duong-hoi-quy
   muc: '8.2'
   nguon:
     loai: slide
@@ -229,6 +235,7 @@
 - id: c8-tuong-quan
   dang: tinh
   the: c8-he-so-r
+  dang_bai: tuong-quan
   muc: '8.2'
   nguon:
     loai: moi
@@ -321,6 +328,7 @@
 - id: c8-he-so-goc
   dang: tinh
   the: c8-tinh-he-so
+  dang_bai: duong-hoi-quy
   muc: '8.2'
   nguon:
     loai: moi
@@ -416,6 +424,7 @@
 - id: c8-he-so-chan
   dang: tinh
   the: c8-tinh-he-so
+  dang_bai: duong-hoi-quy
   muc: '8.2'
   nguon:
     loai: moi
@@ -520,6 +529,7 @@
 - id: c8-thay-doi-y
   dang: tinh
   the: c8-duong-qua-cham
+  dang_bai: duong-hoi-quy
   muc: '8.2'
   nguon:
     loai: moi
@@ -615,6 +625,7 @@
 - id: c8-phan-du
   dang: tinh
   the: c8-phan-du-doc
+  dang_bai: duong-hoi-quy
   muc: '8.2'
   nguon:
     loai: moi
@@ -713,6 +724,7 @@
 - id: c8-qua-diem-trung-binh
   dang: tinh
   the: c8-tinh-he-so
+  dang_bai: duong-hoi-quy
   muc: '8.2'
   nguon:
     loai: moi
@@ -773,6 +785,7 @@
 - id: c8-doi-don-vi
   dang: tinh
   the: c8-tinh-he-so
+  dang_bai: duong-hoi-quy
   muc: '8.3'
   nguon:
     loai: moi
@@ -843,6 +856,7 @@
 - id: c8-r-tu-r2
   dang: tinh
   the: c8-bay-dau-r
+  dang_bai: tuong-quan
   muc: '8.3'
   nguon:
     loai: moi
@@ -896,6 +910,7 @@
 - id: c8-r2
   dang: tinh
   the: c8-he-so-xac-dinh
+  dang_bai: tuong-quan
   muc: '8.3'
   nguon:
     loai: moi
@@ -982,6 +997,7 @@
 - id: c8-sse
   dang: tinh
   the: c8-ba-tong
+  dang_bai: tong-binh-phuong
   muc: '8.3'
   nguon:
     loai: moi
@@ -1076,6 +1092,7 @@
 - id: c8-ssr-tom-tat
   dang: tinh
   the: c8-ba-tong
+  dang_bai: tong-binh-phuong
   muc: '8.3'
   nguon:
     loai: moi
@@ -1165,6 +1182,7 @@
 - id: c8-sai-so-chuan
   dang: tinh
   the: c8-do-lech-sai-so
+  dang_bai: tong-binh-phuong
   muc: '8.3'
   nguon:
     loai: moi
@@ -1254,6 +1272,7 @@
 - id: c8-ktc-he-so-goc
   dang: tinh
   the: c8-ktc-goc
+  dang_bai: khoang-tin-cay
   muc: '8.4'
   nguon:
     loai: moi
@@ -1361,6 +1380,7 @@
 - id: c8-ktc-he-so-chan
   dang: tinh
   the: c8-ktc-chan
+  dang_bai: khoang-tin-cay
   muc: '8.4'
   nguon:
     loai: moi
@@ -1471,6 +1491,7 @@
 - id: c8-ktc-chan-tu-sse
   dang: tinh
   the: c8-ktc-chan
+  dang_bai: khoang-tin-cay
   muc: '8.4'
   nguon:
     loai: moi
@@ -1553,6 +1574,7 @@
 - id: c8-ktc-tu-bang
   dang: tinh
   the: c8-ktc-goc
+  dang_bai: khoang-tin-cay
   muc: '8.4'
   nguon:
     loai: moi
@@ -1629,6 +1651,7 @@
 - id: c8-thong-ke-f
   dang: tinh
   the: c8-kiem-dinh-f
+  dang_bai: kiem-dinh
   muc: '8.4'
   nguon:
     loai: moi
@@ -1720,6 +1743,7 @@
 - id: c8-f-ket-luan
   dang: ket-luan
   the: c8-bay-r2-y-nghia
+  dang_bai: kiem-dinh
   muc: '8.4'
   nguon:
     loai: moi
@@ -1787,6 +1811,7 @@
 - id: c8-kiem-dinh-he-so-chan
   dang: ket-luan
   the: c8-kiem-dinh-t
+  dang_bai: kiem-dinh
   muc: '8.4'
   nguon:
     loai: moi
@@ -1907,6 +1932,7 @@
 - id: c8-bang-khuyet
   dang: tinh
   the: c8-ba-tong
+  dang_bai: tong-binh-phuong
   muc: '8.3'
   nguon:
     loai: moi
@@ -1961,6 +1987,7 @@
 - id: c8-phan-phoi-y
   dang: tinh
   the: c8-dieu-kien-hoi-quy
+  dang_bai: dieu-kien
   muc: '8.1'
   nguon:
     loai: moi
@@ -2033,6 +2060,7 @@
 - id: c8-bang-tan-so
   dang: tinh
   the: c8-cac-tong
+  dang_bai: duong-hoi-quy
   muc: '8.2'
   nguon:
     loai: moi
@@ -2142,6 +2170,7 @@
   loai: dien
   dang: tinh
   the: c8-he-so-r
+  dang_bai: tuong-quan
   muc: '8.2'
   nguon:
     loai: moi
@@ -2212,6 +2241,7 @@
   loai: dien
   dang: tinh
   the: c8-tinh-he-so
+  dang_bai: duong-hoi-quy
   muc: '8.2'
   nguon:
     loai: moi
@@ -2295,6 +2325,7 @@
   loai: dien
   dang: tinh
   the: c8-he-so-xac-dinh
+  dang_bai: tuong-quan
   muc: '8.3'
   nguon:
     loai: moi
@@ -2368,6 +2399,7 @@
   loai: dien
   dang: tinh
   the: c8-do-lech-sai-so
+  dang_bai: tong-binh-phuong
   muc: '8.3'
   nguon:
     loai: moi
@@ -2444,6 +2476,7 @@
   loai: dien
   dang: tinh
   the: c8-kiem-dinh-f
+  dang_bai: kiem-dinh
   muc: '8.4'
   nguon:
     loai: moi
@@ -2523,6 +2556,7 @@
   loai: dien
   dang: tinh
   the: c8-ktc-chan
+  dang_bai: khoang-tin-cay
   muc: '8.4'
   nguon:
     loai: moi
@@ -2621,6 +2655,7 @@
   loai: dien
   dang: tinh
   the: c8-phan-du-doc
+  dang_bai: duong-hoi-quy
   muc: '8.2'
   nguon:
     loai: moi

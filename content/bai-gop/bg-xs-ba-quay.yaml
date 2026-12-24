@@ -106,6 +106,7 @@ cau:
   - buoc: nhan-dien
     chuong: c3
     the: c3-chon-phan-phoi
+    dang_bai: deu-mu
     de: 'Gọi $T$ là thời gian chờ của một khách, $\Phi$ là hàm phân phối chuẩn tắc. Biểu thức nào tính đúng $P(T > {{t}})$?'
     dap_an: '${{wa}} \cdot \dfrac{ {{hi}}-{{t}} }{ {{hi}}-{{lo}} } + {{wb}} \cdot e^{-{{t}}/{{m}}} + {{wc}} \cdot [1-\Phi({{z}})]$'
     sai:
@@ -126,6 +127,7 @@ cau:
   - buoc: tinh
     chuong: c3
     the: c3-ba-nguon
+    dang_bai: deu-mu
     de: 'Tính xác suất một khách phải chờ hơn {{t}} phút.'
     dap_an: '{{d2}}'
     sai:
@@ -146,6 +148,7 @@ cau:
   - buoc: tinh
     chuong: c3
     the: c3-ba-nguon
+    dang_bai: deu-mu
     de: 'Một khách đã phải chờ hơn {{t}} phút. Tính xác suất khách đó ở quầy 1.'
     dap_an: '{{d3}}'
     sai:
@@ -166,6 +169,7 @@ cau:
   - buoc: tinh
     chuong: c1
     the: c1-bernoulli
+    dang_bai: bernoulli
     de: 'Có {{n}} khách đến, việc xếp quầy và thời gian chờ của các khách độc lập. Tính xác suất có ít nhất 2 khách phải chờ hơn {{t}} phút.'
     dap_an: Các câu kia sai
     sai:

@@ -1,5 +1,6 @@
 - id: c5-z-ty-le
   dang: tinh
+  dang_bai: ty-le
   the: c5-ty-le-mau
   muc: "5.2"
   nguon: { loai: moi }
@@ -19,6 +20,35 @@
     $f = {{f}}$, $z = \dfrac{f - p_0}{\sqrt{p_0(1-p_0)/n}} = {{zqs}}$.
 - id: c5-dien-f
   dang: tinh
+  dang_bai: ty-le
+  loai: dien
+  muc: "5.2"
+  nguon: { loai: moi }
+  tinh: tinh/ty-le.py
+  bien_the:
+    - { n: 200, x: 14, p0: 0.05, f: 0.07, zqs: 1.2978, sai_f: 1.1085, sai_khong_can: 0.0918, sai_dau: -1.2978, sai_hieu: 0.02, z_tra: 1.64 }
+    - { n: 400, x: 30, p0: 0.05, f: 0.075, zqs: 2.2942, sai_f: 1.8983, sai_khong_can: 0.1147, sai_dau: -2.2942, sai_hieu: 0.025, z_tra: 1.64 }
+    - { n: 250, x: 20, p0: 0.06, f: 0.08, zqs: 1.3316, sai_f: 1.1656, sai_khong_can: 0.0842, sai_dau: -1.3316, sai_hieu: 0.02, z_tra: 1.64 }
+  de: Kiểm {{n}} sản phẩm thấy {{x}} lỗi. Tỷ lệ mẫu $f$ bằng bao nhiêu?
+  dap_an: "{{f}}"
+  giai_thich: $f = {{x}}/{{n}} = {{f}}$.
+- id: c5-dien-f-hai
+  dang: tinh
+  dang_bai: ty-le
+  loai: dien
+  muc: "5.2"
+  nguon: { loai: moi }
+  tinh: tinh/ty-le.py
+  bien_the:
+    - { n: 200, x: 14, p0: 0.05, f: 0.07, zqs: 1.2978, sai_f: 1.1085, sai_khong_can: 0.0918, sai_dau: -1.2978, sai_hieu: 0.02, z_tra: 1.64 }
+    - { n: 400, x: 30, p0: 0.05, f: 0.075, zqs: 2.2942, sai_f: 1.8983, sai_khong_can: 0.1147, sai_dau: -2.2942, sai_hieu: 0.025, z_tra: 1.64 }
+    - { n: 250, x: 20, p0: 0.06, f: 0.08, zqs: 1.3316, sai_f: 1.1656, sai_khong_can: 0.0842, sai_dau: -1.3316, sai_hieu: 0.02, z_tra: 1.64 }
+  de: Kiểm {{n}} sản phẩm thấy {{x}} lỗi. Tỷ lệ mẫu $f$ bằng bao nhiêu?
+  dap_an: "{{f}}"
+  giai_thich: $f = {{x}}/{{n}} = {{f}}$.
+- id: c5-dien-f-ba
+  dang: tinh
+  dang_bai: ty-le
   loai: dien
   muc: "5.2"
   nguon: { loai: moi }

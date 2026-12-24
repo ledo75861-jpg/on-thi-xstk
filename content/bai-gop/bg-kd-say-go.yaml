@@ -172,6 +172,7 @@ cau:
   - buoc: nhan-dien
     chuong: c6
     the: c6-gia-thuyet-hai-mau
+    dang_bai: nhan-dien
     de: 'Gọi $\mu_A$, $\mu_B$ là độ ẩm còn lại trung bình của hai quy trình. Giả thuyết không và giả thuyết đối của nhận định (1) là'
     dap_an: '$H_0: \mu_A = \mu_B$, $H_1: \mu_A \ne \mu_B$'
     sai:
@@ -192,6 +193,7 @@ cau:
   - buoc: dieu-kien
     chuong: c6
     the: c6-chon-dang
+    dang_bai: nhan-dien
     de: Thống kê phù hợp để kiểm định nhận định (1) là
     dap_an: '$T$ gộp phương sai, bậc tự do bằng {{bac}}'
     sai:
@@ -212,6 +214,7 @@ cau:
   - buoc: tinh
     chuong: c6
     the: c6-ktc-hai-tb
+    dang_bai: khoang-tin-cay
     de: 'Khoảng tin cậy 95% cho $\mu_A - \mu_B$ là'
     dap_an: '({{cd}}; {{ct}})'
     sai:
@@ -232,6 +235,7 @@ cau:
   - buoc: ket-luan
     chuong: c6
     the: c6-ty-le-gop
+    dang_bai: ty-le
     de: 'Với thống kê tính theo $f_A - f_B$, miền bác bỏ và kết luận đúng cho nhận định (2) là'
     dap_an: '$(-\infty; -{{za}})$, {{kq}} $H_0$'
     sai:

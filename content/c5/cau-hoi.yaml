@@ -2,6 +2,7 @@
 - id: c5-h1-dang
   dang: nhan-dien
   the: c5-gia-thuyet
+  dang_bai: gia-thuyet
   muc: '5.1'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 336, 344'}
   bien_the:
@@ -28,6 +29,7 @@
 - id: c5-chon-t-bac-tu-do
   dang: nhan-dien
   the: c5-chon-z-hay-t
+  dang_bai: mien-bac-bo
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343 (dạng 2b)'}
   bien_the:
@@ -54,6 +56,7 @@
 - id: c5-chon-ty-le-hay-tb
   dang: nhan-dien
   the: c5-kiem-dinh-ty-le
+  dang_bai: gia-thuyet
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343 (dạng 1)'}
   bien_the:
@@ -80,6 +83,7 @@
 - id: c5-ktc-y-nghia
   dang: nhan-dien
   the: c4-khoang-tin-cay-y-nghia
+  dang_bai: khoang-tin-cay
   muc: '5.4'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 305'}
   bien_the:
@@ -106,6 +110,7 @@
 - id: c5-dk-ty-le
   dang: dieu-kien
   the: c5-dieu-kien-ty-le
+  dang_bai: ty-le
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/dk_ty_le.py
@@ -133,6 +138,7 @@
 - id: c5-dk-tb-nho
   dang: dieu-kien
   the: c5-dieu-kien-trung-binh
+  dang_bai: mien-bac-bo
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   bien_the:
@@ -159,6 +165,7 @@
 - id: c5-dk-tb-n-lon
   dang: dieu-kien
   the: c5-dieu-kien-trung-binh
+  dang_bai: mien-bac-bo
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343 (dạng 2c)'}
   bien_the:
@@ -185,6 +192,7 @@
 - id: c5-tra-z-mot-phia
   dang: tinh
   the: c5-chon-z-hay-t
+  dang_bai: mien-bac-bo
   muc: '5.1'
   nguon:
     loai: slide
@@ -226,6 +234,7 @@
 - id: c5-tra-t-mot-phia
   dang: tinh
   the: c5-chon-z-hay-t
+  dang_bai: mien-bac-bo
   muc: '5.2'
   nguon:
     loai: slide
@@ -273,6 +282,7 @@
 - id: c5-z-ty-le
   dang: tinh
   the: c5-kiem-dinh-ty-le
+  dang_bai: ty-le
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343, 346'}
   tinh: tinh/z_ty_le.py
@@ -300,6 +310,7 @@
 - id: c5-z-ty-le-trai
   dang: tinh
   the: c5-kiem-dinh-ty-le
+  dang_bai: ty-le
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343, 346'}
   tinh: tinh/z_ty_le.py
@@ -327,6 +338,7 @@
 - id: c5-z-ty-le-ccks
   dang: tinh
   the: c5-kiem-dinh-ty-le
+  dang_bai: ty-le
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343, 346'}
   tinh: tinh/z_ty_le.py
@@ -355,6 +367,7 @@
 - id: c5-z-tb-sigma
   dang: tinh
   the: c5-thong-ke-kiem-dinh-tb
+  dang_bai: trung-binh-z
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/z_tb_sigma.py
@@ -382,6 +395,7 @@
 - id: c5-nguong-xb
   dang: tinh
   the: c5-chon-z-hay-t
+  dang_bai: mien-bac-bo
   muc: '5.2'
   nguon:
     loai: slide
@@ -435,6 +449,7 @@
 - id: c5-t-tb
   dang: tinh
   the: c5-thong-ke-kiem-dinh-tb
+  dang_bai: trung-binh-t
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/t_tb.py
@@ -462,6 +477,7 @@
 - id: c5-z-tb-n-lon
   dang: tinh
   the: c5-chon-z-hay-t
+  dang_bai: trung-binh-z
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/z_tb_lon.py
@@ -489,6 +505,7 @@
 - id: c5-ktc-hai-phia-tb
   dang: tinh
   the: c4-khoang-tin-cay-hai-phia
+  dang_bai: khoang-tin-cay
   muc: '5.4'
   nguon:
     loai: slide
@@ -563,6 +580,7 @@
 - id: c5-ktc-mot-phia-tb
   dang: tinh
   the: c4-khoang-tin-cay-mot-phia
+  dang_bai: khoang-tin-cay
   muc: '5.4'
   nguon:
     loai: slide
@@ -625,6 +643,7 @@
 - id: c5-ktc-ty-le
   dang: tinh
   the: c4-bay-tam-ktc
+  dang_bai: khoang-tin-cay
   muc: '5.4'
   nguon:
     loai: slide
@@ -699,6 +718,7 @@
 - id: c5-kl-t-nho
   dang: ket-luan
   the: c5-bay-z-khi-n-nho
+  dang_bai: trung-binh-t
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 343'}
   tinh: tinh/kl_t_nho.py
@@ -726,6 +746,7 @@
 - id: c5-kl-ty-le
   dang: ket-luan
   the: c5-kiem-dinh-ty-le
+  dang_bai: ty-le
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 343'}
   tinh: tinh/kl_ty_le.py
@@ -753,6 +774,7 @@
 - id: c5-kl-hai-phia-tb
   dang: ket-luan
   the: c5-mot-phia-hai-phia
+  dang_bai: trung-binh-z
   muc: '5.1'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 342'}
   tinh: tinh/kl_hai_tb.py
@@ -780,6 +802,7 @@
 - id: c5-kl-chua-bac-bo
   dang: ket-luan
   the: c5-mien-bac-bo
+  dang_bai: gia-thuyet
   muc: '5.1'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338'}
   bien_the:
@@ -807,6 +830,7 @@
   loai: dien
   dang: tinh
   the: c5-kiem-dinh-ty-le
+  dang_bai: ty-le
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 346'}
   tinh: tinh/se_ty_le.py
@@ -822,6 +846,7 @@
   loai: dien
   dang: tinh
   the: c5-thong-ke-kiem-dinh-tb
+  dang_bai: trung-binh-t
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/t_tb.py
@@ -837,6 +862,7 @@
   loai: dien
   dang: tinh
   the: c5-kiem-dinh-ty-le
+  dang_bai: ty-le
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/z_ty_le.py
@@ -852,6 +878,7 @@
   loai: dien
   dang: tinh
   the: c5-chon-z-hay-t
+  dang_bai: mien-bac-bo
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/t_tra.py
@@ -867,6 +894,7 @@
   loai: dien
   dang: tinh
   the: c4-khoang-tin-cay-hai-phia
+  dang_bai: khoang-tin-cay
   muc: '5.4'
   nguon:
     loai: slide
@@ -928,6 +956,7 @@
 - id: c5-dk-ty-le-du
   dang: dieu-kien
   the: c5-dieu-kien-ty-le
+  dang_bai: ty-le
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 343'}
   tinh: tinh/dk_ty_le.py
@@ -955,6 +984,7 @@
 - id: c5-sai-lam-loai
   dang: ly-thuyet
   the: c5-sai-lam-loai-1-2
+  dang_bai: gia-thuyet
   muc: '5.1'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 339, 340'}
   bien_the:
@@ -981,6 +1011,7 @@
 - id: c5-ktc-ben-phai
   dang: nhan-dien
   the: c4-bay-ktc-ben-trai-phai
+  dang_bai: khoang-tin-cay
   muc: '5.4'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 299'}
   bien_the:
@@ -1007,6 +1038,7 @@
 - id: c5-kl-bac-bo-ro-tb
   dang: ket-luan
   the: c5-mot-phia-hai-phia
+  dang_bai: trung-binh-z
   muc: '5.1'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 342'}
   tinh: tinh/kl_ro_tb.py
@@ -1033,6 +1065,7 @@
 - id: c5-kl-nguoc-dau-ty
   dang: ket-luan
   the: c5-gia-thuyet
+  dang_bai: ty-le
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 343'}
   tinh: tinh/kl_nguoc_ty.py
@@ -1059,6 +1092,7 @@
 - id: c5-kl-gan-gia-tri-ty
   dang: ket-luan
   the: c5-mot-phia-hai-phia
+  dang_bai: ty-le
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 343'}
   tinh: tinh/kl_gan_ty.py
@@ -1085,6 +1119,7 @@
 - id: c5-kl-trai-ty-ro
   dang: ket-luan
   the: c5-kiem-dinh-ty-le
+  dang_bai: ty-le
   muc: '5.3'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 343'}
   tinh: tinh/kl_trai_ty.py
@@ -1111,6 +1146,7 @@
 - id: c5-kl-hai-phia-ro-tb
   dang: ket-luan
   the: c5-mot-phia-hai-phia
+  dang_bai: trung-binh-z
   muc: '5.1'
   nguon: {loai: slide, chi_tiet: 'Slide chương 5, tr. 338, 342'}
   tinh: tinh/kl_hai_tb_ro.py
@@ -1137,6 +1173,7 @@
 - id: c5-t-du-lieu-tho
   dang: tinh
   the: c5-thong-ke-kiem-dinh-tb
+  dang_bai: trung-binh-t
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 276-277 (công thức $\bar x$, $s$); slide chương 5, tr. 343'}
   tinh: tinh/t_du_lieu_tho.py
@@ -1164,6 +1201,7 @@
 - id: c5-rr-tho
   dang: ket-luan
   the: c5-mien-bac-bo
+  dang_bai: trung-binh-t
   muc: '5.2'
   nguon:
     loai: slide
@@ -1259,6 +1297,7 @@
 - id: c5-t-chua-hieu-chinh
   dang: tinh
   the: c5-bay-sd-chua-hieu-chinh
+  dang_bai: trung-binh-t
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 277; slide chương 5, tr. 343'}
   tinh: tinh/t_chua_hieu_chinh.py
@@ -1286,6 +1325,7 @@
 - id: c5-t-bang-tan-so
   dang: tinh
   the: c5-thong-ke-kiem-dinh-tb
+  dang_bai: trung-binh-t
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 276-277 (bảng tần số thực nghiệm, $\bar x$, $s$); slide chương 5, tr. 343'}
   tinh: tinh/t_bang_tan_so.py
@@ -1320,6 +1360,7 @@
 - id: c5-kl-t-du-lieu-tho
   dang: ket-luan
   the: c5-thong-ke-kiem-dinh-tb
+  dang_bai: trung-binh-t
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 276-277; slide chương 5, tr. 338, 343'}
   tinh: tinh/kl_t_du_lieu_tho.py
@@ -1348,6 +1389,7 @@
   loai: dien
   dang: tinh
   the: c5-thong-ke-kiem-dinh-tb
+  dang_bai: trung-binh-t
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 276-277; slide chương 5, tr. 343'}
   tinh: tinh/t_du_lieu_tho.py
@@ -1363,6 +1405,7 @@
   loai: dien
   dang: tinh
   the: c5-bay-sd-chua-hieu-chinh
+  dang_bai: trung-binh-t
   muc: '5.2'
   nguon: {loai: slide, chi_tiet: 'Slide chương 4, tr. 277'}
   tinh: tinh/t_chua_hieu_chinh.py

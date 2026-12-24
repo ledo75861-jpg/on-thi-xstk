@@ -2,6 +2,7 @@
 - id: c6-nd-theo-cap
   dang: nhan-dien
   the: c6-doc-lap-hay-cap
+  dang_bai: theo-cap
   muc: '6.1'
   nguon:
     loai: slide
@@ -40,6 +41,7 @@
 - id: c6-nd-gop
   dang: nhan-dien
   the: c6-chon-dang
+  dang_bai: nhan-dien
   muc: '6.2'
   nguon:
     loai: slide
@@ -114,6 +116,7 @@
 - id: c6-nd-welch
   dang: nhan-dien
   the: c6-khong-gop
+  dang_bai: nhan-dien
   muc: '6.2'
   nguon:
     loai: slide
@@ -188,6 +191,7 @@
 - id: c6-nd-lon
   dang: nhan-dien
   the: c6-chon-dang
+  dang_bai: nhan-dien
   muc: '6.2'
   nguon:
     loai: slide
@@ -222,6 +226,7 @@
 - id: c6-nd-ty-le
   dang: nhan-dien
   the: c6-ty-le-gop
+  dang_bai: nhan-dien
   muc: '6.4'
   nguon:
     loai: slide
@@ -250,6 +255,7 @@
 - id: c6-nd-h1
   dang: nhan-dien
   the: c6-gia-thuyet-hai-mau
+  dang_bai: nhan-dien
   muc: '6.1'
   nguon:
     loai: slide
@@ -296,6 +302,7 @@
 - id: c6-nd-h1-hai-phia
   dang: nhan-dien
   the: c6-gia-thuyet-hai-mau
+  dang_bai: nhan-dien
   muc: '6.1'
   nguon:
     loai: slide
@@ -324,6 +331,7 @@
 - id: c6-dk-ty-le
   dang: dieu-kien
   the: c6-dieu-kien-ty-le
+  dang_bai: ty-le
   muc: '6.4'
   nguon:
     loai: slide
@@ -368,6 +376,7 @@
 - id: c6-dk-ti-so-s
   dang: dieu-kien
   the: c6-bay-gop-khi-lech
+  dang_bai: nhan-dien
   muc: '6.2'
   nguon:
     loai: slide
@@ -421,6 +430,7 @@
 - id: c6-dk-lon-lech
   dang: dieu-kien
   the: c6-dieu-kien-trung-binh
+  dang_bai: nhan-dien
   muc: '6.2'
   nguon:
     loai: slide
@@ -455,6 +465,7 @@
 - id: c6-z-biet-sigma
   dang: tinh
   the: c6-sai-so-chuan-hieu
+  dang_bai: khong-gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -533,6 +544,7 @@
 - id: c6-sp2
   dang: tinh
   the: c6-phuong-sai-gop
+  dang_bai: gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -604,6 +616,7 @@
 - id: c6-se-hieu-gop
   dang: tinh
   the: c6-thong-ke-gop
+  dang_bai: gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -678,6 +691,7 @@
 - id: c6-t-gop
   dang: tinh
   the: c6-thong-ke-gop
+  dang_bai: gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -767,6 +781,7 @@
 - id: c6-t-tho
   dang: tinh
   the: c6-thong-ke-gop
+  dang_bai: gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -857,6 +872,7 @@
 - id: c6-nguong-hieu
   dang: tinh
   the: c6-khong-gop
+  dang_bai: khong-gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -931,6 +947,7 @@
 - id: c6-rr-t-trai
   dang: tinh
   the: c6-thong-ke-gop
+  dang_bai: gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -984,6 +1001,7 @@
 - id: c6-t-cap-tho
   dang: tinh
   the: c6-theo-cap
+  dang_bai: theo-cap
   muc: '6.3'
   nguon:
     loai: slide
@@ -1059,6 +1077,7 @@
 - id: c6-z-ty-le
   dang: tinh
   the: c6-ty-le-gop
+  dang_bai: ty-le
   muc: '6.4'
   nguon:
     loai: slide
@@ -1151,6 +1170,7 @@
 - id: c6-se-ty-le
   dang: tinh
   the: c6-ty-le-gop
+  dang_bai: ty-le
   muc: '6.4'
   nguon:
     loai: slide
@@ -1222,6 +1242,7 @@
 - id: c6-rr-ty-le
   dang: tinh
   the: c6-ty-le-gop
+  dang_bai: ty-le
   muc: '6.4'
   nguon:
     loai: slide
@@ -1260,6 +1281,7 @@
 - id: c6-ktc-tb-hai-phia
   dang: tinh
   the: c6-ktc-hai-tb
+  dang_bai: khoang-tin-cay
   muc: '6.5'
   nguon:
     loai: slide
@@ -1385,6 +1407,7 @@
 - id: c6-ktc-tb-nho
   dang: tinh
   the: c6-ktc-hai-tb
+  dang_bai: khoang-tin-cay
   muc: '6.5'
   nguon:
     loai: slide
@@ -1489,6 +1512,7 @@
 - id: c6-tu-ktc
   dang: tinh
   the: c6-ktc-hai-tb
+  dang_bai: khoang-tin-cay
   muc: '6.5'
   nguon:
     loai: slide
@@ -1557,6 +1581,7 @@
 - id: c6-ktc-tb-mot-phia
   dang: tinh
   the: c6-ktc-mot-phia
+  dang_bai: khoang-tin-cay
   muc: '6.5'
   nguon:
     loai: slide
@@ -1682,6 +1707,7 @@
 - id: c6-ktc-ty-le
   dang: tinh
   the: c6-ktc-hai-ty-le
+  dang_bai: khoang-tin-cay
   muc: '6.5'
   nguon:
     loai: slide
@@ -1816,6 +1842,7 @@
 - id: c6-ktc-ty-dai
   dang: tinh
   the: c6-ktc-hai-ty-le
+  dang_bai: khoang-tin-cay
   muc: '6.5'
   nguon:
     loai: slide
@@ -1944,6 +1971,7 @@
 - id: c6-kl-gop-ro
   dang: ket-luan
   the: c6-thong-ke-gop
+  dang_bai: gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -2027,6 +2055,7 @@
 - id: c6-kl-ty-sat
   dang: ket-luan
   the: c6-bay-khong-gop-ty-le
+  dang_bai: ty-le
   muc: '6.4'
   nguon:
     loai: slide
@@ -2092,6 +2121,7 @@
 - id: c6-kl-lon-ro
   dang: ket-luan
   the: c6-chon-dang
+  dang_bai: khong-gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -2172,6 +2202,7 @@
 - id: c6-kl-welch
   dang: ket-luan
   the: c6-khong-gop
+  dang_bai: khong-gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -2255,6 +2286,7 @@
 - id: c6-kl-cap-chua
   dang: ket-luan
   the: c6-theo-cap
+  dang_bai: theo-cap
   muc: '6.3'
   nguon:
     loai: slide
@@ -2321,6 +2353,7 @@
 - id: c6-kl-nguoc-dau
   dang: ket-luan
   the: c6-gia-thuyet-hai-mau
+  dang_bai: khong-gop
   muc: '6.1'
   nguon:
     loai: slide
@@ -2401,6 +2434,7 @@
 - id: c6-kl-ty-hai-phia
   dang: ket-luan
   the: c6-ty-le-gop
+  dang_bai: ty-le
   muc: '6.4'
   nguon:
     loai: slide
@@ -2475,6 +2509,7 @@
 - id: c6-kl-gop-sat
   dang: ket-luan
   the: c6-chon-dang
+  dang_bai: gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -2559,6 +2594,7 @@
   loai: dien
   dang: tinh
   the: c6-ty-le-gop
+  dang_bai: ty-le
   muc: '6.4'
   nguon:
     loai: slide
@@ -2588,6 +2624,7 @@
   loai: dien
   dang: tinh
   the: c6-sai-so-chuan-hieu
+  dang_bai: khong-gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -2617,6 +2654,7 @@
   loai: dien
   dang: tinh
   the: c6-chon-dang
+  dang_bai: khong-gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -2652,6 +2690,7 @@
   loai: dien
   dang: tinh
   the: c6-khong-gop
+  dang_bai: khong-gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -2681,6 +2720,7 @@
   loai: dien
   dang: tinh
   the: c6-theo-cap
+  dang_bai: theo-cap
   muc: '6.3'
   nguon:
     loai: slide
@@ -2716,6 +2756,7 @@
   loai: dien
   dang: tinh
   the: c6-thong-ke-gop
+  dang_bai: gop
   muc: '6.2'
   nguon:
     loai: slide
@@ -2776,6 +2817,7 @@
   loai: dien
   dang: tinh
   the: c6-ktc-hai-ty-le
+  dang_bai: khoang-tin-cay
   muc: '6.5'
   nguon:
     loai: slide

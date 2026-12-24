@@ -94,6 +94,7 @@ cau:
   - buoc: tinh
     chuong: c2
     the: c2-mat-do-hang-so
+    dang_bai: mat-do
     de: 'Tính hằng số $k$.'
     dap_an: '{{d1}}'
     sai:
@@ -114,6 +115,7 @@ cau:
   - buoc: tinh
     chuong: c2
     the: c2-phuong-sai
+    dang_bai: ky-vong
     de: Tính phương sai của thời gian đáp ứng.
     dap_an: '{{d2}}'
     sai:
@@ -134,6 +136,7 @@ cau:
   - buoc: tinh
     chuong: c1
     the: c1-co-dieu-kien
+    dang_bai: co-dieu-kien
     de: 'Một cảm biến sau {{b}} giây vẫn chưa đáp ứng. Tính xác suất nó cần hơn {{c}} giây.'
     dap_an: '{{d3}}'
     sai:
@@ -154,6 +157,7 @@ cau:
   - buoc: tinh
     chuong: c1
     the: c1-bernoulli
+    dang_bai: bernoulli
     de: 'Kích hoạt {{n}} cảm biến cùng lúc. Tính xác suất có đúng {{j}} cảm biến cần hơn {{b}} giây.'
     dap_an: '{{d4}}'
     sai:

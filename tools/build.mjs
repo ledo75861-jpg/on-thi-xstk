@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto';
 import * as esbuild from 'esbuild';
 import * as yaml from 'js-yaml';
 import { docNoiDung } from './lib/noi-dung.mjs';
-import { xuatCau, xuatBaiGop, xuatThe } from './lib/xuat.mjs';
+import { xuatCau, xuatBaiGop, xuatThe, maDang } from './lib/xuat.mjs';
 import { ghepDe } from './lib/ghep-de.mjs';
 import { banSang, banToi, tenBanToi } from './lib/hinh.mjs';
 
@@ -78,6 +78,15 @@ index.sort((a, b) => a.so - b.so);
 
 // Bài gộp: phần luyện vào bai-gop.json; phần để riêng chỉ vào đề thi thử.
 const gopLuyen = baiGop.filter(luyen).map((g) => xuatBaiGop(g, cfgKiem));
+// Dạng bài của từng chương, kèm mã mọi câu luyện thuộc dạng (câu lẻ và câu trong bài gộp).
+for (const c of index) {
+  const ch = chuong.find((x) => x.ma === c.ma);
+  const cauGop = gopLuyen.flatMap((g) => g.cau);
+  c.dang = Object.entries(ch.dang_bai ?? {}).map(([k, ten]) => {
+    const ma = maDang(c.ma, k);
+    return { ma, ten, cau: [...ch.cauHoi.filter((q) => luyen(q) && q.dang_bai === k), ...cauGop.filter((q) => q.dang_bai === ma)].map((q) => q.id) };
+  });
+}
 const gopRieng = baiGop.filter((g) => !luyen(g)).map((g) => xuatBaiGop(g, cfgKiem));
 writeFileSync(join(DIST, 'data', 'bai-gop.json'), JSON.stringify({ bai: gopLuyen }));
 

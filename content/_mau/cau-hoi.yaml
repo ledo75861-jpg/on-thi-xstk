@@ -5,6 +5,7 @@
 #   dang: tinh                   # nhan-dien | dieu-kien | tinh | ket-luan | ly-thuyet
 #   loai: trac-nghiem            # trac-nghiem (mặc định) | dien (chỉ ở phần luyện)
 #   the: cX-ten-the
+#   dang_bai: ten-dang           # một mã trong chuong.yaml > dang_bai (bắt buộc với câu luyện)
 #   muc: "X.1"
 #   nguon: { loai: moi }         # moi | slide | giao-trinh (chi_tiet có số trang) | de-cu (chi_tiet: đề nào, câu mấy)
 #   tinh: tinh/ten.py            # script tính số; mọi số trong phương án do script tính ra

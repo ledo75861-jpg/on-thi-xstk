@@ -20,6 +20,7 @@
 # cau:
 #   - buoc: nhan-dien
 #     chuong: c5
+#     dang_bai: ten-dang         # mã trong chuong.yaml > dang_bai của chương trên (bắt buộc với bài luyện)
 #     the: c5-ten-the
 #     de: Bài toán so sánh trung bình hai nhóm thuộc dạng nào?
 #     dap_an: ...

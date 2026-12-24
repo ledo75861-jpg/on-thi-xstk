@@ -12,3 +12,13 @@ muc:
   "3.5": Phân phối chuẩn
   "3.6": Phân phối mũ
   "3.7": Định lý giới hạn trung tâm và tính gần đúng
+# Dạng bài để tính mức vững khi luyện tập; mỗi câu luyện ghi dang_bai là một mã dưới đây.
+dang_bai:
+  nhi-thuc: Phân phối nhị thức
+  sieu-boi: Phân phối siêu bội
+  poisson: Phân phối Poisson
+  deu-mu: Phân phối đều và phân phối mũ
+  chuan: "Phân phối chuẩn: tính xác suất"
+  tim-nguoc: Biết xác suất, tìm ngược giá trị (chuẩn, mũ)
+  hai-tang: Tính p từ một phân phối rồi dùng nhị thức
+  gioi-han: Định lý giới hạn trung tâm và tính gần đúng

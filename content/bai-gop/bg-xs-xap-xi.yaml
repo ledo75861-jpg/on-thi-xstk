@@ -75,6 +75,7 @@ cau:
   - buoc: dieu-kien
     chuong: c3
     the: c3-xap-xi-poisson
+    dang_bai: gioi-han
     de: Số gói bị mất ở phiên thứ nhất nên xấp xỉ bằng phân phối nào?
     dap_an: 'Poisson $P({{lam}})$'
     sai:
@@ -95,6 +96,7 @@ cau:
   - buoc: tinh
     chuong: c3
     the: c3-xap-xi-poisson
+    dang_bai: gioi-han
     de: 'Dùng xấp xỉ thích hợp, tính xác suất phiên thứ nhất mất không quá {{j}} gói.'
     dap_an: '{{d2}}'
     sai:
@@ -115,6 +117,7 @@ cau:
   - buoc: tinh
     chuong: c3
     the: c3-xap-xi-chuan
+    dang_bai: gioi-han
     de: 'Dùng xấp xỉ chuẩn có hiệu chỉnh liên tục, tính xác suất phiên thứ hai có ít nhất {{k}} gói bị chậm.'
     dap_an: '{{d3}}'
     sai:

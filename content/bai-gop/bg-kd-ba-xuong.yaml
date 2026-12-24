@@ -131,6 +131,7 @@ cau:
   - buoc: nhan-dien
     chuong: c5
     the: c5-chon-z-hay-t
+    dang_bai: gia-thuyet
     de: Xác định giả thuyết không và giả thuyết đối cho nghi ngờ về xưởng B.
     dap_an: '$H_0: \mu_B = {{mu0}}$, $H_1: \mu_B < {{mu0}}$'
     sai:
@@ -151,6 +152,7 @@ cau:
   - buoc: tinh
     chuong: c5
     the: c5-thong-ke-kiem-dinh-tb
+    dang_bai: trung-binh-t
     de: Giá trị thống kê kiểm định cho nghi ngờ về xưởng B bằng
     dap_an: '{{tqs}}'
     sai:
@@ -171,6 +173,7 @@ cau:
   - buoc: tinh
     chuong: c5
     the: c5-kiem-dinh-ty-le
+    dang_bai: ty-le
     de: 'Xưởng C cam kết tỷ lệ gói lỗi không quá {{p0}}; phòng chất lượng nghi ngờ tỷ lệ thật cao hơn. Giá trị thống kê kiểm định cho bài toán về xưởng C bằng'
     dap_an: '{{zC}}'
     sai:
@@ -191,6 +194,7 @@ cau:
   - buoc: ket-luan
     chuong: c5
     the: c5-bay-z-khi-n-nho
+    dang_bai: trung-binh-t
     de: Với nghi ngờ về xưởng B, miền bác bỏ và kết luận đúng là
     dap_an: '$(-\infty; -{{tc}})$, {{kq}} $H_0$'
     sai:

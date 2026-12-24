@@ -115,6 +115,7 @@ cau:
 - buoc: dieu-kien
   chuong: c8
   the: c8-dieu-kien-hoi-quy
+  dang_bai: dieu-kien
   de: Theo mô hình hồi quy tuyến tính đơn, tại một giá trị $x = x_0$ cho trước, $Y$ có phân phối gì?
   dap_an: Phân phối chuẩn, trung bình $\beta_0 + \beta_1 x_0$, phương sai $\sigma^2$
   sai:
@@ -135,6 +136,7 @@ cau:
 - buoc: tinh
   chuong: c8
   the: c8-ba-tong
+  dang_bai: tong-binh-phuong
   de: Tính tổng bình phương hồi quy $SSR$.
   dap_an: '{{ssr_d}}'
   sai:
@@ -155,6 +157,7 @@ cau:
 - buoc: tinh
   chuong: c8
   the: c8-ktc-chan
+  dang_bai: khoang-tin-cay
   de: Tìm khoảng tin cậy 95% cho hệ số chặn $\beta_0$.
   dap_an: '{{k0}}'
   sai:
@@ -175,6 +178,7 @@ cau:
 - buoc: ket-luan
   chuong: c8
   the: c8-kiem-dinh-f
+  dang_bai: kiem-dinh
   de: 'Kiểm định $F$ cho hệ số góc ở mức ý nghĩa 5%: giá trị thống kê và kết luận là'
   dap_an: '{{fk}}'
   sai:

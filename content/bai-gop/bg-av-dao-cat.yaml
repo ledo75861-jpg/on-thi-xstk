@@ -181,6 +181,7 @@ cau:
 - buoc: nhan-dien
   chuong: c7
   the: c7-ba-nhom
+  dang_bai: gia-thiet
   de: Phương pháp kiểm định phù hợp cho câu hỏi của kỹ sư là
   dap_an: Phân tích phương sai một nhân tố, dùng tiêu chuẩn F
   sai:
@@ -200,6 +201,7 @@ cau:
 - buoc: tinh
   chuong: c7
   the: c7-nguong-f
+  dang_bai: ket-luan
   de: Miền bác bỏ của bài toán kiểm định ở mức ý nghĩa 5% là
   dap_an: '{{mien}}'
   sai:
@@ -220,6 +222,7 @@ cau:
 - buoc: tinh
   chuong: c7
   the: c7-khoang-hieu
+  dang_bai: lsd
   de: Khoảng tin cậy 95% theo LSD của Fisher cho chênh lệch $\mu_B - \mu_C$ là
   dap_an: Các câu kia sai
   sai:
@@ -241,6 +244,7 @@ cau:
 - buoc: ket-luan
   chuong: c7
   the: c7-lam-tron-bai
+  dang_bai: ket-luan
   de: Giá trị thống kê kiểm định $F$ và kết luận ở mức ý nghĩa 5% là
   dap_an: '{{fkl}}'
   sai:

@@ -2,6 +2,7 @@
 - id: c7-nd-phuong-phap
   dang: nhan-dien
   the: c7-ba-nhom
+  dang_bai: gia-thiet
   muc: '7.1'
   nguon:
     loai: slide
@@ -39,6 +40,7 @@
 - id: c7-gia-thuyet
   dang: nhan-dien
   the: c7-hai-gia-thuyet
+  dang_bai: gia-thiet
   muc: '7.1'
   nguon:
     loai: slide
@@ -70,6 +72,7 @@
 - id: c7-gia-thiet-mo-hinh
   dang: ly-thuyet
   the: c7-dieu-kien
+  dang_bai: gia-thiet
   muc: '7.1'
   nguon:
     loai: slide
@@ -95,6 +98,7 @@
 - id: c7-dk-vi-pham
   dang: dieu-kien
   the: c7-dieu-kien
+  dang_bai: gia-thiet
   muc: '7.1'
   nguon:
     loai: slide
@@ -138,6 +142,7 @@
 - id: c7-ssb
   dang: tinh
   the: c7-tong-giua-nhom
+  dang_bai: tinh-f
   muc: '7.2'
   nguon:
     loai: slide
@@ -255,6 +260,7 @@
 - id: c7-ssw
   dang: tinh
   the: c7-tong-trong-nhom
+  dang_bai: tinh-f
   muc: '7.2'
   nguon:
     loai: slide
@@ -373,6 +379,7 @@
   loai: dien
   dang: tinh
   the: c7-bay-chua-hieu-chinh
+  dang_bai: tinh-f
   muc: '7.2'
   nguon:
     loai: slide
@@ -471,6 +478,7 @@
 - id: c7-f-tom-tat
   dang: tinh
   the: c7-thong-ke-f
+  dang_bai: tinh-f
   muc: '7.2'
   nguon:
     loai: slide
@@ -614,6 +622,7 @@
 - id: c7-f-tho
   dang: tinh
   the: c7-thong-ke-f
+  dang_bai: tinh-f
   muc: '7.2'
   nguon:
     loai: slide
@@ -721,6 +730,7 @@
 - id: c7-f-tong
   dang: tinh
   the: c7-tu-tong
+  dang_bai: tinh-f
   muc: '7.2'
   nguon:
     loai: slide
@@ -851,6 +861,7 @@
 - id: c7-bang-khuyet
   dang: tinh
   the: c7-di-nguoc-bang
+  dang_bai: bang-khuyet
   muc: '7.2'
   nguon:
     loai: slide
@@ -927,6 +938,7 @@
 - id: c7-bang-sst
   dang: tinh
   the: c7-di-nguoc-bang
+  dang_bai: bang-khuyet
   muc: '7.2'
   nguon:
     loai: slide
@@ -988,6 +1000,7 @@
 - id: c7-dich-chuyen
   dang: ly-thuyet
   the: c7-hai-kieu-chenh
+  dang_bai: tinh-f
   muc: '7.2'
   nguon:
     loai: slide
@@ -1014,6 +1027,7 @@
 - id: c7-phat-bieu
   dang: ly-thuyet
   the: c7-hai-gia-thuyet
+  dang_bai: gia-thiet
   muc: '7.1'
   nguon:
     loai: slide
@@ -1047,6 +1061,7 @@
 - id: c7-mien-bac-bo
   dang: tinh
   the: c7-nguong-f
+  dang_bai: ket-luan
   muc: '7.3'
   nguon:
     loai: slide
@@ -1103,6 +1118,7 @@
 - id: c7-kl-sat
   dang: ket-luan
   the: c7-lam-tron-bai
+  dang_bai: ket-luan
   muc: '7.3'
   nguon:
     loai: slide
@@ -1240,6 +1256,7 @@
 - id: c7-kl-ro
   dang: ket-luan
   the: c7-lam-tron-bai
+  dang_bai: ket-luan
   muc: '7.3'
   nguon:
     loai: slide
@@ -1377,6 +1394,7 @@
 - id: c7-kl-tho
   dang: ket-luan
   the: c7-lam-tron-bai
+  dang_bai: ket-luan
   muc: '7.3'
   nguon:
     loai: slide
@@ -1490,6 +1508,7 @@
 - id: c7-r2
   dang: tinh
   the: c7-he-so-xac-dinh
+  dang_bai: bang-khuyet
   muc: '7.3'
   nguon:
     loai: slide
@@ -1610,6 +1629,7 @@
   loai: dien
   dang: tinh
   the: c7-he-so-xac-dinh
+  dang_bai: bang-khuyet
   muc: '7.3'
   nguon:
     loai: slide
@@ -1643,6 +1663,7 @@
 - id: c7-nguong-ssb
   dang: tinh
   the: c7-nguong-f
+  dang_bai: ket-luan
   muc: '7.3'
   nguon:
     loai: slide
@@ -1709,6 +1730,7 @@
 - id: c7-lsd
   dang: tinh
   the: c7-so-tung-cap
+  dang_bai: lsd
   muc: '7.4'
   nguon:
     loai: slide
@@ -1846,6 +1868,7 @@
 - id: c7-lsd-cap
   dang: ket-luan
   the: c7-so-tung-cap
+  dang_bai: lsd
   muc: '7.4'
   nguon:
     loai: slide
@@ -1990,6 +2013,7 @@
 - id: c7-ktc-hieu
   dang: tinh
   the: c7-khoang-hieu
+  dang_bai: lsd
   muc: '7.4'
   nguon:
     loai: slide
@@ -2140,6 +2164,7 @@
 - id: c7-ktc-mot-nhom
   dang: tinh
   the: c7-khoang-mot-nhom
+  dang_bai: lsd
   muc: '7.4'
   nguon:
     loai: slide
@@ -2278,6 +2303,7 @@
 - id: c7-msw-tu-ktc
   dang: tinh
   the: c7-khoang-hieu
+  dang_bai: lsd
   muc: '7.4'
   nguon:
     loai: slide
@@ -2351,6 +2377,7 @@
   loai: dien
   dang: tinh
   the: c7-so-tung-cap
+  dang_bai: lsd
   muc: '7.4'
   nguon:
     loai: slide
@@ -2452,6 +2479,7 @@
   loai: dien
   dang: tinh
   the: c7-thong-ke-f
+  dang_bai: tinh-f
   muc: '7.2'
   nguon:
     loai: slide
@@ -2547,6 +2575,7 @@
   loai: dien
   dang: tinh
   the: c7-khoang-hieu
+  dang_bai: lsd
   muc: '7.4'
   nguon:
     loai: slide

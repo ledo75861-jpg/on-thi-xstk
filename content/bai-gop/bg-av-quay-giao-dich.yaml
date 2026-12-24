@@ -175,6 +175,7 @@ cau:
 - buoc: nhan-dien
   chuong: c7
   the: c7-hai-gia-thuyet
+  dang_bai: gia-thiet
   de: |-
     Gọi $\mu_A, \mu_B, \mu_C$ là trung bình tổng thể của từng nhóm. Xác định giả thuyết không và giả thuyết đối.
   dap_an: '$H_0: \mu_A = \mu_B = \mu_C$; $H_1$: có ít nhất hai trung bình khác nhau'
@@ -196,6 +197,7 @@ cau:
 - buoc: tinh
   chuong: c7
   the: c7-tu-tong
+  dang_bai: tinh-f
   de: Tính tổng bình phương trong nhóm (sai số) $SSW$.
   dap_an: '{{ssw}}'
   sai:
@@ -216,6 +218,7 @@ cau:
 - buoc: tinh
   chuong: c7
   the: c7-khoang-mot-nhom
+  dang_bai: lsd
   de: Khoảng tin cậy 95% cho trung bình $\mu_A$, dùng phương sai chung của mô hình ANOVA, là
   dap_an: '{{kmot}}'
   sai:
@@ -236,6 +239,7 @@ cau:
 - buoc: ket-luan
   chuong: c7
   the: c7-lam-tron-bai
+  dang_bai: ket-luan
   de: Giá trị thống kê kiểm định $F$ và kết luận ở mức ý nghĩa 5% là
   dap_an: '{{fkl}}'
   sai:

@@ -10,3 +10,11 @@ muc:
   "6.3": So sánh hai trung bình, hai mẫu theo cặp
   "6.4": So sánh hai tỷ lệ
   "6.5": Khoảng tin cậy cho hiệu
+# Dạng bài để tính mức vững khi luyện tập; mỗi câu luyện ghi dang_bai là một mã dưới đây.
+dang_bai:
+  nhan-dien: Nhận diện dạng và đặt giả thuyết hai mẫu
+  gop: Hai trung bình, gộp phương sai
+  khong-gop: Hai trung bình, không gộp phương sai
+  theo-cap: Hai mẫu theo cặp
+  ty-le: So sánh hai tỷ lệ
+  khoang-tin-cay: Khoảng tin cậy cho hiệu

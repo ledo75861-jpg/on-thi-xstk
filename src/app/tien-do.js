@@ -28,20 +28,12 @@ function luu() {
 export const layTienDo = () => td;
 export const trangThaiCau = (id) => td.cau[id] ?? null;
 
-/** Đúng canDeThuoc lần liên tiếp thì coi là đã thuộc; sai thì hết thuộc và quay lại ở lượt sau. */
-export function ghiCau(id, dung, { bienThe, canDeThuoc = 2 } = {}) {
-  const c = (td.cau[id] ??= { lam: 0, dung: 0, chuoi: 0, thuoc: false, sai_gan: false, lan_cuoi: 0, bt: null });
+/** Ghi một lần làm. Mức vững của dạng bài tính từ sai_gan và lan_cuoi của các câu (src/core/muc-vung.js). */
+export function ghiCau(id, dung, { bienThe } = {}) {
+  const c = (td.cau[id] ??= { lam: 0, dung: 0, sai_gan: false, lan_cuoi: 0, bt: null });
   c.lam++;
-  if (dung) {
-    c.dung++;
-    c.chuoi++;
-    if (c.chuoi >= canDeThuoc) c.thuoc = true;
-    c.sai_gan = false;
-  } else {
-    c.chuoi = 0;
-    c.thuoc = false;
-    c.sai_gan = true;
-  }
+  if (dung) c.dung++;
+  c.sai_gan = !dung;
   c.lan_cuoi = Date.now();
   if (bienThe != null) c.bt = bienThe;
   luu();
@@ -69,17 +61,15 @@ export function ghiThi(kq) {
 export function thongKeChuong(ma) {
   let lam = 0;
   let dung = 0;
-  let thuoc = 0;
   let sai = 0;
   for (const [id, c] of Object.entries(td.cau)) {
     if (!id.startsWith(ma + '-')) continue;
     lam += c.lam;
     dung += c.dung;
-    if (c.thuoc) thuoc++;
     if (c.sai_gan) sai++;
   }
   const theXem = Object.keys(td.the).filter((id) => id.startsWith(ma + '-')).length;
-  return { lam, dung, thuoc, sai, tiLe: lam ? dung / lam : null, theXem };
+  return { lam, dung, sai, tiLe: lam ? dung / lam : null, theXem };
 }
 
 export function xuatFile() {

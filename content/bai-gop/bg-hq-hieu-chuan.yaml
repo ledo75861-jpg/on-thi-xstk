@@ -136,6 +136,7 @@ cau:
 - buoc: tinh
   chuong: c8
   the: c8-do-lech-sai-so
+  dang_bai: tong-binh-phuong
   de: Tính độ lệch chuẩn mẫu của phần dư, tức ước lượng $\hat\sigma$ của độ lệch chuẩn sai số.
   dap_an: '{{sigd}}'
   sai:
@@ -156,6 +157,7 @@ cau:
 - buoc: tinh
   chuong: c8
   the: c8-ktc-goc
+  dang_bai: khoang-tin-cay
   de: Tìm khoảng tin cậy 95% cho hệ số góc $\beta_1$.
   dap_an: '{{k1}}'
   sai:
@@ -176,6 +178,7 @@ cau:
 - buoc: tinh
   chuong: c8
   the: c8-phan-du-doc
+  dang_bai: duong-hoi-quy
   de: Dùng đường hồi quy mẫu, tính phần dư của quan sát có $x = {{x0}}$, $y = {{y0}}$.
   dap_an: '{{du}}'
   sai:
@@ -196,6 +199,7 @@ cau:
 - buoc: ket-luan
   chuong: c8
   the: c8-kiem-dinh-t
+  dang_bai: kiem-dinh
   de: |-
     Kiểm định $H_0: \beta_0 = 0$ với $H_1: \beta_0 \ne 0$ ở mức ý nghĩa 5%: giá trị thống kê và kết luận là
   dap_an: '{{tk}}'

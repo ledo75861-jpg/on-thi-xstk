@@ -83,6 +83,31 @@ test('Bài gộp: làm hết từng bài từ câu đầu đến lúc báo kết
   }
 });
 
+test('Luyện tập: làm hết một lượt, hiện mức vững của dạng sau mỗi câu và cuối lượt', async () => {
+  const { luyen } = await import('../src/app/views/luyen.js');
+  const { trangTienDo } = await import('../src/app/views/tien-do.js');
+  const main = moi();
+  await luyen(main, { index, maChuong: 'c5' });
+  const so = index.chuong[0].so_cau;
+  for (let k = 0; k < so; k++) {
+    assert.doesNotMatch(main.textContent, /Dạng: /, 'chưa trả lời thì chưa hiện tên dạng');
+    const o = main.querySelector('.o-dien');
+    if (o) {
+      o.querySelector('input').value = '-1';
+      o.querySelector('button').click();
+    } else main.querySelector('.pa').click();
+    assert.match(main.querySelector('.dong-dang').textContent, /Dạng: Kiểm định tỷ lệ một mẫu/);
+    main.querySelector('.day-hanh-dong').querySelector('button').click();
+  }
+  assert.match(main.textContent, /Các dạng vừa làm/);
+  assert.equal(main.querySelectorAll('.chip-muc').length, 1);
+  khongCoChuRac(main);
+  await trangTienDo(moi(), { index, maChuong: 'c5' });
+  assert.match(dom.main.querySelector('.dang-chuong').textContent, /Kiểm định tỷ lệ một mẫu/);
+  assert.doesNotMatch(dom.main.textContent, /thuộc/i);
+  khongCoChuRac(dom.main);
+});
+
 test('Trang chủ: không có chữ rác', async () => {
   const { trangChu } = await import('../src/app/views/trang-chu.js');
   const main = moi();
